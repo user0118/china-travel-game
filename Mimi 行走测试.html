@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimi 行走测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 温暖、手作，像旅行日记里夹着的一张试玩卡
+   IDEA: 一页复古旅行手账：上面贴着游戏画面，下面是调试旋钮
+   PICTURE: 640x360 的游戏画面本身，像素放大，占第一屏主要位置
+   COLOUR and TYPE: 咖啡棕框 + 米白纸面 + 砖红强调；Noto Serif SC 标题、Noto Sans SC 正文
+   LAYOUT: 标题一行 → 游戏画面 → 控制面板两栏（手机上叠成一栏）→ 给组员 A 的接入说明 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#efe4cf,#241d1a);--paper:light-dark(#f7efe0,#2f2622);--ink:light-dark(#40332e,#f1e8d8);
+  --muted:light-dark(#6b5a50,#c8bca5);--line:light-dark(#d9c9aa,#4a3d36);--red:#a8443b;--gold:#d5ae72;--frame:#40332e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font:600 clamp(26px,3.4vw,40px)/1.1 "Noto Serif SC",serif;margin:0 0 6px;text-wrap:balance}
+h2{font:600 20px/1.2 "Noto Serif SC",serif;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.stage{background:var(--frame);border-radius:10px;padding:14px;box-shadow:0 0 0 3px var(--gold) inset,0 10px 30px rgba(0,0,0,.18)}
+#game{display:grid;place-items:center;overflow:auto}
+#game canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.hint{color:#e8d8b9;font-size:14px;margin:10px 2px 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.hint b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;margin:10px 0}
+.row label{font-weight:600}
+.row output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.pad button{min-height:44px;min-width:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#f1e8d8;border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.meter{font-size:15px;line-height:1.7;margin-top:6px}
+.verdict{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:14px}
+.ok{background:#40534b;color:#f1e8d8}.warn{background:#b96c4d;color:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin-top:10px}
+.pad button{padding:0;font-size:20px;touch-action:none;user-select:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#2b2320;color:#f1e8d8;padding:14px;border-radius:6px;font-size:13px;line-height:1.5;overflow-x:auto}
+.copy{float:right;min-height:36px}
+small{color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.5em minmax(0,1fr) 4.8em}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Mimi 行走测试</h1>
+  <p class="lead">用方向键或 WASD 让 Mimi 在 32 × 32 的地块上走（测试区 320 × 180，是正式画面 640 × 360 的四分之一，方便放大看细节）。停下来时面朝下会播放待机动画。调整下面的速度，找到"不滑步"的组合，再把数字交给组员 A。</p>
+
+  <div class="stage">
+    <div id="game" aria-label="游戏测试画面"></div>
+    <p class="hint"><span><b>方向键 / WASD</b> 行走</span><span><b>G</b> 显示或隐藏地块网格</span><span>先点一下画面，键盘才会生效</span></p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>调速</h2>
+      <div class="row"><label for="spd">移动速度</label><input id="spd" type="range" min="16" max="120" step="2" value="28"><output id="spdO"></output></div>
+      <div class="row"><label for="fms">走路每帧</label><input id="fms" type="range" min="100" max="300" step="10" value="200"><output id="fmsO"></output></div>
+      <div class="row"><label>放大倍数</label><div class="seg" id="zoom"><button data-z="2">2×</button><button data-z="3" aria-pressed="true">3×</button></div><span></span></div>
+      <div class="row"><label>地面颜色</label><div class="seg" id="ground"><button data-g="ivory" aria-pressed="true">米白</button><button data-g="green">墨绿</button><button data-g="blue">雾蓝</button></div><span></span></div>
+      <div class="meter" id="meter"></div>
+      <small>走一个循环 = 4 帧 = 迈 2 步。每步移动的距离太大，脚就像在冰上滑；太小又像原地小碎步。小短腿的 Mimi 每步 6–12 px 比较自然（这是建议值，最终以眼睛看为准）。</small>
+    </div>
+    <div class="card">
+      <h2>手机 / 触屏</h2>
+      <p style="margin:0"><small>按住箭头不放就会一直走。</small></p>
+      <div class="pad" id="pad">
+        <span></span><button data-d="up" aria-label="上">▲</button><span></span>
+        <button data-d="left" aria-label="左">◀</button><span></span><button data-d="right" aria-label="右">▶</button>
+        <span></span><button data-d="down" aria-label="下">▼</button><span></span>
+      </div>
+      <h2 style="margin-top:18px">检查清单</h2>
+      <table><tbody>
+        <tr><td>四个方向切换时，Mimi 高度不跳动</td></tr>
+        <tr><td>停下时回到正确朝向，不卡在迈步姿势</td></tr>
+        <tr><td>脚步和移动速度对得上，不滑步</td></tr>
+        <tr><td>三种地面上轮廓都清楚</td></tr>
+        <tr><td>和 32 × 32 地块比，大小合适</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="card">
+    <h2>给组员 A：素材格式</h2>
+    <p style="margin-top:0"><code>mimi_sheet.png</code>：128 × 240，每帧 32 × 48，共 5 行 × 4 列，背景透明。帧编号从左上角开始数，0–19。</p>
+    <table><thead><tr><th>行</th><th>动画</th><th>帧编号</th><th>每帧时长</th><th>说明</th></tr></thead><tbody>
+      <tr><td class="n">1</td><td>idle</td><td>0–3</td><td>500 / 400 / 150 / 400 ms</td><td>正面待机，第 3 帧眨眼</td></tr>
+      <tr><td class="n">2</td><td>walk-down</td><td>4–7</td><td>200 ms</td><td>朝下走</td></tr>
+      <tr><td class="n">3</td><td>walk-left</td><td>8–11</td><td>200 ms</td><td>朝左走</td></tr>
+      <tr><td class="n">4</td><td>walk-right</td><td>12–15</td><td>200 ms</td><td>朝右走（左的翻转）</td></tr>
+      <tr><td class="n">5</td><td>walk-up</td><td>16–19</td><td>200 ms</td><td>朝上走（背面）</td></tr>
+    </tbody></table>
+    <p>Phaser 3 里这样注册动画（和本页用的代码相同）：<button class="copy seg" id="copyBtn">复制代码</button></p>
+    <pre id="code">// preload()
+this.load.spritesheet('mimi', 'assets/mimi_sheet.png', { frameWidth: 32, frameHeight: 48 });
+
+// create()
+const a = this.anims;
+a.create({ key: 'idle', repeat: -1, frames: [
+  { key: 'mimi', frame: 0, duration: 500 }, { key: 'mimi', frame: 1, duration: 400 },
+  { key: 'mimi', frame: 2, duration: 150 }, { key: 'mimi', frame: 3, duration: 400 } ] });
+[['walk-down', 4], ['walk-left', 8], ['walk-right', 12], ['walk-up', 16]].forEach(([key, start]) =>
+  a.create({ key, frameRate: 1000 / 200, repeat: -1,
+             frames: a.generateFrameNumbers('mimi', { start, end: start + 3 }) }));
+
+// 停下时：面朝下播放 idle；其他方向停在该方向的第 2 帧（双脚并拢）
+const STAND = { left: 9, right: 13, up: 17 };
+
+// 游戏配置里记得打开像素模式，放大时才不会糊
+// new Phaser.Game({ pixelArt: true, ... })</pre>
+    <small>本页素材由 Claude 用代码逐像素绘制，组员 B 验收。速度建议值需要在真实地图里再确认。</small>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
+<script>
+{
+const SHEET = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAADwCAYAAADIHGwKAAAVXUlEQVR4Xu2da6imVRXHX+MQ3koHkYQQoS/l7aCcMB0w+iBoCPlpTBg/WaiUCAqDXZBBpIsICqGiUX5JQfpWEPlhiDDQFEVxDIkgkBIMiZm8hgxM/J/Oes9617sva9+f93n2Dw5z5pznvHuv/V/7vp+1F4tOp9PpdDqdDeNrO9sn8bVh2R4Vn0rJTUsBkPbFnztzga9WTtDSfpAj/VNiHYAEAH/51weLP77yevRnaZAi377vMyt/9vix91f+XyM/cL5a9ktylb9atFYCULpU2ODqT8zZ/tOn93oDOCXI5Qit7CdKpe91gJYCcC8nuPiXfucrw4+PPvbi8vfcCXLUzpb2UzOPf0tVAKcDtBSA0r78sjMWr7724ZoDQHwSnn/PHYD+NraLamk/ic+Fl61fjgpgHQRyAUxQoUMEyogEAqQO0kziy1rPWwDeQvC/DaW1/bXSt7YAPu93kdoMm9J29f0SmX5MV9DSfk3tz1X+W6YPsgkQy9CM7WyfTB2QmYQtQWv7a6ZvdAAbtQQYHGVn++QzTz+4lpXTzr5g+Nmbb7yyuPCSnbXvPz7+1trf3HTwUJbZQC37a5a/swtoJQBqgCltAAcg8fEvgCPQz0wOAEKdwJaHWg5YK33jINAlAK99KHQphgmImWu1DgJTzefgZzbxQ2ltf830g7oAUEMACdU6iXQE+Vwuh+C0sL9k+ioHaCmALW0N+NscTtDSfur2TOSoAN7NoFQBQuCbG+izc0GfFbN5UtN+E6XTXxkEyn4afXdKBqjLkGLK6SCl+5vf/XrxzpHnluVw28OPrOThB7fcMvzux08+aSws+XvUfqT9xF13LJ8/75qvLm64/sbh/7Z8ELXsJ1qU/9AF2ARA4fFCyCjAsL4NAZA2hAcm8Tm0wWPD9HvknzsB0qD0brj+xmFtQmt/KA4HXNrfuvy3WguAAqAaCXhtLQFalQW+dgmxn/JJDiQx/d7ngPiMlhVgaAFaCiCb4dsefmQoFFoHQBdELYOt4AlZkGjuUQtJBFuzr7Efz7CWYy0vvt8T0gFbl//aQhA1hyYBUKAaSDASANA4QLMczOfBrjEIT8cGzQK0C0Gt7a+d/to0kPeJhE14mwC25zXia8F4hAaD/PtUWttfO33vNNAGCh1C44sGhyWwzeMhPtJ1iW/72xzUsr90+XsXglCIpmaYBAC2aVmsAKgFNx08tNwPoM+R+dCmq23+TbSwn1M6/aDNIO2agBQ+VgDZH4YSMu6QmNbja9pfK32rA4CWAlD6OEtw1tvHF9vn7lvRSJ5C4qeCwOvvHlv85/NnRx8HG4v9yIdtZ9SHpgJ4uwAI8LNv3hUlwMW7AoTCF2Zs4wsI/sEVpw8ffeZLH1mTwNQNCz54IGYQ2sJ+Tun0rSeCkAkUXm0B+MKMj6u+fOnwyNGX9k4Fm5Arf77Pbe2ANdNfc4AxCEDYBpGy+TedjuWfoe27qdn3LTgRJRywdvk7u4AWAmjgx8GHFoC9F5CT1vbXSN87BjBRSwAbIS1ACVrbnzP9KAeYuwCt7c+ZfpQD5PRAEzTwxPaufDMGhBQApkKmz0ihtP0+cqZv3Azib72a5uG2N4F4X8zn4dq3aOV5eDjA/hMn1qaghGvwB5CH57e2VhzA95oYzwM5oFyHKGU/DUJrlv/aiSBeW1oJQAJD/IOHrxv++8LLR5ejbv49Yfv90/c9OzgB4VoLaO2ALdK3bgeD2gJItNvCJkK3gQl+LKuF/bXT9y4F83MBIcQKwGnhAHNLP3o7uAa7u4JDUiE7izmcby44HWBMAvDVPAiMI1hnnfelU/CF77mDhKz8uWhtf4301S1ACwHGRGv7S6UftQ5Qm/vvvs+bpOaZzjoqB9AUruaZGOhVcfm3fDqneSYFjW2aZ2LRfLbmGRPerVEg31gBvrdqTM9sKq3tb51+p9PpdDqdTqfT6YwETI9MU6S5kMN+9VKwiRwZiIX2zlND0aYwBftVC0E28bUnfXIga/rc7gsoZb/aAUplwAelWypcupap2u91gJYCyCNSYE73BdSw3zkG4P0sIQXgByT571Lv86G0EXLeRI1w9XOwv98XYGEMDghK35fQ7wvwOADHdleRZJPuS+j3BRgw9b0pjPm+BNWBEKJWvPy53xdQ0/6gEDGgRrx8fhxcMof7Amra3+8LsHQBrrAs/I6ETb8vIagLAC3i5bcO186Zmv0qB2gpQMoZ/yncF1Dafu9mUGoGQuCbK3O8L6CF/f2+AIZc7691XwCl2+K+hH5fQMB9AVO8L6HfF9D4wgo0QJpw9bmQ4er7fQE726r7AnIhBWh9X0K/L0BA/fFc7ktYmwWYQqhQWHgJ7gvg9/wQtudjQrXaKBWufW72e6eBtQWQ2AJDzOW+gNL2G/cC5Fq0bS3ANyrmmQ8NGW9aD9euSaSGq5+T/UGbQbUEIGR/HIomXLqNlg5Y036rA4CWAlD6c78voLT93r2A0vHqTfCVsdrh6iVTt7/fF2CgpQPyhSkfOcLV9/sCDOsALe8L4DQPF18jAzHkDJbsYg72e8cAJmoJYCMkWngJpmR/lAOECmAbyMVSWgDK770PHTZmMdT+3OS0P8oBYjOgPR7d6r4A7XHwWPu11LS/yn0BnDGHawfyUMjU70uocl9AyCYQF6BFuHYO8tLiwgrKQw37i98X8N0fHQlyAClA63D1j/7wmiFLNS6skPDlaO0yPKGNmG68Pn75KTvbJ++86Nrhvwf237r88YH9670Z/xm+35tCHVl/eIM4J9H+57fiK0ANoreDa1AjXPqYqWF/vy/AQQ0BtDQPFy8zwPf3tdOnTcUUiZvfPkZ9NZVRrhdSahC1DiCZcrj20rZp0ISC1zxjQhUjyHTxou/+vZzIuTkYU7h6WwuYq4xK2u91AKDJwNzpZdTpdDqdTqfT6XQ6xeERNeZIDvuTNoNyZCAWWnzp9wWcaVyD0KJaCDLBV79yrXhpMC24cEIOn6QwFfuDHaCFADxNflGEKXIpnJEo4QxTs1/lAK0EoHS56BQmHvhC15IzpDrClO137gb6BDCxsnG0sz2cb4sRAGlL4UNZ5mVn+2RsHpCmzQGnYL/VAcYgAIeOYtdiLvarzwPUFgA8fuz9Nb3lZVG1mKr9TgcYkwCEKU+E6dxCCnOwX90C1BSAXpFGJG5w4SU7y6jcLni8vVLUcMCa9lvjA+AV6ZYCUBh2wL93YXqtG8fTQ+MO1xTARi37rS1ArQxIqPC58NoWICdzsd8ZIIIKoYUA1PQTyIMLaq20z9sYiwPWst85BuCFXkuAGMhRedDKNxevePPsYw72J20GESTAvnc+XH7JGhkLXpX2xRegFgoRSgnkJVcefGyy/V4HqCnAX5/6+Vp8Hizn8vV9G+QEuZm6/SsO0FqAL9586ykpUzk4wbHzzlh++botyRztXxkDQAA+CAplqIWL/8/daRBjC7SkhaZ21L/zZt5EqOicOdrvXQiqKQDAps0N19+4fBsJQaGBT3gTtAYQsxFETN1+Y3yAMQhAwtdmLA5Yy35rC1ArAyZIBG3AxhK1fy72O6OFtxQA0HmE0HzkaPpTxkIgVx7wWSXtV0ULL5kBDb5jWJKUPp/T0gFN+dASYn/wkTANIRnQACEQrAkBp3zkTpu3RFpy56Gk/d5ZANFKADqZgyhd/DAI35ZdOSSyewyNk0OQqdrvbQFIgA+uOH1x5ksfLcvVJoBpvzxWAHksi0AavFvC4pF0ju9fdcHy+Z+88FZyHqZqv/dQKBWsFN8mAJ6HQFyAxWIRdSgzBJwQvvqTPX+G6LIfDXVE7oBTtV/dBfgoIQDgx8BdcPGBcMA1h4iBWjfToHhT7fc6QGsBUg9j/uOz/12c/96pMXovHZAGn67ZUCkHLG2/dTeQpkCmDKCZ55s2KBjbWTkIkIIMzR4KXasSC8SHfSbxUQZy/CEZu/3OO4NCmmAbEOCff/hbbPlba4B21zA2bb72gLTkmAdojqiP3X5vF2BrgmQrANAKyEKJFQBQjD5bQeMYuOasQMosgKdBTqcRnhi7/V4HMIkq8QmRIgC1QivsLghx8amroP6azwJCR/8cSsPX1LsYs/3OvQAyikKmSzQrc8uanEDrpWBgKwNNmaQ4IChpv9UBOCUzoCFkYwY1NbXAJVO239sFENoNIe3gLATaHjb9jRyc5RZ/6vZ7WwCT99ucgcQvJYJsCaSzlUwXjmCbCkpK5sM0GyFi0lW1ADJRWy3/6QP3LL53zwMhlTsZpAlKp4t0bHa7RClNqv0qB3B5OGolZaIG8h2BXz30aI1kB3hhU20LHR+kktt+74EQ/sq1LRgUCkHzXCqmdCjdUoGqNLZpnslBCfujWoCWyIUfzULQlMhtv9cBtAWsfS6FmEFODjS2aZ5JpZX9nU6n0+l0Op1OpzMSsDBSeyVuTOSw3xshxEWODMRCq2L9voB+X8AKtRZL+LJsqWVoE74WL9R+73awJHcGNPA0TeFg+ZFsfjo5tDA0TM1+71IwCBGAv5uXKgClq40BjHOBtz/24p6OCeHqOVO23/tqGAqihQBy50sLHQ7Faebl6d3E+wKmbL/zvgCt4ZycAoSS+haNrPVzsF/VBWjJKUAstjeUarCJ9md1AFBDgLU98RrqKtk0+6McoJYAtj123wllCt3Kw90j8lnqoJSYkv1OB2gtwDNPP7g47ey9QA9aZHTz2JjBc7Df6QCtBYjFFOsfrUZoKzAH+6O6AB+5BOCE3AcQEua9BJtkv9oBWgqAtBH+nUDYWO01MrmYqv2qzSASgO4DKBWa3USs+Jow71qmbL/XAcYggOwKNBHBTfcMYByAkPBa4cHU7Vd3AYS26TWNoCHAO0eeO4mw7FoRTCHoY8nx5vDU7Pc6wBgE0NR4gu4V8K0VaJm6/V4HAC0EwKLNTQcPnQydisl7BehdupQ9+ynb7303MFQASYoA2BFMTZ+Iaf5zpD92+72DwFQQdz829v5uK5B87UyM+LkYu/3ewViOWpAqQGwecgSsiE2bM2b7vQ4AYgshhwAc33EsSa7Nnynbr3IAopUAoU5Aod1zOcCU7Q9yAGoNfP1jLgFMDqe5M4BCu2NvvoUTbJL93lmAFLuWABBfxvyXabvuDCBSnKClA9ay33kmMFYAiq0/CBZxIJMKXsb8JxCavTQpAmyS/c5g0S0FcMX7x3sAmmNgwwFVxT1DkhgH3D1vMHxUSCxhG7Xst7YAtTLgIjXWf8ohzRj7qUui2c8QXjbCAYka9jsXgmyx7n139hAkQOjsgUiN9Z9614Ar1j9FSzfFDqT7BbSxlG3UsN+5F5Aa6543wXCC0BG5L9S6qfA5KS0A8NlPTT3lwxYwMsZ2UMN+pwOYMkDHnnnh2/q8WAF2HWVlEGrDFao+ZQagEYCwOYIvjL6NmvYbHUCTAY1xKWfkKQ+8kPB5y7DtjjsDlkT2vxr7TUhHsJ0q1lDL/uB1ABOa+wRCm38ToWOJ1DRN6cXcG5CaD6KE/UErgSUyEALS1x70SN2AGYMDSkrYrzoQwgkRIDd0b4BtsMXJVeskU7M/qgXw3RdQWgjZEtW6NMLUArruECjlhDntD24BXHHzgaZ25iA1Tn4smrsTatybkMv+YAcAprj5IHSMkAK/J0DG0K8Jvzeg5r0JuexXdwEyYkfLuwN4XpCPVncVyCZeW0ap5LQ/qgUYA3yOnTLf3lRy2R/kANqC1j4XS6nBlQ+NXZpnUmllf6fT6XQ6nU6n0+k0BgsiNVcfx0YO+5NeDs2RgVhoNazfFzCT+wJkTZfH0OTpo9KLJXI5tkZ6vLLksj9oL6BEBnyQ8Hy9n98PwOEvjNCKXC5hWjlgafu9DlA6Ay7k5grg4vPI5IR8ayglMgiYuv3OMQDvZwkpAD97z3+HGpvSP1Pal192htFHkC5OHePLdv4ff5sjD7bWB+luuv1WBxiDAODV1/YCRHIH40fO+ff8Gf63oczFfmsX4Gt+XaQ2w6a0ZfMfkj4I7QrmYr/15dCY2zJsDJ8V8WaQpMZbwdTvz8X+oPMAtQQYRu4BR8B95DoiPkX7nV2A9gi0j1ABQs6/a2mZh5ZpE7Y8GAeBuQWAI23Sku2c7E9aCq7Jx8ffUsUL1D63aWjt0j5HqMcA+GDgu8JF+1wovnQJ7XOhaO3SPheK1i7tc8EOoP1g7XMmeDeBPivnGIRG9/g3ZnlYa5f2ubHYvzIIdL1ylIIM5GA6T4/P3w0nv0zqtocfMTqBrGWuWoe0n7jrjuVnIpi0LYDlHO0fHIAMbyEAH3BRqHdgEz8GkxMAGhnP2f7mAkiotpZyAHyuhLqaFg7Y2v5hEMibaN5clmAQgIkgu4PbHn5k2R0QoQMr+TwP4WbqfuZs/9pCEG8OcwnAnUwzAMs9D+fNvc+p52b/2jQQAsnBUOjI1va8RnwtVMuJ0DzamJv96nUASSkBtOQSPJap2B+9EggB+FdOdkPBZPvI0LV4DVOxf5SbQYSpPybk2kLuUC05xyGxDljDflWYOFfhErkFACgAnH7FNixO+mjjDsq/iR171BDARQ37vQ7QQgBe8L+/+VuL1989tnh+a2stgLMNRDnff+LEYvvcfYuvP/VL68qfjxoCmKhpvzNcPGo1BDjr7eOLxyMEWJy7b3ltOwzV1MScTa9snbTXx0sBpmz/mgOMQQBCjrR/+/d/r1SY73z7yuH/j/3iz9bKjM8ImTHMzX7nNLCFAC6+8YVzVn79wstHh//Ln+cK0zIH+4PWAWoL4OP89071PZKVKdof5AASrQA54/jJbkAiRYqB8nvvQ4edf661Pye57Q92gJQMaI+H8/t2TXcR2EQ25e2mg4dW3uxxYXsfgZNiv5aa9hsdIHcGOK6ZgEkATAExndteLJaXWLn6ePyOnAZ/u9jaM9HngHQcnfIL52ntgKXtXzsRJKNu0nwahCzEAJq/a6Z/BN+IQtoHD183/AoDPrpDh39P2H7/9H3PDmsIRGhectgfEsm0tv3W7WCQQwBcnBRS6BwUBq6PB3Iq9+YbrywuvGRn+B3/nqARPGpxSvp0QUQrByxtv3E7eFmKO9sn77zo2uG/B/bfuvzxgf2rhQ4BDty5+vu9KdQRbdc3Ss5JtP/5rfgKUIPo3cAaoOaiBgM5J0fth+OVqv1joIb9TgeokQEtvAuAM2CH7cprDp6CL3zPHSRk5c/FHOxXTwOlALxv1UyfNpn7775vLfv8dXMaq1AZ4V/ZYo0VtQP4agrGC/KZ2MGXxCRAzDMxyKkhkcs2DSXtVx2SNL0rHxpwIQXTi6W2l0s4tUSytYC5yqik/V4HAJoMzJ1eRp1OZ/P4H5KUeh4vPNAqAAAAAElFTkSuQmCC";
+const GROUNDS = { ivory: [0xe8d8b9, 0xdccaa6, 0xc8bca5], green: [0x40534b, 0x4a5e55, 0x36463f], blue: [0x82959a, 0x8ea0a4, 0x748689] };
+const state = { speed: 28, frameMs: 200, zoom: 3, ground: 'ivory', grid: false, dir: 'down', touch: null };
+const STAND = { left: 9, right: 13, up: 17 };
+const $ = id => document.getElementById(id);
+let scene, mimi, gfx, gridG;
+
+function drawGround() {
+  const [a, b, c] = GROUNDS[state.ground];
+  gfx.clear();
+  for (let y = 0; y < 180; y += 32) for (let x = 0; x < 320; x += 32) {
+    gfx.fillStyle(((x + y) / 32) % 2 ? a : b, 1).fillRect(x, y, 32, 32);
+  }
+  gfx.fillStyle(c, 1);
+  for (let i = 0; i < 20; i++) gfx.fillRect((i * 97) % 320, (i * 53) % 180, 2, 2);
+  gridG.clear().lineStyle(1, 0xa8443b, 0.6);
+  for (let x = 0; x <= 320; x += 32) gridG.lineBetween(x, 0, x, 180);
+  for (let y = 0; y <= 180; y += 32) gridG.lineBetween(0, y, 320, y);
+  gridG.setVisible(state.grid);
+}
+
+function makeWalkAnims() {
+  ['walk-down', 'walk-left', 'walk-right', 'walk-up'].forEach(k => scene.anims.exists(k) && scene.anims.remove(k));
+  [['walk-down', 4], ['walk-left', 8], ['walk-right', 12], ['walk-up', 16]].forEach(([key, start]) =>
+    scene.anims.create({ key, frameRate: 1000 / state.frameMs, repeat: -1,
+      frames: scene.anims.generateFrameNumbers('mimi', { start, end: start + 3 }) }));
+}
+
+function setZoom(z) {
+  state.zoom = z;
+  const max = Math.max(1, Math.floor(($('game').clientWidth || 320) / 320));
+  const zz = Math.min(z, max);
+  scene.scale.setZoom(zz);
+}
+
+function updateMeter() {
+  $('spdO').textContent = state.speed + ' px/秒';
+  $('fmsO').textContent = state.frameMs + ' ms';
+  const step = state.speed * state.frameMs * 2 / 1000;
+  const ok = step >= 6 && step <= 12;
+  $('meter').innerHTML = `每秒走 <b>${(state.speed / 32).toFixed(1)}</b> 个地块 · 每步移动 <b>${step.toFixed(1)} px</b> ` +
+    `<span class="verdict ${ok ? 'ok' : 'warn'}">${ok ? '步幅自然' : step > 12 ? '可能滑步' : '可能像小碎步'}</span>`;
+}
+
+new Phaser.Game({
+  type: Phaser.CANVAS, parent: 'game', width: 320, height: 180, pixelArt: true, backgroundColor: '#40332e',
+  scale: { mode: Phaser.Scale.NONE, zoom: 3 },
+  scene: {
+    preload() { this.load.spritesheet('mimi', SHEET, { frameWidth: 32, frameHeight: 48 }); },
+    create() {
+      scene = this;
+      gfx = this.add.graphics(); gridG = this.add.graphics().setDepth(5);
+      drawGround();
+      this.anims.create({ key: 'idle', repeat: -1, frames: [
+        { key: 'mimi', frame: 0, duration: 500 }, { key: 'mimi', frame: 1, duration: 400 },
+        { key: 'mimi', frame: 2, duration: 150 }, { key: 'mimi', frame: 3, duration: 400 }] });
+      makeWalkAnims();
+      mimi = this.add.sprite(160, 110, 'mimi', 0).setOrigin(0.5, 1).setDepth(2);
+      mimi.play('idle');
+      this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D,G');
+      this.keys.G.on('down', () => { state.grid = !state.grid; gridG.setVisible(state.grid); });
+      setZoom(state.zoom);
+      window.addEventListener('resize', () => setZoom(state.zoom));
+    },
+    update(_, dt) {
+      const k = this.keys;
+      let dx = 0, dy = 0, dir = null;
+      const t = state.touch;
+      if (k.LEFT.isDown || k.A.isDown || t === 'left') { dx = -1; dir = 'left'; }
+      else if (k.RIGHT.isDown || k.D.isDown || t === 'right') { dx = 1; dir = 'right'; }
+      else if (k.UP.isDown || k.W.isDown || t === 'up') { dy = -1; dir = 'up'; }
+      else if (k.DOWN.isDown || k.S.isDown || t === 'down') { dy = 1; dir = 'down'; }
+      if (dir) {
+        state.dir = dir;
+        mimi.x = Phaser.Math.Clamp(mimi.x + dx * state.speed * dt / 1000, 16, 304);
+        mimi.y = Phaser.Math.Clamp(mimi.y + dy * state.speed * dt / 1000, 48, 180);
+        if (mimi.anims.currentAnim?.key !== 'walk-' + dir) mimi.play('walk-' + dir);
+      } else if (state.dir === 'down') {
+        if (mimi.anims.currentAnim?.key !== 'idle') mimi.play('idle');
+      } else {
+        mimi.anims.stop(); mimi.setFrame(STAND[state.dir]);
+      }
+          }
+  }
+});
+
+$('spd').addEventListener('input', e => { state.speed = +e.target.value; updateMeter(); });
+$('fms').addEventListener('input', e => {
+  state.frameMs = +e.target.value; updateMeter();
+  if (scene) { const cur = mimi.anims.currentAnim?.key; makeWalkAnims(); if (cur?.startsWith('walk')) mimi.play(cur); }
+});
+function seg(id, attr, fn) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$(id).querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', x === b));
+    fn(b.dataset[attr]);
+  });
+}
+seg('zoom', 'z', z => scene && setZoom(+z));
+seg('ground', 'g', g => { state.ground = g; scene && drawGround(); });
+$('pad').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { state.touch = b.dataset.d; b.setPointerCapture(e.pointerId); } });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('pad').addEventListener(ev, () => { state.touch = null; }));
+$('copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('code').textContent); $('copyBtn').textContent = '已复制'; }
+  catch { $('copyBtn').textContent = '请手动选择复制'; }
+});
+updateMeter();
+}
+</script>
+</body>
+</html>
