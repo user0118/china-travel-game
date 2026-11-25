@@ -1,0 +1,91 @@
+{
+  "city": "shanghai",
+  "order": 1,
+  "cityName": { "en": "Shanghai", "zh": "上海" },
+
+  "npcs": [
+    {
+      "id": "miemie",
+      "name": { "en": "miemie", "zh": "咩咩" },
+      "dialog": "sh_welcome"
+    },
+    {
+      "id": "airport_staff",
+      "name": { "en": "Airport Staff", "zh": "机场工作人员" },
+      "dialog": "sh_payment"
+    }
+  ],
+
+  "dialogs": {
+    "sh_welcome": [
+      {
+        "speaker": "miemie",
+        "text": {
+          "en": "Welcome to Shanghai! I'm miemie, your guide for the Year of the Goat.",
+          "zh": "欢迎来到上海！我是咩咩，羊年的小向导。"
+        }
+      },
+      {
+        "speaker": "miemie",
+        "text": {
+          "en": "Before we explore, let's see how much you know about the Spring Festival!",
+          "zh": "出发之前，先考考你对春节了解多少！"
+        },
+        "then": { "type": "quiz", "id": "sh_quiz_unesco" }
+      }
+    ],
+    "sh_payment": [
+      {
+        "speaker": "airport_staff",
+        "text": {
+          "en": "Most shops here use mobile payment. Let's set up Alipay first.",
+          "zh": "这里的店铺大多用手机支付，我们先来绑定支付宝吧。"
+        },
+        "then": { "type": "card", "id": "card_alipay" }
+      }
+    ]
+  },
+
+  "quizzes": [
+    {
+      "id": "sh_quiz_unesco",
+      "kind": "fun",
+      "question": {
+        "en": "In which country was the Spring Festival added to UNESCO's Intangible Cultural Heritage list?",
+        "zh": "春节是在哪个国家被宣布列入人类非物质文化遗产代表作名录的？"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "China", "zh": "中国" } },
+        { "id": "b", "text": { "en": "France", "zh": "法国" } },
+        { "id": "c", "text": { "en": "Paraguay", "zh": "巴拉圭" } }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "It was approved on 4 December 2024 at a UNESCO meeting held in Asuncion, Paraguay.",
+        "zh": "2024年12月4日，在巴拉圭亚松森举行的联合国教科文组织会议上通过评审。"
+      },
+      "sources": [
+        {
+          "title": "新华社：“春节——中国人庆祝传统新年的社会实践”列入人类非物质文化遗产代表作名录",
+          "url": "https://www.gov.cn/yaowen/liebiao/202412/content_6991015.htm",
+          "checkedOn": "2026-11-24"
+        }
+      ]
+    }
+  ],
+
+  "cards": [
+    {
+      "id": "card_alipay",
+      "status": "draft",
+      "title": { "en": "How to set up Alipay", "zh": "如何绑定支付宝" },
+      "steps": [
+        { "en": "TODO: fill in after field test (A-07)", "zh": "待 A-07 实测后填写" }
+      ],
+      "tips": [],
+      "image": "",
+      "sources": [],
+      "lastChecked": ""
+    }
+  ]
+}
