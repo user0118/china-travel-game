@@ -1,91 +1,143 @@
 {
   "city": "shanghai",
-  "order": 1,
-  "cityName": { "en": "Shanghai", "zh": "上海" },
+  "name": { "en": "Shanghai", "zh": "上海" },
 
   "npcs": [
     {
-      "id": "miemie",
-      "name": { "en": "miemie", "zh": "咩咩" },
-      "dialog": "sh_welcome"
+      "id": "mimi",
+      "name": { "en": "Mimi", "zh": "咩咩" },
+      "x": 9, "y": 6,
+      "dialogue": "sh-intro"
     },
     {
-      "id": "airport_staff",
+      "id": "staff",
       "name": { "en": "Airport Staff", "zh": "机场工作人员" },
-      "dialog": "sh_payment"
+      "x": 14, "y": 6,
+      "dialogue": "sh-pay"
     }
   ],
 
-  "dialogs": {
-    "sh_welcome": [
+  "dialogues": {
+    "sh-intro": [
       {
-        "speaker": "miemie",
+        "speaker": "mimi",
         "text": {
-          "en": "Welcome to Shanghai! I'm miemie, your guide for the Year of the Goat.",
+          "en": "Welcome to Shanghai! I'm Mimi, your guide for the Year of the Goat.",
           "zh": "欢迎来到上海！我是咩咩，羊年的小向导。"
         }
       },
       {
-        "speaker": "miemie",
+        "speaker": "mimi",
         "text": {
-          "en": "Before we explore, let's see how much you know about the Spring Festival!",
-          "zh": "出发之前，先考考你对春节了解多少！"
-        },
-        "then": { "type": "quiz", "id": "sh_quiz_unesco" }
+          "en": "Spring Festival is the Chinese New Year. In 2027 it falls on February 6th.",
+          "zh": "春节就是中国的新年。2027 年的春节是 2 月 6 日。"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Before we go — true or false?",
+          "zh": "出发前先答一题：对还是错？"
+        }
+      },
+      { "quiz": "sh-q1" },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Next, let's get you ready to pay. Go and talk to the airport staff!",
+          "zh": "接下来准备好付款方式。去和机场工作人员聊聊吧！"
+        }
       }
     ],
-    "sh_payment": [
+
+    "sh-pay": [
       {
-        "speaker": "airport_staff",
+        "speaker": "staff",
         "text": {
-          "en": "Most shops here use mobile payment. Let's set up Alipay first.",
-          "zh": "这里的店铺大多用手机支付，我们先来绑定支付宝吧。"
-        },
-        "then": { "type": "card", "id": "card_alipay" }
+          "en": "Welcome! In China you can pay with cash, bank cards or mobile payment.",
+          "zh": "欢迎！在中国，现金、银行卡和手机支付都可以用。"
+        }
+      },
+      {
+        "speaker": "staff",
+        "text": {
+          "en": "Quick check before you head into the city — true or false?",
+          "zh": "进城之前，先答一题：对还是错？"
+        }
+      },
+      { "quiz": "sh-q2" },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Tip from our team: you can set up Alipay before you fly. Here's how.",
+          "zh": "小组实测提示：出发前就能设置好支付宝。具体步骤看这里。"
+        }
+      },
+      { "card": "sh-c1" },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "All set! Next stop: the lanterns of Yuyuan Garden.",
+          "zh": "准备好了！下一站：豫园灯会。"
+        }
       }
     ]
   },
 
-  "quizzes": [
-    {
-      "id": "sh_quiz_unesco",
-      "kind": "fun",
+  "quizzes": {
+    "sh-q1": {
       "question": {
-        "en": "In which country was the Spring Festival added to UNESCO's Intangible Cultural Heritage list?",
-        "zh": "春节是在哪个国家被宣布列入人类非物质文化遗产代表作名录的？"
+        "en": "The only English name for 春节 is \"Chinese New Year\".",
+        "zh": "春节的英文名只有 Chinese New Year。"
       },
-      "options": [
-        { "id": "a", "text": { "en": "China", "zh": "中国" } },
-        { "id": "b", "text": { "en": "France", "zh": "法国" } },
-        { "id": "c", "text": { "en": "Paraguay", "zh": "巴拉圭" } }
-      ],
-      "answer": "c",
+      "answer": false,
       "explanation": {
-        "en": "It was approved on 4 December 2024 at a UNESCO meeting held in Asuncion, Paraguay.",
-        "zh": "2024年12月4日，在巴拉圭亚松森举行的联合国教科文组织会议上通过评审。"
+        "en": "\"Spring Festival\" is the literal translation of 春节 (Chunjie) and the name Chinese official media prefer. \"Chinese New Year\" is also widely used, so you will hear both.",
+        "zh": "Spring Festival 是“春节”的直译，也是中国官方媒体首选的译名；Chinese New Year 也很通用，两种说法都会听到。"
       },
-      "sources": [
-        {
-          "title": "新华社：“春节——中国人庆祝传统新年的社会实践”列入人类非物质文化遗产代表作名录",
-          "url": "https://www.gov.cn/yaowen/liebiao/202412/content_6991015.htm",
-          "checkedOn": "2026-11-24"
-        }
-      ]
-    }
-  ],
+      "source": {
+        "name": "Xinhua explainer, People's Daily Online, 2025-02-13",
+        "url": "https://en.people.cn/n3/2025/0213/c90000-20276127.html",
+        "checked": "2026-11-25"
+      }
+    },
 
-  "cards": [
-    {
-      "id": "card_alipay",
-      "status": "draft",
-      "title": { "en": "How to set up Alipay", "zh": "如何绑定支付宝" },
-      "steps": [
-        { "en": "TODO: fill in after field test (A-07)", "zh": "待 A-07 实测后填写" }
-      ],
-      "tips": [],
-      "image": "",
-      "sources": [],
-      "lastChecked": ""
+    "sh-q2": {
+      "question": {
+        "en": "Foreign visitors in China can only pay with cash.",
+        "zh": "外国游客在中国只能用现金付款。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Visitors can choose cash, bank cards or mobile payment such as Alipay and WeChat Pay. Since 2024, China has rolled out policies to make paying easier for international visitors.",
+        "zh": "外国游客可以选择现金、银行卡，或支付宝、微信支付等移动支付。2024 年起，中国陆续推出政策，让外籍来华人员付款更方便。"
+      },
+      "source": {
+        "name": "General Office of the State Council, 2024-03-07; Xinhua, 2024-07-27",
+        "url": "https://www.gov.cn/zhengce/202407/content_6964811.htm",
+        "checked": "2026-11-25"
+      }
     }
-  ]
+  },
+
+  "cards": {
+    "sh-c1": {
+      "status": "draft",
+      "title": {
+        "en": "Setting up Alipay as a visitor",
+        "zh": "外国游客如何设置支付宝"
+      },
+      "steps": [
+        { "en": "Before you fly: download Alipay and sign up with your own phone number.", "zh": "出发前：下载支付宝，用自己的手机号注册。" },
+        { "en": "Verify your identity with your passport.", "zh": "用护照完成实名认证。" },
+        { "en": "Add your bank card.", "zh": "绑定银行卡。" },
+        { "en": "After you arrive: if the app asks for a Chinese phone number, add one.", "zh": "到达后：如果 App 提示绑定中国手机号，再补绑。" }
+      ],
+      "tips": [
+        { "en": "Not every function may work with a foreign card. Check before you rely on it.", "zh": "境外卡不一定能用所有功能，出发前先确认。" },
+        { "en": "Exchange rates and fees: to be reported after our field test.", "zh": "汇率和手续费：实测后补充。" }
+      ],
+      "source": "Team member A's own experience (2024); re-test planned for 2026-12-05"
+    }
+  }
 }

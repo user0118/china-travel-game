@@ -3,19 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>China Travel</title>
+  <title>年好！Nian Hao!</title>
   <style>
-    /* 去掉网页默认的白边，背景用深色，让游戏画面居中显示 */
+    /* 去掉网页默认白边，背景用咖啡棕，游戏画面居中 */
     html, body {
       margin: 0;
       padding: 0;
       height: 100%;
-      background: #1F2A44;
+      background: #40332E;
       overflow: hidden;
+    }
+    /* 像素画放大时保持锐利（决策清单：image-rendering: pixelated） */
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    /* 手机竖屏时显示「请横屏游玩」 */
+    #rotate {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #40332E;
+      color: #F1E8D8;
+      font: 18px/1.6 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    @media (orientation: portrait) and (max-width: 900px) {
+      #rotate { display: flex; }
     }
   </style>
 </head>
 <body>
+  <div id="rotate">请横屏游玩<br>Please rotate your phone</div>
   <!-- 先加载 Phaser 引擎 -->
   <script src="lib/phaser.min.js"></script>
   <!-- 再加载我们自己的游戏代码 -->
