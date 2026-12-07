@@ -4,7 +4,7 @@
     "en": "Shanghai",
     "zh": "上海"
   },
-  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。",
+  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。",
   "npcs": [
     {
       "id": "mimi",
@@ -375,11 +375,29 @@
       },
       {
         "id": "sh-18",
+        "speaker": "mimi",
+        "text": {
+          "en": "Whatever you call it, here's how to wish people a happy one. Your first New Year phrase!",
+          "zh": "不管叫它什么，拜年都这么说。教你第一句拜年话！"
+        },
+        "face": "happy"
+      },
+      {
+        "id": "sh-18a",
         "teach": {
-          "zh": "你好",
-          "pinyin": "nǐ hǎo",
-          "en": "hello"
+          "zh": "新年快乐",
+          "pinyin": "xīnnián kuàilè",
+          "en": "Happy New Year"
         }
+      },
+      {
+        "id": "sh-18b",
+        "speaker": "mimi",
+        "text": {
+          "en": "Say it to everyone you meet this week. Baa.",
+          "zh": "这几天见到谁都可以说。咩。"
+        },
+        "face": "wink"
       },
       {
         "id": "sh-19",
