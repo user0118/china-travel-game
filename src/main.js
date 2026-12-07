@@ -1,24 +1,50 @@
-// 《年好！Nian Hao!》 · 主程序（D04 试跑版：读取 shanghai.json）
-// 规范见 B 的《已定决策清单》：画布 640×360，地块 32×32，只按整数倍放大
+// 《年好！Nian Hao!》 · 主程序
+// 规范见《已定决策清单》：画布 640×360，地块 32×32，只按整数倍放大
+// 流程：创建角色 → 穿越 → 读取 data/game.json 和各城市文件 → 按区域（zone）进入 B 画的地图
+//
+// 文件分工：
+//   data/game.json      起点区域、要读的城市文件、所有 NPC 精灵图的位置
+//   data/<城市>.json    npcs（人物名字和精灵图）、zones（地图、站位、触发点、出口）、
+//                       dialogues（对话步骤）、quizzes（误区题）、cards（服务卡）
+//   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
+
+import { setupCreate, playerFile } from './create.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
 const TILE = 32;
 
 // ===== B 调好以后，只改这两个数字 =====
-const WALK_SPEED = 28;     // 移动速度：每秒多少像素
-const WALK_FRAME_MS = 200; // 走路动画：每帧多少毫秒
+const WALK_SPEED = 64;     // 移动速度：每秒多少像素（64 = 每秒 2 格）
+const WALK_FRAME_MS = 140; // 走路动画：每帧多少毫秒（走快了，脚步也要快一点）
 // =======================================
+
+const FOLLOW_DIST = 34;  // 咩咩和玩家保持的距离（像素，约一格）
+const STEP_PX = 4;       // 玩家每走多少像素留一个脚印
+const TALK_RANGE = 44;   // 离 NPC 多近才能对话（像素）
+const DEPTH_FG = 5000;   // 前景层（柜台、彩旗、灯笼隧道）要盖住所有人物
+const DEPTH_FX = 6000;   // 气泡、顶头特效
 
 // 色板（决策清单第 3 节）
 const C = {
   brick: 0xA8443B, gold: 0xD5AE72, ivory: 0xE8D8B9, green: 0x40534B, coffee: 0x40332E,
-  beige: 0xC8BCA5, cream: 0xF1E8D8
+  terracotta: 0xB96C4D, beige: 0xC8BCA5, cream: 0xF1E8D8, misty: 0x82959A
 };
-const CSS = { brick: '#A8443B', coffee: '#40332E', cream: '#F1E8D8', green: '#40534B' };
-const FONT = '"Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif';
+const CSS = { brick: '#A8443B', coffee: '#40332E', cream: '#F1E8D8', soft: '#5E4B43', gold: '#D5AE72', green: '#40534B', terracotta: '#B96C4D' };
+const FONT = '"FusionPixel", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif';
+// 缝合像素字体（index.html 的 @font-face 里叫 FusionPixel）。
+// 读到了字体：字号只用 12 / 24 / 48（12 的整数倍才清晰），也不加粗；
+// 读不到：用普通字体，按原来的字号显示，游戏照样能玩
+let PIXEL_FONT = false;
 
-const STAND = { left: 9, right: 13, up: 17 };
+// 精灵图帧号
+const MIMI = { walk: { down: 4, left: 8, right: 12, up: 16 }, stand: { down: 0, left: 9, right: 13, up: 17 } };
+const PLAYER = { walk: { down: 0, left: 4, right: 8, up: 12 }, stand: { down: 1, left: 5, right: 9, up: 13 } };
+const EMOTE = { question: 0, heart: 1, smile: 2, dots: 3 };
+// 咩咩大头像（assets/mimi/portrait/mimi_portrait_badges.json）
+const FACE = { smile: 0, curious: 1, wink: 2, deadpan: 3, surprised: 4, happy: 5, worried: 6 };
+const BADGES = ['shanghai', 'beijing', 'xian', 'chaoshan'];
+const MINI_BADGE = { shanghai: [14, 36], beijing: [29, 36], xian: [14, 42], chaoshan: [29, 42] };
 
 // ---------- 读数据的小工具：兼容「字符串」和「{en, zh}」两种写法 ----------
 const en = v => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? v.zh ?? ''));
@@ -26,130 +52,523 @@ const zh = v => (v && typeof v === 'object' ? (v.zh ?? '') : '');
 const isTrue = a => a === true || a === 'true' || a === '对' || a === 'T';
 
 // ---------- 清晰度：画布按屏幕真实像素来画 ----------
-// 世界坐标仍是 640×360；画布 = 640×360 × R（R 为整数倍），镜头放大 R 倍。
-// 这样像素画按整数倍放大保持锐利，文字直接画在大画布上，不会糊。
 const DPR = window.devicePixelRatio || 1;
 function bestScale() {
   const r = Math.floor(Math.min(window.innerWidth * DPR / GAME_W, window.innerHeight * DPR / GAME_H));
   return Math.max(1, r);
 }
 let R = bestScale();
-const TEXT_RES = () => R;
 
-class CityScene extends Phaser.Scene {
-  constructor() {
-    super('CityScene');
-  }
+// =====================================================================
+// 1. 读取所有数据和素材
+// =====================================================================
+class BootScene extends Phaser.Scene {
+  constructor() { super('Boot'); }
 
   preload() {
-    this.load.spritesheet('mimi', 'assets/mimi_sheet.png', { frameWidth: 32, frameHeight: 48 });
-    this.load.json('city', 'data/shanghai.json');
-    this.loadFailed = null;
-    this.load.on('loaderror', file => { this.loadFailed = file.key; });
+    this.failed = [];
+    this.load.on('loaderror', f => this.failed.push(f.src || f.key));
+    this.load.json('game', 'data/game.json');
   }
 
   create() {
     this.cameras.main.setZoom(R).centerOn(GAME_W / 2, GAME_H / 2);
-    this.drawGround();
-    this.makeAnims();
+    this.add.text(GAME_W / 2, GAME_H / 2, 'Loading…', { fontFamily: FONT, fontSize: '14px', color: CSS.cream, resolution: R }).setOrigin(0.5);
+    const game = this.cache.json.get('game');
+    if (!game) return this.fail();
 
-    this.mimi = this.add.sprite(GAME_W / 2, 200, 'mimi', 0).setOrigin(0.5, 1);
-    this.mimi.play('idle');
-    this.facing = 'down';
-    this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D,SPACE,ENTER');
-
-    this.ui = this.add.container(0, 0).setDepth(10);
-    this.busy = false;
-
-    // 读文件失败或格式不对：直接在画面上说清楚，方便排查
-    const data = this.cache.json.get('city');
-    if (this.loadFailed || !data) {
-      return this.showError('读不到 data/shanghai.json', '检查：文件名、位置（data 文件夹）、JSON 格式（少逗号 / 引号）。按 F12 看 Console。');
-    }
-    this.data_ = data;
-    this.placeNpcs();
-    const npc = (data.npcs || [])[0];
-    const dialogues = data.dialogues || {};
-    const startId = (npc && npc.dialogue) || Object.keys(dialogues)[0];
-    const lines = dialogues[startId];
-    if (!Array.isArray(lines)) {
-      return this.showError('找不到开场对话', `npcs[0].dialogue 指向的「${startId}」不在 dialogues 里。`);
-    }
-    this.startDialogue(lines);
-
-    // 点击空白处 / 空格 / 回车 = 下一句（点在按钮上不算）；不在对话时，空格 = 和身边的 NPC 说话
-    this.input.on('pointerdown', (pointer, over) => { if (!over.length) this.advance(); });
-    this.input.keyboard.on('keydown-SPACE', () => (this.busy ? this.advance() : this.talkToNearby()));
-    this.input.keyboard.on('keydown-ENTER', () => this.advance());
+    // 第一轮：城市文件
+    game.cities.forEach(path => this.load.json(path, path));
+    this.load.once('complete', () => this.loadAssets(game));
+    this.load.start();
   }
 
-  // ---------- NPC：按格子坐标摆放（x、y 从 0 开始，一格 32 px） ----------
-  gridToPx(x, y) {
-    return { px: x * TILE + TILE / 2, py: y * TILE + TILE };
-  }
-
-  placeNpcs() {
-    this.npcSprites = [];
-    (this.data_.npcs || []).forEach(n => {
-      const { px, py } = this.gridToPx(n.x ?? 10, n.y ?? 6);
-      if (n.id === 'mimi') {           // 咩咩用 B 画的素材
-        this.mimi.setPosition(px, py);
-        return;
-      }
-      // 其他 NPC 还没有素材：先用占位方块 + 名字
-      const box = this.add.rectangle(px, py, 24, 40, C.green).setOrigin(0.5, 1).setStrokeStyle(2, C.coffee);
-      const label = this.text(px, py - 46, en(n.name), 10, CSS.coffee).setOrigin(0.5, 1);
-      this.npcSprites.push({ npc: n, box, label });
+  loadAssets(game) {
+    const world = { npcs: {}, dialogues: {}, quizzes: {}, cards: {}, zones: {}, sprites: game.sprites || {}, start: game.start };
+    game.cities.forEach(path => {
+      const city = this.cache.json.get(path);
+      if (!city) { this.failed.push(path); return; }
+      (city.npcs || []).forEach(n => { world.npcs[n.id] = n; });
+      Object.assign(world.dialogues, city.dialogues || {});
+      Object.assign(world.quizzes, city.quizzes || {});
+      Object.assign(world.cards, city.cards || {});
+      Object.entries(city.zones || {}).forEach(([id, z]) => { world.zones[id] = { ...z, id, city: city.city }; });
     });
+    if (this.failed.length) return this.fail();
+    this.registry.set('world', world);
+
+    const sheet = (key, path, w = 32, h = 48) => {
+      if (!this.textures.exists(key)) this.load.spritesheet(key, path, { frameWidth: w, frameHeight: h });
+    };
+    const profile = this.registry.get('profile');
+    sheet('player', playerFile(profile.look));
+    sheet('mimi', 'assets/mimi/mimi_sheet.png');
+    sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
+    sheet('emotes', 'assets/sprites/emote_bubbles_v2.png', 16, 16);
+    sheet('mimi_bonk_l', 'assets/mimi/bonk/mimi_bonk_left_sheet.png');
+    sheet('mimi_bonk_r', 'assets/mimi/bonk/mimi_bonk_right_sheet.png');
+    sheet('bonk_stars', 'assets/mimi/bonk/bonk_stars_sheet.png', 32, 16);
+    sheet('bonk_impact', 'assets/mimi/bonk/bonk_impact_sheet.png', 16, 16);
+    this.load.image('bonk_text', 'assets/mimi/bonk/bonk_text.png');
+    this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
+    BADGES.forEach(c => {
+      this.load.image('badge_' + c, `assets/ui/badge/badge_${c}.png`);
+      this.load.image('badge_mini_' + c, `assets/ui/badge/badge_mini_${c}.png`);
+    });
+    Object.entries(world.sprites).forEach(([key, path]) => sheet(key, path));
+    Object.values(world.zones).forEach(z => {
+      this.load.image(z.id + '_bg', z.bg);
+      if (z.fg) this.load.image(z.id + '_fg', z.fg);
+      if (z.layout) this.load.json(z.id + '_layout', z.layout);
+    });
+    this.load.once('complete', () => {
+      if (this.failed.length) return this.fail();
+      this.makeAnims(world);
+      // 测试用：网址后面加 ?zone=bj-street 可以直接从某个区域开始
+      const test = new URLSearchParams(location.search).get('zone');
+      this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
+    });
+    this.load.start();
   }
 
-  talkToNearby() {
-    const m = this.mimi;
-    const near = (this.npcSprites || []).find(s => Phaser.Math.Distance.Between(m.x, m.y, s.box.x, s.box.y) < 48);
-    if (!near) return;
-    const lines = (this.data_.dialogues || {})[near.npc.dialogue];
-    if (!Array.isArray(lines)) return this.showError('找不到对话', `「${near.npc.dialogue}」不在 dialogues 里。`);
-    this.startDialogue(lines);
-  }
-
-  // ---------- 场景 ----------
-  drawGround() {
-    const g = this.add.graphics();
-    for (let y = 0; y < GAME_H; y += TILE) {
-      for (let x = 0; x < GAME_W; x += TILE) {
-        g.fillStyle(((x + y) / TILE) % 2 === 0 ? 0xe8d8b9 : 0xdccaa6, 1).fillRect(x, y, TILE, TILE);
-      }
-    }
-  }
-
-  makeAnims() {
+  makeAnims(world) {
     const a = this.anims;
     a.create({
-      key: 'idle', repeat: -1, frames: [
+      key: 'mimi-idle', repeat: -1, frames: [
         { key: 'mimi', frame: 0, duration: 500 }, { key: 'mimi', frame: 1, duration: 400 },
         { key: 'mimi', frame: 2, duration: 150 }, { key: 'mimi', frame: 3, duration: 400 }
       ]
     });
-    [['walk-down', 4], ['walk-left', 8], ['walk-right', 12], ['walk-up', 16]].forEach(([key, start]) =>
-      a.create({ key, frameRate: 1000 / WALK_FRAME_MS, repeat: -1,
-        frames: a.generateFrameNumbers('mimi', { start, end: start + 3 }) }));
-  }
-
-  // ---------- 通用绘图 ----------
-  text(x, y, str, size, color, opts = {}) {
-    return this.add.text(x, y, str, {
-      fontFamily: FONT, fontSize: size + 'px', color, resolution: TEXT_RES(), ...opts
+    ['down', 'left', 'right', 'up'].forEach(dir => {
+      a.create({ key: 'mimi-' + dir, frameRate: 1000 / WALK_FRAME_MS, repeat: -1,
+        frames: a.generateFrameNumbers('mimi', { start: MIMI.walk[dir], end: MIMI.walk[dir] + 3 }) });
+      a.create({ key: 'player-' + dir, frameRate: 1000 / WALK_FRAME_MS, repeat: -1,
+        frames: a.generateFrameNumbers('player', { start: PLAYER.walk[dir], end: PLAYER.walk[dir] + 3 }) });
     });
+    Object.keys(world.sprites).forEach(k => a.create({ key: k + '-idle', frameRate: 3, repeat: -1,
+      frames: a.generateFrameNumbers(k, { start: 0, end: 3 }) }));
+    a.create({ key: 'bonk-stars', frameRate: 1000 / 150, repeat: -1, frames: a.generateFrameNumbers('bonk_stars', { start: 0, end: 3 }) });
+    a.create({ key: 'bonk-impact', frameRate: 1000 / 150, frames: a.generateFrameNumbers('bonk_impact', { start: 0, end: 1 }) });
   }
 
-  panel(x, y, w, h, fill, line) {
-    const g = this.add.graphics();
-    g.fillStyle(line, 1).fillRect(x, y, w, h);
-    g.fillStyle(fill, 1).fillRect(x + 2, y + 2, w - 4, h - 4);
-    return g;
+  fail() {
+    const list = [...new Set(this.failed)].join('\n') || 'data/game.json';
+    this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee).setOrigin(0);
+    this.add.text(40, 60, '⚠ 有文件读不到\n\n' + list + '\n\n检查文件名和位置是否正确。按 F12 看 Console 里的红字。',
+      { fontFamily: FONT, fontSize: '12px', color: CSS.cream, resolution: R, wordWrap: { width: 560 } });
+    console.error('[年好] 读不到：\n' + list);
+  }
+}
+
+// =====================================================================
+// 2. 一个区域（一张地图）
+// =====================================================================
+class ZoneScene extends Phaser.Scene {
+  constructor() { super('Zone'); }
+
+  init(data) {
+    // 换地图时 Phaser 会重用同一个场景对象，上一张地图留下的状态要清掉
+    this.leaving = false;
+    this.exitWarned = null;
+    this.keyChoice = null;
+    this.debugG = null;
+    this.debugT = null;
+    this.zoneId = data.zone;
+    this.W = this.registry.get('world');
+    this.profile = this.registry.get('profile');
+    if (!this.registry.get('state')) {
+      this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' } });
+    }
+    this.S = this.registry.get('state');
   }
 
-  // 手账风边框：咖啡棕外框 → 米白边带 → 砖红细线 → 浅奶油纸面（与截图中的对话框一致）
+  create() {
+    const zone = this.W.zones[this.zoneId];
+    if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
+    this.zone = zone;
+    this.layout = this.cache.json.get(this.zoneId + '_layout') || {};
+    const size = this.layout.size || [GAME_W, GAME_H];
+    this.mapW = size[0];
+    this.mapH = size[1];
+    this.tint = zone.tint ? parseInt(String(zone.tint).replace('#', '0x')) : null;
+
+    // 两个镜头：main 拍地图（跟随玩家），uiCam 拍对话框（固定不动）
+    this.worldLayer = this.add.layer();
+    this.uiLayer = this.add.layer().setDepth(10000);
+    const cam = this.cameras.main;
+    cam.setZoom(R).setBounds(0, 0, this.mapW, this.mapH);
+    this.uiCam = this.cameras.add(0, 0, GAME_W * R, GAME_H * R).setZoom(R).centerOn(GAME_W / 2, GAME_H / 2);
+    cam.ignore(this.uiLayer);
+    this.uiCam.ignore(this.worldLayer);
+
+    this.w(this.add.image(0, 0, this.zoneId + '_bg').setOrigin(0).setDepth(0));
+    // 前景层：默认盖住所有人物；也可以在区域里写 fgDepth（例如柜台前板的下边 y），
+    // 这样站在柜台后面的人被挡住，站在柜台前面的人照常显示
+    if (zone.fg) this.w(this.add.image(0, 0, this.zoneId + '_fg').setOrigin(0).setDepth(zone.fgDepth ?? DEPTH_FG));
+
+    // 遮挡块：从背景图上「剪」一块盖在人物上面（例如牌楼的横梁），人走过门洞时就像在门下面穿过。
+    // 写法：zone.overlays = [{ x, y, w, h }]，坐标用按 G 时看到的数字；可选 depth（默认盖住所有人）
+    (zone.overlays || []).forEach(o => {
+      this.w(this.add.image(0, 0, this.zoneId + '_bg').setOrigin(0).setCrop(o.x, o.y, o.w, o.h).setDepth(o.depth ?? DEPTH_FG));
+    });
+
+    // 玩家和咩咩
+    const spawn = this.at(zone.spawn || 'player_spawn') || { x: 48, y: 200 };
+    this.player = this.w(this.add.sprite(spawn.x, spawn.y, 'player', PLAYER.stand.down).setOrigin(0.5, 1));
+    this.facing = zone.facing || 'down';
+    this.player.setFrame(PLAYER.stand[this.facing]);
+    this.placeNpcs();
+    // 咩咩出现在玩家旁边一格：不能在墙里，也不能和 NPC 重叠
+    const free = p => !this.wallAt(p.x, p.y) && !this.npcs.some(n => Math.abs(p.x - n.body.x) < 24 && Math.abs(p.y - n.body.y) < 16);
+    const ms = [[-28, 0], [28, 0], [0, -24], [0, 24], [-28, 24], [28, 24], [-28, -24], [28, -24]]
+      .map(([dx, dy]) => ({ x: spawn.x + dx, y: spawn.y + dy })).find(free) || spawn;
+    this.mimi = this.w(this.add.sprite(ms.x, ms.y, 'mimi', 0).setOrigin(0.5, 1));
+    this.mimi.play('mimi-idle');
+    this.trail = [];
+    this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false).setDepth(DEPTH_FX));
+    if (this.tint) [this.player, this.mimi, ...this.npcs.map(n => n.body)].forEach(s => s.setTint(this.tint));
+
+    cam.startFollow(this.player, true);
+    cam.fadeIn(300, 64, 51, 46);
+
+    this.ui = this.u(this.add.container(0, 0));
+    this.hud = this.u(this.add.container(0, 0));
+    this.busy = false;
+    this.mode = null;
+    this.drawHud();
+
+    this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D');
+    this.input.on('pointerdown', (pointer, over) => { if (!over.length) this.advance(); });
+    this.input.keyboard.on('keydown-SPACE', () => (this.busy ? this.advance() : this.talkToNearby()));
+    this.input.keyboard.on('keydown-ENTER', () => this.advance());
+    this.input.keyboard.on('keydown-T', () => this.keyChoice && this.keyChoice(true));
+    this.input.keyboard.on('keydown-F', () => this.keyChoice && this.keyChoice(false));
+    this.input.keyboard.on('keydown-G', () => this.toggleDebug());
+    this.input.keyboard.on('keydown-C', () => {
+      this.S.showZh = this.S.showZh === false;
+      if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
+    });
+
+    // 第一次进入这个区域时播放的对话
+    const enterFlag = 'enter:' + this.zoneId;
+    if (zone.enter && !this.S.flags[enterFlag]) {
+      this.S.flags[enterFlag] = true;
+      this.time.delayedCall(350, () => this.play(zone.enter));
+    } else {
+      this.showIdleHint();
+    }
+  }
+
+  // 放进地图层 / 界面层
+  w(obj) { this.worldLayer.add(obj); return obj; }
+  u(obj) { this.uiLayer.add(obj); return obj; }
+
+  // 坐标：可以直接写 {x, y}，也可以写 layout.json 里的名字，例如 "player_spawn"、"npcs.0"、"interact_spots.sim_desk"
+  at(ref) {
+    if (!ref) return null;
+    if (typeof ref === 'object' && 'x' in ref) return ref;
+    let cur = this.layout;
+    for (const part of String(ref).split('.')) {
+      if (cur == null) return null;
+      cur = Array.isArray(cur) && isNaN(part) ? cur.find(o => o.id === part) : cur[part];
+    }
+    return cur && 'x' in cur ? cur : null;
+  }
+
+  // ---------- 条件：flag 是剧情进度的小标记 ----------
+  ok(rule) {
+    const all = v => (v == null ? [] : Array.isArray(v) ? v : [v]);
+    return all(rule.if).every(f => this.S.flags[f]) && !all(rule.unless).some(f => this.S.flags[f]);
+  }
+
+  // ---------- NPC ----------
+  placeNpcs() {
+    this.npcs = [];
+    const put = (sprite, x, y) => {
+      if (this.textures.exists(sprite)) return this.w(this.add.sprite(x, y, sprite, 0).setOrigin(0.5, 1).play(sprite + '-idle'));
+      return this.w(this.add.rectangle(x, y, 24, 40, C.green).setOrigin(0.5, 1).setStrokeStyle(2, C.coffee)); // 还没有素材：占位方块
+    };
+    (this.zone.npcs || []).forEach(z => {
+      const info = this.W.npcs[z.id] || {};
+      const pos = this.at(z.at) || z;
+      const body = put(z.sprite || info.sprite, pos.x, pos.y);
+      this.npcs.push({ id: z.id, body, talk: z.talk || [], talkAt: this.at(z.talkAt), solid: z.solid !== false });
+    });
+    // 路人：不说话，只当背景
+    let crowd = this.zone.crowd || [];
+    if (crowd === 'layout') crowd = this.layout.crowd || [];
+    crowd.forEach(c => this.npcs.push({ id: null, body: put(c.sprite || c.id, c.x, c.y), talk: [], solid: true }));
+  }
+
+  talkRule(n) { return n.talk.find(r => this.ok(r)); }
+
+  nearestNpc() {
+    const p = this.player;
+    let best = null, bestD = TALK_RANGE;
+    this.npcs.forEach(n => {
+      if (!this.talkRule(n)) return;
+      const t = n.talkAt || n.body;
+      const d = Phaser.Math.Distance.Between(p.x, p.y, t.x, t.y);
+      if (d < bestD) { best = n; bestD = d; }
+    });
+    return best;
+  }
+
+  talkToNearby() {
+    const n = this.nearestNpc();
+    if (!n) return;
+    if (n.talkAt == null) this.turnTo(n.body);
+    this.play(this.talkRule(n).dialogue);
+  }
+
+  turnTo(t) {
+    const dx = t.x - this.player.x, dy = t.y - this.player.y;
+    this.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+  }
+
+  // ---------- 碰撞 ----------
+  // 墙：layout 里的 grid（'#' 不能走）或 walkable_area + blocked 矩形
+  wallAt(x, y) {
+    if (x < 0 || y < 0 || x >= this.mapW || y >= this.mapH) return true;
+    const L = this.layout;
+    if (L.grid) {
+      const row = L.grid[Math.floor(y / TILE)];
+      return !row || row[Math.floor(x / TILE)] !== '.';
+    }
+    const inRect = r => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+    if (L.blocked && L.blocked.some(inRect)) return true;
+    return false;
+  }
+
+  // 玩家脚下一块 12×6 的区域碰到墙或 NPC 就不能走
+  blockedFoot(x, y) {
+    const pts = [[-6, -1], [6, -1], [-6, -6], [6, -6]];
+    if (pts.some(([dx, dy]) => this.wallAt(x + dx, y + dy) && !this.exitAt(x + dx, y + dy))) return true;
+    return this.npcs.some(n => n.solid && Math.abs(x - n.body.x) < 14 && Math.abs(y - n.body.y) < 8);
+  }
+
+  rectOf(s) {
+    if (s.w != null) return s;
+    const p = this.at(s.at) || s;           // 只有一个点：以这个点为中心，64×48 的范围
+    return { x: p.x - 32, y: p.y - 40, w: 64, h: 48 };
+  }
+
+  inRect(x, y, r) { return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; }
+
+  exitAt(x, y) {
+    return (this.zone.exits || []).find(e => this.inRect(x, y, this.rectOf(e)));
+  }
+
+  // ---------- 调试：按 G 显示碰撞框（红）、触发点（金）、出口（绿）、NPC 对话点（蓝） ----------
+  toggleDebug() {
+    if (this.debugG) {
+      this.debugG.destroy(); this.debugG = null;
+      this.debugT.destroy(); this.debugT = null;
+      this.input.off('pointermove', this.debugMove, this);
+      return;
+    }
+    // 鼠标指到哪里，左下角就显示那里的地图坐标和格子编号，方便改 layout.json
+    this.debugT = this.u(this.text(8, 316, '', 11, '#ffffff', { backgroundColor: '#40332E', padding: { x: 4, y: 2 } }));
+    this.debugMove = pointer => {
+      const x = Math.floor(pointer.worldX), y = Math.floor(pointer.worldY);
+      const col = Math.floor(x / TILE), row = Math.floor(y / TILE);
+      this.debugT.setText(`x ${x}, y ${y}   ·   格子：第 ${row} 行，第 ${col} 列   ·   玩家脚下 x ${Math.round(this.player.x)}, y ${Math.round(this.player.y)}`);
+    };
+    this.input.on('pointermove', this.debugMove, this);
+    const g = this.w(this.add.graphics().setDepth(DEPTH_FX + 1));
+    const box = (r, color) => { g.fillStyle(color, 0.3).fillRect(r.x, r.y, r.w, r.h); g.lineStyle(1, color, 1).strokeRect(r.x, r.y, r.w, r.h); };
+    const L = this.layout;
+    if (L.grid) L.grid.forEach((row, ry) => [...row].forEach((ch, cx) => { if (ch !== '.') box({ x: cx * TILE, y: ry * TILE, w: TILE, h: TILE }, 0xff0000); }));
+    (L.blocked || []).forEach(r => box(r, 0xff0000));
+    (this.zone.spots || []).forEach(sp => box(this.rectOf(sp), 0xffcc00));
+    (this.zone.exits || []).forEach(e => box(this.rectOf(e), 0x00cc66));
+    (this.zone.overlays || []).forEach(o => box(o, 0x9966ff));
+    this.npcs.forEach(n => {
+      if (n.solid) box({ x: n.body.x - 14, y: n.body.y - 8, w: 28, h: 16 }, 0xff0000);
+      if (n.talk.length) { const t = n.talkAt || n.body; g.lineStyle(1, 0x3399ff, 1).strokeCircle(t.x, t.y, TALK_RANGE); }
+    });
+    this.debugG = g;
+  }
+
+  // ---------- 每一帧：走路、触发点、出口 ----------
+  update(time, delta) {
+    if (this.busy || !this.player || this.leaving) return;
+    const k = this.keys;
+    let dx = 0, dy = 0, dir = null;
+    if (k.LEFT.isDown || k.A.isDown) { dx = -1; dir = 'left'; }
+    else if (k.RIGHT.isDown || k.D.isDown) { dx = 1; dir = 'right'; }
+    else if (k.UP.isDown || k.W.isDown) { dy = -1; dir = 'up'; }
+    else if (k.DOWN.isDown || k.S.isDown) { dy = 1; dir = 'down'; }
+
+    const p = this.player;
+    if (dir) {
+      this.facing = dir;
+      const step = WALK_SPEED * delta / 1000;
+      const nx = p.x + dx * step, ny = p.y + dy * step;
+      if (!this.blockedFoot(nx, ny)) {
+        p.setPosition(nx, ny);
+        const last = this.trail[this.trail.length - 1];
+        if (!last || Phaser.Math.Distance.Between(last.x, last.y, nx, ny) >= STEP_PX) {
+          this.trail.push({ x: nx, y: ny });
+          if (this.trail.length > 200) this.trail.shift();
+        }
+      }
+      if (p.anims.currentAnim?.key !== 'player-' + dir || !p.anims.isPlaying) p.play('player-' + dir);
+    } else {
+      p.anims.stop();
+      p.setFrame(PLAYER.stand[this.facing]);
+    }
+    this.followMimi(delta);
+
+    const near = this.nearestNpc();
+    this.bubble.setVisible(!!near);
+    if (near) this.bubble.setPosition(near.body.x, near.body.y - 50);
+
+    [p, this.mimi, ...this.npcs.map(n => n.body)].forEach(o => o.setDepth(o.y));
+
+    if (dir) this.checkSpots();
+  }
+
+  checkSpots() {
+    const { x, y } = this.player;
+    // 触发点：走进去自动播放对话
+    const spots = this.zone.spots || [];
+    for (let i = 0; i < spots.length; i++) {
+      const s = spots[i];
+      const flag = `spot:${this.zoneId}:${s.id || i}`;
+      if ((s.once !== false && this.S.flags[flag]) || !this.ok(s)) continue;
+      if (this.inRect(x, y, this.rectOf(s))) {
+        this.S.flags[flag] = true;
+        return this.play(s.dialogue);
+      }
+    }
+    // 出口：条件满足就换地图，否则播放提示（例如「这里还没逛完」）
+    const e = this.exitAt(x, y);
+    if (!e) { this.exitWarned = null; return; }
+    if (this.ok(e)) return this.goto(e.to);
+    if (e.locked && this.exitWarned !== e) {
+      this.exitWarned = e;
+      this.play(e.locked, () => { this.player.x -= (this.facing === 'right' ? 10 : this.facing === 'left' ? -10 : 0); this.player.y -= (this.facing === 'down' ? 10 : this.facing === 'up' ? -10 : 0); });
+    }
+  }
+
+  goto(zoneId) {
+    if (this.leaving) return;
+    this.leaving = true;
+    this.busy = true;
+    this.cameras.main.fadeOut(300, 64, 51, 46);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ zone: zoneId }));
+  }
+
+  // 咩咩跟随：离玩家超过一格才走，沿着玩家的脚印走；追上了就停下，转身面向玩家
+  followMimi(delta) {
+    const m = this.mimi, p = this.player;
+    const dirOf = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
+    const dist = Phaser.Math.Distance.Between(m.x, m.y, p.x, p.y);
+    if (dist <= FOLLOW_DIST) {
+      this.trail = this.trail.filter(t => Phaser.Math.Distance.Between(t.x, t.y, p.x, p.y) < 2);
+      const face = dirOf(p.x - m.x, p.y - m.y);
+      if (face === 'down') {
+        if (m.anims.currentAnim?.key !== 'mimi-idle') m.play('mimi-idle');
+      } else {
+        m.anims.stop();
+        m.setFrame(MIMI.stand[face]);
+      }
+      return;
+    }
+    const target = this.trail[0] || { x: p.x, y: p.y };
+    const speed = WALK_SPEED * (dist > FOLLOW_DIST * 2 ? 1.4 : 1) * delta / 1000;
+    const dx = target.x - m.x, dy = target.y - m.y;
+    const len = Math.hypot(dx, dy);
+    if (len <= speed) {
+      m.setPosition(target.x, target.y);
+      this.trail.shift();
+    } else {
+      m.setPosition(m.x + dx / len * speed, m.y + dy / len * speed);
+    }
+    const dir = dirOf(dx, dy);
+    if (m.anims.currentAnim?.key !== 'mimi-' + dir || !m.anims.isPlaying) m.play('mimi-' + dir);
+  }
+
+  // =====================================================================
+  // 3. 对话：一串「步骤」，一步一步播放
+  // =====================================================================
+  // 步骤类型（写在 dialogues 里）：
+  //   { speaker, text, face }      一句台词；face = 咩咩的表情 smile/curious/wink/deadpan/surprised/happy/worried
+  //   { subtitle: {en, zh} }       章节字幕（日期 · 距除夕 X 天 · 地点），同时更新左上角
+  //   { notice: {zh, en} }         告示牌（中文），咩咩下一句帮玩家翻译
+  //   { raise: "sh-q2" }           抛出说法：玩家先猜对或错，任务完成后才揭晓
+  //   { reveal: "sh-q2" }          揭晓：Checked! + 答案 + 出处
+  //   { card: "sh-c1" }            服务卡
+  //   { teach: {zh, pinyin, en} }  教一句中文
+  //   { task: {en, zh} }           模拟界面任务（还没做的先显示说明）
+  //   { bonk: true }               咩咩顶头（点错时）
+  //   { badge: "shanghai" }        获得城市徽章
+  //   { goal: "…" }                更新左上角的「下一步」提示
+  //   { set: "flag" }              记下剧情进度
+  //   { goto: "bj-street" }        换到另一个区域
+  play(id, onDone) {
+    const steps = this.W.dialogues[id];
+    if (!Array.isArray(steps)) return this.showError('找不到对话', `「${id}」不在 dialogues 里。`);
+    this.steps = steps;
+    this.stepIndex = -1;
+    this.onDialogueDone = onDone;
+    this.busy = true;
+    this.bubble.setVisible(false);
+    this.player.anims.stop();
+    this.player.setFrame(PLAYER.stand[this.facing]);
+    this.next();
+  }
+
+  next() {
+    this.keyChoice = null;
+    this.stepIndex += 1;
+    const s = this.steps[this.stepIndex];
+    if (!s) return this.endDialogue();
+    if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
+    if (s.goal != null) { this.S.hud.goal = en(s.goal); this.drawHud(); return this.next(); }
+    if (s.goto) { this.endDialogue(); return this.goto(s.goto); }
+    if (s.subtitle) return this.showSubtitle(s.subtitle);
+    if (s.notice) return this.showNotice(s.notice);
+    if (s.raise) return this.showRaise(s.raise);
+    if (s.reveal) return this.showReveal(s.reveal);
+    if (s.quiz) return this.showRaise(s.quiz, true);
+    if (s.card) return this.showCard(s.card);
+    if (s.teach) return this.showTeach(s.teach);
+    if (s.task) return this.showTask(s.task);
+    if (s.bonk) return this.doBonk();
+    if (s.badge) return this.showBadge(s.badge);
+    return this.showLine(s);
+  }
+
+  advance() {
+    if (!this.busy) return;
+    if (this.mode === 'line' || this.mode === 'subtitle' || this.mode === 'notice') this.next();
+    else if (this.mode === 'panel') this.next();   // 卡片、揭晓、徽章：空格 = 继续
+  }
+
+  endDialogue() {
+    this.clearUI();
+    this.busy = false;
+    this.mode = null;
+    const cb = this.onDialogueDone;
+    this.onDialogueDone = null;
+    if (cb) cb();
+    this.showIdleHint();
+  }
+
+  // ---------- 通用绘图（都画在界面层） ----------
+  text(x, y, str, size, color, opts = {}) {
+    if (PIXEL_FONT) {
+      size = size >= 30 ? 48 : size >= 15 ? 24 : 12;
+      opts = { ...opts };
+      delete opts.fontStyle;
+      opts.lineSpacing = Math.max(opts.lineSpacing || 0, 3);
+    }
+    return this.add.text(x, y, str, { fontFamily: FONT, fontSize: size + 'px', color, resolution: R, ...opts });
+  }
+
+  // 手账风边框：咖啡棕外框 → 米白边带 → 砖红细线 → 浅奶油纸面
   frame(x, y, w, h) {
     const g = this.add.graphics();
     g.fillStyle(C.coffee, 1).fillRect(x, y, w, h);
@@ -159,231 +578,377 @@ class CityScene extends Phaser.Scene {
     return g;
   }
 
-  // 头像：咩咩用 B 画的精灵图第 0 帧，放大 2 倍，只取上半身（头 + 马甲）
-  portrait(x, y, speakerId) {
-    const items = [];
-    const isMimi = speakerId === 'mimi';
-    const w = isMimi ? 68 : 52, h = isMimi ? 76 : 56;
+  panel(x, y, w, h, fill, line) {
     const g = this.add.graphics();
-    g.fillStyle(C.coffee, 1).fillRect(x, y, w, h);
-    g.fillStyle(0x82959A, 1).fillRect(x + 2, y + 2, w - 4, h - 4);
-    items.push(g);
-    if (isMimi) {
-      const sp = this.add.sprite(x + 2, y + 4, 'mimi', 0).setOrigin(0, 0).setScale(2).setCrop(0, 0, 32, 35);
-      items.push(sp);
-    } else {
-      // 其他 NPC 还没有头像素材：先用小占位
-      items.push(this.add.rectangle(x + w / 2, y + h - 2, 24, 34, C.green).setOrigin(0.5, 1).setStrokeStyle(2, C.coffee));
-    }
-    return { items, w };
+    g.fillStyle(line, 1).fillRect(x, y, w, h);
+    g.fillStyle(fill, 1).fillRect(x + 2, y + 2, w - 4, h - 4);
+    return g;
   }
 
-  clearUI() {
-    this.ui.removeAll(true);
-  }
+  // 半透明遮罩：弹出卡片时用，同时先藏起左上角提示，免得挡住卡片
+  dim() { this.hud.setVisible(false); return this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.45).setOrigin(0); }
 
-  showError(title, detail) {
-    this.clearUI();
-    this.ui.add(this.panel(80, 120, 480, 120, C.cream, C.brick));
-    this.ui.add(this.text(100, 140, '⚠ ' + title, 16, CSS.brick, { fontStyle: 'bold' }));
-    this.ui.add(this.text(100, 172, detail, 12, CSS.coffee, { wordWrap: { width: 440, useAdvancedWrap: true } }));
-    console.error('[年好] ' + title + ' — ' + detail);
-  }
+  clearUI() { this.ui.removeAll(true); if (this.hud) this.hud.setVisible(true); }
 
-  // ---------- 对话 ----------
-  startDialogue(lines) {
-    this.lines = lines;
-    this.lineIndex = 0;
-    this.busy = true;
-    this.showLine();
-  }
-
-  speakerName(id) {
-    const npc = (this.data_.npcs || []).find(n => n.id === id);
-    return npc ? en(npc.name) : (id || '');
-  }
-
-  showLine() {
-    const line = this.lines[this.lineIndex];
-    if (!line) return this.endDialogue();
-    if (line.quiz) return this.showQuiz(line.quiz);
-    if (line.card) return this.showCard(line.card);
-
-    this.clearUI();
-    const x = 16, y = 256, w = 608, h = 92;
-    this.ui.add(this.frame(x, y, w, h));
-    // 左侧头像（咩咩大头像，其他 NPC 小头像），不挡文字
-    const pic = this.portrait(x + 11, y + 10, line.speaker);
-    this.ui.add(pic.items);
-    const tx = x + 11 + pic.w + 10;
-    // 名牌：英文 • 中文
-    const npc = (this.data_.npcs || []).find(n => n.id === line.speaker);
-    const nameEn = npc ? en(npc.name) : (line.speaker || '');
-    const nameZh = npc ? zh(npc.name) : '';
-    const tag = this.text(tx + 8, y + 18, nameZh ? `${nameEn} • ${nameZh}` : nameEn, 11, CSS.cream, { fontStyle: 'bold' });
-    const tagBg = this.add.rectangle(tx, y + 16, tag.width + 16, 16, C.brick).setOrigin(0);
-    this.ui.add([tagBg, tag]);
-    // 正文：英文为主，中文小字
-    const body = this.text(tx, y + 38, en(line.text), 13, CSS.coffee, { wordWrap: { width: x + w - 24 - tx, useAdvancedWrap: true } });
-    this.ui.add(body);
-    const sub = zh(line.text);
-    if (sub) this.ui.add(this.text(tx, y + 40 + body.height + 2, sub, 10, '#5E4B43', { wordWrap: { width: x + w - 24 - tx, useAdvancedWrap: true } }));
-    // 继续提示
-    const hint = this.text(x + w - 18, y + h - 12, '▼ Space', 9, CSS.brick).setOrigin(1, 1).setAlpha(0.7);
-    this.tweens.add({ targets: hint, alpha: 0.3, duration: 600, yoyo: true, repeat: -1 });
-    this.ui.add(hint);
-    this.mode = 'line';
-  }
-
-  advance() {
-    if (!this.busy || this.mode !== 'line') return;
-    this.lineIndex += 1;
-    this.showLine();
-  }
-
-  endDialogue() {
-    this.clearUI();
-    this.busy = false;
-    this.mode = null;
-    const tip = this.text(GAME_W / 2, 336, '方向键走动 · 走到 NPC 旁边按空格对话', 11, CSS.cream).setOrigin(0.5);
-    this.ui.add(this.panel(GAME_W / 2 - 130, 326, 260, 22, C.coffee, C.coffee));
-    this.ui.add(tip);
-  }
-
-  // ---------- 服务卡 ----------
-  showCard(id) {
-    const cards = this.data_.cards || {};
-    const c = Array.isArray(cards) ? cards.find(item => item.id === id) : cards[id];
-    if (!c) return this.showError('找不到服务卡', `对话里写的是「${id}」，但 cards 里没有这个 id。`);
-
-    this.mode = 'card';
-    this.clearUI();
-    const x = 80, y = 24, w = 480, h = 312;
-    this.ui.add(this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.45).setOrigin(0));
-    this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(x + 20, y + 14, 'SERVICE CARD · ' + id.toUpperCase() + (c.status === 'draft' ? '  (DRAFT)' : ''), 10, CSS.brick, { fontStyle: 'bold' }));
-    this.ui.add(this.text(x + 20, y + 30, en(c.title), 16, CSS.coffee, { fontStyle: 'bold' }));
-    let yy = y + 58;
-    (c.steps || []).forEach((st, i) => {
-      const t = this.text(x + 20, yy, `${i + 1}. ${en(st)}`, 12, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true } });
-      this.ui.add(t);
-      yy += t.height + 6;
-    });
-    (c.tips || []).forEach(tp => {
-      const t = this.text(x + 20, yy, '★ ' + en(tp), 11, '#5E4B43', { wordWrap: { width: w - 40, useAdvancedWrap: true } });
-      this.ui.add(t);
-      yy += t.height + 4;
-    });
-    const src = typeof c.source === 'string' ? c.source : en(c.source && c.source.name);
-    if (src) this.ui.add(this.text(x + 20, y + h - 64, 'Source: ' + src, 10, '#5E4B43', { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
-    this.ui.add(this.button(x + w - 150, y + h - 44, 130, 30, 'Got it ▶', () => {
-      this.lineIndex += 1;
-      this.showLine();
-    }));
-  }
-
-  // ---------- 误区题（对 / 错） ----------
-  showQuiz(id) {
-    const qs = this.data_.quizzes || {};
-    const q = Array.isArray(qs) ? qs.find(item => item.id === id) : qs[id];
-    if (!q) return this.showError('找不到题目', `对话里写的是「${id}」，但 quizzes 里没有这个 id。`);
-
-    this.mode = 'quiz';
-    this.clearUI();
-    const x = 96, y = 40, w = 448, h = 250;
-    this.ui.add(this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.45).setOrigin(0));
-    this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(x + 20, y + 16, 'SPRING FESTIVAL QUIZ · ' + en(this.data_.name || this.data_.cityName).toUpperCase(), 11, CSS.brick, { fontStyle: 'bold' }));
-    this.ui.add(this.text(x + 20, y + 34, 'True or false?', 11, '#5E4B43'));
-    this.ui.add(this.text(x + 20, y + 56, en(q.question), 15, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
-    const qzh = zh(q.question);
-    if (qzh) this.ui.add(this.text(x + 20, y + 120, qzh, 11, '#5E4B43', { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
-
-    const correct = isTrue(q.answer);
-    const pick = choice => this.showResult(q, choice === correct);
-    this.ui.add(this.button(x + 40, y + 180, 170, 40, 'TRUE · 对', () => pick(true)));
-    this.ui.add(this.button(x + 238, y + 180, 170, 40, 'FALSE · 错', () => pick(false)));
-  }
-
-  button(x, y, w, h, label, onClick) {
+  button(x, y, w, h, label, onClick, fill = C.cream) {
     const box = this.add.container(x, y);
     const g = this.add.graphics();
-    const draw = fill => { g.clear(); g.fillStyle(C.coffee, 1).fillRect(0, 0, w, h); g.fillStyle(fill, 1).fillRect(2, 2, w - 4, h - 6); };
-    draw(C.cream);
+    const draw = f => { g.clear(); g.fillStyle(C.coffee, 1).fillRect(0, 0, w, h); g.fillStyle(f, 1).fillRect(2, 2, w - 4, h - 6); };
+    draw(fill);
     const t = this.text(w / 2, h / 2 - 2, label, 13, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5);
-    const hit = this.add.rectangle(0, 0, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
+    const hit = this.add.rectangle(0, 0, w, h, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
     hit.on('pointerover', () => draw(C.gold));
-    hit.on('pointerout', () => draw(C.cream));
+    hit.on('pointerout', () => draw(fill));
     hit.on('pointerdown', onClick);
     box.add([g, t, hit]);
     return box;
   }
 
-  showResult(q, right) {
-    this.mode = 'result';
-    this.clearUI();
-    const x = 96, y = 40, w = 448, h = 270;
-    this.ui.add(this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.45).setOrigin(0));
-    this.ui.add(this.frame(x, y, w, h));
-    const head = right ? 'Correct!  答对了' : 'Not quite!  再想想';
-    this.ui.add(this.panel(x + 20, y + 18, 170, 30, right ? C.brick : C.beige, C.coffee));
-    this.ui.add(this.text(x + 105, y + 32, head, 13, right ? CSS.cream : CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
-    this.ui.add(this.text(x + 20, y + 66, en(q.explanation), 13, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
-    const ezh = zh(q.explanation);
-    if (ezh) this.ui.add(this.text(x + 20, y + 150, ezh, 11, '#5E4B43', { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
-    // 出处：兼容 source 为字符串或 {name, url, checked}
-    const s = q.source || {};
-    const src = typeof s === 'string' ? s : [s.name, s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join(' · ');
-    if (src) this.ui.add(this.text(x + 20, y + h - 52, 'Source: ' + src, 10, '#5E4B43'));
-    this.ui.add(this.button(x + w - 150, y + h - 30 - 16, 130, 30, 'Continue ▶', () => {
-      this.lineIndex += 1;
-      this.showLine();
-    }));
+  // 头像：咩咩用 B 画的 48×48 表情大头像（马甲上叠迷你徽章）；其他 NPC 用小人上半身
+  portrait(x, y, speakerId, face) {
+    const items = [];
+    if (speakerId === 'mimi') {
+      items.push(this.panel(x, y, 56, 56, C.misty, C.coffee));
+      items.push(this.add.image(x + 4, y + 4, 'mimi_portrait', FACE[face] ?? 0).setOrigin(0));
+      this.S.badges.forEach(c => items.push(this.add.image(x + 4 + MINI_BADGE[c][0], y + 4 + MINI_BADGE[c][1], 'badge_mini_' + c).setOrigin(0)));
+      return { items, w: 56 };
+    }
+    const info = this.W.npcs[speakerId] || {};
+    if (!info.sprite || !this.textures.exists(info.sprite)) return { items, w: 0 };
+    items.push(this.panel(x, y, 40, 42, C.misty, C.coffee));
+    items.push(this.add.sprite(x + 4, y + 4, info.sprite, 0).setOrigin(0).setCrop(0, 0, 32, 35));
+    return { items, w: 40 };
   }
 
-  // ---------- 行走（对话进行中不能走） ----------
-  update(time, delta) {
-    if (this.busy) return;
-    const k = this.keys;
-    let dx = 0, dy = 0, dir = null;
-    if (k.LEFT.isDown || k.A.isDown) { dx = -1; dir = 'left'; }
-    else if (k.RIGHT.isDown || k.D.isDown) { dx = 1; dir = 'right'; }
-    else if (k.UP.isDown || k.W.isDown) { dy = -1; dir = 'up'; }
-    else if (k.DOWN.isDown || k.S.isDown) { dy = 1; dir = 'down'; }
+  fill(str) { return String(str).replace(/\{name\}/g, this.profile.name); }
 
-    const m = this.mimi;
-    if (dir) {
-      this.facing = dir;
-      const step = WALK_SPEED * delta / 1000;
-      m.x = Phaser.Math.Clamp(m.x + dx * step, 16, GAME_W - 16);
-      m.y = Phaser.Math.Clamp(m.y + dy * step, 48, GAME_H);
-      if (m.anims.currentAnim?.key !== 'walk-' + dir) m.play('walk-' + dir);
-    } else if (this.facing === 'down') {
-      if (m.anims.currentAnim?.key !== 'idle') m.play('idle');
-    } else {
-      m.anims.stop();
-      m.setFrame(STAND[this.facing]);
+  // ---------- 一句台词 ----------
+  showLine(line) {
+    this.clearUI();
+    this.mode = 'line';
+    this.lastLine = line;
+    const x = 16, y = 248, w = 608, h = 100;
+    this.ui.add(this.frame(x, y, w, h));
+    const txt = en(line.text);
+    const face = line.face || (/Checked!/.test(txt) ? 'wink' : /check it out/i.test(txt) ? 'curious' : 'smile');
+    const pic = this.portrait(x + 11, y + 11, line.speaker, face);
+    this.ui.add(pic.items);
+    const tx = x + 11 + (pic.w ? pic.w + 10 : 6);
+    const info = this.W.npcs[line.speaker];
+    if (info) {
+      const nameEn = en(info.name), nameZh = zh(info.name);
+      const tag = this.text(tx + 8, y + 16, nameZh ? `${nameEn} • ${nameZh}` : nameEn, 11, CSS.cream, { fontStyle: 'bold' });
+      this.ui.add([this.add.rectangle(tx, y + 14, tag.width + 16, 16, C.brick).setOrigin(0), tag]);
     }
+    // 英文台词 + 下面一行中文字幕（按 C 键开关中文）
+    const wrap = { width: x + w - 24 - tx, useAdvancedWrap: true };
+    const body = this.text(tx, y + 36, this.fill(txt), 13, CSS.coffee, { wordWrap: wrap, lineSpacing: 1 });
+    this.ui.add(body);
+    const sub = this.fill(zh(line.text));
+    if (sub && this.S.showZh !== false) this.ui.add(this.text(tx, y + 39 + body.height, sub, 10, CSS.soft, { wordWrap: wrap }));
+    this.ui.add(this.continueHint(x + w - 18, y + h - 10));
+    this.ui.add(this.text(x + w - 18, y + 12, this.S.showZh !== false ? 'C: 中文 on' : 'C: 中文 off', 8, CSS.soft).setOrigin(1, 0).setAlpha(0.6));
+  }
+
+  continueHint(x, y) {
+    const hint = this.text(x, y, '▼ Space', 9, CSS.brick).setOrigin(1, 1).setAlpha(0.7);
+    this.tweens.add({ targets: hint, alpha: 0.3, duration: 600, yoyo: true, repeat: -1 });
+    return hint;
+  }
+
+  // ---------- 章节字幕 ----------
+  showSubtitle(sub) {
+    this.clearUI();
+    this.mode = 'subtitle';
+    // 「日期 · 距除夕 X 天 · 地点」：有日期就更新左上角；只有地点也可以
+    const parts = en(sub).split(' · ');
+    const hasDate = /\d{4}/.test(parts[0]);
+    const top = hasDate ? parts.slice(0, 2).join('  ·  ') : '';
+    const place = hasDate ? parts.slice(2).join(' · ') : parts.join(' · ');
+    if (hasDate) { this.S.hud.date = parts.slice(0, 2).join(' · '); this.drawHud(); }
+    this.hud.setVisible(false);
+    this.ui.add(this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.82).setOrigin(0));
+    this.ui.add(this.add.rectangle(GAME_W / 2, 182, 360, 1, C.gold).setOrigin(0.5));
+    if (top) this.ui.add(this.text(GAME_W / 2, 150, top, 13, CSS.gold).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, 206, place, 20, CSS.cream, { fontStyle: 'bold' }).setOrigin(0.5));
+    if (zh(sub)) this.ui.add(this.text(GAME_W / 2, 234, zh(sub), 11, CSS.gold).setOrigin(0.5).setAlpha(0.8));
+    this.ui.add(this.continueHint(GAME_W - 24, GAME_H - 16));
+  }
+
+  // ---------- 告示牌（中文） ----------
+  showNotice(n) {
+    this.clearUI();
+    this.mode = 'notice';
+    this.ui.add(this.dim());
+    const x = 150, y = 70, w = 340, h = 160;
+    this.ui.add(this.panel(x, y, w, h, C.brick, C.coffee));
+    this.ui.add(this.panel(x + 10, y + 10, w - 20, h - 20, C.cream, C.gold));
+    this.ui.add(this.text(GAME_W / 2, y + h / 2, zh(n) || en(n), 18, CSS.brick, { fontStyle: 'bold', align: 'center', wordWrap: { width: w - 60, useAdvancedWrap: true } }).setOrigin(0.5));
+    this.ui.add(this.continueHint(x + w - 14, y + h + 16));
+  }
+
+  // ---------- 抛出说法：先猜 ----------
+  quiz(id) {
+    const q = this.W.quizzes[id];
+    if (!q) this.showError('找不到题目', `对话里写的是「${id}」，但 quizzes 里没有这个 id。`);
+    return q;
+  }
+
+  showRaise(id, revealNow = false) {
+    const q = this.quiz(id);
+    if (!q) return;
+    this.clearUI();
+    this.mode = 'choice';
+    const x = 96, y = 40, w = 448, h = 250;
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    this.ui.add(this.text(x + 20, y + 18, '#ChinaTravel  ·  A POST SAYS…', 11, CSS.brick, { fontStyle: 'bold' }));
+    const qt = this.text(x + 20, y + 50, '“' + en(q.question) + '”', 16, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true }, lineSpacing: 3 });
+    this.ui.add(qt);
+    if (zh(q.question) && this.S.showZh !== false) this.ui.add(this.text(x + 20, y + 56 + qt.height, zh(q.question), 11, CSS.soft, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
+    this.ui.add(this.text(x + 20, y + 150, 'What do you think?  (T / F)', 11, CSS.soft));
+    const pick = guess => {
+      this.S.guesses[id] = guess;
+      if (revealNow) return this.showReveal(id);
+      this.next();
+    };
+    this.keyChoice = pick;
+    this.ui.add(this.button(x + 40, y + 180, 170, 40, 'TRUE · 对', () => pick(true)));
+    this.ui.add(this.button(x + 238, y + 180, 170, 40, 'FALSE · 错', () => pick(false)));
+  }
+
+  // ---------- 揭晓：Checked! ----------
+  showReveal(id) {
+    const q = this.quiz(id);
+    if (!q) return;
+    this.clearUI();
+    this.mode = 'panel';
+    const x = 80, y = 24, w = 480, h = 312;
+    const truth = isTrue(q.answer);
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    // 印章：CHECKED
+    this.ui.add(this.panel(x + 20, y + 18, 120, 26, C.brick, C.coffee));
+    this.ui.add(this.text(x + 80, y + 30, 'CHECKED!', 13, CSS.cream, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(x + 152, y + 24, truth ? 'The post is TRUE.' : 'The post is FALSE.', 13, CSS.coffee, { fontStyle: 'bold' }));
+    let yy = y + 54;
+    const say = this.text(x + 20, yy, '“' + en(q.question) + '”', 11, CSS.soft, { wordWrap: { width: w - 40, useAdvancedWrap: true } });
+    this.ui.add(say);
+    yy += say.height + 8;
+    // 玩家猜的对不对：对 = 墨绿 + ✓，错 = 赤陶 + ✗（不用红色，红色在春节语境里代表喜庆）
+    if (id in this.S.guesses) {
+      const right = this.S.guesses[id] === truth;
+      this.ui.add(this.panel(x + 20, yy, 200, 22, right ? C.green : C.terracotta, C.coffee));
+      this.ui.add(this.text(x + 30, yy + 4, right ? '✓  You guessed right!' : '✗  Not what you guessed', 11, CSS.cream, { fontStyle: 'bold' }));
+      yy += 30;
+    }
+    const ex = this.text(x + 20, yy, en(q.explanation), 12, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true }, lineSpacing: 2 });
+    this.ui.add(ex);
+    const s = q.source || {};
+    const src = typeof s === 'string' ? s : [en(s.name), s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join(' · ');
+    if (src) this.ui.add(this.text(x + 20, y + h - 68, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
+    this.ui.add(this.button(x + w - 150, y + h - 46, 130, 30, 'Continue ▶', () => this.next()));
+  }
+
+  // ---------- 服务卡 ----------
+  showCard(id) {
+    const c = this.W.cards[id];
+    if (!c) return this.showError('找不到服务卡', `对话里写的是「${id}」，但 cards 里没有这个 id。`);
+    if (!this.S.cards.includes(id)) this.S.cards.push(id);
+    this.clearUI();
+    this.mode = 'panel';
+    const x = 80, y = 24, w = 480, h = 312;
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    this.ui.add(this.text(x + 20, y + 16, 'SERVICE CARD · ' + id.toUpperCase() + (c.status === 'draft' ? '  (DRAFT)' : ''), 10, CSS.brick, { fontStyle: 'bold' }));
+    this.ui.add(this.text(x + 20, y + 32, en(c.title), 16, CSS.coffee, { fontStyle: 'bold' }));
+    const wrap = { width: w - 40, useAdvancedWrap: true };
+    let yy = y + 60;
+    (c.steps || []).forEach((st, i) => {
+      const t = this.text(x + 20, yy, `${i + 1}. ${en(st)}`, 12, CSS.coffee, { wordWrap: wrap });
+      this.ui.add(t);
+      yy += t.height + 5;
+    });
+    (c.tips || []).forEach(tp => {
+      const t = this.text(x + 20, yy, '★ ' + en(tp), 11, CSS.soft, { wordWrap: wrap });
+      this.ui.add(t);
+      yy += t.height + 4;
+    });
+    const src = typeof c.source === 'string' ? c.source : en(c.source && c.source.name);
+    if (src) this.ui.add(this.text(x + 20, y + h - 64, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
+    this.ui.add(this.button(x + w - 150, y + h - 44, 130, 30, 'Got it ▶', () => this.next()));
+  }
+
+  // ---------- 教一句中文 ----------
+  showTeach(t) {
+    this.clearUI();
+    this.mode = 'panel';
+    const x = 170, y = 60, w = 300, h = 210;
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    this.ui.add(this.text(GAME_W / 2, y + 24, 'SAY IT IN CHINESE', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 72, t.zh, 36, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 112, t.pinyin || '', 15, CSS.brick).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 136, '“' + en(t.en || t.meaning) + '”', 12, CSS.soft).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 156, '🔊 audio coming soon', 9, CSS.soft).setOrigin(0.5).setAlpha(0.7));
+    this.ui.add(this.button(x + w / 2 - 65, y + h - 44, 130, 30, 'Got it ▶', () => this.next()));
+  }
+
+  // ---------- 模拟界面任务（界面做好之前先显示说明） ----------
+  showTask(t) {
+    this.clearUI();
+    this.mode = 'choice';
+    const x = 120, y = 70, w = 400, h = 190;
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    this.ui.add(this.panel(x + 20, y + 18, 70, 22, C.green, C.coffee));
+    this.ui.add(this.text(x + 55, y + 29, 'TASK', 11, CSS.cream, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(x + 20, y + 54, en(t), 14, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
+    this.ui.add(this.text(x + 20, y + h - 62, '(Simulated app screen coming soon)', 10, CSS.soft));
+    const done = () => this.next();
+    this.keyChoice = done;
+    this.ui.add(this.button(x + w - 150, y + h - 46, 130, 30, 'Done ▶', done));
+  }
+
+  // ---------- 获得徽章 ----------
+  showBadge(city) {
+    if (!this.S.badges.includes(city)) this.S.badges.push(city);
+    this.drawHud();
+    this.clearUI();
+    this.mode = 'panel';
+    const x = 190, y = 70, w = 260, h = 200;
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    this.ui.add(this.text(GAME_W / 2, y + 26, 'BADGE COLLECTED!', 12, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
+    const b = this.add.image(GAME_W / 2, y + 88, 'badge_' + city).setScale(2);
+    this.tweens.add({ targets: b, y: y + 84, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.ui.add(b);
+    const label = { shanghai: 'Shanghai', beijing: 'Beijing', xian: "Xi'an", chaoshan: 'Chaoshan' }[city] || city;
+    this.ui.add(this.text(GAME_W / 2, y + 132, label + ` · ${this.S.badges.length} / 4`, 13, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.button(x + w / 2 - 65, y + h - 46, 130, 30, 'Yay! ▶', () => this.next()));
+  }
+
+  // ---------- 咩咩顶头（B-24） ----------
+  doBonk() {
+    this.clearUI();
+    this.mode = 'anim';
+    const p = this.player, m = this.mimi;
+    const fromRight = m.x >= p.x;
+    const key = fromRight ? 'mimi_bonk_l' : 'mimi_bonk_r';
+    const startX = p.x + (fromRight ? 40 : -40);
+    m.anims.stop();
+    m.setPosition(startX, p.y).setTexture(key, 0).setDepth(p.y + 1);
+    p.anims.stop();
+    p.setFrame(PLAYER.stand.down);
+    this.time.delayedCall(300, () => {
+      m.setFrame(1);
+      this.tweens.add({
+        targets: m, x: p.x + (fromRight ? 20 : -20), duration: 250, onComplete: () => {
+          m.setFrame(2);
+          const top = p.y - 48;
+          const fx = [
+            this.w(this.add.image(p.x, p.y, 'hit_face').setOrigin(0.5, 1).setDepth(DEPTH_FX)),
+            this.w(this.add.sprite(p.x - 16, top - 6, 'bonk_stars').setOrigin(0, 0).play('bonk-stars').setDepth(DEPTH_FX)),
+            this.w(this.add.image(p.x, top - 18, 'bonk_text').setOrigin(0.5, 0).setDepth(DEPTH_FX)),
+            this.w(this.add.sprite(m.x + (fromRight ? -12 : 12), p.y - 24, 'bonk_impact').play('bonk-impact').setDepth(DEPTH_FX))
+          ];
+          if (this.tint) fx.forEach(f => f.setTint(this.tint));
+          this.tweens.add({ targets: p, x: p.x + (fromRight ? -4 : 4), duration: 120, yoyo: true, hold: 300 });
+          this.time.delayedCall(250, () => m.setFrame(3));
+          this.time.delayedCall(1700, () => {
+            fx.forEach(f => f.destroy());
+            m.setTexture('mimi', 0).play('mimi-idle');
+            this.next();
+          });
+        }
+      });
+    });
+  }
+
+  // ---------- 左上角：日期和下一步；右上角：徽章 ----------
+  drawHud() {
+    this.hud.removeAll(true);
+    const { date, goal } = this.S.hud;
+    if (date || goal) {
+      const t1 = date ? this.text(14, 10, date, 10, CSS.gold) : null;
+      const t2 = goal ? this.text(14, date ? 24 : 10, '▶ ' + goal, 10, CSS.cream) : null;
+      const wBox = Math.max(t1 ? t1.width : 0, t2 ? t2.width : 0) + 16;
+      this.hud.add(this.add.rectangle(6, 6, wBox, (date && goal) ? 34 : 20, C.coffee, 0.85).setOrigin(0));
+      if (t1) this.hud.add(t1);
+      if (t2) this.hud.add(t2);
+    }
+    BADGES.forEach((c, i) => {
+      const img = this.add.image(GAME_W - 152 + i * 36, 8, 'badge_' + c).setOrigin(0);
+      if (!this.S.badges.includes(c)) img.setTintFill(C.coffee).setAlpha(0.35);
+      this.hud.add(img);
+    });
+  }
+
+  showIdleHint() {
+    this.clearUI();
+    this.ui.add(this.add.rectangle(GAME_W / 2, 341, 300, 20, C.coffee, 0.85).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, 341, 'Arrow keys: walk  ·  Space: talk', 10, CSS.cream).setOrigin(0.5));
+  }
+
+  showError(title, detail) {
+    this.clearUI && this.ui && this.clearUI();
+    this.busy = true;
+    this.mode = 'error';
+    const box = [this.frame(80, 100, 480, 160),
+      this.text(100, 118, '⚠ ' + title, 16, CSS.brick, { fontStyle: 'bold' }),
+      this.text(100, 148, detail + '\n\n按 F12 看 Console 里的红字。', 11, CSS.coffee, { wordWrap: { width: 440, useAdvancedWrap: true } })];
+    if (this.ui) this.ui.add(box);
+    else this.cameras.main.setZoom(R).centerOn(GAME_W / 2, GAME_H / 2);
+    console.error('[年好] ' + title + ' — ' + detail);
   }
 }
 
-const game = new Phaser.Game({
-  type: Phaser.AUTO,
-  width: GAME_W * R,
-  height: GAME_H * R,
-  backgroundColor: '#40332E',
-  pixelArt: true,
-  roundPixels: true,
-  // zoom = 1/DPR：画布的一个像素正好对应屏幕的一个物理像素
-  scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
-  scene: [CityScene]
-});
+// =====================================================================
+// 4. 启动
+// =====================================================================
+let game = null;
+
+function startGame(profile) {
+  game = new Phaser.Game({
+    type: Phaser.AUTO,
+    width: GAME_W * R,
+    height: GAME_H * R,
+    backgroundColor: '#40332E',
+    pixelArt: true,
+    roundPixels: true,
+    // zoom = 1/DPR：画布的一个像素正好对应屏幕的一个物理像素
+    scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
+    // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
+    callbacks: { preBoot: g => g.registry.set('profile', profile) },
+    scene: [BootScene, ZoneScene]
+  });
+  window.__game = game; // 方便在 Console 里调试
+}
 
 // 窗口大小变化时，换一个合适的整数倍（已经画好的文字要刷新页面才会重新变清晰）
 window.addEventListener('resize', () => {
+  if (!game) return;
   const r = bestScale();
   if (r === R) return;
   R = r;
   game.scale.resize(GAME_W * R, GAME_H * R);
-  game.scene.getScenes(true).forEach(sc => sc.cameras.main.setZoom(R).centerOn(GAME_W / 2, GAME_H / 2));
+  game.scene.getScenes(true).forEach(sc => {
+    sc.cameras.main.setZoom(R);
+    if (sc.uiCam) sc.uiCam.setSize(GAME_W * R, GAME_H * R).setZoom(R).centerOn(GAME_W / 2, GAME_H / 2);
+    else sc.cameras.main.centerOn(GAME_W / 2, GAME_H / 2);
+  });
 });
+
+// 先创建角色，再开始游戏
+// 先等像素字体读完（最多等 3 秒），再开始游戏；读不到就用普通字体
+async function startWithFont(profile) {
+  try {
+    const timeout = new Promise(res => setTimeout(res, 3000));
+    await Promise.race([document.fonts.load('12px "FusionPixel"', '年好Aa'), timeout]);
+    PIXEL_FONT = document.fonts.check('12px "FusionPixel"', '年好Aa');
+  } catch (e) { PIXEL_FONT = false; }
+  if (!PIXEL_FONT) console.warn('[年好] 没读到像素字体 assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf，先用普通字体');
+  startGame(profile);
+}
+
+setupCreate(startWithFont);

@@ -1,125 +1,445 @@
 {
   "city": "shanghai",
-  "name": { "en": "Shanghai", "zh": "上海" },
-
+  "name": {
+    "en": "Shanghai",
+    "zh": "上海"
+  },
+  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。",
   "npcs": [
     {
       "id": "mimi",
-      "name": { "en": "Mimi", "zh": "咩咩" },
-      "x": 9, "y": 6,
-      "dialogue": "sh-intro"
+      "name": {
+        "en": "Mimi",
+        "zh": "咩咩"
+      }
+    },
+    {
+      "id": "officer",
+      "name": {
+        "en": "Border Officer",
+        "zh": "边检警官"
+      }
     },
     {
       "id": "staff",
-      "name": { "en": "Airport Staff", "zh": "机场工作人员" },
-      "x": 14, "y": 6,
-      "dialogue": "sh-pay"
+      "name": {
+        "en": "Airport Staff",
+        "zh": "机场服务台员工"
+      },
+      "sprite": "npc_sh_airport_staff"
+    },
+    {
+      "id": "clerk",
+      "name": {
+        "en": "Shop Clerk",
+        "zh": "商店店员"
+      },
+      "sprite": "npc_sh_shop_clerk"
     }
   ],
-
+  "zones": {
+    "sh-airport": {
+      "_说明": "浦东机场到达厅。坐标都来自 B 的 sh_airport_layout.json（脚底位置）。fgDepth 168 = 柜台碰撞框的下边：脚在这条线以上的人（服务台员工）被柜台挡住，以下的人（玩家、咩咩）显示在柜台前面。",
+      "bg": "assets/maps/shanghai/sh_airport_bg.png",
+      "fg": "assets/maps/shanghai/sh_airport_fg.png",
+      "fgDepth": 168,
+      "layout": "assets/maps/shanghai/sh_airport_layout.json",
+      "spawn": "player_spawn",
+      "facing": "right",
+      "enter": "sh-arrive",
+      "npcs": [
+        {
+          "id": "staff",
+          "at": "npcs.0",
+          "talkAt": "interact_spots.sim_desk",
+          "talk": [
+            {
+              "unless": "sh-desk",
+              "dialogue": "sh-desk"
+            },
+            {
+              "dialogue": "sh-desk-again"
+            }
+          ]
+        },
+        {
+          "id": "clerk",
+          "at": "npcs.1",
+          "talkAt": "interact_spots.shop_door",
+          "talk": [
+            {
+              "unless": "sh-desk",
+              "dialogue": "sh-shop-early"
+            },
+            {
+              "unless": "sh-shop",
+              "dialogue": "sh-shop"
+            },
+            {
+              "dialogue": "sh-shop-again"
+            }
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "x": 620,
+          "y": 256,
+          "w": 20,
+          "h": 32,
+          "to": "sh-yuyuan",
+          "if": "sh-shop",
+          "locked": "sh-not-yet"
+        }
+      ]
+    },
+    "sh-yuyuan": {
+      "_说明": "豫园灯会。没有前景层。",
+      "bg": "assets/maps/shanghai/sh_yuyuan_bg.png",
+      "layout": "assets/maps/shanghai/sh_yuyuan_layout.json",
+      "spawn": "player_spawn",
+      "facing": "up",
+      "enter": "sh-yuyuan",
+      "spots": [
+        {
+          "id": "pavilion",
+          "at": "task_spot",
+          "dialogue": "sh-pavilion"
+        },
+        {
+          "id": "lantern",
+          "at": "goat_lantern",
+          "dialogue": "sh-lantern"
+        }
+      ]
+    }
+  },
   "dialogues": {
-    "sh-intro": [
+    "sh-arrive": [
       {
-        "speaker": "mimi",
-        "text": {
-          "en": "Welcome to Shanghai! I'm Mimi, your guide for the Year of the Goat.",
-          "zh": "欢迎来到上海！我是咩咩，羊年的小向导。"
+        "id": "sh-01",
+        "subtitle": {
+          "en": "February 1, 2027 · 4 days to New Year's Eve · Shanghai Pudong Airport",
+          "zh": "2027年2月1日 · 距除夕4天 · 上海浦东机场"
         }
       },
       {
+        "id": "sh-02",
         "speaker": "mimi",
         "text": {
-          "en": "Spring Festival is the Chinese New Year. In 2027 it falls on February 6th.",
-          "zh": "春节就是中国的新年。2027 年的春节是 2 月 6 日。"
+          "en": "We made it, {name}! Welcome to Shanghai.",
+          "zh": "我们到啦，{name}！欢迎来到上海。"
+        },
+        "face": "happy"
+      },
+      {
+        "id": "sh-03",
+        "speaker": "mimi",
+        "text": {
+          "en": "Remember those #ChinaTravel posts? One said you need a big stack of cash here.",
+          "zh": "还记得那些 #ChinaTravel 帖子吗？有一条说来这里要带一大叠现金。"
+        },
+        "face": "smile"
+      },
+      {
+        "raise": "sh-q2"
+      },
+      {
+        "id": "sh-04",
+        "speaker": "mimi",
+        "text": {
+          "en": "Let's check it out! But first, the border. Baa.",
+          "zh": "我们去查查看！不过先过边检。咩。"
+        },
+        "face": "curious"
+      },
+      {
+        "id": "sh-05",
+        "speaker": "officer",
+        "text": {
+          "en": "Welcome to China. Your passport, please.",
+          "zh": "欢迎来到中国。请出示护照。"
         }
       },
       {
+        "id": "sh-06",
         "speaker": "mimi",
         "text": {
-          "en": "Before we go — true or false?",
-          "zh": "出发前先答一题：对还是错？"
+          "en": "Checked! Remember the visa-free post? Here's the real story.",
+          "zh": "核查完毕！还记得那条“免签”帖子吗？真实情况是这样的。"
+        },
+        "face": "wink"
+      },
+      {
+        "reveal": "sh-q1"
+      },
+      {
+        "id": "sh-07",
+        "speaker": "mimi",
+        "text": {
+          "en": "Rules can change, so always check the National Immigration Administration before you fly. Baa.",
+          "zh": "政策会变，出发前一定要查国家移民管理局的最新信息。咩。"
+        },
+        "face": "worried"
+      },
+      {
+        "goal": "Visit the service desk"
+      }
+    ],
+    "sh-desk": [
+      {
+        "id": "sh-08",
+        "speaker": "staff",
+        "text": {
+          "en": "Hi! Need a SIM card? Some apps here may ask for a local phone number.",
+          "zh": "你好！需要手机卡吗？这里有些App可能要用本地手机号。"
         }
       },
-      { "quiz": "sh-q1" },
       {
+        "id": "sh-09",
         "speaker": "mimi",
         "text": {
-          "en": "Next, let's get you ready to pay. Go and talk to the airport staff!",
-          "zh": "接下来准备好付款方式。去和机场工作人员聊聊吧！"
+          "en": "Let's set up mobile payment too. Tip from our team: you can start before you fly.",
+          "zh": "顺便把手机支付也设置好。小组实测提示：出发前就能开始绑定。"
+        },
+        "face": "smile"
+      },
+      {
+        "card": "sh-c1"
+      },
+      {
+        "id": "sh-10",
+        "speaker": "mimi",
+        "text": {
+          "en": "Next stop: the convenience store. Time to test that cash post! Baa.",
+          "zh": "下一站：便利店。来验证那条现金帖子！咩。"
+        },
+        "face": "happy"
+      },
+      {
+        "set": "sh-desk"
+      },
+      {
+        "goal": "Buy something at the convenience store"
+      }
+    ],
+    "sh-desk-again": [
+      {
+        "speaker": "staff",
+        "text": {
+          "en": "Enjoy your trip! Happy New Year!",
+          "zh": "祝你旅途愉快！新年快乐！"
         }
       }
     ],
-
-    "sh-pay": [
+    "sh-shop-early": [
       {
-        "speaker": "staff",
+        "speaker": "clerk",
         "text": {
-          "en": "Welcome! In China you can pay with cash, bank cards or mobile payment.",
-          "zh": "欢迎！在中国，现金、银行卡和手机支付都可以用。"
+          "en": "Hello! Take your time.",
+          "zh": "你好！慢慢看。"
         }
       },
-      {
-        "speaker": "staff",
-        "text": {
-          "en": "Quick check before you head into the city — true or false?",
-          "zh": "进城之前，先答一题：对还是错？"
-        }
-      },
-      { "quiz": "sh-q2" },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Tip from our team: you can set up Alipay before you fly. Here's how.",
-          "zh": "小组实测提示：出发前就能设置好支付宝。具体步骤看这里。"
+          "en": "Let's get set up at the service desk first. Baa.",
+          "zh": "我们先去服务台把手机弄好。咩。"
+        },
+        "face": "smile"
+      }
+    ],
+    "sh-shop": [
+      {
+        "id": "sh-11",
+        "speaker": "clerk",
+        "text": {
+          "en": "Hello! Cash, card, Alipay or WeChat Pay?",
+          "zh": "你好！现金、银行卡、支付宝还是微信？"
         }
       },
-      { "card": "sh-c1" },
+      {
+        "id": "sh-12",
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked! See? You don't need a big stack of cash.",
+          "zh": "核查完毕！看吧，不用带一大叠现金。"
+        },
+        "face": "wink"
+      },
+      {
+        "reveal": "sh-q2"
+      },
+      {
+        "id": "sh-13",
+        "speaker": "mimi",
+        "text": {
+          "en": "A little cash as a backup never hurts, though. Baa.",
+          "zh": "不过带一点现金备用总没错。咩。"
+        },
+        "face": "smile"
+      },
+      {
+        "set": "sh-shop"
+      },
+      {
+        "goal": "Exit on the right, to Yuyuan Garden"
+      }
+    ],
+    "sh-shop-again": [
+      {
+        "speaker": "clerk",
+        "text": {
+          "en": "Happy New Year! Come again!",
+          "zh": "新年快乐！欢迎再来！"
+        }
+      }
+    ],
+    "sh-not-yet": [
       {
         "speaker": "mimi",
         "text": {
-          "en": "All set! Next stop: the lanterns of Yuyuan Garden.",
-          "zh": "准备好了！下一站：豫园灯会。"
+          "en": "Wait! We still have posts to check here.",
+          "zh": "等等！这里还有帖子没核查完呢。"
+        },
+        "face": "worried"
+      }
+    ],
+    "sh-yuyuan": [
+      {
+        "id": "sh-14",
+        "subtitle": {
+          "en": "Yuyuan Garden · Lantern Festival",
+          "zh": "豫园 · 灯会"
         }
+      },
+      {
+        "id": "sh-15",
+        "speaker": "mimi",
+        "text": {
+          "en": "So many lanterns! One post called this festival \"Chinese New Year\". Is that its only name? Let's check it out!",
+          "zh": "好多灯笼！有帖子把这个节日叫作 Chinese New Year。这是它唯一的名字吗？我们去查查看！"
+        },
+        "face": "curious"
+      },
+      {
+        "raise": "sh-q3"
+      },
+      {
+        "id": "sh-16",
+        "speaker": "mimi",
+        "text": {
+          "en": "My dream didn't teach you how to scan a QR code, did it?",
+          "zh": "我那个梦可没教你怎么扫码吧？"
+        },
+        "face": "wink"
+      },
+      {
+        "goal": "Walk to the pavilion in the lake"
+      }
+    ],
+    "sh-pavilion": [
+      {
+        "id": "sh-17",
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked!",
+          "zh": "核查完毕！"
+        },
+        "face": "wink"
+      },
+      {
+        "reveal": "sh-q3"
+      },
+      {
+        "id": "sh-18",
+        "teach": {
+          "zh": "你好",
+          "pinyin": "nǐ hǎo",
+          "en": "hello"
+        }
+      },
+      {
+        "id": "sh-19",
+        "badge": "shanghai"
+      },
+      {
+        "id": "sh-20",
+        "speaker": "mimi",
+        "text": {
+          "en": "Next, the high-speed train to Beijing. Baa.",
+          "zh": "下一站，坐高铁去北京。咩。"
+        },
+        "face": "happy"
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "bj-street"
+      }
+    ],
+    "sh-lantern": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "A sheep lantern! It's the Year of the Sheep, so that's basically me. Baa.",
+          "zh": "羊年花灯！今年是羊年，这不就是我嘛。咩。"
+        },
+        "face": "happy"
       }
     ]
   },
-
   "quizzes": {
     "sh-q1": {
       "question": {
-        "en": "The only English name for 春节 is \"Chinese New Year\".",
-        "zh": "春节的英文名只有 Chinese New Year。"
+        "en": "All foreign visitors can enter China visa-free.",
+        "zh": "所有外国游客都可以免签入境中国。"
       },
       "answer": false,
       "explanation": {
-        "en": "\"Spring Festival\" is the literal translation of 春节 (Chunjie) and the name Chinese official media prefer. \"Chinese New Year\" is also widely used, so you will hear both.",
-        "zh": "Spring Festival 是“春节”的直译，也是中国官方媒体首选的译名；Chinese New Year 也很通用，两种说法都会听到。"
+        "en": "China has several visa-free policies, and each one covers certain countries and conditions. Policies change, so check the National Immigration Administration before you travel.",
+        "zh": "中国有多种免签政策，各有适用的国家和条件。政策会变，出发前请查国家移民管理局。"
       },
       "source": {
-        "name": "Xinhua explainer, People's Daily Online, 2025-02-13",
-        "url": "https://en.people.cn/n3/2025/0213/c90000-20276127.html",
-        "checked": "2026-11-25"
+        "name": "National Immigration Administration",
+        "url": "https://www.nia.gov.cn/n741440/n741577/c1731154/content.html",
+        "checked": "2026-11-30"
       }
     },
-
     "sh-q2": {
       "question": {
-        "en": "Foreign visitors in China can only pay with cash.",
-        "zh": "外国游客在中国只能用现金付款。"
+        "en": "You need a big stack of cash to travel in China.",
+        "zh": "来中国旅行一定要带一大叠现金。"
       },
       "answer": false,
       "explanation": {
-        "en": "Visitors can choose cash, bank cards or mobile payment such as Alipay and WeChat Pay. Since 2024, China has rolled out policies to make paying easier for international visitors.",
-        "zh": "外国游客可以选择现金、银行卡，或支付宝、微信支付等移动支付。2024 年起，中国陆续推出政策，让外籍来华人员付款更方便。"
+        "en": "You can pay with cash, bank cards, or mobile payments like Alipay and WeChat Pay. Since 2024, China has made paying easier for visitors. A little cash as backup is still handy.",
+        "zh": "可以用现金、银行卡，或支付宝、微信支付等移动支付。2024 年起中国推出政策，让外籍来华人员付款更方便。带一点现金备用仍然有用。"
       },
       "source": {
-        "name": "General Office of the State Council, 2024-03-07; Xinhua, 2024-07-27",
+        "name": "General Office of the State Council, 2024",
         "url": "https://www.gov.cn/zhengce/202407/content_6964811.htm",
         "checked": "2026-11-25"
       }
+    },
+    "sh-q3": {
+      "question": {
+        "en": "The only English name for 春节 is \"Chinese New Year\".",
+        "zh": "春节唯一的英文名是 Chinese New Year。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Chinese official media mostly call it \"Spring Festival\", and \"Chinese New Year\" is also widely used. The name 春节 itself dates from 1914.",
+        "zh": "中国官方媒体多用 Spring Festival，Chinese New Year 也通用。“春节”这个名称始于 1914 年。"
+      },
+      "source": {
+        "name": "People's Daily Online, 2025-02-13; Xinhua",
+        "url": "https://en.people.cn/n3/2025/0213/c90000-20276127.html",
+        "checked": "2026-11-30"
+      }
     }
   },
-
   "cards": {
     "sh-c1": {
       "status": "draft",
@@ -128,14 +448,32 @@
         "zh": "外国游客如何设置支付宝"
       },
       "steps": [
-        { "en": "Before you fly: download Alipay and sign up with your own phone number.", "zh": "出发前：下载支付宝，用自己的手机号注册。" },
-        { "en": "Verify your identity with your passport.", "zh": "用护照完成实名认证。" },
-        { "en": "Add your bank card.", "zh": "绑定银行卡。" },
-        { "en": "After you arrive: if the app asks for a Chinese phone number, add one.", "zh": "到达后：如果 App 提示绑定中国手机号，再补绑。" }
+        {
+          "en": "Before you fly: download Alipay and sign up with your own phone number.",
+          "zh": "出发前：下载支付宝，用自己的手机号注册。"
+        },
+        {
+          "en": "Verify your identity with your passport.",
+          "zh": "用护照完成实名认证。"
+        },
+        {
+          "en": "Add your bank card.",
+          "zh": "绑定银行卡。"
+        },
+        {
+          "en": "After you arrive: if the app asks for a Chinese phone number, add one.",
+          "zh": "到达后：如果 App 提示绑定中国手机号，再补绑。"
+        }
       ],
       "tips": [
-        { "en": "Not every function may work with a foreign card. Check before you rely on it.", "zh": "境外卡不一定能用所有功能，出发前先确认。" },
-        { "en": "Exchange rates and fees: to be reported after our field test.", "zh": "汇率和手续费：实测后补充。" }
+        {
+          "en": "Not every function may work with a foreign card. Check before you rely on it.",
+          "zh": "境外卡不一定能用所有功能，出发前先确认。"
+        },
+        {
+          "en": "Exchange rates and fees: to be reported after our field test.",
+          "zh": "汇率和手续费：实测后补充。"
+        }
       ],
       "source": "Team member A's own experience (2024); re-test planned for 2026-12-05"
     }

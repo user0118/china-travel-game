@@ -5,42 +5,162 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>年好！Nian Hao!</title>
   <style>
-    /* 去掉网页默认白边，背景用咖啡棕，游戏画面居中 */
+    /* 缝合像素字体 Fusion Pixel Font 12px（OFL-1.1），文件放在 assets/fonts/ */
+    @font-face {
+      font-family: "FusionPixel";
+      src: url("assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf") format("truetype");
+      font-display: block;
+    }
+    :root {
+      --brick: #A8443B; --gold: #D5AE72; --ivory: #E8D8B9; --green: #40534B;
+      --coffee: #40332E; --cream: #F1E8D8; --soft: #5E4B43; --misty: #82959A;
+    }
+    * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #40332E;
-      overflow: hidden;
+      margin: 0; padding: 0; height: 100%;
+      background: var(--coffee); overflow: hidden;
+      font: 15px/1.5 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--coffee);
     }
-    /* 像素画放大时保持锐利（决策清单：image-rendering: pixelated） */
-    canvas {
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+    /* 像素画放大时保持锐利 */
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* ---------- 创建角色 ---------- */
+    #create {
+      position: fixed; inset: 0; overflow-y: auto;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 24px 16px;
     }
-    /* 手机竖屏时显示「请横屏游玩」 */
+    #create[hidden] { display: none; }
+    .card {
+      width: min(920px, 100%);
+      background: var(--cream);
+      border: 3px solid var(--coffee);
+      box-shadow: 0 0 0 4px var(--ivory) inset, 0 0 0 5px var(--brick) inset;
+      padding: 28px 32px 24px;
+    }
+    .head { margin-bottom: 18px; }
+    .head h1 { margin: 0; font-size: 30px; line-height: 1.1; color: var(--brick); }
+    .head p { margin: 4px 0 0; color: var(--soft); }
+    .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
+    .stage {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .stage .box {
+      width: 176px; height: 232px; display: grid; place-items: center;
+      background: var(--misty); border: 3px solid var(--coffee);
+    }
+    #zodiac { text-align: center; font-size: 14px; }
+    #zodiac .zimg { width: 48px; height: 48px; image-rendering: pixelated; display: block; margin: 0 auto 4px; }
+    #benming {
+      background: var(--brick); color: var(--cream); padding: 4px 10px;
+      font-size: 13px; text-align: center;
+    }
+    .privacy { font-size: 12px; color: var(--soft); text-align: center; }
+    label.field { display: block; font-weight: 600; margin: 0 0 4px; }
+    input[type=text], input[type=date] {
+      width: 100%; min-height: 44px; padding: 8px 10px; font: inherit;
+      background: #fff; color: var(--coffee); border: 2px solid var(--coffee);
+    }
+    .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 14px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+    legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+    .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .opt {
+      min-height: 40px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cream); color: var(--coffee);
+      border: 2px solid var(--coffee); box-shadow: 0 3px 0 var(--ivory);
+    }
+    .opt[aria-pressed=true] { background: var(--gold); border-color: var(--brick); }
+    .opt:disabled { opacity: .4; cursor: not-allowed; }
+    .sw { width: 16px; height: 16px; border: 2px solid var(--coffee); flex: none; }
+    #color-note { font-size: 12px; color: var(--soft); margin: 4px 0 0; }
+    .foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+    #go {
+      min-height: 48px; padding: 0 28px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+      background: var(--brick); color: var(--cream); border: 3px solid var(--coffee);
+      box-shadow: 0 4px 0 #863530;
+    }
+    #go:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .cols { grid-template-columns: minmax(0, 1fr); }
+      .row2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ---------- 穿越过场（序章动画做好后替换） ---------- */
+    #warp {
+      position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+      background: var(--coffee); color: var(--cream); animation: warp 2.2s ease-in-out both;
+    }
+    #warp[hidden] { display: none; }
+    #warp .big { font-size: 28px; font-weight: 700; color: var(--gold); }
+    #warp .bar { width: 220px; height: 10px; margin: 18px auto 0; border: 2px solid var(--cream); }
+    #warp .bar i { display: block; height: 100%; background: var(--brick); animation: fill 2s steps(10) both; }
+    @keyframes warp { 0% { background: #fff; } 15% { background: var(--coffee); } }
+    @keyframes fill { from { width: 0; } to { width: 100%; } }
+
+    /* ---------- 手机竖屏提示 ---------- */
     #rotate {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #40332E;
-      color: #F1E8D8;
-      font: 18px/1.6 "Noto Sans SC", "Microsoft YaHei", sans-serif;
-      text-align: center;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
+      display: none; position: fixed; inset: 0; z-index: 10;
+      background: var(--coffee); color: var(--cream); font-size: 18px; text-align: center;
+      align-items: center; justify-content: center;
     }
-    @media (orientation: portrait) and (max-width: 900px) {
-      #rotate { display: flex; }
-    }
+    @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
   </style>
 </head>
 <body>
   <div id="rotate">请横屏游玩<br>Please rotate your phone</div>
-  <!-- 先加载 Phaser 引擎 -->
+
+  <!-- 创建角色 -->
+  <div id="create">
+    <form class="card" id="create-form" novalidate>
+      <div class="head">
+        <h1>年好！Nian Hao!</h1>
+        <p>Create your traveller · 创建你的旅行者</p>
+      </div>
+      <div class="cols">
+        <div class="stage">
+          <div class="box"><canvas id="preview" width="128" height="192" aria-label="Character preview"></canvas></div>
+          <div id="zodiac" aria-live="polite"></div>
+          <div id="benming" hidden>2027 is your zodiac year · 本命年！</div>
+          <p class="privacy">Your birthday stays in this browser. We don't upload or save it.<br>生日只在你的浏览器里计算，不上传、不保存。</p>
+        </div>
+        <div>
+          <div class="row2">
+            <div>
+              <label class="field" for="in-name">Your name · 你的名字</label>
+              <input id="in-name" type="text" maxlength="12" autocomplete="off" placeholder="e.g. Alex">
+            </div>
+            <div>
+              <label class="field" for="in-birth">Birthday · 生日</label>
+              <input id="in-birth" type="date" min="1930-01-01" max="2026-12-31">
+            </div>
+          </div>
+          <fieldset><legend>Hairstyle · 发型</legend><div class="opts" id="opt-hair"></div></fieldset>
+          <fieldset>
+            <legend>Hair colour · 发色</legend><div class="opts" id="opt-color"></div>
+            <p id="color-note" hidden>Hair colour is hidden under the hijab · 选择头巾时不显示发色</p>
+          </fieldset>
+          <fieldset><legend>Skin tone · 肤色</legend><div class="opts" id="opt-skin"></div></fieldset>
+          <fieldset><legend>Jacket · 外套</legend><div class="opts" id="opt-coat"></div></fieldset>
+          <div class="foot"><button id="go" type="submit" disabled>Start journey · 出发 ▶</button></div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- 穿越过场 -->
+  <div id="warp" hidden>
+    <div>
+      <div class="big">Travelling to Shanghai…</div>
+      <div>穿越中 · 2027 年 2 月 · 上海</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
   <script src="lib/phaser.min.js"></script>
-  <!-- 再加载我们自己的游戏代码 -->
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
