@@ -49,6 +49,13 @@ const MINI_BADGE = { shanghai: [14, 36], beijing: [29, 36], xian: [14, 42], chao
 // ---------- 读数据的小工具：兼容「字符串」和「{en, zh}」两种写法 ----------
 const en = v => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? v.zh ?? ''));
 const zh = v => (v && typeof v === 'object' ? (v.zh ?? '') : '');
+// 玩家撞到路人时，路人头上冒的一句话（随机挑一句）
+const BUMP_LINES = [
+  { en: 'Hey, careful!', zh: '嘿，小心点！' },
+  { en: 'Oops! Excuse me!', zh: '哎哟，借过借过！' },
+  { en: "Careful! It's crowded!", zh: '小心！人多着呢！' },
+  { en: 'Whoa, slow down!', zh: '哇，慢点走！' }
+];
 const isTrue = a => a === true || a === 'true' || a === '对' || a === 'T';
 
 // ---------- 清晰度：画布按屏幕真实像素来画 ----------
@@ -348,6 +355,30 @@ class ZoneScene extends Phaser.Scene {
     return this.npcs.some(n => n.solid && Math.abs(x - n.body.x) < 14 && Math.abs(y - n.body.y) < 8);
   }
 
+  npcAtFoot(x, y) {
+    return this.npcs.find(n => n.solid && Math.abs(x - n.body.x) < 14 && Math.abs(y - n.body.y) < 8);
+  }
+
+  // 撞到路人：路人轻轻一跳，头上冒一句「嘿！小心点！」。只对没有对话的路人生效，同一个人 3 秒内只说一次
+  bumpNpc(n, time) {
+    if (n.id || (n.bumpUntil && time < n.bumpUntil)) return;
+    n.bumpUntil = time + 3000;
+    const line = Phaser.Utils.Array.GetRandom(BUMP_LINES);
+    const showZh = this.S.showZh !== false;
+    const t1 = this.text(0, 0, line.en, 11, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5, 0);
+    const t2 = showZh ? this.text(0, t1.height + 1, line.zh, 10, CSS.soft).setOrigin(0.5, 0) : null;
+    const w = Math.max(t1.width, t2 ? t2.width : 0) + 12;
+    const h = t1.height + (t2 ? t2.height + 1 : 0) + 8;
+    const g = this.add.graphics();
+    g.fillStyle(C.coffee, 1).fillRect(-w / 2 - 1, -1, w + 2, h + 2);
+    g.fillStyle(C.ivory, 1).fillRect(-w / 2, 0, w, h);
+    g.fillStyle(C.coffee, 1).fillTriangle(-4, h, 4, h, 0, h + 5);
+    t1.setY(4); if (t2) t2.setY(5 + t1.height);
+    const box = this.w(this.add.container(n.body.x, n.body.y - 58 - h, [g, t1, t2].filter(Boolean)).setDepth(DEPTH_FX));
+    this.tweens.add({ targets: n.body, y: n.body.y - 3, duration: 90, yoyo: true });
+    this.tweens.add({ targets: box, y: box.y - 4, alpha: { from: 1, to: 0 }, delay: 1300, duration: 400, onComplete: () => box.destroy() });
+  }
+
   rectOf(s) {
     if (s.w != null) return s;
     const p = this.at(s.at) || s;           // 只有一个点：以这个点为中心，64×48 的范围
@@ -406,6 +437,8 @@ class ZoneScene extends Phaser.Scene {
       this.facing = dir;
       const step = WALK_SPEED * delta / 1000;
       const nx = p.x + dx * step, ny = p.y + dy * step;
+      const bumped = this.npcAtFoot(nx, ny);
+      if (bumped) this.bumpNpc(bumped, time);
       if (!this.blockedFoot(nx, ny)) {
         p.setPosition(nx, ny);
         const last = this.trail[this.trail.length - 1];
