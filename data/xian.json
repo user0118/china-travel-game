@@ -153,7 +153,8 @@
         "face": "happy"
       },
       {
-        "goal": "Walk to the city gate"
+        "goal": "Walk to the city gate",
+        "target": "spot:checkin"
       }
     ],
     "xa-checkin": [

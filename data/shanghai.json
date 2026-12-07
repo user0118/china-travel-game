@@ -183,7 +183,8 @@
         "face": "worried"
       },
       {
-        "goal": "Visit the service desk"
+        "goal": "Visit the service desk",
+        "target": "npc:staff"
       }
     ],
     "sh-desk": [
@@ -220,7 +221,8 @@
         "set": "sh-desk"
       },
       {
-        "goal": "Buy something at the convenience store"
+        "goal": "Buy something at the convenience store",
+        "target": "npc:clerk"
       }
     ],
     "sh-desk-again": [
@@ -283,7 +285,8 @@
         "set": "sh-shop"
       },
       {
-        "goal": "Exit on the right, to Yuyuan Garden"
+        "goal": "Exit on the right, to Yuyuan Garden",
+        "target": "exit:0"
       }
     ],
     "sh-shop-again": [
@@ -353,7 +356,8 @@
         "face": "wink"
       },
       {
-        "goal": "Walk to the pavilion in the lake"
+        "goal": "Walk to the pavilion in the lake",
+        "target": "spot:pavilion"
       }
     ],
     "sh-pavilion": [

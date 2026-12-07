@@ -158,7 +158,8 @@
         "raise": "bj-q2"
       },
       {
-        "goal": "Find the temple fair (far right)"
+        "goal": "Find the temple fair (far right)",
+        "target": "spot:fair"
       }
     ],
     "bj-fair": [
@@ -207,7 +208,8 @@
         "set": "bj-fair"
       },
       {
-        "goal": "Buy couplets at the stall (far left)"
+        "goal": "Buy couplets at the stall (far left)",
+        "target": "npc:vendor"
       }
     ],
     "bj-vendor-early": [
