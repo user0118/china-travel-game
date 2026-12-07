@@ -244,6 +244,7 @@ class ZoneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-T', () => this.keyChoice && this.keyChoice(true));
     this.input.keyboard.on('keydown-F', () => this.keyChoice && this.keyChoice(false));
     this.input.keyboard.on('keydown-G', () => this.toggleDebug());
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => this.choiceGo && this.choiceGo[i] && this.choiceGo[i]()));
     this.input.keyboard.on('keydown-C', () => {
       this.S.showZh = this.S.showZh === false;
       if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
@@ -507,6 +508,9 @@ class ZoneScene extends Phaser.Scene {
   //   { goal: "…" }                更新左上角的「下一步」提示
   //   { set: "flag" }              记下剧情进度
   //   { goto: "bj-street" }        换到另一个区域
+  //   { choose: [ {label:{en,zh}, run:"对话id"}, … ] }   玩家选一项，接着播放那一段对话（分支）
+  //   { run: "对话id" }              直接接着播放另一段对话（分支汇合用）
+  //   { phrase: {front:{en,zh}, back:{en,zh}} }    吉祥话卡：先看直译，翻面看真正意思
   play(id, onDone) {
     const steps = this.W.dialogues[id];
     if (!Array.isArray(steps)) return this.showError('找不到对话', `「${id}」不在 dialogues 里。`);
@@ -522,12 +526,17 @@ class ZoneScene extends Phaser.Scene {
 
   next() {
     this.keyChoice = null;
+    this.choiceGo = null;
+    this.flipPhrase = null;
     this.stepIndex += 1;
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
     if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
     if (s.goal != null) { this.S.hud.goal = en(s.goal); this.drawHud(); return this.next(); }
     if (s.goto) { this.endDialogue(); return this.goto(s.goto); }
+    if (s.run) return this.play(s.run, this.onDialogueDone);
+    if (s.choose) return this.showChoose(s.choose);
+    if (s.phrase) return this.showPhrase(s.phrase);
     if (s.subtitle) return this.showSubtitle(s.subtitle);
     if (s.notice) return this.showNotice(s.notice);
     if (s.raise) return this.showRaise(s.raise);
@@ -543,6 +552,7 @@ class ZoneScene extends Phaser.Scene {
 
   advance() {
     if (!this.busy) return;
+    if (this.mode === 'phrase' && this.flipPhrase) return this.flipPhrase();
     if (this.mode === 'line' || this.mode === 'subtitle' || this.mode === 'notice') this.next();
     else if (this.mode === 'panel') this.next();   // 卡片、揭晓、徽章：空格 = 继续
   }
@@ -744,6 +754,10 @@ class ZoneScene extends Phaser.Scene {
     }
     const ex = this.text(x + 20, yy, en(q.explanation), 12, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true }, lineSpacing: 2 });
     this.ui.add(ex);
+    if (q.tip) {
+      yy += ex.height + 8;
+      this.ui.add(this.text(x + 20, yy, '★ Tip: ' + en(q.tip), 11, CSS.brick, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
+    }
     const s = q.source || {};
     const src = typeof s === 'string' ? s : [en(s.name), s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join(' · ');
     if (src) this.ui.add(this.text(x + 20, y + h - 68, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
@@ -777,6 +791,55 @@ class ZoneScene extends Phaser.Scene {
     const src = typeof c.source === 'string' ? c.source : en(c.source && c.source.name);
     if (src) this.ui.add(this.text(x + 20, y + h - 64, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
     this.ui.add(this.button(x + w - 150, y + h - 44, 130, 30, 'Got it ▶', () => this.next()));
+  }
+
+  // ---------- 选择（分支） ----------
+  showChoose(options) {
+    this.clearUI();
+    this.mode = 'choice';
+    this.choiceGo = [];   // 键盘 1 / 2 / 3 也能选
+    const bw = 400, bh = 34, gap = 10;
+    const h = 56 + options.length * (bh + gap);
+    const x = (GAME_W - bw - 40) / 2, y = Math.max(20, 200 - h / 2);
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, bw + 40, h));
+    this.ui.add(this.text(x + 20, y + 16, 'WHAT WILL YOU DO?', 11, CSS.brick, { fontStyle: 'bold' }));
+    options.forEach((o, i) => {
+      const label = en(o.label) + (zh(o.label) && this.S.showZh !== false ? '  ·  ' + zh(o.label) : '');
+      const go = () => {
+        if (o.set) [].concat(o.set).forEach(f => { this.S.flags[f] = true; });
+        if (o.run) this.play(o.run, this.onDialogueDone);
+        else this.next();
+      };
+      this.ui.add(this.button(x + 20, y + 42 + i * (bh + gap), bw, bh, `${i + 1}. ${label}`, go));
+      this.choiceGo.push(go);
+    });
+  }
+
+  // ---------- 吉祥话卡：直译 → 翻面看意思 ----------
+  showPhrase(p) {
+    this.clearUI();
+    this.mode = 'phrase';
+    const x = 150, y = 50, w = 340, h = 230;
+    this.ui.add(this.dim());
+    this.ui.add(this.frame(x, y, w, h));
+    this.ui.add(this.text(GAME_W / 2, y + 22, 'NEW YEAR WORD CARD · 吉祥话卡', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
+    const wrap = { width: w - 40, useAdvancedWrap: true, align: 'center' };
+    const body = this.text(GAME_W / 2, y + 90, en(p.front), 16, CSS.coffee, { fontStyle: 'bold', wordWrap: wrap, align: 'center' }).setOrigin(0.5);
+    const sub = this.text(GAME_W / 2, y + 128, this.S.showZh !== false ? (zh(p.front) || '') : '', 11, CSS.soft, { wordWrap: wrap, align: 'center' }).setOrigin(0.5);
+    this.ui.add([body, sub]);
+    const flip = () => {
+      body.setText(en(p.back)).setFontSize(PIXEL_FONT ? 12 : 13).setColor(CSS.brick);
+      sub.setText(this.S.showZh !== false ? (zh(p.back) || '') : '');
+      sub.setY(y + 150);
+      btn.destroy();
+      this.mode = 'panel';
+      this.flipPhrase = null;
+      this.ui.add(this.button(x + w / 2 - 65, y + h - 44, 130, 30, 'Got it ▶', () => this.next()));
+    };
+    const btn = this.button(x + w / 2 - 65, y + h - 44, 130, 30, 'Flip ↻', flip);
+    this.ui.add(btn);
+    this.flipPhrase = flip;   // 空格 = 翻面
   }
 
   // ---------- 教一句中文 ----------

@@ -4,7 +4,7 @@
     "en": "Shanghai",
     "zh": "上海"
   },
-  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。",
+  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。",
   "npcs": [
     {
       "id": "mimi",
@@ -136,8 +136,8 @@
         "id": "sh-03",
         "speaker": "mimi",
         "text": {
-          "en": "Remember those #ChinaTravel posts? One said you need a big stack of cash here.",
-          "zh": "还记得那些 #ChinaTravel 帖子吗？有一条说来这里要带一大叠现金。"
+          "en": "Remember those #ChinaTravel posts? One said cash is useless here.",
+          "zh": "还记得那些 #ChinaTravel 帖子吗？有一条说这里现金没人收。"
         },
         "face": "smile"
       },
@@ -165,13 +165,13 @@
         "id": "sh-06",
         "speaker": "mimi",
         "text": {
-          "en": "Checked! Remember the visa-free post? Here's the real story.",
-          "zh": "核查完毕！还记得那条“免签”帖子吗？真实情况是这样的。"
+          "en": "Checked! Remember the post that said visa-free entry ends in 2026? Here's the real story.",
+          "zh": "核查完毕！还记得那条说免签 2026 年底到期的帖子吗？真实情况是这样的。"
         },
         "face": "wink"
       },
       {
-        "reveal": "sh-q1"
+        "reveal": "sh-q6"
       },
       {
         "id": "sh-07",
@@ -262,8 +262,8 @@
         "id": "sh-12",
         "speaker": "mimi",
         "text": {
-          "en": "Checked! See? You don't need a big stack of cash.",
-          "zh": "核查完毕！看吧，不用带一大叠现金。"
+          "en": "Checked! Shops still have to take cash.",
+          "zh": "核查完毕！商店还是要收现金的。"
         },
         "face": "wink"
       },
@@ -312,6 +312,24 @@
           "en": "Yuyuan Garden · Lantern Festival",
           "zh": "豫园 · 灯会"
         }
+      },
+      {
+        "id": "sh-14b",
+        "speaker": "mimi",
+        "text": {
+          "en": "Looking up for fireworks? Not tonight. Downtown Shanghai doesn't allow them.",
+          "zh": "在找烟花？今晚看不到，上海市区不让放。"
+        },
+        "face": "deadpan"
+      },
+      {
+        "id": "sh-14c",
+        "speaker": "mimi",
+        "text": {
+          "en": "Want fireworks and firecrackers? Wait till Chaoshan. Even there, though, there are rules. Baa.",
+          "zh": "想看烟花鞭炮？等到了潮汕吧。不过那里也有规矩。咩。"
+        },
+        "face": "wink"
       },
       {
         "id": "sh-15",
@@ -391,36 +409,20 @@
     ]
   },
   "quizzes": {
-    "sh-q1": {
-      "question": {
-        "en": "All foreign visitors can enter China visa-free.",
-        "zh": "所有外国游客都可以免签入境中国。"
-      },
-      "answer": false,
-      "explanation": {
-        "en": "China has several visa-free policies, and each one covers certain countries and conditions. Policies change, so check the National Immigration Administration before you travel.",
-        "zh": "中国有多种免签政策，各有适用的国家和条件。政策会变，出发前请查国家移民管理局。"
-      },
-      "source": {
-        "name": "National Immigration Administration",
-        "url": "https://www.nia.gov.cn/n741440/n741577/c1731154/content.html",
-        "checked": "2026-11-30"
-      }
-    },
     "sh-q2": {
       "question": {
-        "en": "You need a big stack of cash to travel in China.",
-        "zh": "来中国旅行一定要带一大叠现金。"
+        "en": "Cash is useless in China. You can only pay with mobile apps.",
+        "zh": "在中国现金没用，只能扫码。"
       },
       "answer": false,
       "explanation": {
-        "en": "You can pay with cash, bank cards, or mobile payments like Alipay and WeChat Pay. Since 2024, China has made paying easier for visitors. A little cash as backup is still handy.",
-        "zh": "可以用现金、银行卡，或支付宝、微信支付等移动支付。2024 年起中国推出政策，让外籍来华人员付款更方便。带一点现金备用仍然有用。"
+        "en": "Since February 1, 2026, shops and services that take payment face to face must accept RMB cash and keep change. Mobile pay is still the easiest way, so set up Alipay before you go and carry a little cash as backup.",
+        "zh": "2026 年 2 月 1 日起，当面收款、提供面对面服务的商家和机构必须收人民币现金，并备好零钱。手机支付仍然最方便，出发前装好支付宝，再带一点现金备用。"
       },
       "source": {
-        "name": "General Office of the State Council, 2024",
-        "url": "https://www.gov.cn/zhengce/202407/content_6964811.htm",
-        "checked": "2026-11-25"
+        "name": "Rules on RMB Cash Payments and Services (PBOC, NDRC, NFRA), in force 2026-02-01; Xinhua",
+        "url": "https://www.news.cn/fortune/20251219/5c04172ec3ff454aa271cdb8a1ca729f/c.html",
+        "checked": "2026-12-07"
       }
     },
     "sh-q3": {
@@ -437,6 +439,46 @@
         "name": "People's Daily Online, 2025-02-13; Xinhua",
         "url": "https://en.people.cn/n3/2025/0213/c90000-20276127.html",
         "checked": "2026-11-30"
+      }
+    },
+    "sh-q6": {
+      "question": {
+        "en": "Visa-free entry ends in 2026, so I'll need a visa for CNY 2027.",
+        "zh": "免签 2026 年底到期，2027 年春节要办签证。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "On December 1, 2026, China extended visa-free entry for 49 countries to December 31, 2028. Visitors can stay up to 30 days.",
+        "zh": "2026 年 12 月 1 日，中国将 49 国免签政策延长至 2028 年 12 月 31 日，每次可停留 30 天。"
+      },
+      "tip": {
+        "en": "Check whether your country is on the list. Malaysia uses a separate mutual visa exemption.",
+        "zh": "先查你的国家在不在名单上。马来西亚适用的是另一项互免签证协定。"
+      },
+      "source": {
+        "name": "Department of Consular Affairs, MFA (via The Paper)",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34603002",
+        "checked": "2026-12-07"
+      }
+    },
+    "sh-q7": {
+      "question": {
+        "en": "If I shop in Shanghai, I have to claim my tax refund at a Shanghai airport.",
+        "zh": "在上海买的东西，只能在上海的机场退税。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Since September 1, 2026, instant tax refunds can be completed at any departure port in China. You no longer have to go back to the city where you shopped.",
+        "zh": "2026 年 9 月 1 日起，即买即退可以在全国任一离境口岸办结，不用回到购物的城市。"
+      },
+      "tip": {
+        "en": "Look for the tax-refund shop sign and keep your receipt. You need to leave China within 28 days.",
+        "zh": "认准退税商店标识，保留好小票。需要在 28 天内离境。"
+      },
+      "source": {
+        "name": "gov.cn (Departure Tax Refund 2.0); Tencent News 2026-09-02",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
+        "checked": "2026-12-07"
       }
     }
   },
