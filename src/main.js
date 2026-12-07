@@ -51,7 +51,7 @@ const en = v => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? v.zh ?? '
 const zh = v => (v && typeof v === 'object' ? (v.zh ?? '') : '');
 // 玩家撞到路人时，路人头上冒的一句话（随机挑一句）
 const BUMP_LINES = [
-  { en: 'Hey! Watch it!', zh: '嘿！小心点！' },
+  { en: 'Hey, careful!', zh: '嘿，小心点！' },
   { en: 'Oops! Excuse me!', zh: '哎哟，借过借过！' },
   { en: "Careful! It's crowded!", zh: '小心！人多着呢！' },
   { en: 'Whoa, slow down!', zh: '哇，慢点走！' }
