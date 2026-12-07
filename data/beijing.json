@@ -4,7 +4,7 @@
     "en": "Beijing",
     "zh": "北京"
   },
-  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。",
+  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。",
   "npcs": [
     {
       "id": "vendor",
@@ -21,6 +21,20 @@
         "zh": "车站工作人员"
       },
       "sprite": "npc_bj_ticket_helper"
+    },
+    {
+      "id": "app",
+      "name": {
+        "en": "12306 App",
+        "zh": "12306"
+      }
+    },
+    {
+      "id": "window",
+      "name": {
+        "en": "Ticket Window",
+        "zh": "窗口工作人员"
+      }
     }
   ],
   "zones": {
@@ -131,6 +145,19 @@
         "face": "happy"
       },
       {
+        "id": "bj-02a",
+        "speaker": "mimi",
+        "text": {
+          "en": "Wait, a post said Beijing's temple fairs open before New Year's Day. Let's check it out!",
+          "zh": "等等，有帖子说北京的庙会过年前就开了。我们去查查看！"
+        },
+        "face": "curious"
+      },
+      {
+        "id": "bj-02a",
+        "raise": "bj-q2"
+      },
+      {
         "goal": "Find the temple fair (far right)"
       }
     ],
@@ -159,6 +186,9 @@
           "zh": "我们来早了！庙会一般从初一开始，办一周左右，有些公园开幕前几天会闭园布展。"
         },
         "face": "worried"
+      },
+      {
+        "reveal": "bj-q2"
       },
       {
         "id": "bj-06",
@@ -233,6 +263,36 @@
         }
       },
       {
+        "id": "bj-12a",
+        "speaker": "vendor",
+        "text": {
+          "en": "And this gourd? Hang it by your door for luck!",
+          "zh": "还有这个葫芦，挂在门边，招好运！"
+        }
+      },
+      {
+        "id": "bj-12b",
+        "phrase": {
+          "front": {
+            "en": "Gourd · hú lu",
+            "zh": "葫芦（直译：gourd）"
+          },
+          "back": {
+            "en": "Sounds like 福禄 (fú lù): happiness and good fortune.",
+            "zh": "谐音「福禄」：幸福和财运。"
+          }
+        }
+      },
+      {
+        "id": "bj-12c",
+        "speaker": "mimi",
+        "text": {
+          "en": "See? In Chinese, a gourd isn't just a gourd. Lots of New Year things are puns!",
+          "zh": "看吧？在中文里，葫芦不只是葫芦。很多年货都是谐音梗！"
+        },
+        "face": "wink"
+      },
+      {
         "id": "bj-13",
         "task": {
           "en": "Pick a pair of couplets and pay by scanning the QR code, just like you learned in Shanghai.",
@@ -274,6 +334,80 @@
         "face": "happy"
       },
       {
+        "id": "bj-17a",
+        "speaker": "mimi",
+        "text": {
+          "en": "Smell that? Tanghulu! Candied hawthorns on a stick. Let's get one.",
+          "zh": "闻到了吗？糖葫芦！竹签串起来的冰糖山楂。买一串吧！"
+        },
+        "face": "happy"
+      },
+      {
+        "id": "bj-17b",
+        "task": {
+          "en": "Scan the QR code to buy a stick of tanghulu (under ¥200, just like you learned in Shanghai).",
+          "zh": "扫码买一串糖葫芦（¥200 以下，呼应上海学的支付宝）。"
+        }
+      },
+      {
+        "id": "bj-17c",
+        "choose": [
+          {
+            "label": {
+              "en": "Peel off the thin paper",
+              "zh": "剥掉那层薄纸"
+            },
+            "run": "bj-tanghulu-peel"
+          },
+          {
+            "label": {
+              "en": "Eat it as it is",
+              "zh": "直接吃"
+            },
+            "run": "bj-tanghulu-eat"
+          }
+        ]
+      }
+    ],
+    "bj-vendor-again": [
+      {
+        "speaker": "vendor",
+        "text": {
+          "en": "Happy New Year! Hang them up straight!",
+          "zh": "新年快乐！记得贴正哦！"
+        }
+      }
+    ],
+    "bj-tanghulu-peel": [
+      {
+        "id": "bj-17d",
+        "speaker": "mimi",
+        "text": {
+          "en": "Wait! That thin layer is edible rice paper. It stops the sugar from sticking. Just bite! Baa.",
+          "zh": "等等！那层薄的是糯米纸，能吃，是防止糖粘住的。直接咬！咩。"
+        },
+        "face": "surprised"
+      },
+      {
+        "run": "bj-day2"
+      }
+    ],
+    "bj-tanghulu-eat": [
+      {
+        "id": "bj-17e",
+        "speaker": "mimi",
+        "text": {
+          "en": "Like a local! That thin layer is rice paper, and yes, you can eat it. Baa.",
+          "zh": "吃得真地道！那层是糯米纸，没错，能吃。咩。"
+        },
+        "face": "happy"
+      },
+      {
+        "run": "bj-day2"
+      }
+    ],
+    "bj-day2": [
+      {
         "set": "bj-couplets"
       },
       {
@@ -290,8 +424,8 @@
         "id": "bj-19",
         "speaker": "mimi",
         "text": {
-          "en": "Next stop, Xi'an! But a post said foreigners can only buy train tickets at the station window. In the Spring Festival rush? Let's check it out!",
-          "zh": "下一站西安！但帖子说外国人只能去车站窗口买票，春运期间？我们去查查看！"
+          "en": "Next stop, Chengdu! But a post said foreigners can only buy train tickets at the station window. In the Spring Festival rush? Let's check it out!",
+          "zh": "下一站，成都！可是有帖子说外国人只能去火车站窗口买票。春运期间？我们去查查看！"
         },
         "face": "curious"
       },
@@ -311,8 +445,8 @@
       {
         "id": "bj-22",
         "task": {
-          "en": "Sign up on 12306 with your passport. (Field test by B: what goes wrong here?)",
-          "zh": "用护照注册并核验身份。翻车点 1：姓名和护照不一致"
+          "en": "Sign up on 12306 with your passport and verify your identity.",
+          "zh": "用护照注册 12306 并核验身份。"
         }
       },
       {
@@ -330,39 +464,148 @@
       {
         "id": "bj-24",
         "task": {
-          "en": "Search for a train from Beijing West to Xi'an North today… No seats left!",
-          "zh": "查北京西→西安北今天的车次 → 显示无票"
+          "en": "Search Beijing → Chengdu for the evening of Feb 3. D965: second class and sleeper are Sold out. Only 2 deluxe sleeper berths are left, at ¥1840: about three times the ¥598 second-class fare.",
+          "zh": "查北京 → 成都、2/3 晚上的车：D965 的二等座、动卧显示 Sold out，只剩 2 张高级动卧，¥1840，约是二等座 ¥598 的三倍。"
         }
       },
       {
         "id": "bj-25",
         "speaker": "mimi",
         "text": {
-          "en": "No seats? It's the Spring Festival rush, and everyone is going home! Tap \"Waitlist\" and the app will grab a seat if one comes back.",
-          "zh": "没票？春运嘛，大家都在回家！点“候补”，有人退票时系统会帮你抢。"
+          "en": "Sold out? Only the deluxe sleeper is left, and it costs way more!",
+          "zh": "没票？只剩高级动卧，贵得多！"
         },
         "face": "worried"
       },
       {
+        "id": "bj-25d",
+        "speaker": "mimi",
+        "text": {
+          "en": "At New Year, lots of people head home by high-speed train, so seats on popular trains go fast.",
+          "zh": "过年的时候，很多人坐高铁回家，热门车次的座位一下就没了。"
+        },
+        "face": "worried"
+      },
+      {
+        "id": "bj-25e",
+        "speaker": "mimi",
+        "text": {
+          "en": "Refreshing won't bring seats back. Try another train, or ask at the station window. Baa.",
+          "zh": "一直刷新也刷不出票。试试别的车次，或者去车站窗口问问。咩。"
+        },
+        "face": "smile"
+      },
+      {
+        "run": "bj-ticket-choice"
+      }
+    ],
+    "bj-ticket-choice": [
+      {
+        "id": "bj-25a",
+        "choose": [
+          {
+            "label": {
+              "en": "Pick another train",
+              "zh": "换一趟车次"
+            },
+            "run": "bj-route-a"
+          },
+          {
+            "label": {
+              "en": "Go to the station window",
+              "zh": "去北京丰台站窗口"
+            },
+            "run": "bj-route-b"
+          },
+          {
+            "label": {
+              "en": "Buy the deluxe sleeper (¥1840)",
+              "zh": "买高级动卧（¥1840）"
+            },
+            "run": "bj-deluxe"
+          }
+        ]
+      }
+    ],
+    "bj-deluxe": [
+      {
+        "id": "bj-25b",
+        "speaker": "mimi",
+        "text": {
+          "en": "Whoa, ¥1840 for one berth! That's about three times a second-class seat. Still want it? It's your trip!",
+          "zh": "哇，一个铺位 1840！差不多是二等座的三倍。还要买吗？你的旅行你做主！"
+        },
+        "face": "surprised"
+      },
+      {
+        "id": "bj-25c",
+        "choose": [
+          {
+            "label": {
+              "en": "Buy it anyway",
+              "zh": "照买"
+            },
+            "run": "bj-route-a"
+          },
+          {
+            "label": {
+              "en": "Let me look again",
+              "zh": "我再看看"
+            },
+            "run": "bj-ticket-choice"
+          }
+        ]
+      }
+    ],
+    "bj-route-a": [
+      {
         "id": "bj-26",
-        "notice": {
-          "zh": "候补订单兑现成功",
-          "en": "Waitlist order fulfilled"
+        "speaker": "app",
+        "text": {
+          "en": "Payment successful. Your ticket is ready.",
+          "zh": "付款成功，车票已出。"
         }
       },
       {
         "id": "bj-27",
         "speaker": "mimi",
         "text": {
-          "en": "We got it! Next stop: Beijing West Railway Station.",
-          "zh": "抢到了！去北京西站！"
+          "en": "We got a berth! Next stop: Beijing Fengtai Railway Station.",
+          "zh": "订到铺位了！下一站，北京丰台站。"
         },
         "face": "happy"
       },
       {
+        "run": "bj-station"
+      }
+    ],
+    "bj-route-b": [
+      {
+        "id": "bj-26a",
+        "speaker": "window",
+        "text": {
+          "en": "Passport, please. One ticket to Chengdu East? Here you go.",
+          "zh": "请出示护照。一张去成都东？给你。"
+        }
+      },
+      {
+        "id": "bj-27a",
+        "speaker": "mimi",
+        "text": {
+          "en": "Ticket in hand! Now let's find the entrance.",
+          "zh": "票到手了！我们去找进站口。"
+        },
+        "face": "happy"
+      },
+      {
+        "run": "bj-station"
+      }
+    ],
+    "bj-station": [
+      {
         "subtitle": {
-          "en": "Beijing West Railway Station",
-          "zh": "北京西站"
+          "en": "Beijing Fengtai Railway Station",
+          "zh": "北京丰台站"
         }
       },
       {
@@ -377,8 +620,8 @@
         "id": "bj-29",
         "speaker": "mimi",
         "text": {
-          "en": "Checked! No window needed. With a passport you can get verified and buy tickets on 12306. The window is still there if you need it.",
-          "zh": "核查完毕！不用去窗口。用护照核验后就能在 12306 买票，需要的话窗口也还在。"
+          "en": "Checked! With a passport, you can buy tickets on 12306, or at the window if you prefer.",
+          "zh": "核查完毕！有护照就能在 12306 买票，想去窗口也可以。"
         },
         "face": "wink"
       },
@@ -390,10 +633,10 @@
         "id": "bj-31",
         "speaker": "mimi",
         "text": {
-          "en": "Pro tip: verify your passport before your trip. Sometimes it's checked by hand, and that can take a few days.",
-          "zh": "小提示：出发前就做好护照核验，人工审核可能要几天。"
+          "en": "Pro tip: verify your passport early, and if a train is sold out, try another one or the window.",
+          "zh": "小提示：早点核验护照，要是车次卖完了，换一趟或者去窗口。"
         },
-        "face": "worried"
+        "face": "smile"
       },
       {
         "id": "bj-32",
@@ -407,8 +650,8 @@
         "id": "bj-34",
         "speaker": "mimi",
         "text": {
-          "en": "Beijing badge, done! Next stop: Xi'an, the city from your Tang dynasty dream. Baa.",
-          "zh": "北京徽章到手！下一站西安，就是你梦里的唐朝长安。咩。"
+          "en": "Beijing badge, done! Next stop: Chengdu. Remember the lanterns in your Tang dynasty dream? Baa.",
+          "zh": "北京徽章到手！下一站成都。还记得你梦里唐朝的灯火吗？咩。"
         },
         "face": "happy"
       },
@@ -417,15 +660,6 @@
       },
       {
         "goto": "xa-wall"
-      }
-    ],
-    "bj-vendor-again": [
-      {
-        "speaker": "vendor",
-        "text": {
-          "en": "Happy New Year! Hang them up straight!",
-          "zh": "新年快乐！记得贴正哦！"
-        }
       }
     ]
   },
@@ -444,6 +678,30 @@
         "name": "China State Railway Group (via Beijing Foreign Affairs Office)",
         "url": "https://wb.beijing.gov.cn/home/index/wsjx/202311/t20231129_3320443.html",
         "checked": "2026-11-29"
+      },
+      "tip": {
+        "en": "Verify your passport before your trip, as it may take a few days.",
+        "zh": "出发前就做好护照核验，可能要几天。"
+      }
+    },
+    "bj-q2": {
+      "question": {
+        "en": "Beijing's big temple fairs are already open before New Year's Eve.",
+        "zh": "北京的大庙会过年前就开了。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "In 2026, the Ditan and Longtan temple fairs ran from the first to the seventh day of the new year. The 2027 dates are not out yet.",
+        "zh": "2026 年地坛、龙潭庙会是正月初一到初七。2027 年的日期还没公布。"
+      },
+      "tip": {
+        "en": "Before New Year's Eve, try a New Year market instead.",
+        "zh": "除夕前去的话，可以改逛年货市集。"
+      },
+      "source": {
+        "name": "Dongcheng District 2026 temple fair plan (via Sina)",
+        "url": "https://news.sina.cn/sx/2025-12-31/detail-inhesten3727151.d.html",
+        "checked": "2026-12-07"
       }
     }
   },
@@ -451,70 +709,86 @@
     "bj-c1": {
       "status": "draft",
       "title": {
-        "en": "Buying train tickets on 12306",
+        "en": "Buying train tickets on 12306 and getting into the station",
         "zh": "12306 买票与进站"
       },
       "steps": [
         {
-          "en": "Download the 12306 app, or open www.12306.cn/en.",
-          "zh": "下载 12306 App，或打开英文网站 www.12306.cn/en。"
+          "en": "Get the Railway 12306 app and switch it to English.",
+          "zh": "下载铁路 12306 App，切换成英文。"
         },
         {
-          "en": "Sign up with your passport. Your name and number must match it exactly.",
-          "zh": "用护照注册，姓名、护照号和资料页完全一致。"
+          "en": "Tap Register, choose \"Passport\", and type your name and passport number exactly as on the photo page.",
+          "zh": "点注册，选「护照」，姓名和护照号按资料页原样填写。"
         },
         {
-          "en": "Wait for identity verification. Do this before your trip.",
-          "zh": "等身份核验通过，最好出发前就完成。"
+          "en": "Wait for identity verification. If it fails, upload a photo of your passport page, or take your passport to any station ticket window.",
+          "zh": "等待身份核验。没通过的话，上传护照资料页照片，或带护照去任一车站窗口。"
         },
         {
-          "en": "Search, book and pay. No seats? Tap \"Waitlist\".",
-          "zh": "查车次、下单、付款；没票时点“候补”。"
+          "en": "Once verified, search Beijing → Chengdu. Beijing has several big stations, so check which one your train leaves from.",
+          "zh": "核验通过后查北京 → 成都。北京有好几个大站，看清楚从哪个站出发。"
         },
         {
-          "en": "Bring your passport to the station.",
-          "zh": "带护照去车站进站。"
+          "en": "Sold out? The English app has no waitlist. Try another train or time, or buy at the station window.",
+          "zh": "卖完了？英文版没有候补。换车次或时间，或去车站窗口买。"
+        },
+        {
+          "en": "At the station, show the passport you booked with. Staff check it by hand.",
+          "zh": "进站时出示购票用的护照，工作人员人工核验。"
         }
       ],
       "tips": [
         {
-          "en": "Common trap: a name typed differently from your passport.",
-          "zh": "常见的坑：名字和护照写得不一样。"
+          "en": "Your name must match your passport exactly: same spelling, same order.",
+          "zh": "姓名必须和护照完全一致：拼写、顺序都一样。"
         },
         {
-          "en": "Payment options and how to enter the station: to be added after our field test.",
-          "zh": "付款方式和进站方式：实测后补充。"
+          "en": "Verify at least 3 days before you travel. Ours took about a day, but it can be slower.",
+          "zh": "至少提前 3 天核验。我们实测约一天，但可能更慢。"
+        },
+        {
+          "en": "Spring Festival trains sell out fast, so book early.",
+          "zh": "春节车票卖得快，早点买。"
+        },
+        {
+          "en": "Overnight sleeper trains save you a hotel night.",
+          "zh": "夜车卧铺能省一晚酒店。"
         }
       ],
-      "source": "China State Railway Group, 2023-11-28; field test by team member B (pending)"
+      "source": "Beijing Daily 2026-11-20 (rail guide for foreign travellers); field test by team member B, 2026-12-07"
     },
     "bj-c2": {
       "status": "draft",
       "title": {
-        "en": "Temple fair dates",
-        "zh": "庙会日期小提示"
+        "en": "Temple fair dates: check each city",
+        "zh": "庙会日期：每座城市分别查"
       },
       "steps": [
         {
-          "en": "Beijing temple fairs usually run from the 1st to the 7th day of the New Year.",
-          "zh": "北京庙会一般在正月初一至初七。"
+          "en": "Don't assume a fair is open before New Year's Day. In 2026, Ditan and Longtan fairs ran for seven days, from New Year's Day.",
+          "zh": "别以为庙会过年前就开。2026 年地坛、龙潭庙会从初一开始，办了七天。"
         },
         {
-          "en": "Some parks close for a few days before the fair to set up.",
-          "zh": "开幕前几天公园可能闭园布展。"
+          "en": "Parks close to set up: in 2026 both were shut for the 3 days before opening.",
+          "zh": "公园会闭园布展：2026 年两园开幕前都闭园 3 天。"
         },
         {
-          "en": "Check the park's official account before you go. Some fairs sell tickets online.",
-          "zh": "去之前先看公园官方公众号；部分庙会要网上购票。"
+          "en": "Ditan and Longtan both plan their 2027 fairs for Feb 6–12. Check each park's latest notice.",
+          "zh": "地坛、龙潭 2027 年庙会都拟定 2 月 6–12 日，以公园最新公告为准。"
         }
       ],
       "tips": [
         {
-          "en": "2027 dates are usually announced in late December.",
-          "zh": "2027 年的安排一般 12 月底公布。"
+          "en": "Every city has its own timetable, so check each one.",
+          "zh": "每座城市的时间都不一样，要分别查。"
+        },
+        {
+          "en": "Arrived early? A New Year goods market is a good plan B.",
+          "zh": "来早了？逛年货市集是很好的备选。"
         }
       ],
-      "source": "Science and Technology Daily, 2026-02-17; The Beijing News, 2024"
+      "source": "Dongcheng District 2026 plan (via Sina); 2027 dates are planned, pending official confirmation"
     }
   }
 }
