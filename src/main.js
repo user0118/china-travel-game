@@ -233,6 +233,7 @@ class ZoneScene extends Phaser.Scene {
     this.mimi.play('mimi-idle');
     this.trail = [];
     this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false).setDepth(DEPTH_FX));
+    this.makeMarker();
     if (this.tint) [this.player, this.mimi, ...this.npcs.map(n => n.body)].forEach(s => s.setTint(this.tint));
 
     cam.startFollow(this.player, true);
@@ -306,6 +307,69 @@ class ZoneScene extends Phaser.Scene {
     let crowd = this.zone.crowd || [];
     if (crowd === 'layout') crowd = this.layout.crowd || [];
     crowd.forEach(c => this.npcs.push({ id: null, body: put(c.sprite || c.id, c.x, c.y), talk: [], solid: true }));
+  }
+
+  // ---------- 目标提示：地上一个发光的圈 + 跳动的 HERE ----------
+  // 对话里写 { "goal": "…", "target": "npc:staff" }，target 可以是
+  //   "npc:<id>"    走到这个 NPC 跟前（有 talkAt 就用 talkAt）
+  //   "spot:<id>"   区域里的触发点（spots）
+  //   "exit:<序号>"  出口，例如 "exit:0"
+  //   {x, y}        直接写坐标（脚底位置）
+  makeMarker() {
+    const ring = this.add.graphics();
+    ring.fillStyle(C.gold, 0.35).fillEllipse(0, 0, 30, 12);
+    ring.lineStyle(2, C.gold, 1).strokeEllipse(0, 0, 30, 12);
+    ring.lineStyle(1, C.cream, 1).strokeEllipse(0, 0, 20, 7);
+    const label = this.text(0, -40, 'HERE', 11, CSS.cream, { fontStyle: 'bold', backgroundColor: '#B23A2E', padding: { x: 4, y: 2 } }).setOrigin(0.5, 1);
+    const arrow = this.add.triangle(0, -34, -4, 0, 4, 0, 0, 5, C.brick).setOrigin(0.5, 0);
+    this.markerRing = ring;
+    this.marker = this.w(this.add.container(0, 0, [ring, label, arrow]).setDepth(DEPTH_FX - 1).setVisible(false));
+    this.tweens.add({ targets: ring, scaleX: 1.25, scaleY: 1.25, alpha: 0.5, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.tweens.add({ targets: [label, arrow], y: '-=4', duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // 目标在画面外时，画面边上出现一个箭头指过去
+    const eg = this.add.triangle(0, 0, 0, -7, 12, 0, 0, 7, C.brick).setStrokeStyle(1, C.cream);
+    const et = this.text(0, 14, 'HERE', 9, CSS.cream, { backgroundColor: '#B23A2E', padding: { x: 3, y: 1 } }).setOrigin(0.5, 0);
+    this.edgeArrow = this.u(this.add.container(0, 0, [eg, et]).setVisible(false));
+    this.edgeArrowHead = eg;
+    this.tweens.add({ targets: eg, scaleX: 1.2, scaleY: 1.2, duration: 450, yoyo: true, repeat: -1 });
+    this.placeMarker();
+  }
+
+  updateEdgeArrow() {
+    if (!this.edgeArrow) return;
+    const pt = this.busy ? null : this.targetPoint(this.S.hud.target);
+    const v = this.cameras.main.worldView;
+    if (!pt || (pt.x > v.x + 8 && pt.x < v.right - 8 && pt.y - 30 > v.y && pt.y < v.bottom - 8)) return this.edgeArrow.setVisible(false);
+    // 从画面中心指向目标，箭头贴在画面边上
+    const cx = v.centerX, cy = v.centerY;
+    const ang = Math.atan2(pt.y - cy, pt.x - cx);
+    const hw = GAME_W / 2 - 22, hh = GAME_H / 2 - 30;
+    const k = Math.min(hw / Math.abs(Math.cos(ang) || 1e-6), hh / Math.abs(Math.sin(ang) || 1e-6));
+    this.edgeArrow.setPosition(GAME_W / 2 + Math.cos(ang) * k, GAME_H / 2 + Math.sin(ang) * k).setVisible(true);
+    this.edgeArrowHead.setRotation(ang);
+  }
+
+  targetPoint(t) {
+    if (!t) return null;
+    if (typeof t === 'object') return t;
+    const [kind, key] = String(t).split(':');
+    if (kind === 'npc') {
+      const n = this.npcs.find(n => n.id === key);
+      return n ? (n.talkAt || { x: n.body.x, y: n.body.y + 10 }) : null;
+    }
+    const list = kind === 'spot' ? (this.zone.spots || []) : kind === 'exit' ? (this.zone.exits || []) : [];
+    const item = kind === 'exit' ? list[Number(key) || 0] : list.find(sp => sp.id === key);
+    if (!item) return null;
+    const r = this.rectOf(item);
+    const W = this.mapW || r.x + r.w, H = this.mapH || r.y + r.h;
+    return { x: Phaser.Math.Clamp(r.x + r.w / 2, 18, W - 18), y: Phaser.Math.Clamp(r.y + r.h - 8, 48, H - 8) };
+  }
+
+  placeMarker() {
+    if (!this.marker) return;
+    const pt = this.targetPoint(this.S.hud.target);
+    this.marker.setVisible(!!pt && !this.busy);
+    if (pt) this.marker.setPosition(Math.round(pt.x), Math.round(pt.y)).setDepth(pt.y - 2);   // 比站在圈上的人低一点
   }
 
   talkRule(n) { return n.talk.find(r => this.ok(r)); }
@@ -453,6 +517,7 @@ class ZoneScene extends Phaser.Scene {
       p.setFrame(PLAYER.stand[this.facing]);
     }
     this.followMimi(delta);
+    this.updateEdgeArrow();
 
     const near = this.nearestNpc();
     this.bubble.setVisible(!!near);
@@ -552,6 +617,8 @@ class ZoneScene extends Phaser.Scene {
     this.onDialogueDone = onDone;
     this.busy = true;
     this.bubble.setVisible(false);
+    if (this.marker) this.marker.setVisible(false);
+    if (this.edgeArrow) this.edgeArrow.setVisible(false);
     this.player.anims.stop();
     this.player.setFrame(PLAYER.stand[this.facing]);
     this.next();
@@ -565,7 +632,13 @@ class ZoneScene extends Phaser.Scene {
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
     if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
-    if (s.goal != null) { this.S.hud.goal = en(s.goal); this.drawHud(); return this.next(); }
+    if (s.goal != null) {
+      this.S.hud.goal = en(s.goal);
+      this.S.hud.target = s.goal ? (s.target || null) : null;   // 地上的「HERE」光圈指向哪里
+      this.drawHud();
+      this.placeMarker();
+      return this.next();
+    }
     if (s.goto) { this.endDialogue(); return this.goto(s.goto); }
     if (s.run) return this.play(s.run, this.onDialogueDone);
     if (s.choose) return this.showChoose(s.choose);
@@ -594,6 +667,7 @@ class ZoneScene extends Phaser.Scene {
     this.clearUI();
     this.busy = false;
     this.mode = null;
+    this.placeMarker();
     const cb = this.onDialogueDone;
     this.onDialogueDone = null;
     if (cb) cb();
