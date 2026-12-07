@@ -709,22 +709,32 @@ class ZoneScene extends Phaser.Scene {
     if (!q) return;
     this.clearUI();
     this.mode = 'choice';
-    const x = 96, y = 40, w = 448, h = 250;
+    // 说法长短不一：先排好文字，再按内容高度画框，避免中文字幕和提示叠在一起
+    const x = 96, w = 448;
+    const wrap = { width: w - 40, useAdvancedWrap: true };
+    let qt = this.text(0, 0, '“' + en(q.question) + '”', 16, CSS.coffee, { wordWrap: wrap, lineSpacing: 3 });
+    if (qt.height > 100) { qt.destroy(); qt = this.text(0, 0, '“' + en(q.question) + '”', 13, CSS.coffee, { wordWrap: wrap, lineSpacing: 3 }); }
+    const sub = zh(q.question) && this.S.showZh !== false ? this.text(0, 0, zh(q.question), 11, CSS.soft, { wordWrap: wrap }) : null;
+    const ask = this.text(0, 0, 'What do you think?  (T / F)', 11, CSS.soft);
+    const textH = qt.height + (sub ? 6 + sub.height : 0) + 12 + ask.height;
+    const h = 50 + textH + 16 + 40 + 20;
+    const y = Math.max(8, Math.round((GAME_H - h) / 2) - 20);
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
     this.ui.add(this.text(x + 20, y + 18, '#ChinaTravel  ·  A POST SAYS…', 11, CSS.brick, { fontStyle: 'bold' }));
-    const qt = this.text(x + 20, y + 50, '“' + en(q.question) + '”', 16, CSS.coffee, { wordWrap: { width: w - 40, useAdvancedWrap: true }, lineSpacing: 3 });
-    this.ui.add(qt);
-    if (zh(q.question) && this.S.showZh !== false) this.ui.add(this.text(x + 20, y + 56 + qt.height, zh(q.question), 11, CSS.soft, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
-    this.ui.add(this.text(x + 20, y + 150, 'What do you think?  (T / F)', 11, CSS.soft));
+    let yy = y + 46;
+    qt.setPosition(x + 20, yy); this.ui.add(qt); yy += qt.height;
+    if (sub) { yy += 6; sub.setPosition(x + 20, yy); this.ui.add(sub); yy += sub.height; }
+    yy += 12;
+    ask.setPosition(x + 20, yy); this.ui.add(ask); yy += ask.height + 16;
     const pick = guess => {
       this.S.guesses[id] = guess;
       if (revealNow) return this.showReveal(id);
       this.next();
     };
     this.keyChoice = pick;
-    this.ui.add(this.button(x + 40, y + 180, 170, 40, 'TRUE · 对', () => pick(true)));
-    this.ui.add(this.button(x + 238, y + 180, 170, 40, 'FALSE · 错', () => pick(false)));
+    this.ui.add(this.button(x + 40, yy, 170, 40, 'TRUE · 对', () => pick(true)));
+    this.ui.add(this.button(x + 238, yy, 170, 40, 'FALSE · 错', () => pick(false)));
   }
 
   // ---------- 揭晓：Checked! ----------
