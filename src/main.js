@@ -628,6 +628,7 @@ class ZoneScene extends Phaser.Scene {
     this.keyChoice = null;
     this.choiceGo = null;
     this.flipPhrase = null;
+    this.pageNext = null;
     this.stepIndex += 1;
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
@@ -659,6 +660,7 @@ class ZoneScene extends Phaser.Scene {
   advance() {
     if (!this.busy) return;
     if (this.mode === 'phrase' && this.flipPhrase) return this.flipPhrase();
+    if (this.mode === 'panel' && this.pageNext) return this.pageNext();
     if (this.mode === 'line' || this.mode === 'subtitle' || this.mode === 'notice') this.next();
     else if (this.mode === 'panel') this.next();   // 卡片、揭晓、徽章：空格 = 继续
   }
@@ -888,26 +890,48 @@ class ZoneScene extends Phaser.Scene {
     if (!this.S.cards.includes(id)) this.S.cards.push(id);
     this.clearUI();
     this.mode = 'panel';
-    const x = 80, y = 24, w = 480, h = 312;
+    const x = 40, y = 12, w = 560, h = 336;
+    const wrap = { width: w - 40, useAdvancedWrap: true };
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(x + 20, y + 16, 'SERVICE CARD · ' + id.toUpperCase() + (c.status === 'draft' ? '  (DRAFT)' : ''), 10, CSS.brick, { fontStyle: 'bold' }));
-    this.ui.add(this.text(x + 20, y + 32, en(c.title), 16, CSS.coffee, { fontStyle: 'bold' }));
-    const wrap = { width: w - 40, useAdvancedWrap: true };
-    let yy = y + 60;
-    (c.steps || []).forEach((st, i) => {
-      const t = this.text(x + 20, yy, `${i + 1}. ${en(st)}`, 12, CSS.coffee, { wordWrap: wrap });
+    this.ui.add(this.text(x + 20, y + 14, 'SERVICE CARD · ' + id.toUpperCase() + (c.status === 'draft' ? '  (DRAFT)' : ''), 10, CSS.brick, { fontStyle: 'bold' }));
+    let title = this.text(x + 20, y + 30, en(c.title), 16, CSS.coffee, { fontStyle: 'bold', wordWrap: wrap });
+    if (title.height > 64) { title.destroy(); title = this.text(x + 20, y + 30, en(c.title), 13, CSS.coffee, { fontStyle: 'bold', wordWrap: wrap }); }
+    this.ui.add(title);
+
+    // 内容太多就分页：步骤和小贴士按高度排进一页一页，放不下的放到下一页
+    const top = y + 30 + title.height + 10, bottom = y + h - 56;
+    const items = [
+      ...(c.steps || []).map((st, i) => this.text(0, 0, `${i + 1}. ${en(st)}`, 12, CSS.coffee, { wordWrap: wrap })),
+      ...(c.tips || []).map(tp => this.text(0, 0, '★ ' + en(tp), 11, CSS.soft, { wordWrap: wrap }))
+    ];
+    const pages = [[]];
+    let yy = top;
+    items.forEach(t => {
+      if (yy + t.height > bottom && pages[pages.length - 1].length) { pages.push([]); yy = top; }
+      t.setPosition(x + 20, yy).setVisible(false);
       this.ui.add(t);
-      yy += t.height + 5;
-    });
-    (c.tips || []).forEach(tp => {
-      const t = this.text(x + 20, yy, '★ ' + en(tp), 11, CSS.soft, { wordWrap: wrap });
-      this.ui.add(t);
-      yy += t.height + 4;
+      pages[pages.length - 1].push(t);
+      yy += t.height + 6;
     });
     const src = typeof c.source === 'string' ? c.source : en(c.source && c.source.name);
-    if (src) this.ui.add(this.text(x + 20, y + h - 64, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
-    this.ui.add(this.button(x + w - 150, y + h - 44, 130, 30, 'Got it ▶', () => this.next()));
+    const srcText = src ? this.text(x + 20, y + h - 50, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 240, useAdvancedWrap: true } }) : null;
+    if (srcText) this.ui.add(srcText);
+    const pageNo = this.text(x + w - 162, y + h - 30, '', 10, CSS.soft).setOrigin(1, 0.5);
+    this.ui.add(pageNo);
+    let page = 0, btn = null;
+    const show = n => {
+      page = n;
+      pages.forEach((pg, i) => pg.forEach(t => t.setVisible(i === n)));
+      const last = n === pages.length - 1;
+      if (srcText) srcText.setVisible(last);
+      pageNo.setText(pages.length > 1 ? `${n + 1} / ${pages.length}` : '');
+      if (btn) btn.destroy();
+      btn = this.button(x + w - 150, y + h - 44, 130, 30, last ? 'Got it ▶' : 'Next ▶', last ? () => this.next() : () => show(n + 1));
+      this.ui.add(btn);
+      this.pageNext = last ? null : () => show(n + 1);   // 空格 = 下一页
+    };
+    show(0);
   }
 
   // ---------- 选择（分支） ----------
