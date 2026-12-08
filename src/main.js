@@ -9,6 +9,7 @@
 //   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
 
 import { setupCreate, playerFile } from './create.js';
+import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -108,7 +109,10 @@ class BootScene extends Phaser.Scene {
       if (!this.textures.exists(key)) this.load.spritesheet(key, path, { frameWidth: w, frameHeight: h });
     };
     const profile = this.registry.get('profile');
-    sheet('player', playerFile(profile.look));
+    // 测试用：网址带 ?zone=… 就跳过序章，用默认外观直接进地图
+    const test = new URLSearchParams(location.search).get('zone');
+    if (test && !profile.look) profile.look = { hair: 'short', hairColor: 'darkbrown', skin: 'medium', coat: 'coral' };
+    if (profile.look) sheet('player', playerFile(profile.look));
     sheet('mimi', 'assets/mimi/mimi_sheet.png');
     sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
     sheet('emotes', 'assets/sprites/emote_bubbles_v2.png', 16, 16);
@@ -117,7 +121,7 @@ class BootScene extends Phaser.Scene {
     sheet('bonk_stars', 'assets/mimi/bonk/bonk_stars_sheet.png', 32, 16);
     sheet('bonk_impact', 'assets/mimi/bonk/bonk_impact_sheet.png', 16, 16);
     this.load.image('bonk_text', 'assets/mimi/bonk/bonk_text.png');
-    this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
+    if (profile.look) this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
     BADGES.forEach(c => {
       this.load.image('badge_' + c, `assets/ui/badge/badge_${c}.png`);
       this.load.image('badge_mini_' + c, `assets/ui/badge/badge_mini_${c}.png`);
@@ -130,9 +134,10 @@ class BootScene extends Phaser.Scene {
     });
     this.load.once('complete', () => {
       if (this.failed.length) return this.fail();
+      // 序章（捏人 → 前测）要用的设置；前测结束时调用 enterGame 进地图
+      this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
+      if (!profile.look) return this.scene.start('CreateTraveler');
       this.makeAnims(world);
-      // 测试用：网址后面加 ?zone=bj-street 可以直接从某个区域开始
-      const test = new URLSearchParams(location.search).get('zone');
       this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
     });
     this.load.start();
@@ -1107,6 +1112,20 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
+// 序章结束：按玩家捏好的外观读入人物图，再进第一个区域
+function enterGame(scene, world) {
+  const profile = scene.registry.get('profile');
+  const done = () => {
+    BootScene.prototype.makeAnims.call(scene, world);
+    scene.scene.start('Zone', { zone: world.start });
+  };
+  if (scene.textures.exists('player')) scene.textures.remove('player');
+  scene.load.spritesheet('player', playerFile(profile.look), { frameWidth: 32, frameHeight: 48 });
+  scene.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
+  scene.load.once('complete', done);
+  scene.load.start();
+}
+
 // =====================================================================
 // 4. 启动
 // =====================================================================
@@ -1124,7 +1143,7 @@ function startGame(profile) {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
-    scene: [BootScene, ZoneScene]
+    scene: [BootScene, CreateTravelerScene, QuickCheckScene, ZoneScene]
   });
   window.__game = game; // 方便在 Console 里调试
 }
