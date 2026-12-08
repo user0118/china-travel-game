@@ -118,14 +118,12 @@
     <form class="card" id="create-form" novalidate>
       <div class="head">
         <h1>年好！Nian Hao!</h1>
-        <p>Create your traveller · 创建你的旅行者</p>
+        <p>Who's travelling? · 你是谁？</p>
       </div>
       <div class="cols">
         <div class="stage">
-          <div class="box"><canvas id="preview" width="128" height="192" aria-label="Character preview"></canvas></div>
           <div id="zodiac" aria-live="polite"></div>
           <div id="benming" hidden>2027 is your zodiac year · 本命年！</div>
-          <p class="privacy">Your birthday stays in this browser. We don't upload or save it.<br>生日只在你的浏览器里计算，不上传、不保存。</p>
         </div>
         <div>
           <div class="row2">
@@ -138,14 +136,8 @@
               <input id="in-birth" type="date" min="1930-01-01" max="2026-12-31">
             </div>
           </div>
-          <fieldset><legend>Hairstyle · 发型</legend><div class="opts" id="opt-hair"></div></fieldset>
-          <fieldset>
-            <legend>Hair colour · 发色</legend><div class="opts" id="opt-color"></div>
-            <p id="color-note" hidden>Hair colour is hidden under the hijab · 选择头巾时不显示发色</p>
-          </fieldset>
-          <fieldset><legend>Skin tone · 肤色</legend><div class="opts" id="opt-skin"></div></fieldset>
-          <fieldset><legend>Jacket · 外套</legend><div class="opts" id="opt-coat"></div></fieldset>
-          <div class="foot"><button id="go" type="submit" disabled>Start journey · 出发 ▶</button></div>
+          <p class="privacy">Your birthday stays in this browser. We don't upload or save it.<br>生日只在你的浏览器里计算，不上传、不保存。</p>
+          <div class="foot"><button id="go" type="submit" disabled>Next · 下一步 ▶</button></div>
         </div>
       </div>
     </form>
