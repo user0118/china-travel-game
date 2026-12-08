@@ -4,7 +4,7 @@
     "en": "Beijing",
     "zh": "北京"
   },
-  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。",
+  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。",
   "npcs": [
     {
       "id": "vendor",
@@ -305,35 +305,35 @@
         "id": "bj-14",
         "speaker": "mimi",
         "text": {
-          "en": "When someone helps you, say \"xièxie\". It means thank you. Give it a try!",
-          "zh": "别人帮了你，就说“谢谢”。试试看！"
+          "en": "Before we go, wish him luck: 恭喜发财 (gōngxǐ fācái). It means \"wishing you wealth\". Give it a try!",
+          "zh": "走之前祝他一句：恭喜发财。意思是祝你发财。试试看！"
         },
         "face": "smile"
       },
       {
         "id": "bj-15",
         "teach": {
-          "zh": "谢谢",
-          "pinyin": "xièxie",
-          "en": "thank you"
+          "zh": "恭喜发财",
+          "pinyin": "gōngxǐ fācái",
+          "en": "Wishing you wealth"
         }
       },
       {
         "id": "bj-16",
         "speaker": "vendor",
         "text": {
-          "en": "Haha, you're welcome! Happy New Year!",
-          "zh": "哈哈，不客气！新年快乐！"
+          "en": "Haha! Gōngxǐ fācái, hóngbāo ná lái! Now where's my red envelope?",
+          "zh": "哈哈！恭喜发财，红包拿来！"
         }
       },
       {
         "id": "bj-17",
         "speaker": "mimi",
         "text": {
-          "en": "See? One word, and you made his day. Baa.",
-          "zh": "看吧？一个词就让他开心一整天。咩。"
+          "en": "Don't worry, it's a New Year joke! Kids say it to grown-ups all the time. Baa.",
+          "zh": "别紧张，这是过年的玩笑话！小孩子常这样跟大人讨红包。咩。"
         },
-        "face": "happy"
+        "face": "wink"
       },
       {
         "id": "bj-17a",

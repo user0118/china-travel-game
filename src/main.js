@@ -990,11 +990,11 @@ class ZoneScene extends Phaser.Scene {
     const x = 170, y = 60, w = 300, h = 210;
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(GAME_W / 2, y + 24, 'SAY IT IN CHINESE', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 24, 'NEW YEAR PHRASE · 拜年话', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, y + 72, t.zh, 36, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, y + 112, t.pinyin || '', 15, CSS.brick).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, y + 136, '“' + en(t.en || t.meaning) + '”', 12, CSS.soft).setOrigin(0.5));
-    this.ui.add(this.text(GAME_W / 2, y + 156, '🔊 audio coming soon', 9, CSS.soft).setOrigin(0.5).setAlpha(0.7));
+    this.ui.add(this.text(GAME_W / 2, y + 156, '(audio coming soon)', 9, CSS.soft).setOrigin(0.5).setAlpha(0.7));
     this.ui.add(this.button(x + w / 2 - 65, y + h - 44, 130, 30, 'Got it ▶', () => this.next()));
   }
 
