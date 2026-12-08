@@ -4,6 +4,7 @@ import numpy as np
 from ct import frame, room_bg, stamp, HAIR_ICON, JACKET, SKINS, SKIN_RGB, STYLES, HAIRS, HAIR_RGB, COATS, COAT_RGB
 
 W, H = 640, 360
+SC = 2   # output scale for previews (2 = x2 png, 3 = 1080p)
 def hx(s): s = s.lstrip('#'); return tuple(int(s[i:i+2], 16) for i in (0, 2, 4)) + (255,)
 K = {k: hx(v) for k, v in dict(
     outline='#2A140C', panel='#FCE3BC', panel_sh='#F7D6AC', grain='#F3CFA0',
@@ -294,16 +295,16 @@ def next_btn(cv):
 FONT = '/usr/share/fonts/opentype/unifont/unifont.otf'
 def T(img2, s, x, y, px, col, anchor='lm', bold=False):
     """y = vertical centre of the capital letters (cap top to baseline), not the font line box"""
-    f = ImageFont.truetype(FONT, {24: 48, 12: 24, 10: 20}[px])
+    f = ImageFont.truetype(FONT, px * SC)
     d = ImageDraw.Draw(img2); d.fontmode = '1'
     l, _t, r, _b = d.textbbox((0, 0), s, font=f, anchor='ls')
     _l, t, _r, b = d.textbbox((0, 0), 'H', font=f, anchor='ls')   # cap height: top of caps to baseline
-    X = x*2 - (0 if anchor[0] == 'l' else (r - l)//2 + l)
-    Y = round(y*2 - (t + b)/2)
-    for dx in ((0, 3) if bold and px == 24 else (0,)):   # only the title is bold (B 12-07)
+    X = x*SC - (0 if anchor[0] == 'l' else (r - l)//2 + l)
+    Y = round(y*SC - (t + b)/2)
+    for dx in ((0, SC) if bold and px == 24 else (0,)):   # only the title is bold (B 12-07)
         d.text((X + dx, Y), s, font=f, fill=col, anchor='ls')
 
-def build(state, out, open_menu=None, toast=False):
+def build(state, out, open_menu=None, toast=False, extra=None, extra_text=None):
     st, hr, sk, ct, = state['style'], state['hair'], state['skin'], state['coat']
     cv = Cv(room_bg())
     panel(cv); plaque(cv)
@@ -336,7 +337,8 @@ def build(state, out, open_menu=None, toast=False):
             ry = my + 3 + 22*i
             if i == 1: chamfer(cv, mx+4, ry+1, w-8, 20, K['sel'], 3); chamfer(cv, mx+5, ry+2, w-10, 18, K['cell'], 2)
             if i: cv.r(mx+8, ry, w-16, 1, K['cell_div'])
-    img2 = cv.im.resize((W*2, H*2), Image.NEAREST)
+    if extra: extra(cv)
+    img2 = cv.im.resize((W*SC, H*SC), Image.NEAREST)
     T(img2, 'Create my traveler', 320, 33, 24, K['cream'], 'mm', bold=True)
     for y, s in zip(ROWS_Y, ['Skin Tone', 'Hair Style', 'Hair Color', 'Jacket']):
         T(img2, s, LX+10, y+LH/2, 12, K['text'], bold=True)
@@ -350,13 +352,15 @@ def build(state, out, open_menu=None, toast=False):
         mx, my, w, mh = menu_rect
         for i, s in enumerate(MENU[open_menu]):
             T(img2, s, mx+10, my+3+22*i+11, 12, K['text'], bold=(i == 1))
-    img2.save(out); cv.im.save(out.replace('_x2', '_1x'))
+    if extra_text: extra_text(img2)
+    img2.save(out)
+    if '_x2' in out: cv.im.save(out.replace('_x2', '_1x'))
 
-MENU = {'passport': ['Visa-free country', 'Transit (240h)', 'I need a visa', 'Not sure'],
+MENU = {'passport': ['Visa-free', '240h transit', 'Need a visa', 'Not sure'],
         'chinese': ['None', 'A few words', 'Conversational'],
         'diet': ['No restrictions', 'Vegetarian', 'Halal', 'Other']}
 
-if __name__ == '__main__':
+if __name__ == '__main__' and True:
     import os; os.makedirs('out', exist_ok=True)
     build(dict(style='short', hair='darkbrown', skin='medium', coat='coral'), 'out/A_default_x2.png')
     build(dict(style='hijab', hair='darkbrown', skin='tan', coat='lavender',

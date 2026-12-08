@@ -1,5 +1,5 @@
 {
- "note": "Create my traveler (prologue, after the To-check list). Plan A: one screen. Game pixels on the 640x360 canvas, origin top-left. Art has no text; all text is Fusion Pixel drawn by code (12 px; 24 px = the 12 px font at 2x). No setScale. Approved by B 2026-12-07.",
+ "note": "Create my traveler (prologue, after the To-check list). Plan A: one screen. Game pixels on the 640x360 canvas, origin top-left. Art has no text; all text is Fusion Pixel drawn by code (12 px; 24 px = the 12 px font at 2x). No setScale. Approved by B 2026-12-07; passport options shortened 2026-12-08 (long text overflowed the box).",
  "layers": [
   {
    "file": "room_bg.png (from prologue_reels pack)",
@@ -387,7 +387,7 @@
    "color": "cream"
   },
   "enabled_when": "all three dropdowns chosen; until then shake 2 px and flash the empty dropdown(s)",
-  "then": "pre-test screen (2–3 questions, to be designed) -> sucked into the phone"
+  "then": "Quick check pre-test (ui_quick_check_layout.json) -> sucked into the phone"
  },
  "options": {
   "skin": [
@@ -425,9 +425,9 @@
    "jacket": "coral"
   },
   "passport": [
-   "Visa-free country",
-   "Transit (240h)",
-   "I need a visa",
+   "Visa-free",
+   "240h transit",
+   "Need a visa",
    "Not sure"
   ],
   "chinese": [
@@ -446,7 +446,7 @@
    "hijab does NOT preselect Halal; looks and situation are independent",
    "no nationality list; the visa claim reveal (sh-q6, Shanghai border) never judges the player's nationality"
   ],
-  "passport_trigger": "after choosing a passport: show the visa-free claim as a toast (sh-q6, saved to the To-check list); style + position to be designed"
+  "passport_trigger": "after the first passport pick: show toast_visa.png (sh-q6 saved to the To-check list); see ui_quick_check_layout.json > visa_toast"
  },
  "frame_map": "player_manifest.json: frame 32x48, idle down = frame 1"
 }

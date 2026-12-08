@@ -43,12 +43,12 @@ B 验收通过（2026-12-07）。玩家刷完 #ChinaTravel 帖子，在「To che
 - **头巾**：选 hijab → 发色行盖灰条、隐藏金框，发色值为 none；换回别的发型时恢复之前的发色（默认 darkbrown）。
 - **下拉框**：点开后菜单**向上**展开（下面没有空间），宽度和下拉框一样，每行 22 px；选完菜单关上，框里显示选中的文字。点外面也会关。
 - **选项**（文案暂定，C 可以改）：
-  - Passport：Visa-free country / Transit (240h) / I need a visa / Not sure
+  - Passport：Visa-free / 240h transit / Need a visa / Not sure（12/08 改短：原来的「Visa-free country」超出框）
   - Chinese Level：None / A few words / Conversational
   - Dietary Needs：No restrictions / Vegetarian / Halal / Other
 - **外观和处境互不影响**：选头巾不会自动选 Halal；外观也不改变任何剧情内容。护照不列国籍，免签题揭晓时也不替玩家判断国籍。
 - **Next**：三个下拉框都选了才能进下一步；没选完就点，按钮左右抖 2 px，没选的下拉框闪一下。
-- **还没做**：① 选完护照后弹出免签说法（sh-q6）的提示条；② 按 Next 之后的前测屏（2–3 题，题目待 C 定，要和结局后测同一批题）。
+- **免签提示条和前测屏**（12/08 完成）：见 `ui/README_quick_check.md`。
 
 ## 5. 文字
 
