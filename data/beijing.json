@@ -39,7 +39,41 @@
   ],
   "zones": {
     "bj-street": {
-      "_说明": "胡同年货街 + 庙会门口（B-10 v2）。路人位置是 A 挑的，都在 '.' 格上，不挡出生点到庙会的路。",
+      "_说明": "12-08 改成 B 的透视场景（assets/scenes/scenes_v1_layout.json 里的 bj2_street）。人物站位、路人路线都在那个文件里；这里只写谁说什么、触发点在哪。庙会触发点在街的尽头（脚底 y 200–218）。旧的格子地图版本留在 bj-street-old，网址加 ?zone=bj-street-old 可以对比。",
+      "stage": "bj2_street",
+      "enter": "bj-arrive",
+      "npcs": [
+        {
+          "id": "vendor",
+          "at": "npc_couplet_vendor",
+          "talk": [
+            {
+              "unless": "bj-fair",
+              "dialogue": "bj-vendor-early"
+            },
+            {
+              "unless": "bj-couplets",
+              "dialogue": "bj-couplets"
+            },
+            {
+              "dialogue": "bj-vendor-again"
+            }
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "id": "fair",
+          "x": 278,
+          "y": 198,
+          "w": 84,
+          "h": 20,
+          "dialogue": "bj-fair"
+        }
+      ]
+    },
+    "bj-street-old": {
+      "_说明": "（旧版，12-08 起不在主线里）胡同年货街 + 庙会门口（B-10 v2）。路人位置是 A 挑的，都在 '.' 格上，不挡出生点到庙会的路。",
       "bg": "assets/maps/beijing/bj_street_bg.png",
       "fg": "assets/maps/beijing/bj_street_fg.png",
       "layout": "assets/maps/beijing/bj_street_layout.json",
@@ -158,7 +192,7 @@
         "raise": "bj-q2"
       },
       {
-        "goal": "Find the temple fair (far right)",
+        "goal": "Find the temple fair (end of the street)",
         "target": "spot:fair"
       }
     ],

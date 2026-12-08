@@ -10,6 +10,7 @@
 
 import { setupCreate, playerFile } from './create.js';
 import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
+import { StageMixin } from './stage.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -87,6 +88,8 @@ class BootScene extends Phaser.Scene {
 
     // 第一轮：城市文件
     game.cities.forEach(path => this.load.json(path, path));
+    // B 的透视场景（scenes_v1）：坐标、路线、速度
+    if (game.stages) this.load.json('stages', game.stages);
     this.load.once('complete', () => this.loadAssets(game));
     this.load.start();
   }
@@ -101,6 +104,20 @@ class BootScene extends Phaser.Scene {
       Object.assign(world.quizzes, city.quizzes || {});
       Object.assign(world.cards, city.cards || {});
       Object.entries(city.zones || {}).forEach(([id, z]) => { world.zones[id] = { ...z, id, city: city.city }; });
+    });
+    if (this.failed.length) return this.fail();
+    // 透视场景：区域里写 "stage": "bj2_street"，背景就用 B 的透视图
+    const stages = this.cache.json.get('stages');
+    const stageDir = game.stages ? game.stages.replace(/[^/]*$/, '') : '';
+    world.stages = {};
+    ((stages && stages.scenes) || []).forEach(s => { world.stages[s.id] = s; });
+    world.metro = stages && stages.metro;
+    Object.values(world.zones).forEach(z => {
+      if (!z.stage) return;
+      const st = world.stages[z.stage];
+      if (!st) { this.failed.push(`区域 ${z.id} 的 stage「${z.stage}」不在 ${game.stages || 'game.json 的 stages'} 里`); return; }
+      z.bg = stageDir + st.bg;
+      delete z.fg; delete z.layout;
     });
     if (this.failed.length) return this.fail();
     this.registry.set('world', world);
@@ -127,6 +144,13 @@ class BootScene extends Phaser.Scene {
       this.load.image('badge_mini_' + c, `assets/ui/badge/badge_mini_${c}.png`);
     });
     Object.entries(world.sprites).forEach(([key, path]) => sheet(key, path));
+    // 透视场景里走动的路人（crowd_*）和脚下的影子
+    if (stageDir) {
+      this.load.image('stage_shadow', stageDir + 'fx/shadow.png');
+      Object.values(world.stages).forEach(st => (st.walkers || []).forEach(wk => {
+        if (!world.sprites[wk.sheet]) sheet(wk.sheet, stageDir + 'crowd/' + wk.sheet + '.png');
+      }));
+    }
     Object.values(world.zones).forEach(z => {
       this.load.image(z.id + '_bg', z.bg);
       if (z.fg) this.load.image(z.id + '_fg', z.fg);
@@ -186,6 +210,9 @@ class ZoneScene extends Phaser.Scene {
     this.debugG = null;
     this.debugT = null;
     this.zoneId = data.zone;
+    this.stage = null;
+    this.pA = null;
+    this.input.setDefaultCursor('default');
     this.W = this.registry.get('world');
     this.profile = this.registry.get('profile');
     if (!this.registry.get('state')) {
@@ -198,6 +225,7 @@ class ZoneScene extends Phaser.Scene {
     const zone = this.W.zones[this.zoneId];
     if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
     this.zone = zone;
+    this.stage = zone.stage ? this.W.stages[zone.stage] : null;
     this.layout = this.cache.json.get(this.zoneId + '_layout') || {};
     const size = this.layout.size || [GAME_W, GAME_H];
     this.mapW = size[0];
@@ -213,6 +241,13 @@ class ZoneScene extends Phaser.Scene {
     cam.ignore(this.uiLayer);
     this.uiCam.ignore(this.worldLayer);
 
+    if (this.stage) {
+      // 透视场景（src/stage.js）：镜头不动，人物按远近缩放
+      this.stageBuild();
+      cam.centerOn(GAME_W / 2, GAME_H / 2);
+      this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false).setDepth(DEPTH_FX));
+      this.makeMarker();
+    } else {
     this.w(this.add.image(0, 0, this.zoneId + '_bg').setOrigin(0).setDepth(0));
     // 前景层：默认盖住所有人物；也可以在区域里写 fgDepth（例如柜台前板的下边 y），
     // 这样站在柜台后面的人被挡住，站在柜台前面的人照常显示
@@ -242,6 +277,7 @@ class ZoneScene extends Phaser.Scene {
     if (this.tint) [this.player, this.mimi, ...this.npcs.map(n => n.body)].forEach(s => s.setTint(this.tint));
 
     cam.startFollow(this.player, true);
+    }
     cam.fadeIn(300, 64, 51, 46);
 
     this.ui = this.u(this.add.container(0, 0));
@@ -251,8 +287,12 @@ class ZoneScene extends Phaser.Scene {
     this.drawHud();
 
     this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D');
-    this.input.on('pointerdown', (pointer, over) => { if (!over.length) this.advance(); });
-    this.input.keyboard.on('keydown-SPACE', () => (this.busy ? this.advance() : this.talkToNearby()));
+    this.input.on('pointerdown', (pointer, over) => {
+      if (over.length) return;
+      if (this.busy) this.advance();
+      else if (this.stage) this.stageClick(pointer);   // 透视场景：点地面走过去，点 NPC 上前说话
+    });
+    this.input.keyboard.on('keydown-SPACE', () => (this.busy ? this.advance() : this.stage ? this.stageTalkNearby() : this.talkToNearby()));
     this.input.keyboard.on('keydown-ENTER', () => this.advance());
     this.input.keyboard.on('keydown-T', () => this.keyChoice && this.keyChoice(true));
     this.input.keyboard.on('keydown-F', () => this.keyChoice && this.keyChoice(false));
@@ -443,7 +483,8 @@ class ZoneScene extends Phaser.Scene {
     g.fillStyle(C.ivory, 1).fillRect(-w / 2, 0, w, h);
     g.fillStyle(C.coffee, 1).fillTriangle(-4, h, 4, h, 0, h + 5);
     t1.setY(4); if (t2) t2.setY(5 + t1.height);
-    const box = this.w(this.add.container(n.body.x, n.body.y - 58 - h, [g, t1, t2].filter(Boolean)).setDepth(DEPTH_FX));
+    const head = n.head ? n.head() : 58;
+    const box = this.w(this.add.container(n.body.x, n.body.y - head - h, [g, t1, t2].filter(Boolean)).setDepth(DEPTH_FX));
     this.tweens.add({ targets: n.body, y: n.body.y - 3, duration: 90, yoyo: true });
     this.tweens.add({ targets: box, y: box.y - 4, alpha: { from: 1, to: 0 }, delay: 1300, duration: 400, onComplete: () => box.destroy() });
   }
@@ -484,6 +525,7 @@ class ZoneScene extends Phaser.Scene {
     (this.zone.spots || []).forEach(sp => box(this.rectOf(sp), 0xffcc00));
     (this.zone.exits || []).forEach(e => box(this.rectOf(e), 0x00cc66));
     (this.zone.overlays || []).forEach(o => box(o, 0x9966ff));
+    if (this.stage) this.stageDebug(g);
     this.npcs.forEach(n => {
       if (n.solid) box({ x: n.body.x - 14, y: n.body.y - 8, w: 28, h: 16 }, 0xff0000);
       if (n.talk.length) { const t = n.talkAt || n.body; g.lineStyle(1, 0x3399ff, 1).strokeCircle(t.x, t.y, TALK_RANGE); }
@@ -493,6 +535,7 @@ class ZoneScene extends Phaser.Scene {
 
   // ---------- 每一帧：走路、触发点、出口 ----------
   update(time, delta) {
+    if (this.stage && this.pA) return this.stageUpdate(time, delta);
     if (this.busy || !this.player || this.leaving) return;
     const k = this.keys;
     let dx = 0, dy = 0, dir = null;
@@ -624,8 +667,11 @@ class ZoneScene extends Phaser.Scene {
     this.bubble.setVisible(false);
     if (this.marker) this.marker.setVisible(false);
     if (this.edgeArrow) this.edgeArrow.setVisible(false);
-    this.player.anims.stop();
-    this.player.setFrame(PLAYER.stand[this.facing]);
+    if (this.pA) { this.pA.goal = null; this.pA.onArrive = null; this.pA.moving = false; }
+    else {
+      this.player.anims.stop();
+      this.player.setFrame(PLAYER.stand[this.facing]);
+    }
     this.next();
   }
 
@@ -674,6 +720,7 @@ class ZoneScene extends Phaser.Scene {
     this.clearUI();
     this.busy = false;
     this.mode = null;
+    if (this.stage) this.stageAfterTalk();
     this.placeMarker();
     const cb = this.onDialogueDone;
     this.onDialogueDone = null;
@@ -1042,31 +1089,34 @@ class ZoneScene extends Phaser.Scene {
     this.clearUI();
     this.mode = 'anim';
     const p = this.player, m = this.mimi;
+    const k = this.stage ? p.scaleY : 1;   // 透视场景：特效跟着人物一起缩放
     const fromRight = m.x >= p.x;
     const key = fromRight ? 'mimi_bonk_l' : 'mimi_bonk_r';
-    const startX = p.x + (fromRight ? 40 : -40);
+    const startX = p.x + (fromRight ? 40 : -40) * k;
     m.anims.stop();
-    m.setPosition(startX, p.y).setTexture(key, 0).setDepth(p.y + 1);
+    m.setPosition(startX, p.y).setTexture(key, 0).setDepth(p.y + 1).setScale(k);
     p.anims.stop();
     p.setFrame(PLAYER.stand.down);
     this.time.delayedCall(300, () => {
       m.setFrame(1);
       this.tweens.add({
-        targets: m, x: p.x + (fromRight ? 20 : -20), duration: 250, onComplete: () => {
+        targets: m, x: p.x + (fromRight ? 20 : -20) * k, duration: 250, onComplete: () => {
           m.setFrame(2);
-          const top = p.y - 48;
+          const top = p.y - 48 * k;
           const fx = [
-            this.w(this.add.image(p.x, p.y, 'hit_face').setOrigin(0.5, 1).setDepth(DEPTH_FX)),
-            this.w(this.add.sprite(p.x - 16, top - 6, 'bonk_stars').setOrigin(0, 0).play('bonk-stars').setDepth(DEPTH_FX)),
-            this.w(this.add.image(p.x, top - 18, 'bonk_text').setOrigin(0.5, 0).setDepth(DEPTH_FX)),
-            this.w(this.add.sprite(m.x + (fromRight ? -12 : 12), p.y - 24, 'bonk_impact').play('bonk-impact').setDepth(DEPTH_FX))
+            this.w(this.add.image(p.x, p.y, 'hit_face').setOrigin(0.5, this.stage ? 46 / 48 : 1).setDepth(DEPTH_FX)),
+            this.w(this.add.sprite(p.x - 16 * k, top - 6 * k, 'bonk_stars').setOrigin(0, 0).play('bonk-stars').setDepth(DEPTH_FX)),
+            this.w(this.add.image(p.x, top - 18 * k, 'bonk_text').setOrigin(0.5, 0).setDepth(DEPTH_FX)),
+            this.w(this.add.sprite(m.x + (fromRight ? -12 : 12) * k, p.y - 24 * k, 'bonk_impact').play('bonk-impact').setDepth(DEPTH_FX))
           ];
+          fx.forEach(f => f.setScale(k));
           if (this.tint) fx.forEach(f => f.setTint(this.tint));
-          this.tweens.add({ targets: p, x: p.x + (fromRight ? -4 : 4), duration: 120, yoyo: true, hold: 300 });
+          this.tweens.add({ targets: p, x: p.x + (fromRight ? -4 : 4) * k, duration: 120, yoyo: true, hold: 300 });
           this.time.delayedCall(250, () => m.setFrame(3));
           this.time.delayedCall(1700, () => {
             fx.forEach(f => f.destroy());
             m.setTexture('mimi', 0).play('mimi-idle');
+            if (this.mA) { this.mA.x = m.x; this.mA.feet = m.y; this.mA.dir = 'down'; this.mA.parkedAt = { x: this.pA.x, feet: this.pA.feet }; }
             this.next();
           });
         }
@@ -1095,8 +1145,9 @@ class ZoneScene extends Phaser.Scene {
 
   showIdleHint() {
     this.clearUI();
-    this.ui.add(this.add.rectangle(GAME_W / 2, 341, 300, 20, C.coffee, 0.85).setOrigin(0.5));
-    this.ui.add(this.text(GAME_W / 2, 341, 'Arrow keys: walk  ·  Space: talk', 10, CSS.cream).setOrigin(0.5));
+    const hint = this.stage ? 'Arrow keys or click: walk  ·  Click someone: talk' : 'Arrow keys: walk  ·  Space: talk';
+    this.ui.add(this.add.rectangle(GAME_W / 2, 341, this.stage ? 380 : 300, 20, C.coffee, 0.85).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, 341, hint, 10, CSS.cream).setOrigin(0.5));
   }
 
   showError(title, detail) {
@@ -1111,6 +1162,8 @@ class ZoneScene extends Phaser.Scene {
     console.error('[年好] ' + title + ' — ' + detail);
   }
 }
+
+Object.assign(ZoneScene.prototype, StageMixin);
 
 // 序章结束：按玩家捏好的外观读入人物图，再进第一个区域
 function enterGame(scene, world) {
