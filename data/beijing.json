@@ -4,7 +4,7 @@
     "en": "Beijing",
     "zh": "北京"
   },
-  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。",
+  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。 12-09 按 B 的 beijing_v2 重排：庙会门口（bj-gate）→ 地铁 → 年货街（bj-street）→ 地铁（夜）→ 丰台站（bj-fengtai）。糖葫芦挪到庙会门口（B 把糖葫芦摊主画在那里），bj-17b 的扫码买糖葫芦先拿掉（付款界面只做了春联那套）。标了 \"_占位\": true 的台词是 A 先写的过场话，等 B / C 改。",
   "npcs": [
     {
       "id": "vendor",
@@ -12,15 +12,17 @@
         "en": "Couplet Seller",
         "zh": "春联摊主"
       },
-      "sprite": "npc_bj_couplet_vendor"
+      "sprite": "npc_bj_couplet_vendor",
+      "portrait": "bj_couplet_vendor"
     },
     {
       "id": "helper",
       "name": {
-        "en": "Station Staff",
-        "zh": "车站工作人员"
+        "en": "Ticket Checker",
+        "zh": "检票员"
       },
-      "sprite": "npc_bj_ticket_helper"
+      "sprite": "npc_bj_ticket_helper",
+      "portrait": "bj_ticket_helper"
     },
     {
       "id": "app",
@@ -34,23 +36,84 @@
       "name": {
         "en": "Ticket Window",
         "zh": "窗口工作人员"
-      }
+      },
+      "sprite": "npc_bj_window_clerk",
+      "portrait": "bj_window_clerk"
+    },
+    {
+      "id": "tanghulu",
+      "name": {
+        "en": "Tanghulu Seller",
+        "zh": "糖葫芦摊主"
+      },
+      "sprite": "npc_bj_tanghulu_vendor",
+      "portrait": "bj_tanghulu_vendor"
     }
   ],
   "zones": {
-    "bj-street": {
-      "_说明": "12-08 改成 B 的透视场景（assets/scenes/scenes_v1_layout.json 里的 bj2_street）。人物站位、路人路线都在那个文件里；这里只写谁说什么、触发点在哪。庙会触发点在街的尽头（脚底 y 200–218）。旧的格子地图版本留在 bj-street-old，网址加 ?zone=bj-street-old 可以对比。",
-      "stage": "bj2_street",
+    "bj-gate": {
+      "_说明": "BJ-1 庙会门口（白天）。点大门 → 咩咩发现没开；点公告栏 → 告示卡 → 揭晓 → 服务卡；再去买糖葫芦，然后坐地铁去年货街。",
+      "stage": "bj1_temple_gate",
       "enter": "bj-arrive",
       "npcs": [
         {
-          "id": "vendor",
-          "at": "npc_couplet_vendor",
+          "id": "tanghulu",
           "talk": [
             {
               "unless": "bj-fair",
-              "dialogue": "bj-vendor-early"
+              "dialogue": "bj-tanghulu-early"
             },
+            {
+              "unless": "bj-tanghulu",
+              "dialogue": "bj-tanghulu"
+            },
+            {
+              "dialogue": "bj-tanghulu-again"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "gate",
+          "talk": [
+            {
+              "unless": "bj-fair",
+              "dialogue": "bj-gate"
+            },
+            {
+              "dialogue": "bj-gate-after"
+            }
+          ]
+        },
+        {
+          "id": "notice_board",
+          "talk": [
+            {
+              "unless": "bj-fair",
+              "dialogue": "bj-fair"
+            },
+            {
+              "dialogue": "bj-board-after"
+            }
+          ]
+        }
+      ]
+    },
+    "bj-metro-1": {
+      "_说明": "地铁过场（白天）：庙会 → 年货街",
+      "metro": true,
+      "night": false,
+      "enter": "bj-metro-1"
+    },
+    "bj-street": {
+      "_说明": "BJ-2 年货街（beijing_v2 的 bj2_street）。点春联摊主 → 对白 → 倒福卡 → 扫码付款 → 拜年话 → 第二天买票。",
+      "stage": "bj2_street",
+      "enter": "bj-street-arrive",
+      "npcs": [
+        {
+          "id": "vendor",
+          "talk": [
             {
               "unless": "bj-couplets",
               "dialogue": "bj-couplets"
@@ -60,15 +123,44 @@
             }
           ]
         }
-      ],
-      "spots": [
+      ]
+    },
+    "bj-metro-2": {
+      "_说明": "地铁过场（夜）：年货街 → 丰台站",
+      "metro": true,
+      "night": true,
+      "enter": "bj-metro-2"
+    },
+    "bj-fengtai": {
+      "_说明": "BJ-3 北京丰台站（夜）。路线 B（去窗口）先找窗口工作人员买票；两条路线都在检票员这里进站。",
+      "stage": "bj3_fengtai",
+      "enter": "bj-fengtai-arrive",
+      "npcs": [
         {
-          "id": "fair",
-          "x": 278,
-          "y": 198,
-          "w": 84,
-          "h": 20,
-          "dialogue": "bj-fair"
+          "id": "window",
+          "talk": [
+            {
+              "if": "bj-route-b",
+              "unless": "bj-ticket",
+              "dialogue": "bj-window"
+            },
+            {
+              "dialogue": "bj-window-idle"
+            }
+          ]
+        },
+        {
+          "id": "helper",
+          "talk": [
+            {
+              "if": "bj-route-b",
+              "unless": "bj-ticket",
+              "dialogue": "bj-helper-noticket"
+            },
+            {
+              "dialogue": "bj-station"
+            }
+          ]
         }
       ]
     },
@@ -167,7 +259,12 @@
         "subtitle": {
           "en": "February 2, 2027 · 3 days to New Year's Eve · Beijing",
           "zh": "2027年2月2日 · 距除夕3天 · 北京"
-        }
+        },
+        "screen": "chapter_title"
+      },
+      {
+        "screen": "news_flash",
+        "_说明": "A-23 新闻快报：北京春节入境游预订排名第 2（去哪儿数据）"
       },
       {
         "id": "bj-02",
@@ -192,17 +289,42 @@
         "raise": "bj-q2"
       },
       {
-        "goal": "Find the temple fair (end of the street)",
-        "target": "spot:fair"
+        "goal": "Check out the temple fair gate",
+        "target": "obj:gate"
+      }
+    ],
+    "bj-gate": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Huh? The gate is shut, and there are barriers everywhere…",
+          "zh": "咦？大门关着，到处都是护栏……"
+        },
+        "face": "surprised",
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "There's a notice board over there. Let's read it!",
+          "zh": "那边有个公告栏，去看看！"
+        },
+        "face": "curious",
+        "_占位": true
+      },
+      {
+        "goal": "Read the notice board",
+        "target": "obj:notice_board"
       }
     ],
     "bj-fair": [
       {
         "id": "bj-03",
         "notice": {
-          "zh": "庙会正月初一开幕\n敬请期待",
-          "en": "The temple fair opens on the first day of the New Year."
-        }
+          "zh": "春节文化庙会，拟于正月初一至初七举办，布展期间闭园。",
+          "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the Lunar New Year. The park is closed during setup."
+        },
+        "screen": "notice_temple_fair"
       },
       {
         "id": "bj-04",
@@ -242,25 +364,165 @@
         "set": "bj-fair"
       },
       {
-        "goal": "Buy couplets at the stall (far left)",
-        "target": "npc:vendor"
+        "id": "bj-17a",
+        "speaker": "mimi",
+        "text": {
+          "en": "Smell that? Tanghulu! Candied hawthorns on a stick. Let's get one.",
+          "zh": "闻到了吗？糖葫芦！竹签串起来的冰糖山楂。买一串吧！"
+        },
+        "face": "happy"
+      },
+      {
+        "goal": "Buy some tanghulu",
+        "target": "npc:tanghulu"
       }
     ],
-    "bj-vendor-early": [
+    "bj-gate-after": [
       {
-        "speaker": "vendor",
+        "speaker": "mimi",
         "text": {
-          "en": "Couplets! Fu characters! Get them fresh for the New Year!",
-          "zh": "春联！福字！过年新鲜的！"
-        }
+          "en": "Still closed. See you on New Year's Day, temple fair!",
+          "zh": "还是关着。庙会，初一见！"
+        },
+        "face": "deadpan",
+        "_占位": true
+      }
+    ],
+    "bj-board-after": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "First to seventh day of the New Year. Got it!",
+          "zh": "初一到初七，记住啦！"
+        },
+        "face": "smile",
+        "_占位": true
+      }
+    ],
+    "bj-tanghulu-early": [
+      {
+        "speaker": "tanghulu",
+        "text": {
+          "en": "Tanghulu! Sweet and crunchy!",
+          "zh": "糖葫芦！又甜又脆！"
+        },
+        "_占位": true
+      }
+    ],
+    "bj-tanghulu": [
+      {
+        "speaker": "tanghulu",
+        "text": {
+          "en": "One stick? Fresh off the stove!",
+          "zh": "来一串？刚蘸好的！"
+        },
+        "_占位": true
+      },
+      {
+        "id": "bj-17c",
+        "choose": [
+          {
+            "label": {
+              "en": "Peel off the thin paper",
+              "zh": "剥掉那层薄纸"
+            },
+            "run": "bj-tanghulu-peel"
+          },
+          {
+            "label": {
+              "en": "Eat it as it is",
+              "zh": "直接吃"
+            },
+            "run": "bj-tanghulu-eat"
+          }
+        ]
+      }
+    ],
+    "bj-tanghulu-peel": [
+      {
+        "id": "bj-17d",
+        "speaker": "mimi",
+        "text": {
+          "en": "Wait! That thin layer is edible rice paper. It stops the sugar from sticking. Just bite! Baa.",
+          "zh": "等等！那层薄的是糯米纸，能吃，是防止糖粘住的。直接咬！咩。"
+        },
+        "face": "surprised"
+      },
+      {
+        "run": "bj-to-market"
+      }
+    ],
+    "bj-tanghulu-eat": [
+      {
+        "id": "bj-17e",
+        "speaker": "mimi",
+        "text": {
+          "en": "Like a local! That thin layer is rice paper, and yes, you can eat it. Baa.",
+          "zh": "吃得真地道！那层是糯米纸，没错，能吃。咩。"
+        },
+        "face": "happy"
+      },
+      {
+        "run": "bj-to-market"
+      }
+    ],
+    "bj-tanghulu-again": [
+      {
+        "speaker": "tanghulu",
+        "text": {
+          "en": "Come back for another one!",
+          "zh": "吃完再来一串！"
+        },
+        "_占位": true
+      }
+    ],
+    "bj-to-market": [
+      {
+        "set": "bj-tanghulu"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Ooh, couplets! Let's come back after we see the temple fair. Baa.",
-          "zh": "哇，春联！我们先去看庙会，再回来买。咩。"
+          "en": "Now let's take the subway to the New Year market!",
+          "zh": "现在坐地铁去年货市集吧！"
         },
-        "face": "smile"
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "bj-metro-1"
+      }
+    ],
+    "bj-metro-1": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Next stop: the New Year market!",
+          "zh": "下一站：年货市集！"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Hold on tight, it gets bumpy.",
+          "zh": "扶稳了，会晃哦。"
+        },
+        "face": "wink",
+        "_占位": true
+      },
+      {
+        "goto": "bj-street"
+      }
+    ],
+    "bj-street-arrive": [
+      {
+        "goal": "Buy couplets at the stall",
+        "target": "npc:vendor"
       }
     ],
     "bj-couplets": [
@@ -299,6 +561,9 @@
         }
       },
       {
+        "lucky": "fu"
+      },
+      {
         "id": "bj-12a",
         "speaker": "vendor",
         "text": {
@@ -308,14 +573,38 @@
       },
       {
         "id": "bj-12b",
-        "phrase": {
-          "front": {
-            "en": "Gourd · hú lu",
-            "zh": "葫芦（直译：gourd）"
+        "lucky": {
+          "base": "fu",
+          "question": {
+            "福": {
+              "text": "葫芦",
+              "rotate": 0
+            },
+            "Fortune upside down": "Gourd"
           },
-          "back": {
-            "en": "Sounds like 福禄 (fú lù): happiness and good fortune.",
-            "zh": "谐音「福禄」：幸福和财运。"
+          "reveal": {
+            "福": {
+              "text": "葫芦",
+              "rotate": 0
+            },
+            "Fortune upside down": "Gourd",
+            "倒": {
+              "text": "葫芦",
+              "x": 344
+            },
+            "dào = upside down": {
+              "text": "hú lu = gourd",
+              "x": 364
+            },
+            "到": {
+              "text": "福禄",
+              "x": 344
+            },
+            "dào = has arrived": {
+              "text": "fú lù = good fortune",
+              "x": 364
+            },
+            "\"Fortune has arrived!\"": "\"Luck at your door!\""
           }
         }
       },
@@ -330,10 +619,17 @@
       },
       {
         "id": "bj-13",
-        "task": {
-          "en": "Pick a pair of couplets and pay by scanning the QR code, just like you learned in Shanghai.",
-          "zh": "选一副春联，扫码付款（呼应上海学的支付宝）"
-        }
+        "phone": "pay",
+        "item": {
+          "en": "New Year Couplets",
+          "zh": "春联"
+        },
+        "amount": 30,
+        "hint": {
+          "en": "The couplets are ¥30. Type 30, then tap Pay.",
+          "zh": "春联 30 块。输入 30，再点 Pay。"
+        },
+        "_说明": "¥30 是 B 的占位，等 B 实测春联价格"
       },
       {
         "id": "bj-14",
@@ -370,39 +666,7 @@
         "face": "wink"
       },
       {
-        "id": "bj-17a",
-        "speaker": "mimi",
-        "text": {
-          "en": "Smell that? Tanghulu! Candied hawthorns on a stick. Let's get one.",
-          "zh": "闻到了吗？糖葫芦！竹签串起来的冰糖山楂。买一串吧！"
-        },
-        "face": "happy"
-      },
-      {
-        "id": "bj-17b",
-        "task": {
-          "en": "Scan the QR code to buy a stick of tanghulu (under ¥200, just like you learned in Shanghai).",
-          "zh": "扫码买一串糖葫芦（¥200 以下，呼应上海学的支付宝）。"
-        }
-      },
-      {
-        "id": "bj-17c",
-        "choose": [
-          {
-            "label": {
-              "en": "Peel off the thin paper",
-              "zh": "剥掉那层薄纸"
-            },
-            "run": "bj-tanghulu-peel"
-          },
-          {
-            "label": {
-              "en": "Eat it as it is",
-              "zh": "直接吃"
-            },
-            "run": "bj-tanghulu-eat"
-          }
-        ]
+        "run": "bj-day2"
       }
     ],
     "bj-vendor-again": [
@@ -412,34 +676,6 @@
           "en": "Happy New Year! Hang them up straight!",
           "zh": "新年快乐！记得贴正哦！"
         }
-      }
-    ],
-    "bj-tanghulu-peel": [
-      {
-        "id": "bj-17d",
-        "speaker": "mimi",
-        "text": {
-          "en": "Wait! That thin layer is edible rice paper. It stops the sugar from sticking. Just bite! Baa.",
-          "zh": "等等！那层薄的是糯米纸，能吃，是防止糖粘住的。直接咬！咩。"
-        },
-        "face": "surprised"
-      },
-      {
-        "run": "bj-day2"
-      }
-    ],
-    "bj-tanghulu-eat": [
-      {
-        "id": "bj-17e",
-        "speaker": "mimi",
-        "text": {
-          "en": "Like a local! That thin layer is rice paper, and yes, you can eat it. Baa.",
-          "zh": "吃得真地道！那层是糯米纸，没错，能吃。咩。"
-        },
-        "face": "happy"
-      },
-      {
-        "run": "bj-day2"
       }
     ],
     "bj-day2": [
@@ -454,6 +690,11 @@
         "subtitle": {
           "en": "February 3, 2027 · 2 days to New Year's Eve · Beijing",
           "zh": "2027年2月3日 · 距除夕2天 · 北京"
+        },
+        "screen": "chapter_title",
+        "screenText": {
+          "Feb 2 · 26th of the 12th lunar month": "Feb 3 · 27th of the 12th lunar month",
+          "3": "2"
         }
       },
       {
@@ -480,22 +721,15 @@
       },
       {
         "id": "bj-22",
-        "task": {
-          "en": "Sign up on 12306 with your passport and verify your identity.",
-          "zh": "用护照注册 12306 并核验身份。"
+        "phone": "signup",
+        "fail": {
+          "speaker": "mimi",
+          "text": {
+            "en": "Bonk! Your name has to match your passport exactly: same spelling, same order.",
+            "zh": "顶头！名字必须和护照一模一样：拼写、顺序都要对。"
+          },
+          "face": "bonk"
         }
-      },
-      {
-        "bonk": true
-      },
-      {
-        "id": "bj-23",
-        "speaker": "mimi",
-        "text": {
-          "en": "Bonk! Your name has to match your passport exactly: same spelling, same order.",
-          "zh": "顶头！名字必须和护照一模一样：拼写、顺序都要对。"
-        },
-        "face": "deadpan"
       },
       {
         "id": "bj-24",
@@ -612,10 +846,59 @@
         "face": "happy"
       },
       {
-        "run": "bj-station"
+        "goto": "bj-metro-2"
       }
     ],
     "bj-route-b": [
+      {
+        "set": "bj-route-b"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Then let's buy it at the station window. Off to Fengtai!",
+          "zh": "那就去车站窗口买。出发去丰台站！"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "goto": "bj-metro-2"
+      }
+    ],
+    "bj-metro-2": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Next stop: Beijing Fengtai Railway Station.",
+          "zh": "下一站：北京丰台站。"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "goto": "bj-fengtai"
+      }
+    ],
+    "bj-fengtai-arrive": [
+      {
+        "subtitle": {
+          "en": "Beijing Fengtai Railway Station",
+          "zh": "北京丰台站"
+        }
+      },
+      {
+        "if": "bj-route-b",
+        "goal": "Buy a ticket at the window",
+        "target": "npc:window"
+      },
+      {
+        "unless": "bj-route-b",
+        "goal": "Show your passport at the gate",
+        "target": "npc:helper"
+      }
+    ],
+    "bj-window": [
       {
         "id": "bj-26a",
         "speaker": "window",
@@ -634,16 +917,34 @@
         "face": "happy"
       },
       {
-        "run": "bj-station"
+        "set": "bj-ticket"
+      },
+      {
+        "goal": "Show your passport at the gate",
+        "target": "npc:helper"
+      }
+    ],
+    "bj-window-idle": [
+      {
+        "speaker": "window",
+        "text": {
+          "en": "Next, please!",
+          "zh": "下一位！"
+        },
+        "_占位": true
+      }
+    ],
+    "bj-helper-noticket": [
+      {
+        "speaker": "helper",
+        "text": {
+          "en": "You'll need a ticket first. The window is over there.",
+          "zh": "请先买票，售票窗口在那边。"
+        },
+        "_占位": true
       }
     ],
     "bj-station": [
-      {
-        "subtitle": {
-          "en": "Beijing Fengtai Railway Station",
-          "zh": "北京丰台站"
-        }
-      },
       {
         "id": "bj-28",
         "speaker": "helper",
@@ -651,6 +952,10 @@
           "en": "Passport, please. This way to the entrance.",
           "zh": "请出示护照，这边进站。"
         }
+      },
+      {
+        "station": true,
+        "_说明": "进站界面：选证件 → 核验通过"
       },
       {
         "id": "bj-29",
@@ -718,6 +1023,10 @@
       "tip": {
         "en": "Verify your passport before your trip, as it may take a few days.",
         "zh": "出发前就做好护照核验，可能要几天。"
+      },
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_but"
       }
     },
     "bj-q2": {
@@ -738,6 +1047,11 @@
         "name": "Dongcheng District 2026 temple fair plan (via Sina)",
         "url": "https://news.sina.cn/sx/2025-12-31/detail-inhesten3727151.d.html",
         "checked": "2026-12-07"
+      },
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_false",
+        "_说明": "卡上的字在 assets/beijing_v2/beijing_v2_layout.json 的 ui 里；要改字可以在这里写 claimText / revealText：{\"原文字\": \"新文字\"}"
       }
     }
   },
