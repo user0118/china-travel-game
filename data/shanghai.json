@@ -550,8 +550,8 @@
         "3": "银行卡（加号）",
         "4": "二维码 + 扫描框"
       },
-      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards; Alipay in-app notice on the ¥15,000 limit; accepted card list from the Add Bank Card screen). Fee rule: Alipay checkout notice as reported by Trip.com, 2026.",
-      "_待补": "汇率还没实测：付一笔小额，拿支付宝显示的汇率和 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测一次"
+      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards). Alipay in-app notices: ¥15,000 identity limit; accepted card list; \"international service fee when the amount is over 200 yuan\" (test payment of ¥12.90 by Mastercard: fee ¥0.00).",
+      "_待补": "汇率：等银行入账，拿实际扣的马币和当天 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测"
     }
   }
 }
