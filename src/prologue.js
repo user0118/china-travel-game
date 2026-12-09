@@ -88,19 +88,26 @@ class PrologueBase extends Phaser.Scene {
     return z;
   }
 
-  // 人物框里的小人：精灵放在画面外，用第二个镜头放大 3 倍拍它（B 的做法，不用 setScale）
+  // 人物框里的小人：把正面待机帧按 3 倍、不平滑地画到一张图上（整数倍，像素不会糊）。
+  // 以前用第二个镜头拍，镜头会盖在下拉菜单上面，只好在菜单打开时把小人藏起来；现在小人和菜单在同一层
   portrait(rect) {
-    const { R } = this.cfg();
-    this.portraitSprite = this.add.sprite(2000, 0, '__DEFAULT').setOrigin(0).setVisible(false);
-    this.cameras.main.ignore(this.portraitSprite);
-    const [x, y, w, h] = rect;
-    this.pcam = this.cameras.add(x * R, y * R, w * R, h * R).setZoom(3 * R).centerOn(2016, 24);
-    this.pcam.ignore(this.layer);
+    const [x, y] = rect;
+    this.portraitKey = 'ct_portrait_' + this.scene.key;
+    if (!this.textures.exists(this.portraitKey)) this.textures.createCanvas(this.portraitKey, 96, 144);
+    this.portraitSprite = this.add.image(x, y, this.portraitKey).setOrigin(0).setVisible(false);
+    this.layer.add(this.portraitSprite);
   }
 
   showPortrait(key) {
     if (!this.textures.exists(key)) return;
-    this.portraitSprite.setTexture(key, 1).setVisible(true);
+    const fr = this.textures.getFrame(key, 1);
+    const c = this.textures.get(this.portraitKey);
+    const ctx = c.getContext();
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 96, 144);
+    ctx.drawImage(fr.source.image, fr.cutX, fr.cutY, 32, 48, 0, 0, 96, 144);
+    c.refresh();
+    this.portraitSprite.setVisible(true);
   }
 
   // 按需读取玩家图（435 张不一次读完，用到哪张读哪张）
@@ -242,7 +249,6 @@ export class CreateTravelerScene extends PrologueBase {
     });
     parts.forEach(p => this.layer.add(p));
     this.dd[d.key].arrow.setTexture('dd_arrow_up');
-    this.pcam.setVisible(false);   // 小人是另一个镜头拍的，会盖在菜单上面；菜单打开时先藏起来
     this.menu = { key: d.key, parts };
   }
 
@@ -250,7 +256,6 @@ export class CreateTravelerScene extends PrologueBase {
     if (!this.menu) return;
     this.menu.parts.forEach(p => p.destroy());
     this.dd[this.menu.key].arrow.setTexture('dd_arrow_down');
-    this.pcam.setVisible(true);
     this.menu = null;
   }
 
