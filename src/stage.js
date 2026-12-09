@@ -51,8 +51,8 @@ export const StageMixin = {
   stageBuild() {
     const st = this.stage, zone = this.zone;
     this.tint = hex(st.tint);
-    this.mapW = st.size[0];
-    this.mapH = st.size[1];
+    this.mapW = (st.size || [640, 360])[0];
+    this.mapH = (st.size || [640, 360])[1];
     this.w(this.add.image(0, 0, this.zoneId + '_bg').setOrigin(0).setDepth(0));
     if (this.textures.exists('stage_shadow')) this.hasShadow = true;
 
@@ -83,7 +83,9 @@ export const StageMixin = {
     st.npcs.forEach(sn => {
       const z = (zone.npcs || []).find(z => (z.sprite || (this.W.npcs[z.id] || {}).sprite) === sn.sprite);
       const a = actor(sn.sprite, 0, sn.x, sn.feet, 'npc');
+      if (sn.scale) { a.fixedScale = sn.scale; this.renderActor(a); }
       if (this.anims.exists(sn.sprite + '-idle')) a.spr.play(sn.sprite + '-idle');
+      if (sn.behind_counter) this.behindCounter(a, sn.behind_counter);
       const stop = sn.stop && st.stops[sn.stop];
       const n = {
         id: z ? z.id : null, body: a.spr, actor: a, talk: z ? (z.talk || []) : [], solid: false,
@@ -111,7 +113,7 @@ export const StageMixin = {
       if (wk.mode === 'waypoints') pts = wk.points.map(p => ({ x: p.x, feet: p.feet, pause: p.pause_ms || 0, face: p.face }));
       else pts = [{ x: wk.from.x, feet: wk.from.feet, pause: wk.pause_ms || 0 }, { x: wk.to.x, feet: wk.to.feet, pause: wk.pause_ms || 0 }];
       const a = actor(wk.sheet, STAND.down, pts[0].x, pts[0].feet, 'walker');
-      Object.assign(a, { pts, i: 1, pause: pts[0].pause, face: pts[0].face, mode: wk.mode, speed: wk.speed, fade: !!wk.fade_ends });
+      Object.assign(a, { pts, i: 1, pause: pts[0].pause, face: pts[0].face, mode: wk.mode, speed: wk.speed, fade: !!wk.fade_ends, size: wk.size || 1 });
       if (wk.mode === 'loop') a.pause = 0;
       // start_offset_ms：先在后台快进这么久，开场时每个人已经走在自己的节奏上
       for (let t = 0; t < (wk.start_offset_ms || 0); t += 50) this.stepWalker(a, 0.05);
@@ -119,6 +121,15 @@ export const StageMixin = {
       this.npcs.push({ id: null, body: a.spr, actor: a, talk: [], solid: false, head: () => 46 * a.spr.scaleY + 4 });
       return a;
     });
+
+    // 可以点的物件（大门、公告栏）：区域里的 objects 写点了以后放哪段对话
+    this.objs = (st.objects || []).map(o => {
+      const z = (zone.objects || []).find(z => z.id === o.id) || {};
+      const stop = o.stop && st.stops[o.stop];
+      return { id: o.id, obj: true, talk: z.talk || (z.dialogue ? [{ ...z, dialogue: z.dialogue }] : []),
+        click: { x: o.click[0], y: o.click[1], w: o.click[2], h: o.click[3] }, stop, talkAt: stop ? { x: stop.player[0], y: stop.player[1] } : null };
+    });
+    this.clearZones = null;
 
     // 鼠标移到能对话的人身上：变成小手
     this.input.on('pointermove', pointer => {
@@ -131,7 +142,7 @@ export const StageMixin = {
 
   // ---------- 画一个人：缩放、脚步帧、影子、前后 ----------
   renderActor(a) {
-    const s = this.scaleAt(a.feet);
+    const s = a.fixedScale || this.scaleAt(a.feet) * (a.size || 1);   // 小孩 size 0.82；柜台后的人固定 scale
     const spr = a.spr;
     spr.setScale(s);
     let dip = 0;
@@ -162,6 +173,15 @@ export const StageMixin = {
     const dx = tgt.x - a.x, dy = tgt.feet - a.feet, len = Math.hypot(dx, dy);
     const s = this.scaleAt(a.feet);
     const v = a.speed * s * dt;
+    // keep_clear：玩家上前说话时，要穿过站位附近的路人先停下，等对话结束再走
+    if (this.clearZones && len > 0.01) {
+      const nx = a.x + dx / len * Math.min(v, len), nf = a.feet + dy / len * Math.min(v, len);
+      const blocked = this.clearZones.some(c => {
+        const dNew = Math.hypot(nx - c.x, nf - c.feet), dOld = Math.hypot(a.x - c.x, a.feet - c.feet);
+        return dNew < c.r && dNew < dOld;
+      });
+      if (blocked) { a.moving = false; return; }
+    }
     a.face = null;
     if (len <= v || len < 0.01) {
       a.x = tgt.x; a.feet = tgt.feet; a.dist += len / s;
@@ -189,7 +209,32 @@ export const StageMixin = {
 
   // ---------- 点哪里 ----------
   npcAtPoint(x, y) {
-    return this.npcs.find(n => n.id && this.talkRule(n) && n.click && this.inRect(x, y, n.click));
+    return this.npcs.find(n => n.id && this.talkRule(n) && n.click && this.inRect(x, y, n.click))
+      || (this.objs || []).find(o => this.talkRule(o) && this.inRect(x, y, o.click));
+  },
+
+  // 柜台后的人（丰台站窗口）：先画人，再把背景里柜台的像素盖回去挡住下半身，玻璃以 72/255 叠在他身上
+  behindCounter(a, bc) {
+    const key = this.zoneId + '_bg';
+    const src = this.textures.get(key).getSourceImage();
+    const clipTex = (name, poly) => {
+      const k = `${key}_${name}`;
+      if (!this.textures.exists(k)) {
+        const c = this.textures.createCanvas(k, src.width, src.height);
+        const ctx = c.getContext();
+        ctx.beginPath();
+        poly.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(src, 0, 0);
+        c.refresh();
+      }
+      return k;
+    };
+    const d = a.feet;
+    this.w(this.add.image(0, 0, clipTex('counter', bc.counter_polygon)).setOrigin(0).setDepth(d + 0.6));
+    this.w(this.add.image(0, 0, clipTex('glass', bc.glass_polygon)).setOrigin(0).setDepth(d + 0.7).setAlpha((bc.glass_alpha || 72) / 255));
+    if (a.shadow) a.shadow.setVisible(false);
   },
 
   stageClick(pointer) {
@@ -215,6 +260,11 @@ export const StageMixin = {
     const rule = this.talkRule(n);
     if (!rule) return;
     const stop = n.stop;
+    if (stop) {
+      const near = (x, f) => (this.stage.keep_clear || []).filter(c => Math.hypot(c.x - x, c.feet - f) < 2);
+      this.clearZones = [...near(stop.player[0], stop.player[1]), ...(stop.mimi ? near(stop.mimi[0], stop.mimi[1]) : [])];
+      if (!this.clearZones.length) this.clearZones = null;
+    }
     const talk = () => {
       if (stop) this.pA.dir = FACE_BY_FRAME[stop.player_face] || this.pA.dir;
       this.renderActor(this.pA);
@@ -348,11 +398,13 @@ export const StageMixin = {
   // 对话结束：玩家转回正面（B 的建议 2）
   stageAfterTalk() {
     if (this.pA) { this.pA.dir = 'down'; this.pA.moving = false; }
+    this.clearZones = null;
   },
 
   // 按空格：附近有能说话的人，就走到站位再说
   stageTalkNearby() {
-    const n = this.nearestNpc();
+    let n = this.nearestNpc();
+    if (!n) n = (this.objs || []).find(o => o.talkAt && this.talkRule(o) && Math.hypot(o.talkAt.x - this.pA.x, o.talkAt.y - this.pA.feet) < 44);
     if (n) this.approach(n);
   },
 
@@ -360,10 +412,55 @@ export const StageMixin = {
   stageDebug(g) {
     const st = this.stage;
     g.lineStyle(1, 0x00ff66, 1).strokePoints(st.floor_polygon.map(([x, y]) => ({ x, y })), true);
-    this.npcs.forEach(n => { if (n.click) { g.lineStyle(1, 0x3399ff, 1).strokeRect(n.click.x, n.click.y, n.click.w, n.click.h); } });
+    [...this.npcs, ...(this.objs || [])].forEach(n => { if (n.click) { g.lineStyle(1, n.obj ? 0xff9900 : 0x3399ff, 1).strokeRect(n.click.x, n.click.y, n.click.w, n.click.h); } });
+    (st.keep_clear || []).forEach(c => g.lineStyle(1, 0xff66cc, 0.5).strokeCircle(c.x, c.feet, c.r));
     Object.values(st.stops || {}).forEach(sp => {
       g.fillStyle(0xffcc00, 1).fillCircle(sp.player[0], sp.player[1], 2);
       if (sp.mimi) g.fillStyle(0xff66cc, 1).fillCircle(sp.mimi[0], sp.mimi[1], 2);
     });
+  }
+};
+
+// =====================================================================
+// 地铁过场（scenes_v1 的 metro）：隧道层往后滑，车厢和车里的人每 1.8 秒晃一下
+// 区域写 { "metro": true, "night": false, "enter": "对话 id" }，对话最后用 goto 去下一个区域
+// =====================================================================
+export const MetroMixin = {
+  metroBuild() {
+    const m = this.W.metro;
+    this.metro = m;
+    this.mapW = 640; this.mapH = 360;
+    const tint = hex(m.tint);
+    this.tunnel = this.w(this.add.tileSprite(0, 0, 640, 360, 'metro_tunnel').setOrigin(0).setDepth(0));
+    if (this.zone.night) this.tunnel.setTint(0x5a5a78);
+    const car = this.w(this.add.image(0, 0, this.zoneId + '_bg').setOrigin(0).setDepth(1));
+    this.swayers = [car];
+    const S = m.scale || 2;
+    const put = o => { if (tint) o.setTint(tint); this.swayers.push(o); o.baseY = o.y; return o; };
+    m.seated.forEach(se => put(this.w(this.add.sprite(se.x, m.seat_feet, se.sheet, 0).setOrigin(0.5, 1).setScale(S).setDepth(2).play(se.sheet + '-idle'))));
+    this.mimi = put(this.w(this.add.sprite(m.mimi_seat.x, m.seat_feet, m.mimi_seat.sheet, 0).setOrigin(0.5, 1).setScale(S).setDepth(2).play(m.mimi_seat.sheet + '-idle')));
+    // 玩家坐姿：正面待机帧上半身（第 0–38 行）+ 小腿和鞋（第 41–44 行）
+    const key = 'player_seated';
+    if (!this.textures.exists(key)) {
+      const src = this.textures.get('player').getSourceImage();
+      const c = this.textures.createCanvas(key, 32, 43);
+      const ctx = c.getContext();
+      ctx.drawImage(src, 32, 0, 32, 39, 0, 0, 32, 39);
+      ctx.drawImage(src, 32, 41, 32, 4, 0, 39, 32, 4);
+      c.refresh();
+    }
+    this.player = put(this.w(this.add.sprite(m.player_seat.x, m.seat_feet, key).setOrigin(0.5, 1).setScale(S).setDepth(2)));
+    (m.standing || []).forEach(sd => put(this.w(this.add.sprite(sd.x, sd.feet, sd.sheet, sd.frame).setOrigin(0.5, ORIGIN_Y).setScale(S).setDepth(3))));
+    this.npcs = [];
+    this.trail = [];
+  },
+
+  metroUpdate(time, delta) {
+    const m = this.metro;
+    const L = m.layers && m.layers[0];
+    this.tunnel.tilePositionX += ((L && L.scroll_px_per_sec) || 186.7) * delta / 1000;
+    const sw = m.sway || { dy: 1, every_ms: 1800, hold_ms: 450 };
+    const dy = (time % sw.every_ms) < sw.hold_ms ? sw.dy : 0;
+    this.swayers.forEach(o => { o.y = (o.baseY || 0) + dy; });
   }
 };

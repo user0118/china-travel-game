@@ -10,7 +10,8 @@
 
 import { setupCreate, playerFile } from './create.js';
 import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
-import { StageMixin } from './stage.js';
+import { StageMixin, MetroMixin } from './stage.js';
+import { Ui2Mixin, loadUi2 } from './ui2.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -88,8 +89,10 @@ class BootScene extends Phaser.Scene {
 
     // 第一轮：城市文件
     game.cities.forEach(path => this.load.json(path, path));
-    // B 的透视场景（scenes_v1）：坐标、路线、速度
-    if (game.stages) this.load.json('stages', game.stages);
+    // B 的透视场景（scenes_v1、beijing_v2）：坐标、路线、速度；后面的文件覆盖前面同名的场景
+    this.stageFiles = [].concat(game.stages || []);
+    this.stageFiles.forEach(path => this.load.json(path, path));
+    if (game.ui && !this.stageFiles.includes(game.ui)) this.load.json(game.ui, game.ui);
     this.load.once('complete', () => this.loadAssets(game));
     this.load.start();
   }
@@ -107,16 +110,26 @@ class BootScene extends Phaser.Scene {
     });
     if (this.failed.length) return this.fail();
     // 透视场景：区域里写 "stage": "bj2_street"，背景就用 B 的透视图
-    const stages = this.cache.json.get('stages');
-    const stageDir = game.stages ? game.stages.replace(/[^/]*$/, '') : '';
+    const dirOf = path => path.replace(/[^/]*$/, '');
     world.stages = {};
-    ((stages && stages.scenes) || []).forEach(s => { world.stages[s.id] = s; });
-    world.metro = stages && stages.metro;
+    (this.stageFiles || []).forEach(path => {
+      const pack = this.cache.json.get(path);
+      if (!pack) return;
+      (pack.scenes || []).forEach(s => { world.stages[s.id] = { ...s, _dir: dirOf(path) }; });
+      if (pack.metro) world.metro = { ...pack.metro, _dir: dirOf(path) };
+    });
+    // B 的新界面（对话框、卡片、手机）
+    const uiPack = game.ui && this.cache.json.get(game.ui);
+    if (uiPack) {
+      world.ui2 = uiPack.ui; world.dialog2 = uiPack.dialog; world.bonk2 = uiPack.bonk;
+      this.uiPack = { json: uiPack, dir: dirOf(game.ui) };
+    }
     Object.values(world.zones).forEach(z => {
+      if (z.metro) { if (world.metro) z.bg = world.metro._dir + 'bg/scene_metro_car.png'; delete z.layout; return; }
       if (!z.stage) return;
       const st = world.stages[z.stage];
-      if (!st) { this.failed.push(`区域 ${z.id} 的 stage「${z.stage}」不在 ${game.stages || 'game.json 的 stages'} 里`); return; }
-      z.bg = stageDir + st.bg;
+      if (!st) { this.failed.push(`区域 ${z.id} 的 stage「${z.stage}」不在 game.json 的 stages 文件里`); return; }
+      z.bg = st._dir + st.bg;
       delete z.fg; delete z.layout;
     });
     if (this.failed.length) return this.fail();
@@ -145,12 +158,19 @@ class BootScene extends Phaser.Scene {
     });
     Object.entries(world.sprites).forEach(([key, path]) => sheet(key, path));
     // 透视场景里走动的路人（crowd_*）和脚下的影子
-    if (stageDir) {
-      this.load.image('stage_shadow', stageDir + 'fx/shadow.png');
-      Object.values(world.stages).forEach(st => (st.walkers || []).forEach(wk => {
-        if (!world.sprites[wk.sheet]) sheet(wk.sheet, stageDir + 'crowd/' + wk.sheet + '.png');
-      }));
+    const v1 = Object.values(world.stages).find(st => /scenes\/$/.test(st._dir));
+    if (v1 || world.metro) this.load.image('stage_shadow', (v1 || world.metro)._dir + 'fx/shadow.png');
+    Object.values(world.stages).forEach(st => (st.walkers || []).forEach(wk => {
+      if (!world.sprites[wk.sheet]) sheet(wk.sheet, st._dir + 'crowd/' + wk.sheet + '.png');
+    }));
+    // 地铁过场：车厢、隧道、坐着的人、站着的人
+    if (world.metro) {
+      const m = world.metro, d = m._dir;
+      this.load.image('metro_tunnel', d + 'bg/scene_metro_tunnel.png');
+      (m.seated || []).concat([m.mimi_seat]).forEach(se => sheet(se.sheet, d + 'seated/' + se.sheet + '.png'));
+      (m.standing || []).forEach(sd => sheet(sd.sheet, d + 'crowd/' + sd.sheet + '.png'));
     }
+    if (this.uiPack) loadUi2(this, this.uiPack.json, this.uiPack.dir);
     Object.values(world.zones).forEach(z => {
       this.load.image(z.id + '_bg', z.bg);
       if (z.fg) this.load.image(z.id + '_fg', z.fg);
@@ -183,6 +203,9 @@ class BootScene extends Phaser.Scene {
     });
     Object.keys(world.sprites).forEach(k => a.create({ key: k + '-idle', frameRate: 3, repeat: -1,
       frames: a.generateFrameNumbers(k, { start: 0, end: 3 }) }));
+    if (world.metro) (world.metro.seated || []).concat([world.metro.mimi_seat]).forEach(se => {
+      if (!a.exists(se.sheet + '-idle')) a.create({ key: se.sheet + '-idle', frameRate: 3, repeat: -1, frames: a.generateFrameNumbers(se.sheet, { start: 0, end: 3 }) });
+    });
     a.create({ key: 'bonk-stars', frameRate: 1000 / 150, repeat: -1, frames: a.generateFrameNumbers('bonk_stars', { start: 0, end: 3 }) });
     a.create({ key: 'bonk-impact', frameRate: 1000 / 150, frames: a.generateFrameNumbers('bonk_impact', { start: 0, end: 1 }) });
   }
@@ -212,6 +235,9 @@ class ZoneScene extends Phaser.Scene {
     this.zoneId = data.zone;
     this.stage = null;
     this.pA = null;
+    this.metro = null;
+    this.phoneC = null; this.phoneDim = null; this.phoneOpen = false;
+    this.onKey = null; this.primary = null;
     this.input.setDefaultCursor('default');
     this.W = this.registry.get('world');
     this.profile = this.registry.get('profile');
@@ -241,7 +267,12 @@ class ZoneScene extends Phaser.Scene {
     cam.ignore(this.uiLayer);
     this.uiCam.ignore(this.worldLayer);
 
-    if (this.stage) {
+    if (zone.metro) {
+      // 地铁过场（src/stage.js）
+      this.metroBuild();
+      cam.centerOn(GAME_W / 2, GAME_H / 2);
+      this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false));
+    } else if (this.stage) {
       // 透视场景（src/stage.js）：镜头不动，人物按远近缩放
       this.stageBuild();
       cam.centerOn(GAME_W / 2, GAME_H / 2);
@@ -297,6 +328,7 @@ class ZoneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-T', () => this.keyChoice && this.keyChoice(true));
     this.input.keyboard.on('keydown-F', () => this.keyChoice && this.keyChoice(false));
     this.input.keyboard.on('keydown-G', () => this.toggleDebug());
+    this.input.keyboard.on('keydown', ev => { if (this.onKey) this.onKey(ev); });   // 付款键盘等
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => this.choiceGo && this.choiceGo[i] && this.choiceGo[i]()));
     this.input.keyboard.on('keydown-C', () => {
       this.S.showZh = this.S.showZh === false;
@@ -398,6 +430,10 @@ class ZoneScene extends Phaser.Scene {
     if (!t) return null;
     if (typeof t === 'object') return t;
     const [kind, key] = String(t).split(':');
+    if (kind === 'obj') {
+      const o = (this.objs || []).find(o => o.id === key);
+      return o ? o.talkAt : null;
+    }
     if (kind === 'npc') {
       const n = this.npcs.find(n => n.id === key);
       return n ? (n.talkAt || { x: n.body.x, y: n.body.y + 10 }) : null;
@@ -535,6 +571,7 @@ class ZoneScene extends Phaser.Scene {
 
   // ---------- 每一帧：走路、触发点、出口 ----------
   update(time, delta) {
+    if (this.metro) return this.metroUpdate(time, delta);
     if (this.stage && this.pA) return this.stageUpdate(time, delta);
     if (this.busy || !this.player || this.leaving) return;
     const k = this.keys;
@@ -668,7 +705,7 @@ class ZoneScene extends Phaser.Scene {
     if (this.marker) this.marker.setVisible(false);
     if (this.edgeArrow) this.edgeArrow.setVisible(false);
     if (this.pA) { this.pA.goal = null; this.pA.onArrive = null; this.pA.moving = false; }
-    else {
+    else if (!this.metro) {
       this.player.anims.stop();
       this.player.setFrame(PLAYER.stand[this.facing]);
     }
@@ -683,6 +720,7 @@ class ZoneScene extends Phaser.Scene {
     this.stepIndex += 1;
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
+    if ((s.if || s.unless) && !this.ok(s)) return this.next();   // 有条件的步骤：条件不满足就跳过
     if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
     if (s.goal != null) {
       this.S.hud.goal = en(s.goal);
@@ -693,6 +731,24 @@ class ZoneScene extends Phaser.Scene {
     }
     if (s.goto) { this.endDialogue(); return this.goto(s.goto); }
     if (s.run) return this.play(s.run, this.onDialogueDone);
+    // B 的新界面（src/ui2.js）
+    if (this.W.ui2) {
+      if (s.screen && s.subtitle) return this.showChapter2(s);
+      if (s.screen) return this.showScreen2(s);
+      if (s.lucky) return this.showLucky2(s.lucky);
+      if (s.station) return this.showStation2();
+      if (s.phone === 'signup') return this.phoneSignup(s);
+      if (s.phone === 'pay') return this.phonePay(s);
+      const qid = s.raise || s.quiz || s.reveal;
+      const q = qid && this.W.quizzes[qid];
+      if (q && q.card) {
+        if (s.reveal) return this.showReveal2(qid, q);
+        return this.showClaim2(qid, q, !!s.quiz);
+      }
+      if (s.card && this.W.ui2['service_' + s.card.replace(/-/g, '_')]) return this.showCard2(s.card);
+      if (s.teach) return this.showTeach2(s.teach);
+      if (s.badge) return this.showBadge2(s.badge);
+    }
     if (s.choose) return this.showChoose(s.choose);
     if (s.phrase) return this.showPhrase(s.phrase);
     if (s.subtitle) return this.showSubtitle(s.subtitle);
@@ -710,6 +766,9 @@ class ZoneScene extends Phaser.Scene {
 
   advance() {
     if (!this.busy) return;
+    if (this.mode === 'subline') return this.subAdvance && this.subAdvance();
+    if (this.mode === 'screen') return this.primary && this.primary();
+    if (this.mode === 'line' && this.pageNext) return this.pageNext();
     if (this.mode === 'phrase' && this.flipPhrase) return this.flipPhrase();
     if (this.mode === 'panel' && this.pageNext) return this.pageNext();
     if (this.mode === 'line' || this.mode === 'subtitle' || this.mode === 'notice') this.next();
@@ -717,6 +776,7 @@ class ZoneScene extends Phaser.Scene {
   }
 
   endDialogue() {
+    if (this.closePhone) this.closePhone();
     this.clearUI();
     this.busy = false;
     this.mode = null;
@@ -759,7 +819,12 @@ class ZoneScene extends Phaser.Scene {
   // 半透明遮罩：弹出卡片时用，同时先藏起左上角提示，免得挡住卡片
   dim() { this.hud.setVisible(false); return this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.45).setOrigin(0); }
 
-  clearUI() { this.ui.removeAll(true); if (this.hud) this.hud.setVisible(true); }
+  clearUI() {
+    this.ui.removeAll(true);
+    this.primary = null;
+    if (this.hud) this.hud.setVisible(true);
+    if (this.mimi && !this.phoneOpen) this.mimi.setVisible(true);
+  }
 
   button(x, y, w, h, label, onClick, fill = C.cream) {
     const box = this.add.container(x, y);
@@ -795,6 +860,7 @@ class ZoneScene extends Phaser.Scene {
 
   // ---------- 一句台词 ----------
   showLine(line) {
+    if (this.W.dialog2) return this.showLine2(line);
     this.clearUI();
     this.mode = 'line';
     this.lastLine = line;
@@ -988,6 +1054,7 @@ class ZoneScene extends Phaser.Scene {
 
   // ---------- 选择（分支） ----------
   showChoose(options) {
+    if (this.W.dialog2) return this.showChoose2(options);
     this.clearUI();
     this.mode = 'choice';
     this.choiceGo = [];   // 键盘 1 / 2 / 3 也能选
@@ -1128,7 +1195,8 @@ class ZoneScene extends Phaser.Scene {
   drawHud() {
     this.hud.removeAll(true);
     const { date, goal } = this.S.hud;
-    if (date || goal) {
+    if (this.W.ui2 && this.W.ui2.hud_date_countdown) this.drawHud2();
+    else if (date || goal) {
       const t1 = date ? this.text(14, 10, date, 10, CSS.gold) : null;
       const t2 = goal ? this.text(14, date ? 24 : 10, '▶ ' + goal, 10, CSS.cream) : null;
       const wBox = Math.max(t1 ? t1.width : 0, t2 ? t2.width : 0) + 16;
@@ -1163,7 +1231,9 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, StageMixin);
+Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin);
+ZoneScene.prototype.FONT = FONT;
+ZoneScene.prototype.res = () => R;
 
 // 序章结束：按玩家捏好的外观读入人物图，再进第一个区域
 function enterGame(scene, world) {
