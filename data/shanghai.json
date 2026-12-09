@@ -521,8 +521,8 @@
           "zh": "用护照完成实名认证，很快就好。"
         },
         {
-          "en": "Add your bank card. Mastercard, Visa and UnionPay cards all work.",
-          "zh": "绑定银行卡：万事达、Visa、银联卡都可以。"
+          "en": "Add your bank card. Visa, Mastercard, UnionPay, Amex, Diners Club, Discover and JCB are accepted.",
+          "zh": "绑定银行卡：Visa、万事达、银联、美国运通、大来卡、Discover、JCB 都可以。"
         },
         {
           "en": "Pay by scanning the shop's QR code.",
@@ -550,7 +550,7 @@
         "3": "银行卡（加号）",
         "4": "二维码 + 扫描框"
       },
-      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards; Alipay in-app notice on the ¥15,000 limit). Fee rule: Alipay checkout notice as reported by Trip.com, 2026.",
+      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards; Alipay in-app notice on the ¥15,000 limit; accepted card list from the Add Bank Card screen). Fee rule: Alipay checkout notice as reported by Trip.com, 2026.",
       "_待补": "汇率还没实测：付一笔小额，拿支付宝显示的汇率和 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测一次"
     }
   }
