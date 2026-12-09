@@ -52,8 +52,35 @@ const CITY_LABEL = { shanghai: 'Shanghai', beijing: 'Beijing', chengdu: 'Chengdu
 const en = v => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? v.zh ?? ''));
 const zh = v => (v && typeof v === 'object' ? (v.zh ?? '') : '');
 const col = c => parseInt(String(c).replace('#', '0x'));
-// 对话框字号：像素字体原生 12 px 最清楚，一页 3 行（B 的 JSON 写的是 16 px 两行，字太大、容易翻到第二页）
-const LINE_SIZE = 12, LINE_STEP = 16, LINES = 3;
+// 对话框：16 px、一页 2 行（B 的设计）。放不下就翻页，但按句子断，不把一句话切在两页中间
+const LINE_SIZE = 16, LINE_STEP = 20, LINES = 2;
+
+// 把一句台词分成几页：先按句子，句子太长再按逗号，还不行才按行硬切
+function paginate(text, measure, per, cjk) {
+  const join = (a, b) => (a ? a + (cjk ? '' : ' ') + b : b);
+  const split = (str, re) => str.split(re).map(x => x.trim()).filter(Boolean);
+  const sentRe = cjk ? /(?<=[。！？…])/ : /(?<=[.!?…])\s+/;
+  const clauseRe = cjk ? /(?<=[，；：、])/ : /(?<=[,;:])\s+/;
+  const pages = [];
+  const pack = (pieces, fallback) => {
+    let cur = '';
+    pieces.forEach(pc => {
+      const cand = join(cur, pc);
+      if (measure(cand).length <= per) { cur = cand; return; }
+      if (cur) pages.push(cur);
+      cur = '';
+      if (measure(pc).length <= per) cur = pc;
+      else fallback(pc);
+    });
+    if (cur) pages.push(cur);
+  };
+  const hard = pc => {
+    const ls = measure(pc);
+    for (let i = 0; i < ls.length; i += per) pages.push(ls.slice(i, i + per).join(cjk ? '' : ' '));
+  };
+  pack(split(text, sentRe), sent => pack(split(sent, clauseRe), hard));
+  return pages.length ? pages : [''];
+}
 
 // ---------- 读素材（BootScene 调用） ----------
 export function loadUi2(scene, json, dir) {
@@ -163,7 +190,7 @@ export const Ui2Mixin = {
     const D = this.W.dialog2;
     const box = right ? D.right_box : D.bottom_box;
     const [bx, by, bw, bh] = box.rect;
-    const size = LINE_SIZE;
+    const size = right ? box.text.size : LINE_SIZE;
     const items = [this.add.image(0, 0, P + box.file).setOrigin(0)];
     // 头像
     const pf = line.speaker ? this.portraitFile(line.speaker, line.face, en(line.text)) : null;
@@ -193,13 +220,20 @@ export const Ui2Mixin = {
     const tx = pf || (line.speaker && colRight > bx + 8) ? bx + 94 : bx + 20;
     const ax = right ? bx + bw - 30 : bx + bw - 76, ay = by + bh - 18;   // 翻页箭头的位置，字不能压到它
     const width = (right ? bx + bw - 44 : ax - 12) - tx;
-    const probe = this.add.text(0, 0, this.fill(this.Lx(line.text)), { fontFamily: this.FONT, fontSize: size + 'px', wordWrap: { width, useAdvancedWrap: true } });
-    const lines = probe.getWrappedText();
-    probe.destroy();
-    const per = LINES;
-    const pages = Math.max(1, Math.ceil(lines.length / per));
-    const y0 = by + (right ? 22 : 20), dy = LINE_STEP;   // 第一行避开名牌
-    lines.slice(page * per, page * per + per).forEach((s, i) => {
+    const per = right ? (box.lines || 2) : LINES;
+    const full = this.fill(this.Lx(line.text));
+    const cacheKey = `${right}|${width}|${size}|${full}`;
+    if (!line._pages || line._pages.key !== cacheKey) {
+      const probe = this.add.text(0, 0, '', { fontFamily: this.FONT, fontSize: size + 'px', wordWrap: { width, useAdvancedWrap: true } });
+      const measure = str => { probe.setText(str); return probe.getWrappedText(); };
+      const list = paginate(full, measure, per, /[\u4e00-\u9fff]/.test(full)).map(measure);
+      probe.destroy();
+      Object.defineProperty(line, '_pages', { value: { key: cacheKey, list }, writable: true, configurable: true, enumerable: false });
+    }
+    const pageLines = line._pages.list;
+    const pages = pageLines.length;
+    const y0 = right ? by + 30 : by + 24, dy = right ? 16 : LINE_STEP;
+    (pageLines[page] || []).forEach((s, i) => {
       items.push(...this.t2({ text: s, x: tx, y: y0 + dy * i, size, color: box.text.color, anchor: 'lm' }));
     });
     // 翻页箭头
