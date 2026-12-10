@@ -4,7 +4,7 @@
     "en": "Shanghai",
     "zh": "上海"
   },
-  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。",
+  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。 12-10 按 B 的 shanghai_v1 重排：边检大厅（sh-border）→ 机场（sh-airport，scenes_v1 新透视图）→ 地铁 → 豫园（sh-yuyuan）→ 地铁站退税点（sh-taxrefund）→ 北京。VectoRaith 的旧地图不再用。标 \"_占位\" 的是 A 先写的过场话，等 B / C 改。",
   "npcs": [
     {
       "id": "mimi",
@@ -17,8 +17,10 @@
       "id": "officer",
       "name": {
         "en": "Border Officer",
-        "zh": "边检警官"
-      }
+        "zh": "边检民警"
+      },
+      "sprite": "npc_sh_border_officer",
+      "portrait": "sh_border_officer"
     },
     {
       "id": "staff",
@@ -26,7 +28,8 @@
         "en": "Airport Staff",
         "zh": "机场服务台员工"
       },
-      "sprite": "npc_sh_airport_staff"
+      "sprite": "npc_sh_airport_staff",
+      "portrait": "sh_airport_staff"
     },
     {
       "id": "clerk",
@@ -34,24 +37,52 @@
         "en": "Shop Clerk",
         "zh": "商店店员"
       },
-      "sprite": "npc_sh_shop_clerk"
+      "sprite": "npc_sh_shop_clerk",
+      "portrait": "sh_shop_clerk"
+    },
+    {
+      "id": "yyvendor",
+      "name": {
+        "en": "Stall Owner",
+        "zh": "年货摊主"
+      },
+      "sprite": "npc_sh_yuyuan_vendor",
+      "portrait": "sh_yuyuan_vendor"
+    },
+    {
+      "id": "taxstaff",
+      "name": {
+        "en": "Tax Refund Staff",
+        "zh": "退税工作人员"
+      },
+      "sprite": "npc_sh_taxrefund_staff",
+      "portrait": "sh_taxrefund_staff"
     }
   ],
   "zones": {
-    "sh-airport": {
-      "_说明": "浦东机场到达厅。坐标都来自 B 的 sh_airport_layout.json（脚底位置）。fgDepth 168 = 柜台碰撞框的下边：脚在这条线以上的人（服务台员工）被柜台挡住，以下的人（玩家、咩咩）显示在柜台前面。",
-      "bg": "assets/maps/shanghai/sh_airport_bg.png",
-      "fg": "assets/maps/shanghai/sh_airport_fg.png",
-      "fgDepth": 168,
-      "layout": "assets/maps/shanghai/sh_airport_layout.json",
-      "spawn": "player_spawn",
-      "facing": "right",
+    "sh-border": {
+      "_说明": "SH-0 边检大厅（shanghai_v1）。点中间柜台的边检民警 → 边检界面（交护照 → 盖章）→ 免签揭晓 → 机场。",
+      "stage": "sh0_border_hall",
       "enter": "sh-arrive",
       "npcs": [
         {
+          "id": "officer",
+          "talk": [
+            {
+              "unless": "sh-border",
+              "dialogue": "sh-officer"
+            }
+          ]
+        }
+      ]
+    },
+    "sh-airport": {
+      "_说明": "SH-1 浦东到达厅（scenes_v1 的 sh1_airport）。服务台开钱包 → 服务卡 sh-c1 → 便利店扫码付款 → 往右走出去坐地铁。",
+      "stage": "sh1_airport",
+      "enter": "sh-airport-arrive",
+      "npcs": [
+        {
           "id": "staff",
-          "at": "npcs.0",
-          "talkAt": "interact_spots.sim_desk",
           "talk": [
             {
               "unless": "sh-desk",
@@ -64,8 +95,6 @@
         },
         {
           "id": "clerk",
-          "at": "npcs.1",
-          "talkAt": "interact_spots.shop_door",
           "talk": [
             {
               "unless": "sh-desk",
@@ -80,36 +109,69 @@
             }
           ]
         }
-      ],
-      "exits": [
-        {
-          "x": 620,
-          "y": 256,
-          "w": 20,
-          "h": 32,
-          "to": "sh-yuyuan",
-          "if": "sh-shop",
-          "locked": "sh-not-yet"
-        }
       ]
     },
+    "sh-metro-1": {
+      "_说明": "地铁过场：机场 → 豫园",
+      "metro": true,
+      "night": false,
+      "enter": "sh-metro-1"
+    },
     "sh-yuyuan": {
-      "_说明": "豫园灯会。没有前景层。",
-      "bg": "assets/maps/shanghai/sh_yuyuan_bg.png",
-      "layout": "assets/maps/shanghai/sh_yuyuan_layout.json",
-      "spawn": "player_spawn",
-      "facing": "up",
+      "_说明": "SH-2 豫园（scenes_v1 的 sh2_yuyuan）。年货摊买东西 → 小票 → 大殿前（原湖心亭）揭晓 + 拜年话 → 去地铁站退税。天上的羊灯笼可以点。",
+      "stage": "sh2_yuyuan",
       "enter": "sh-yuyuan",
+      "npcs": [
+        {
+          "id": "yyvendor",
+          "talk": [
+            {
+              "unless": "sh-bought",
+              "dialogue": "sh-stall"
+            },
+            {
+              "dialogue": "sh-stall-again"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "lantern",
+          "click": [
+            452,
+            22,
+            68,
+            58
+          ],
+          "dialogue": "sh-lantern"
+        }
+      ],
       "spots": [
         {
           "id": "pavilion",
-          "at": "task_spot",
+          "x": 246,
+          "y": 211,
+          "w": 120,
+          "h": 16,
+          "if": "sh-bought",
           "dialogue": "sh-pavilion"
-        },
+        }
+      ]
+    },
+    "sh-taxrefund": {
+      "_说明": "SH-3 地铁站退税点（shanghai_v1）。点右边柜台的工作人员 → 退税单（现金 / 刷卡）→ 揭晓 sh-q7 → 徽章 → 北京。退税地点和金额等 C 核实。",
+      "stage": "sh3_metro_taxrefund",
+      "enter": "sh-taxrefund-arrive",
+      "npcs": [
         {
-          "id": "lantern",
-          "at": "goat_lantern",
-          "dialogue": "sh-lantern"
+          "id": "taxstaff",
+          "talk": [
+            {
+              "unless": "sh-refund",
+              "dialogue": "sh-refund"
+            }
+          ]
         }
       ]
     }
@@ -121,6 +183,13 @@
         "subtitle": {
           "en": "February 1, 2027 · 4 days to New Year's Eve · Shanghai Pudong Airport",
           "zh": "2027年2月1日 · 距除夕4天 · 上海浦东机场"
+        },
+        "screen": "chapter_title",
+        "screenText": {
+          "Chapter 2": "Chapter 1",
+          "Beijing": "Shanghai",
+          "Feb 2 · 26th of the 12th lunar month": "Feb 1 · 25th of the 12th lunar month",
+          "3": "4"
         }
       },
       {
@@ -154,12 +223,22 @@
         "face": "curious"
       },
       {
+        "goal": "Show your passport at the border",
+        "target": "npc:officer"
+      }
+    ],
+    "sh-officer": [
+      {
         "id": "sh-05",
         "speaker": "officer",
         "text": {
           "en": "Welcome to China. Your passport, please.",
           "zh": "欢迎来到中国。请出示护照。"
         }
+      },
+      {
+        "border": true,
+        "_说明": "边检界面：交护照 → 盖章"
       },
       {
         "id": "sh-06",
@@ -183,6 +262,21 @@
         "face": "worried"
       },
       {
+        "set": "sh-border"
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "sh-airport"
+      }
+    ],
+    "sh-airport-arrive": [
+      {
+        "screen": "news_flash_sh",
+        "_说明": "新闻快报：上海春节入境游预订第 1（去哪儿数据）"
+      },
+      {
         "goal": "Visit the service desk",
         "target": "npc:staff"
       }
@@ -204,6 +298,10 @@
           "zh": "顺便把手机支付也设置好。小组实测提示：出发前就能开始绑定。"
         },
         "face": "smile"
+      },
+      {
+        "wallet": true,
+        "_说明": "两部手机：开钱包 → 绑卡 → 验证 → 完成"
       },
       {
         "card": "sh-c1"
@@ -261,6 +359,20 @@
         }
       },
       {
+        "phone": "pay",
+        "pack": "shanghai_v1",
+        "item": {
+          "en": "Convenience Store",
+          "zh": "便利店"
+        },
+        "amount": 30,
+        "hint": {
+          "en": "Let's pay by phone. It's ¥30: type 30, then tap Pay.",
+          "zh": "试试手机付款。一共 30 元：输入 30，再点 Pay。"
+        },
+        "_说明": "金额是 B 的占位，等 C"
+      },
+      {
         "id": "sh-12",
         "speaker": "mimi",
         "text": {
@@ -285,8 +397,22 @@
         "set": "sh-shop"
       },
       {
-        "goal": "Exit on the right, to Yuyuan Garden",
-        "target": "exit:0"
+        "speaker": "mimi",
+        "text": {
+          "en": "Now, to Yuyuan Garden! The metro is this way.",
+          "zh": "现在去豫园！地铁往这边走。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "walkTo": "exit_right"
+      },
+      {
+        "goto": "sh-metro-1"
       }
     ],
     "sh-shop-again": [
@@ -298,14 +424,27 @@
         }
       }
     ],
-    "sh-not-yet": [
+    "sh-metro-1": [
       {
         "speaker": "mimi",
         "text": {
-          "en": "Wait! We still have posts to check here.",
-          "zh": "等等！这里还有帖子没核查完呢。"
+          "en": "Next stop: Yuyuan Garden!",
+          "zh": "下一站：豫园！"
         },
-        "face": "worried"
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Hold on tight, it gets bumpy.",
+          "zh": "扶稳了，会晃哦。"
+        },
+        "face": "wink",
+        "_占位": true
+      },
+      {
+        "goto": "sh-yuyuan"
       }
     ],
     "sh-yuyuan": [
@@ -356,8 +495,51 @@
         "face": "wink"
       },
       {
-        "goal": "Walk to the pavilion in the lake",
+        "goal": "Shop for New Year goods at the stall",
+        "target": "npc:yyvendor"
+      }
+    ],
+    "sh-stall": [
+      {
+        "speaker": "yyvendor",
+        "text": {
+          "en": "Happy New Year! Lanterns, sweets, scarves. Take a look!",
+          "zh": "新年好！灯笼、糖果、围巾，随便看看！"
+        },
+        "_占位": true
+      },
+      {
+        "screen": "tax_shopping",
+        "_说明": "年货小票：品名、价格、退税门槛等 C"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "\"Tax refund available\"? A post said you can only get that money back at a Shanghai airport.",
+          "zh": "“可以退税”？有个帖子说，只能在上海的机场退。"
+        },
+        "face": "curious",
+        "_占位": true
+      },
+      {
+        "raise": "sh-q7"
+      },
+      {
+        "set": "sh-bought"
+      },
+      {
+        "goal": "Walk up to the hall at the end of the square",
         "target": "spot:pavilion"
+      }
+    ],
+    "sh-stall-again": [
+      {
+        "speaker": "yyvendor",
+        "text": {
+          "en": "Enjoy your New Year goods!",
+          "zh": "年货拿好，新年快乐！"
+        },
+        "_占位": true
       }
     ],
     "sh-pavilion": [
@@ -400,6 +582,65 @@
         "face": "wink"
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Now let's check that tax refund post. There's a refund point at the metro station.",
+          "zh": "现在去查查退税那个帖子。地铁站里有退税点。"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "sh-taxrefund"
+      }
+    ],
+    "sh-lantern": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "A sheep lantern! It's the Year of the Sheep, so that's basically me. Baa.",
+          "zh": "羊年花灯！今年是羊年，这不就是我嘛。咩。"
+        },
+        "face": "happy"
+      }
+    ],
+    "sh-taxrefund-arrive": [
+      {
+        "goal": "Get your tax refund at the counter",
+        "target": "npc:taxstaff"
+      }
+    ],
+    "sh-refund": [
+      {
+        "speaker": "taxstaff",
+        "text": {
+          "en": "Tax refund? Your passport and receipt, please.",
+          "zh": "办退税？请出示护照和购物小票。"
+        },
+        "_占位": true
+      },
+      {
+        "taxRefund": true,
+        "_说明": "退税单：点 Cash / Card 切换；金额等 C"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked!",
+          "zh": "查过了！"
+        },
+        "face": "wink"
+      },
+      {
+        "reveal": "sh-q7"
+      },
+      {
+        "set": "sh-refund"
+      },
+      {
         "id": "sh-19",
         "badge": "shanghai"
       },
@@ -418,16 +659,6 @@
       {
         "goto": "bj-gate"
       }
-    ],
-    "sh-lantern": [
-      {
-        "speaker": "mimi",
-        "text": {
-          "en": "A sheep lantern! It's the Year of the Sheep, so that's basically me. Baa.",
-          "zh": "羊年花灯！今年是羊年，这不就是我嘛。咩。"
-        },
-        "face": "happy"
-      }
     ]
   },
   "quizzes": {
@@ -445,6 +676,18 @@
         "name": "Rules on RMB Cash Payments and Services (PBOC, NDRC, NFRA), in force 2026-02-01; Xinhua",
         "url": "https://www.news.cn/fortune/20251219/5c04172ec3ff454aa271cdb8a1ca729f/c.html",
         "checked": "2026-12-07"
+      },
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "\"You can only buy train": "\"Cash is useless in China.",
+          "tickets at the station.\"": "Only mobile pay works.\""
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "A post says: cash is useless in China,",
+          "open before New Year.": "only mobile pay works."
+        }
       }
     },
     "sh-q3": {
@@ -461,6 +704,18 @@
         "name": "People's Daily Online, 2025-02-13; Xinhua",
         "url": "https://en.people.cn/n3/2025/0213/c90000-20276127.html",
         "checked": "2026-11-30"
+      },
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_false",
+        "claimText": {
+          "\"Beijing's temple fairs": "\"Chinese New Year\" is the",
+          "open before New Year.\"": "only English name for 春节.\""
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "A post says: \"Chinese New Year\" is",
+          "open before New Year.": "the only English name for 春节."
+        }
       }
     },
     "sh-q6": {
@@ -481,6 +736,13 @@
         "name": "Department of Consular Affairs, MFA (via The Paper)",
         "url": "https://www.thepaper.cn/newsDetail_forward_34603002",
         "checked": "2026-12-07"
+      },
+      "card": {
+        "reveal": "reveal_false",
+        "revealText": {
+          "A post says: Beijing's temple fairs": "A post says: visa-free entry ends",
+          "open before New Year.": "in 2026, so you need a visa for 2027."
+        }
       }
     },
     "sh-q7": {
@@ -501,6 +763,18 @@
         "name": "gov.cn (Departure Tax Refund 2.0); Tencent News 2026-09-02",
         "url": "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
         "checked": "2026-12-07"
+      },
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "\"You can only buy train": "\"Shop in Shanghai? You must",
+          "tickets at the station.\"": "claim tax back at its airport.\""
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "A post says: you can only claim tax",
+          "open before New Year.": "back at the airport of that city."
+        }
       }
     }
   },

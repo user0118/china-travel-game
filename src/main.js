@@ -11,7 +11,7 @@
 import { setupCreate, playerFile } from './create.js';
 import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
 import { StageMixin, MetroMixin } from './stage.js';
-import { Ui2Mixin, loadUi2 } from './ui2.js';
+import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -92,7 +92,8 @@ class BootScene extends Phaser.Scene {
     // B 的透视场景（scenes_v1、beijing_v2）：坐标、路线、速度；后面的文件覆盖前面同名的场景
     this.stageFiles = [].concat(game.stages || []);
     this.stageFiles.forEach(path => this.load.json(path, path));
-    if (game.ui && !this.stageFiles.includes(game.ui)) this.load.json(game.ui, game.ui);
+    this.uiFiles = [].concat(game.ui || []);
+    this.uiFiles.forEach(path => { if (!this.stageFiles.includes(path)) this.load.json(path, path); });
     this.load.once('complete', () => this.loadAssets(game));
     this.load.start();
   }
@@ -119,11 +120,8 @@ class BootScene extends Phaser.Scene {
       if (pack.metro) world.metro = { ...pack.metro, _dir: dirOf(path) };
     });
     // B 的新界面（对话框、卡片、手机）
-    const uiPack = game.ui && this.cache.json.get(game.ui);
-    if (uiPack) {
-      world.ui2 = uiPack.ui; world.dialog2 = uiPack.dialog; world.bonk2 = uiPack.bonk;
-      this.uiPack = { json: uiPack, dir: dirOf(game.ui) };
-    }
+    this.uiPacks = (this.uiFiles || []).map(path => ({ json: this.cache.json.get(path), dir: dirOf(path) })).filter(p => p.json);
+    this.uiPacks.forEach(p => mergeUi2(world, p.json, p.dir));
     Object.values(world.zones).forEach(z => {
       if (z.metro) { if (world.metro) z.bg = world.metro._dir + 'bg/scene_metro_car.png'; delete z.layout; return; }
       if (!z.stage) return;
@@ -170,7 +168,7 @@ class BootScene extends Phaser.Scene {
       (m.seated || []).concat([m.mimi_seat]).forEach(se => sheet(se.sheet, d + 'seated/' + se.sheet + '.png'));
       (m.standing || []).forEach(sd => sheet(sd.sheet, d + 'crowd/' + sd.sheet + '.png'));
     }
-    if (this.uiPack) loadUi2(this, this.uiPack.json, this.uiPack.dir);
+    (this.uiPacks || []).forEach(p => loadUi2(this, p.json, p.dir));
     Object.values(world.zones).forEach(z => {
       this.load.image(z.id + '_bg', z.bg);
       if (z.fg) this.load.image(z.id + '_fg', z.fg);
@@ -709,7 +707,7 @@ class ZoneScene extends Phaser.Scene {
     this.bubble.setVisible(false);
     if (this.marker) this.marker.setVisible(false);
     if (this.edgeArrow) this.edgeArrow.setVisible(false);
-    if (this.pA) { this.pA.goal = null; this.pA.onArrive = null; this.pA.moving = false; }
+    if (this.pA) { this.pA.goal = null; this.pA.onArrive = null; this.pA.moving = false; this.pA.scripted = false; }
     else if (!this.metro) {
       this.player.anims.stop();
       this.player.setFrame(PLAYER.stand[this.facing]);
@@ -743,6 +741,10 @@ class ZoneScene extends Phaser.Scene {
       if (s.lucky) return this.showLucky2(s.lucky);
       if (s.station) return this.showStation2();
       if (s.phone === 'signup') return this.phoneSignup(s);
+      if (s.border) return this.showBorder2();
+      if (s.walkTo && this.stage) return this.stageWalkTo(s.walkTo);
+      if (s.wallet) return this.showWallet2(s);
+      if (s.taxRefund) return this.showTaxRefund2(s);
       if (s.phone === 'pay') return this.phonePay(s);
       const qid = s.raise || s.quiz || s.reveal;
       const q = qid && this.W.quizzes[qid];
@@ -771,6 +773,7 @@ class ZoneScene extends Phaser.Scene {
 
   advance() {
     if (!this.busy) return;
+    if (this.mode === 'walk' || this.mode === 'anim2') return;   // 主角在自己走 / 顶头动画中
     if (this.mode === 'subline') return this.subAdvance && this.subAdvance();
     if (this.mode === 'screen') return this.primary && this.primary();
     if (this.mode === 'line' && this.pageNext) return this.pageNext();

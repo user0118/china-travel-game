@@ -36,7 +36,16 @@ const BTN = {
   signup_ok: { Continue: [47, 286, 234, 22] },
   pay_pay: { Pay: [57, 304, 214, 18] },
   pay_confirm: { 'Confirm payment': [57, 280, 214, 20] },
-  pay_paid: { Done: [69, 286, 190, 22] }
+  pay_paid: { Done: [69, 286, 190, 22] },
+  // 上海包（12-10）
+  border_check_before: { 'Hand over passport': [494, 313, 120, 16] },
+  border_check_stamped: { Continue: [494, 313, 120, 16] },
+  wallet_a: { 'Add card': [143, 231, 135, 23], Next: [361, 253, 139, 24] },
+  wallet_b: { Verify: [144, 239, 130, 26], OK: [367, 258, 130, 18] },
+  news_flash_sh: { 'Got it': [402, 259, 84, 16] },
+  tax_shopping: { 'Get tax refund': [253, 288, 137, 18] },
+  tax_refund: { Cash: [327, 187, 55, 27], Card: [395, 187, 54, 27], Confirm: [251, 285, 144, 20] },
+  service_sh_c1: { save: [391, 317, 106, 16] }
 };
 // 注册页的姓名栏：[x, y, w, h, 字的 y]
 const FIELDS = {
@@ -47,6 +56,8 @@ const FIELDS = {
 const ICON = { x: 84, y: 192, w: 22, h: 16 };
 // 咩咩表情：B 的大头像只有 6 种
 const MIMI_FACE = { smile: 'smile', curious: 'smile', happy: 'smile', wink: 'wink', deadpan: 'deadpan', surprised: 'surprised', worried: 'worried', bonk: 'bonk' };
+// 两部手机并排的界面（钱包）：每部手机的范围
+const PHONES = [[101, 40, 212, 280], [327, 40, 212, 280]];
 const CITY_LABEL = { shanghai: 'Shanghai', beijing: 'Beijing', chengdu: 'Chengdu', xian: 'Chengdu', chaoshan: 'Chaoshan' };
 
 const en = v => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? v.zh ?? ''));
@@ -90,18 +101,41 @@ export function loadUi2(scene, json, dir) {
     else if (Array.isArray(v)) v.forEach(walk);
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
-  walk(json.ui); walk(json.dialog); walk(json.bonk); walk(json.portraits);
-  ['shanghai', 'beijing', 'chengdu', 'chaoshan'].forEach(c => { files.add(`badges/badge_${c}.png`); files.add(`badges/badge_${c}_locked.png`); });
-  ['L', 'R'].forEach(s => ['wink', 'deadpan', 'curious'].forEach(f => ['body', 'hooves'].forEach(p => files.add(`mimi_peek/mimi_peek${s}_${f}_${p}.png`))));
-  files.forEach(f => { if (!scene.textures.exists(P + f)) scene.load.image(P + f, dir + f); });
+  walk(json.ui || Object.fromEntries(Object.entries(json).filter(([, v]) => v && v.layer))); walk(json.dialog); walk(json.bonk); walk(json.portraits);
+  if (json.dialog && typeof json.dialog === 'object') {   // 徽章、咩咩探头只在北京包里
+    ['shanghai', 'beijing', 'chengdu', 'chaoshan'].forEach(c => { files.add(`badges/badge_${c}.png`); files.add(`badges/badge_${c}_locked.png`); });
+    ['L', 'R'].forEach(s => ['wink', 'deadpan', 'curious'].forEach(f => ['body', 'hooves'].forEach(p => files.add(`mimi_peek/mimi_peek${s}_${f}_${p}.png`))));
+  }
+  files.forEach(f => { if (!scene.textures.exists(P + dir + f)) scene.load.image(P + dir + f, dir + f); });
+}
+
+// 把几个包的 ui 合在一起：每个界面记住自己的文件夹（_dir）。同名的界面（比如上海和北京都有 pay_pay），
+// 后来的包用「包名/界面名」存，例如 shanghai_v1/pay_pay
+export function mergeUi2(world, json, dir) {
+  const pack = dir.replace(/\/$/, '').split('/').pop();
+  world.ui2 = world.ui2 || {};
+  // 单独一张卡的文件（比如 service_sh_c1_layout.json）没有 ui 这一层：顶层带 layer 的就当作界面
+  const ui = json.ui || Object.fromEntries(Object.entries(json).filter(([, v]) => v && v.layer));
+  Object.entries(ui).forEach(([k, v]) => {
+    const spec = { ...v, _dir: dir };
+    world.ui2[pack + '/' + k] = spec;
+    if (!world.ui2[k]) world.ui2[k] = spec;
+  });
+  // 对话框、顶头特效、徽章、咩咩探头这些公用零件以第一个有它们的包（北京）为准
+  if (json.dialog && typeof json.dialog === 'object' && !world.dialog2) { world.dialog2 = json.dialog; world.ui2base = dir; }
+  if (json.bonk && !world.bonk2) world.bonk2 = json.bonk;
+  world.portraitDir = world.portraitDir || {};
+  if (json.portraits && typeof json.portraits === 'object') Object.keys(json.portraits).forEach(n => { if (!world.portraitDir[n]) world.portraitDir[n] = dir; });
 }
 
 export const Ui2Mixin = {
   // ---------- 小工具 ----------
+  tk(spec, file) { return P + spec._dir + file; },        // 某张界面所在包里的图
+  bk(file) { return P + this.W.ui2base + file; },         // 公用零件（北京包）
   u2key(file) { return P + file; },
   // 当前语言：英文模式只显示英文，中文模式显示中文（没有中文就退回英文）
   Lx(v) { return this.S.lang === 'zh' ? (zh(v) || en(v)) : en(v); },
-  has2(file) { return this.textures.exists(P + file); },
+  has2(file) { return this.textures.exists(P + file); },   // file 带包的文件夹
 
   // 一行字：y 是大写字母的中线；bold = 画两次，第二次 x + 1
   t2(t, over = {}) {
@@ -123,13 +157,13 @@ export const Ui2Mixin = {
     const items = [];
     if (opts.dim !== false && this.hud) this.hud.setVisible(false);   // 弹卡片时先藏左上角
     if (opts.dim !== false) {
-      if (spec.phone) items.push(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.59).setOrigin(0));
+      if (spec.phone || spec.dim2) items.push(this.add.rectangle(0, 0, 640, 360, 0x180E0A, spec.dim2 || 0.59).setOrigin(0));
       else if (id !== 'chapter_title') items.push(this.add.rectangle(0, 0, 640, 360, 0x000000, 0.28).setOrigin(0));
     }
     const m = opts.mimi === false ? null : spec.mimi;
-    if (m) items.push(this.add.image(m.body.x, m.body.y, P + m.body.file).setOrigin(0));
-    items.push(this.add.image(0, 0, P + spec.layer).setOrigin(0));
-    if (m) items.push(this.add.image(m.hooves.x, m.hooves.y, P + m.hooves.file).setOrigin(0));
+    if (m) items.push(this.add.image(m.body.x, m.body.y, this.tk(spec, m.body.file)).setOrigin(0));
+    items.push(this.add.image(0, 0, this.tk(spec, spec.layer)).setOrigin(0));
+    if (m) items.push(this.add.image(m.hooves.x, m.hooves.y, this.tk(spec, m.hooves.file)).setOrigin(0));
     const over = opts.text || {};
     spec.text.forEach((t, i) => {
       let v = i in over ? over[i] : (t.text in over ? over[t.text] : undefined);
@@ -138,7 +172,7 @@ export const Ui2Mixin = {
       items.push(...this.t2(t, v || {}));
     });
     if (spec.stamp && opts.stamp !== false) {
-      const st = this.add.image(spec.stamp.x + 38, spec.stamp.y + 38, P + spec.stamp.file).setScale(1.6).setAlpha(0);
+      const st = this.add.image(spec.stamp.x + 38, spec.stamp.y + 38, this.tk(spec, spec.stamp.file)).setScale(1.6).setAlpha(0);
       this.tweens.add({ targets: st, scale: 1, alpha: 1, duration: 220, ease: 'Back.out', delay: 150 });
       items.push(st);
     }
@@ -170,11 +204,11 @@ export const Ui2Mixin = {
   // 对话框 v2：宽矮框 + 大头像 + 名牌；中文字幕放在框的上面
   // =====================================================================
   portraitFile(speaker, face, text) {
-    if (speaker === 'mimi') return `portraits/portrait_mimi_${MIMI_FACE[face] || 'smile'}.png`;
+    if (speaker === 'mimi') return `${this.W.ui2base}portraits/portrait_mimi_${MIMI_FACE[face] || 'smile'}.png`;
     const info = this.W.npcs[speaker] || {};
     if (!info.portrait) return null;
     const expr = face === 'laugh' || face === 'surprised' ? face : (/^(haha|ha!)/i.test(text || '') ? 'laugh' : 'smile');
-    return `portraits/portrait_${info.portrait}_${expr}.png`;
+    return `${(this.W.portraitDir || {})[info.portrait] || this.W.ui2base}portraits/portrait_${info.portrait}_${expr}.png`;
   },
 
   speakerName(speaker) {
@@ -186,12 +220,14 @@ export const Ui2Mixin = {
   },
 
   // 画一句话（可以翻页）。right = 打开手机时用右边的小框
-  drawLine2(line, page, right) {
+  // at = [x, y]：把小框挪到别处（上海钱包页放在左下角）
+  drawLine2(line, page, right, at) {
     const D = this.W.dialog2;
     const box = right ? D.right_box : D.bottom_box;
-    const [bx, by, bw, bh] = box.rect;
+    const [ox, oy, bw, bh] = box.rect;
+    const [bx, by] = at || [ox, oy];
     const size = right ? box.text.size : LINE_SIZE;
-    const items = [this.add.image(0, 0, P + box.file).setOrigin(0)];
+    const items = [this.add.image(bx - ox, by - oy, this.bk(box.file)).setOrigin(0)];
     // 头像
     const pf = line.speaker ? this.portraitFile(line.speaker, line.face, en(line.text)) : null;
     let colRight = bx + 8;
@@ -212,7 +248,7 @@ export const Ui2Mixin = {
       const w = Math.max(96, Math.ceil(probe.width) + 28);
       probe.destroy();
       const px = colRight + 2, py = by - 10;
-      items.push(this.add.nineslice(px, py, P + D.name_plate.file, null, w, 22, 6, 6, 6, 6).setOrigin(0));
+      items.push(this.add.nineslice(px, py, this.bk(D.name_plate.file), null, w, 22, 6, 6, 6, 6).setOrigin(0));
       items.push(...this.t2({ text: label, x: px + w / 2, y: py + 11, size: 12, color: D.name_plate.text.color, anchor: 'mm', bold: true }));
       plateRight = px + w;
     }
@@ -237,7 +273,7 @@ export const Ui2Mixin = {
       items.push(...this.t2({ text: s, x: tx, y: y0 + dy * i, size, color: box.text.color, anchor: 'lm' }));
     });
     // 翻页箭头
-    const arrow = this.add.image(ax, ay, P + D.bottom_box.next_arrow.file).setOrigin(0);
+    const arrow = this.add.image(ax, ay, this.bk(D.bottom_box.next_arrow.file)).setOrigin(0);
     this.tweens.add({ targets: arrow, y: ay + 1, duration: 400, yoyo: true, repeat: -1 });
     items.push(arrow);
     if (pages > 1) items.push(...this.t2({ text: `${page + 1}/${pages}`, x: ax - 6, y: ay + 2, size: 10, color: '#7A4224', anchor: 'rm' }));
@@ -292,7 +328,7 @@ export const Ui2Mixin = {
     const n = options.length;
     options.forEach((o, i) => {
       const y = by - 12 - (n - i) * 36;
-      const img = this.add.image(C2.x, y, P + C2.off).setOrigin(0);
+      const img = this.add.image(C2.x, y, this.bk(C2.off)).setOrigin(0);
       const label = `${i + 1}. ${this.Lx(o.label)}`;
       const t = this.add.text(C2.x + 88, y + 15, label, { fontFamily: this.FONT, fontSize: '12px', color: C2.text.color, resolution: this.res() }).setOrigin(0.5);
       if (t.width > 166) t.setFontSize(10);
@@ -302,8 +338,8 @@ export const Ui2Mixin = {
         else this.next();
       };
       const z = this.add.rectangle(C2.x, y, 176, 30, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
-      z.on('pointerover', () => img.setTexture(P + C2.on));
-      z.on('pointerout', () => img.setTexture(P + C2.off));
+      z.on('pointerover', () => img.setTexture(this.bk(C2.on)));
+      z.on('pointerout', () => img.setTexture(this.bk(C2.off)));
       z.on('pointerdown', go);
       this.ui.add([img, t, z]);
       this.choiceGo.push(go);
@@ -321,7 +357,8 @@ export const Ui2Mixin = {
     this.screen2(id, { text: s.screenText });
     const done = after || (() => this.next());
     const spec = this.W.ui2[id];
-    const btn = BTN[id] && Object.values(BTN[id])[0];
+    const bid = id.split('/').pop();
+    const btn = BTN[bid] && Object.values(BTN[bid])[0];
     if (btn) this.primary2(btn, done);
     else {
       this.primary2(null, done);
@@ -382,7 +419,7 @@ export const Ui2Mixin = {
       const src = right ? 'ui/reveal_true.png' : 'ui/reveal_false.png';
       const dy = Math.round(this.verdictY - 200);
       this.ui.add(this.add.rectangle(ICON.x, ICON.y + dy, ICON.w, ICON.h, 0xFCE3BC).setOrigin(0));
-      this.ui.add(this.add.image(0, dy, P + src).setOrigin(0).setCrop(ICON.x, ICON.y, ICON.w, ICON.h));
+      this.ui.add(this.add.image(0, dy, this.bk(src)).setOrigin(0).setCrop(ICON.x, ICON.y, ICON.w, ICON.h));
     } else if (!guessed) {
       this.ui.add(this.add.rectangle(ICON.x, ICON.y + Math.round(this.verdictY - 200), ICON.w, ICON.h, 0xFCE3BC).setOrigin(0));
     }
@@ -441,10 +478,10 @@ export const Ui2Mixin = {
     const extra = [];
     const bb = spec.badge_big;
     const cityFile = city === 'xian' ? 'chengdu' : city;
-    extra.push(this.add.image(bb.x, bb.y, P + `badges/badge_${cityFile}.png`).setOrigin(0).setScale(bb.scale));
+    extra.push(this.add.image(bb.x, bb.y, this.bk(`badges/badge_${cityFile}.png`)).setOrigin(0).setScale(bb.scale));
     spec.badge_row.forEach(r => {
       const got = this.S.badges.includes(show(r.city)) || this.S.badges.includes(r.city);
-      extra.push(this.add.image(r.x, r.y, P + `badges/badge_${r.city}${got ? '' : '_locked'}.png`).setOrigin(0).setScale(r.size / 32));
+      extra.push(this.add.image(r.x, r.y, this.bk(`badges/badge_${r.city}${got ? '' : '_locked'}.png`)).setOrigin(0).setScale(r.size / 32));
     });
     this.screen2('badge_collected', { text: { 'Beijing badge collected!': `${label} badge collected!`, '2 / 4': `${this.S.badges.length} / 4` }, extra });
     this.primary2(BTN.badge_collected['Got it'], () => this.next());
@@ -574,12 +611,12 @@ export const Ui2Mixin = {
       this.tweens.add({ targets: ph, x: ph.x + 3, yoyo: true, repeat: 2, duration: 50, onComplete: () =>
         this.tweens.add({ targets: ph, angle: 0, duration: 400 }) }) });
     const fx = [];
-    const burst = this.add.image(B.burst.x, B.burst.y, P + B.burst.file).setOrigin(0).setScale(0);
+    const burst = this.add.image(B.burst.x, B.burst.y, this.bk(B.burst.file)).setOrigin(0).setScale(0);
     this.tweens.add({ targets: burst, scale: { from: 0, to: 1.15 }, duration: 140, onComplete: () => this.tweens.add({ targets: burst, scale: 1, duration: 60 }) });
     this.tweens.add({ targets: burst, alpha: 0, delay: 1700, duration: 300 });
     fx.push(burst);
     B.stars.forEach((st, i) => {
-      const img = this.add.image(st.x, st.y, P + st.file).setOrigin(0);
+      const img = this.add.image(st.x, st.y, this.bk(st.file)).setOrigin(0);
       const t0 = i * 300;
       const ev = this.time.addEvent({ delay: 16, loop: true, callback: () => {
         const a = ((this.time.now + t0) % 600) / 600 * Math.PI * 2;
@@ -588,7 +625,7 @@ export const Ui2Mixin = {
       img.once('destroy', () => ev.remove());
       fx.push(img);
     });
-    const lines = this.add.image(B.motion_lines.x, B.motion_lines.y, P + B.motion_lines.file).setOrigin(0);
+    const lines = this.add.image(B.motion_lines.x, B.motion_lines.y, this.bk(B.motion_lines.file)).setOrigin(0);
     this.tweens.add({ targets: lines, alpha: 0, duration: 100, yoyo: true, repeat: 1, onComplete: () => lines.setAlpha(0) });
     fx.push(lines);
     this.ui.add(fx);
@@ -605,13 +642,15 @@ export const Ui2Mixin = {
     this.mode = 'screen';
     const amount = s.amount || 30;
     const money = `¥${amount.toFixed(2)}`;
-    const item = en(s.item) || 'New Year Couplets';
+    const pk = s.pack ? s.pack + '/' : '';   // 上海用 shanghai_v1/ 那套（便利店）
+    const item = en(s.item) || (s.pack ? 'Convenience Store' : 'New Year Couplets');
+    const names = n => ({ 'New Year Couplets': n, 'Convenience Store': n, 'Paid to New Year Couplets': 'Paid to ' + n, 'Paid to Convenience Store': 'Paid to ' + n });
     let typed = '';
     // 1. 扫码
-    this.openPhone('pay_scan');
+    this.openPhone(pk + 'pay_scan');
     const toPay = () => {
       this.ui.removeAll(true);
-      this.openPhone('pay_pay', { text: { 'New Year Couplets': item, '¥ 30.00': { text: '¥ ' } } });
+      this.openPhone(pk + 'pay_pay', { text: { ...names(item), '¥ 30.00': { text: '¥ ' } } });
       const amt = this.phoneC.list.filter(o => o.text === '¥ ');
       const render = () => amt.forEach(o => o.setText('¥ ' + (typed || '0')));
       render();
@@ -638,12 +677,12 @@ export const Ui2Mixin = {
     };
     const confirm = () => {
       this.ui.removeAll(true);
-      this.openPhone('pay_confirm', { text: { '¥30.00': money, '¥ 30.00': `¥ ${amount.toFixed(2)}`, 'New Year Couplets': item } });
+      this.openPhone(pk + 'pay_confirm', { text: { ...names(item), '¥30.00': money, '¥ 30.00': `¥ ${amount.toFixed(2)}` } });
       this.primary2(BTN.pay_confirm['Confirm payment'], paid);
     };
     const paid = () => {
       this.ui.removeAll(true);
-      this.openPhone('pay_paid', { text: { '¥30.00': money, 'Paid to New Year Couplets': 'Paid to ' + item } });
+      this.openPhone(pk + 'pay_paid', { text: { ...names(item), '¥30.00': money } });
       this.primary2(BTN.pay_paid.Done, () => { this.closePhone(); this.next(); });
     };
     this.primary2(null, toPay);
@@ -651,6 +690,113 @@ export const Ui2Mixin = {
     z.on('pointerdown', toPay);
     this.ui.add(z);
     this.ui.add(this.t2({ text: 'Tap the phone to scan', x: 330, y: 330, size: 12, color: '#FCEBC8', anchor: 'lm' }));
+  },
+
+  // =====================================================================
+  // 上海（shanghai_v1）
+  // =====================================================================
+  // 玩家自己的半身像（正面待机帧），画到一张小图上：photo = 护照照片，circle = 右边圆框
+  playerBust(kind) {
+    const key = 'bust_' + kind;
+    if (this.textures.exists(key)) this.textures.remove(key);
+    const src = this.textures.get('player');
+    if (!src || src.key === '__MISSING') return null;
+    const fr = src.get(1);
+    const img = fr.source.image;
+    const k = kind === 'circle' ? 2 : 1;
+    const size = kind === 'circle' ? 50 : 30;
+    const c = this.textures.createCanvas(key, size, size);
+    const ctx = c.getContext();
+    ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    if (kind === 'circle') { ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.clip(); }
+    ctx.fillStyle = kind === 'circle' ? '#CDB9A0' : '#C9BBAC';
+    ctx.fillRect(0, 0, size, size);
+    // 头顶留 2 px，人物居中；只画到胸口
+    const sw = Math.ceil(size / k), sx = fr.cutX + 16 - sw / 2, sy = fr.cutY + 2;
+    ctx.drawImage(img, sx, sy, sw, Math.ceil(size / k), 0, 2, sw * k, Math.ceil(size / k) * k);
+    ctx.restore();
+    c.refresh();
+    return key;
+  },
+
+  // 边检：交护照 → 盖章 → Welcome to China!
+  showBorder2() {
+    this.clearUI();
+    this.mode = 'screen';
+    const busts = () => {
+      const ex = [];
+      const ph = this.playerBust('photo'), ci = this.playerBust('circle');
+      if (ph) ex.push(this.add.image(253, 265, ph).setOrigin(0));
+      if (ci) ex.push(this.add.image(506, 240, ci).setOrigin(0.5));
+      return ex;
+    };
+    this.screen2('border_check_before', { extra: busts() });
+    this.primary2(BTN.border_check_before['Hand over passport'], () => {
+      this.clearUI();
+      this.mode = 'screen';
+      const items = this.screen2('border_check_stamped', { extra: busts() });
+      // 印章已经画进图里：整张卡轻轻一震 + 一道白光，当作「啪」地盖下去
+      const flash = this.add.rectangle(0, 0, 640, 360, 0xFFF6E0, 0.7).setOrigin(0);
+      this.ui.add(flash);
+      this.tweens.add({ targets: flash, alpha: 0, duration: 250 });
+      this.cameras.main.shake(150, 0.004);
+      this.primary2(BTN.border_check_stamped.Continue, () => this.next());
+    });
+  },
+
+  // 机场服务台开钱包：左边手机 → 右边手机，没轮到的那部压暗
+  showWallet2(s) {
+    const dimPhone = i => {
+      const r = PHONES[i];
+      const d = this.add.rectangle(r[0], r[1], r[2], r[3], 0x180E0A, 0.55).setOrigin(0);
+      this.ui.add(d);
+      return d;
+    };
+    const fix = { '•••• •••• •••• 4417': '•••• 4417', 'A••••••••': 'A•••••' };
+    const step = n => {
+      this.clearUI();
+      this.mode = 'screen';
+      if (n < 2) {
+        this.screen2('wallet_a', { text: fix });
+        dimPhone(n === 0 ? 1 : 0);
+        if (n === 0) this.primary2(BTN.wallet_a['Add card'], () => step(1));
+        else this.primary2(BTN.wallet_a.Next, () => step(2));
+      } else {
+        this.screen2('wallet_b', { text: fix });
+        if (n === 2) { dimPhone(1); this.primary2(BTN.wallet_b.Verify, () => step(3)); }
+        else {
+          dimPhone(0);
+          // 机场工作人员在左下角的小对话框里说一句
+          const line = s.done || { speaker: 'staff', text: { en: 'Your card has been added!', zh: '您的卡已经绑好啦！' } };
+          const { items } = this.drawLine2(line, 0, true, [16, 286]);
+          this.ui.add(items);
+          this.primary2(BTN.wallet_b.OK, () => this.next());
+        }
+      }
+    };
+    step(0);
+  },
+
+  // 退税单：点 Cash / Card 切换，Confirm 继续；选了什么记在 flag 里
+  showTaxRefund2(s) {
+    let card = false;
+    const amt = s.amount != null ? `¥${Number(s.amount).toFixed(2)}` : null;
+    const show = () => {
+      this.clearUI();
+      this.mode = 'screen';
+      const over = { 'A•••••••': 'A•••••' };
+      if (amt) over['¥76.00'] = amt;
+      this.screen2(card ? 'tax_refund_card' : 'tax_refund_cash', { text: over });
+      this.hot(BTN.tax_refund.Cash, () => { card = false; show(); });
+      this.hot(BTN.tax_refund.Card, () => { card = true; show(); });
+      this.keyChoice = v => { card = !v; show(); };
+      this.primary2(BTN.tax_refund.Confirm, () => {
+        this.S.flags[card ? 'refund-card' : 'refund-cash'] = true;
+        this.next();
+      });
+    };
+    show();
   },
 
   // ---------- 左上角：B 的日期倒计时牌 + 下一步 ----------
@@ -662,7 +808,7 @@ export const Ui2Mixin = {
       const m = /^([A-Za-z]{3})[a-z]*\s+(\d+)/.exec(date);
       const n = /(\d+)\s+days?/.exec(date);
       const eve = /New Year's Eve$/.test(date) && !n;
-      this.hud.add(this.add.image(0, 0, P + spec.layer).setOrigin(0));
+      this.hud.add(this.add.image(0, 0, this.tk(spec, spec.layer)).setOrigin(0));
       this.hud.add(this.t2(spec.text[0], { text: m ? `${m[1]} ${m[2]}` : date })[0]);
       this.hud.add(this.t2(spec.text[1], { text: n ? n[1] : (eve ? '0' : '') })[0]);
     }

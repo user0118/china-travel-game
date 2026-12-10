@@ -108,7 +108,19 @@ export const StageMixin = {
     });
 
     // 走动的路人
-    this.walkers = (st.walkers || []).map(wk => {
+    this.walkers = [];
+    (st.walkers || []).forEach(wk => {
+      // follow：跟着上一个路人走同一条路，错开一点（上海退税点的母子）
+      if (wk.mode === 'follow') {
+        const leader = this.walkers[this.walkers.length - 1];
+        if (!leader) return;
+        const a = actor(wk.sheet, STAND.down, leader.x, leader.feet, 'walker');
+        Object.assign(a, { leader, size: wk.size || 1, mode: 'follow', pts: [] });
+        this.followStep(a);
+        this.walkers.push(a);
+        this.npcs.push({ id: null, body: a.spr, actor: a, talk: [], solid: false, head: () => 46 * a.spr.scaleY + 4 });
+        return;
+      }
       let pts;
       if (wk.mode === 'waypoints') pts = wk.points.map(p => ({ x: p.x, feet: p.feet, pause: p.pause_ms || 0, face: p.face }));
       else pts = [{ x: wk.from.x, feet: wk.from.feet, pause: wk.pause_ms || 0 }, { x: wk.to.x, feet: wk.to.feet, pause: wk.pause_ms || 0 }];
@@ -119,11 +131,13 @@ export const StageMixin = {
       for (let t = 0; t < (wk.start_offset_ms || 0); t += 50) this.stepWalker(a, 0.05);
       this.renderActor(a);
       this.npcs.push({ id: null, body: a.spr, actor: a, talk: [], solid: false, head: () => 46 * a.spr.scaleY + 4 });
-      return a;
+      this.walkers.push(a);
     });
 
     // 可以点的物件（大门、公告栏）：区域里的 objects 写点了以后放哪段对话
-    this.objs = (st.objects || []).map(o => {
+    // 区域里也可以自己写物件（B 的布局里没有的，比如豫园天上的羊灯笼）：带 click: [x, y, w, h]
+    const own = (zone.objects || []).filter(z => z.click && !(st.objects || []).some(o => o.id === z.id));
+    this.objs = [...(st.objects || []), ...own].map(o => {
       const z = (zone.objects || []).find(z => z.id === o.id) || {};
       const stop = o.stop && st.stops[o.stop];
       return { id: o.id, obj: true, talk: z.talk || (z.dialogue ? [{ ...z, dialogue: z.dialogue }] : []),
@@ -167,7 +181,16 @@ export const StageMixin = {
   },
 
   // ---------- 路人走一步 ----------
+  followStep(a) {
+    const l = a.leader, s = this.scaleAt(l.feet);
+    a.x = l.x + 11 * s; a.feet = l.feet + 2;
+    a.dir = l.dir; a.moving = l.moving; a.dist = l.dist; a.face = l.face;
+    a.spr.setAlpha(l.spr.alpha);
+    this.renderActor(a);
+  },
+
   stepWalker(a, dt) {
+    if (a.mode === 'follow') return this.followStep(a);
     if (a.pause > 0) { a.pause -= dt * 1000; a.moving = false; return; }
     const tgt = a.pts[a.i];
     const dx = tgt.x - a.x, dy = tgt.feet - a.feet, len = Math.hypot(dx, dy);
@@ -233,7 +256,7 @@ export const StageMixin = {
     };
     const d = a.feet;
     this.w(this.add.image(0, 0, clipTex('counter', bc.counter_polygon)).setOrigin(0).setDepth(d + 0.6));
-    this.w(this.add.image(0, 0, clipTex('glass', bc.glass_polygon)).setOrigin(0).setDepth(d + 0.7).setAlpha((bc.glass_alpha || 72) / 255));
+    if (bc.glass_polygon) this.w(this.add.image(0, 0, clipTex('glass', bc.glass_polygon)).setOrigin(0).setDepth(d + 0.7).setAlpha((bc.glass_alpha || 72) / 255));
     if (a.shadow) a.shadow.setVisible(false);
   },
 
@@ -291,7 +314,7 @@ export const StageMixin = {
 
     const pA = this.pA;
     let moved = false;
-    if (!this.busy) moved = this.movePlayer(time, dt);
+    if (!this.busy || pA.scripted) moved = this.movePlayer(time, dt);
     else pA.moving = false;
     this.followMimiStage(dt, moved);
     this.renderActor(pA);
@@ -304,6 +327,7 @@ export const StageMixin = {
     let dx = 0, dy = 0;
     if (k.LEFT.isDown || k.A.isDown) dx = -1; else if (k.RIGHT.isDown || k.D.isDown) dx = 1;
     if (k.UP.isDown || k.W.isDown) dy = -1; else if (k.DOWN.isDown || k.S.isDown) dy = 1;
+    if (pA.scripted) { dx = 0; dy = 0; }   // 剧情在带着走，方向键先不管用
     if (dx || dy) { pA.goal = null; pA.onArrive = null; }
 
     const s = this.scaleAt(pA.feet);
@@ -396,6 +420,19 @@ export const StageMixin = {
   },
 
   // 对话结束：玩家转回正面（B 的建议 2）
+  // 剧情让主角自己走到某个站位（比如 exit_right 走出画面），走到了再继续下一步
+  stageWalkTo(id) {
+    const stop = this.stage.stops[id];
+    if (!stop) return this.next();
+    this.clearUI();
+    this.mode = 'walk';
+    const pA = this.pA;
+    pA.goal = { x: stop.player[0], feet: stop.player[1] };
+    pA.scripted = true;
+    pA.onArrive = () => { pA.scripted = false; this.next(); };
+    if (stop.mimi) this.mA.target = { x: stop.mimi[0], feet: stop.mimi[1], face: FACE_BY_FRAME[stop.mimi_face ?? 0] || 'down' };
+  },
+
   stageAfterTalk() {
     if (this.pA) { this.pA.dir = 'down'; this.pA.moving = false; }
     this.clearZones = null;
