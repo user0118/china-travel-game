@@ -1,7 +1,8 @@
 {
   "_说明": "游戏总配置。start = 第一个区域；cities = 要读的城市文件；sprites = 所有 NPC 精灵图的位置（新加 NPC 图就在这里加一行）。 stages = B 的透视场景布局（坐标、路线、速度），区域里写 \"stage\": 场景 id 就会用。 ui = B 的新界面（对话框、卡片、手机），12-09 起用 beijing_v2 的。",
-  "start": "sh-border",
+  "start": "pr-cabin",
   "cities": [
+    "data/prologue.json",
     "data/shanghai.json",
     "data/beijing.json",
     "data/xian.json"
@@ -61,5 +62,6 @@
     "assets/beijing_v2/beijing_v2_layout.json",
     "assets/shanghai_v1/shanghai_v1_layout.json",
     "assets/shanghai_v1/service_sh_c1_layout.json"
-  ]
+  ],
+  "prologue": "assets/prologue_v1/prologue_v1_layout.json"
 }
