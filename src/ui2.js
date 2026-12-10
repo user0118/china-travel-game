@@ -169,6 +169,8 @@ export const Ui2Mixin = {
       let v = i in over ? over[i] : (t.text in over ? over[t.text] : undefined);
       if (v === null) return;
       if (typeof v === 'string') v = { text: v };
+      // 揭晓卡、快讯卡的正文两行不加粗（组员反馈粗体糊成一团）
+      if (i <= 1 && /^(reveal_|news_flash)/.test(id.split('/').pop())) v = { ...(v || {}), bold: false };
       items.push(...this.t2(t, v || {}));
     });
     if (spec.stamp && opts.stamp !== false) {
@@ -704,16 +706,16 @@ export const Ui2Mixin = {
     const fr = src.get(1);
     const img = fr.source.image;
     const k = kind === 'circle' ? 2 : 1;
-    const size = kind === 'circle' ? 50 : 30;
-    const c = this.textures.createCanvas(key, size, size);
+    const size = kind === 'circle' ? 50 : 30, wd = kind === 'circle' ? 50 : 26;
+    const c = this.textures.createCanvas(key, wd, size);
     const ctx = c.getContext();
     ctx.imageSmoothingEnabled = false;
     ctx.save();
     if (kind === 'circle') { ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.clip(); }
-    ctx.fillStyle = kind === 'circle' ? '#CDB9A0' : '#C9BBAC';
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = kind === 'circle' ? '#CDB9A0' : '#CDB19E';
+    ctx.fillRect(0, 0, wd, size);
     // 头顶留 2 px，人物居中；只画到胸口
-    const sw = Math.ceil(size / k), sx = fr.cutX + 16 - sw / 2, sy = fr.cutY + 2;
+    const sw = Math.ceil(wd / k), sx = fr.cutX + 16 - sw / 2, sy = fr.cutY + 2;
     ctx.drawImage(img, sx, sy, sw, Math.ceil(size / k), 0, 2, sw * k, Math.ceil(size / k) * k);
     ctx.restore();
     c.refresh();
@@ -727,7 +729,11 @@ export const Ui2Mixin = {
     const busts = () => {
       const ex = [];
       const ph = this.playerBust('photo'), ci = this.playerBust('circle');
-      if (ph) ex.push(this.add.image(253, 265, ph).setOrigin(0));
+      // 护照照片框是斜的：先用照片底色把图里的灰色占位人像整片盖掉，再放玩家半身像
+      const g = this.add.graphics().fillStyle(0xCDB19E, 1)
+        .fillPoints([{ x: 241, y: 263 }, { x: 273, y: 265 }, { x: 269, y: 296 }, { x: 235, y: 295 }], true);
+      ex.push(g);
+      if (ph) ex.push(this.add.image(242, 265, ph).setOrigin(0));
       if (ci) ex.push(this.add.image(506, 240, ci).setOrigin(0.5));
       return ex;
     };
