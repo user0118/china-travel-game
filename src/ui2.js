@@ -52,6 +52,35 @@ const CITY_LABEL = { shanghai: 'Shanghai', beijing: 'Beijing', chengdu: 'Chengdu
 const en = v => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? v.zh ?? ''));
 const zh = v => (v && typeof v === 'object' ? (v.zh ?? '') : '');
 const col = c => parseInt(String(c).replace('#', '0x'));
+// 对话框：16 px、一页 2 行（B 的设计）。放不下就翻页，但按句子断，不把一句话切在两页中间
+const LINE_SIZE = 16, LINE_STEP = 20, LINES = 2;
+
+// 把一句台词分成几页：先按句子，句子太长再按逗号，还不行才按行硬切
+function paginate(text, measure, per, cjk) {
+  const join = (a, b) => (a ? a + (cjk ? '' : ' ') + b : b);
+  const split = (str, re) => str.split(re).map(x => x.trim()).filter(Boolean);
+  const sentRe = cjk ? /(?<=[。！？…])/ : /(?<=[.!?…])\s+/;
+  const clauseRe = cjk ? /(?<=[，；：、])/ : /(?<=[,;:])\s+/;
+  const pages = [];
+  const pack = (pieces, fallback) => {
+    let cur = '';
+    pieces.forEach(pc => {
+      const cand = join(cur, pc);
+      if (measure(cand).length <= per) { cur = cand; return; }
+      if (cur) pages.push(cur);
+      cur = '';
+      if (measure(pc).length <= per) cur = pc;
+      else fallback(pc);
+    });
+    if (cur) pages.push(cur);
+  };
+  const hard = pc => {
+    const ls = measure(pc);
+    for (let i = 0; i < ls.length; i += per) pages.push(ls.slice(i, i + per).join(cjk ? '' : ' '));
+  };
+  pack(split(text, sentRe), sent => pack(split(sent, clauseRe), hard));
+  return pages.length ? pages : [''];
+}
 
 // ---------- 读素材（BootScene 调用） ----------
 export function loadUi2(scene, json, dir) {
@@ -70,6 +99,8 @@ export function loadUi2(scene, json, dir) {
 export const Ui2Mixin = {
   // ---------- 小工具 ----------
   u2key(file) { return P + file; },
+  // 当前语言：英文模式只显示英文，中文模式显示中文（没有中文就退回英文）
+  Lx(v) { return this.S.lang === 'zh' ? (zh(v) || en(v)) : en(v); },
   has2(file) { return this.textures.exists(P + file); },
 
   // 一行字：y 是大写字母的中线；bold = 画两次，第二次 x + 1
@@ -159,7 +190,7 @@ export const Ui2Mixin = {
     const D = this.W.dialog2;
     const box = right ? D.right_box : D.bottom_box;
     const [bx, by, bw, bh] = box.rect;
-    const size = box.text.size;
+    const size = right ? box.text.size : LINE_SIZE;
     const items = [this.add.image(0, 0, P + box.file).setOrigin(0)];
     // 头像
     const pf = line.speaker ? this.portraitFile(line.speaker, line.face, en(line.text)) : null;
@@ -176,7 +207,7 @@ export const Ui2Mixin = {
     const nm = line.speaker ? this.speakerName(line.speaker) : null;
     let plateRight = colRight;
     if (nm) {
-      const label = en(nm) + (zh(nm) && this.S.showZh !== false ? ' · ' + zh(nm) : '');
+      const label = this.Lx(nm);
       const probe = this.add.text(0, 0, label, { fontFamily: this.FONT, fontSize: '12px' });
       const w = Math.max(96, Math.ceil(probe.width) + 28);
       probe.destroy();
@@ -189,28 +220,27 @@ export const Ui2Mixin = {
     const tx = pf || (line.speaker && colRight > bx + 8) ? bx + 94 : bx + 20;
     const ax = right ? bx + bw - 30 : bx + bw - 76, ay = by + bh - 18;   // 翻页箭头的位置，字不能压到它
     const width = (right ? bx + bw - 44 : ax - 12) - tx;
-    const probe = this.add.text(0, 0, this.fill(en(line.text)), { fontFamily: this.FONT, fontSize: size + 'px', wordWrap: { width, useAdvancedWrap: true } });
-    const lines = probe.getWrappedText();
-    probe.destroy();
-    const per = box.lines || 2;
-    const pages = Math.max(1, Math.ceil(lines.length / per));
-    const y0 = right ? by + 30 : by + 24, dy = right ? 16 : 20;
-    lines.slice(page * per, page * per + per).forEach((s, i) => {
+    const per = right ? (box.lines || 2) : LINES;
+    const full = this.fill(this.Lx(line.text));
+    const cacheKey = `${right}|${width}|${size}|${full}`;
+    if (!line._pages || line._pages.key !== cacheKey) {
+      const probe = this.add.text(0, 0, '', { fontFamily: this.FONT, fontSize: size + 'px', wordWrap: { width, useAdvancedWrap: true } });
+      const measure = str => { probe.setText(str); return probe.getWrappedText(); };
+      const list = paginate(full, measure, per, /[\u4e00-\u9fff]/.test(full)).map(measure);
+      probe.destroy();
+      Object.defineProperty(line, '_pages', { value: { key: cacheKey, list }, writable: true, configurable: true, enumerable: false });
+    }
+    const pageLines = line._pages.list;
+    const pages = pageLines.length;
+    const y0 = right ? by + 30 : by + 24, dy = right ? 16 : LINE_STEP;
+    (pageLines[page] || []).forEach((s, i) => {
       items.push(...this.t2({ text: s, x: tx, y: y0 + dy * i, size, color: box.text.color, anchor: 'lm' }));
     });
-    // 中文字幕：框上面一条
-    const sub = this.fill(zh(line.text));
-    if (sub && this.S.showZh !== false) {
-      const sx = plateRight + 8, sw = bx + bw - 4 - sx;
-      const st = this.add.text(sx + 6, by - 4, sub, { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', resolution: this.res(), wordWrap: { width: sw - 12, useAdvancedWrap: true }, lineSpacing: 2 }).setOrigin(0, 1);
-      items.push(this.add.rectangle(sx, by - 2, sw, st.height + 6, 0x2A140C, 0.82).setOrigin(0, 1), st);
-    }
     // 翻页箭头
     const arrow = this.add.image(ax, ay, P + D.bottom_box.next_arrow.file).setOrigin(0);
     this.tweens.add({ targets: arrow, y: ay + 1, duration: 400, yoyo: true, repeat: -1 });
     items.push(arrow);
     if (pages > 1) items.push(...this.t2({ text: `${page + 1}/${pages}`, x: ax - 6, y: ay + 2, size: 10, color: '#7A4224', anchor: 'rm' }));
-    items.push(...this.t2({ text: this.S.showZh !== false ? 'C: 中文 on' : 'C: 中文 off', x: bx + bw - 10, y: by + 10, size: 8, color: '#7A4224', anchor: 'rm', alpha: 0.6 }));
     return { items, pages };
   },
 
@@ -263,7 +293,7 @@ export const Ui2Mixin = {
     options.forEach((o, i) => {
       const y = by - 12 - (n - i) * 36;
       const img = this.add.image(C2.x, y, P + C2.off).setOrigin(0);
-      const label = `${i + 1}. ${en(o.label)}`;
+      const label = `${i + 1}. ${this.Lx(o.label)}`;
       const t = this.add.text(C2.x + 88, y + 15, label, { fontFamily: this.FONT, fontSize: '12px', color: C2.text.color, resolution: this.res() }).setOrigin(0.5);
       if (t.width > 166) t.setFontSize(10);
       const go = () => {
@@ -276,10 +306,6 @@ export const Ui2Mixin = {
       z.on('pointerout', () => img.setTexture(P + C2.off));
       z.on('pointerdown', go);
       this.ui.add([img, t, z]);
-      if (zh(o.label) && this.S.showZh !== false) {
-        const zt = this.add.text(C2.x - 6, y + 15, zh(o.label), { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', resolution: this.res(), backgroundColor: '#2A140CD0', padding: { x: 4, y: 2 } }).setOrigin(1, 0.5);
-        this.ui.add(zt);
-      }
       this.choiceGo.push(go);
     });
   },
@@ -328,7 +354,7 @@ export const Ui2Mixin = {
     this.keyChoice = pick;
     this.hot(BTN.claim.True, () => pick(true));
     this.hot(BTN.claim.False, () => pick(false));
-    if (zh(q.question) && this.S.showZh !== false) {
+    if (zh(q.question) && this.S.lang === 'zh') {
       this.ui.add(this.add.text(320, 226, zh(q.question), { fontFamily: this.FONT, fontSize: '12px', color: '#7A4224', resolution: this.res() }).setOrigin(0.5));
     }
   },
@@ -462,6 +488,7 @@ export const Ui2Mixin = {
     this.phoneC = this.u(this.add.container(cx, cy, items).setDepth(-1));
     this.uiLayer.sendToBack(this.phoneC); this.uiLayer.sendToBack(this.phoneDim);
     this.phoneOpen = true;
+    if (this.hud) this.hud.setVisible(false);   // 左上角的提示会压在手机顶上
     if (this.mimi) this.mimi.setVisible(true);
     return items;
   },
@@ -470,6 +497,7 @@ export const Ui2Mixin = {
     if (this.phoneC) { this.phoneC.destroy(); this.phoneC = null; }
     if (this.phoneDim) this.phoneDim.setVisible(false);
     this.phoneOpen = false;
+    if (this.hud) this.hud.setVisible(true);
   },
 
   phoneText(t, over = {}) {
