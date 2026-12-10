@@ -8,10 +8,12 @@
 //                       dialogues（对话步骤）、quizzes（误区题）、cards（服务卡）
 //   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
 
-import { setupCreate, playerFile } from './create.js';
+import { playerFile } from './create.js';
 import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
 import { StageMixin, MetroMixin } from './stage.js';
-import { Ui2Mixin, loadUi2 } from './ui2.js';
+import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
+import { ReelsScene } from './reels.js';
+import { CabinMixin, loadCabin, sitFile } from './cabin.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -92,7 +94,9 @@ class BootScene extends Phaser.Scene {
     // B 的透视场景（scenes_v1、beijing_v2）：坐标、路线、速度；后面的文件覆盖前面同名的场景
     this.stageFiles = [].concat(game.stages || []);
     this.stageFiles.forEach(path => this.load.json(path, path));
-    if (game.ui && !this.stageFiles.includes(game.ui)) this.load.json(game.ui, game.ui);
+    this.uiFiles = [].concat(game.ui || []);
+    this.uiFiles.forEach(path => { if (!this.stageFiles.includes(path)) this.load.json(path, path); });
+    if (game.prologue) this.load.json('prologue', game.prologue);   // 序章：机舱、入境卡、生肖卡
     this.load.once('complete', () => this.loadAssets(game));
     this.load.start();
   }
@@ -119,13 +123,11 @@ class BootScene extends Phaser.Scene {
       if (pack.metro) world.metro = { ...pack.metro, _dir: dirOf(path) };
     });
     // B 的新界面（对话框、卡片、手机）
-    const uiPack = game.ui && this.cache.json.get(game.ui);
-    if (uiPack) {
-      world.ui2 = uiPack.ui; world.dialog2 = uiPack.dialog; world.bonk2 = uiPack.bonk;
-      this.uiPack = { json: uiPack, dir: dirOf(game.ui) };
-    }
+    this.uiPacks = (this.uiFiles || []).map(path => ({ json: this.cache.json.get(path), dir: dirOf(path) })).filter(p => p.json);
+    this.uiPacks.forEach(p => mergeUi2(world, p.json, p.dir));
     Object.values(world.zones).forEach(z => {
       if (z.metro) { if (world.metro) z.bg = world.metro._dir + 'bg/scene_metro_car.png'; delete z.layout; return; }
+      if (z.cabin) { z.bg = 'assets/prologue_v1/cabin/cabin_bg.png'; delete z.layout; return; }
       if (!z.stage) return;
       const st = world.stages[z.stage];
       if (!st) { this.failed.push(`区域 ${z.id} 的 stage「${z.stage}」不在 game.json 的 stages 文件里`); return; }
@@ -142,7 +144,11 @@ class BootScene extends Phaser.Scene {
     // 测试用：网址带 ?zone=… 就跳过序章，用默认外观直接进地图
     const test = new URLSearchParams(location.search).get('zone');
     if (test && !profile.look) profile.look = { hair: 'short', hairColor: 'darkbrown', skin: 'medium', coat: 'coral' };
+    if (test && !profile.name) profile.name = 'Alex';
     if (profile.look) sheet('player', playerFile(profile.look));
+    if (profile.look) this.load.image('player_sit', sitFile(profile.look));
+    world.prologue = this.cache.json.get('prologue');
+    if (world.prologue) loadCabin(this, world.prologue, world);
     sheet('mimi', 'assets/mimi/mimi_sheet.png');
     sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
     sheet('emotes', 'assets/sprites/emote_bubbles_v2.png', 16, 16);
@@ -170,7 +176,7 @@ class BootScene extends Phaser.Scene {
       (m.seated || []).concat([m.mimi_seat]).forEach(se => sheet(se.sheet, d + 'seated/' + se.sheet + '.png'));
       (m.standing || []).forEach(sd => sheet(sd.sheet, d + 'crowd/' + sd.sheet + '.png'));
     }
-    if (this.uiPack) loadUi2(this, this.uiPack.json, this.uiPack.dir);
+    (this.uiPacks || []).forEach(p => loadUi2(this, p.json, p.dir));
     Object.values(world.zones).forEach(z => {
       this.load.image(z.id + '_bg', z.bg);
       if (z.fg) this.load.image(z.id + '_fg', z.fg);
@@ -180,7 +186,7 @@ class BootScene extends Phaser.Scene {
       if (this.failed.length) return this.fail();
       // 序章（捏人 → 前测）要用的设置；前测结束时调用 enterGame 进地图
       this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
-      if (!profile.look) return this.scene.start('CreateTraveler');
+      if (!profile.look) return this.scene.start('Reels');   // 序章：刷手机 → 吸入 → 捏人 → 前测 → 机舱
       this.makeAnims(world);
       this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
     });
@@ -236,6 +242,7 @@ class ZoneScene extends Phaser.Scene {
     this.stage = null;
     this.pA = null;
     this.metro = null;
+    this.cabin = null;
     this.phoneC = null; this.phoneDim = null; this.phoneOpen = false;
     this.onKey = null; this.primary = null;
     this.input.setDefaultCursor('default');
@@ -267,7 +274,12 @@ class ZoneScene extends Phaser.Scene {
     cam.ignore(this.uiLayer);
     this.uiCam.ignore(this.worldLayer);
 
-    if (zone.metro) {
+    if (zone.cabin) {
+      // 序章：机舱（src/cabin.js）
+      this.cabinBuild();
+      cam.centerOn(GAME_W / 2, GAME_H / 2);
+      this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false));
+    } else if (zone.metro) {
       // 地铁过场（src/stage.js）
       this.metroBuild();
       cam.centerOn(GAME_W / 2, GAME_H / 2);
@@ -576,6 +588,7 @@ class ZoneScene extends Phaser.Scene {
 
   // ---------- 每一帧：走路、触发点、出口 ----------
   update(time, delta) {
+    if (this.cabin) return;
     if (this.metro) return this.metroUpdate(time, delta);
     if (this.stage && this.pA) return this.stageUpdate(time, delta);
     if (this.busy || !this.player || this.leaving) return;
@@ -709,8 +722,8 @@ class ZoneScene extends Phaser.Scene {
     this.bubble.setVisible(false);
     if (this.marker) this.marker.setVisible(false);
     if (this.edgeArrow) this.edgeArrow.setVisible(false);
-    if (this.pA) { this.pA.goal = null; this.pA.onArrive = null; this.pA.moving = false; }
-    else if (!this.metro) {
+    if (this.pA) { this.pA.goal = null; this.pA.onArrive = null; this.pA.moving = false; this.pA.scripted = false; }
+    else if (!this.metro && !this.cabin) {
       this.player.anims.stop();
       this.player.setFrame(PLAYER.stand[this.facing]);
     }
@@ -743,6 +756,14 @@ class ZoneScene extends Phaser.Scene {
       if (s.lucky) return this.showLucky2(s.lucky);
       if (s.station) return this.showStation2();
       if (s.phone === 'signup') return this.phoneSignup(s);
+      if (s.border) return this.showBorder2();
+      if (s.announce) return this.showAnnounce(s);
+      if (s.attendant) return this.attendantWalk();
+      if (s.arrival) return this.showArrival();
+      if (s.zodiacCard) return this.showZodiacCard();
+      if (s.walkTo && this.stage) return this.stageWalkTo(s.walkTo);
+      if (s.wallet) return this.showWallet2(s);
+      if (s.taxRefund) return this.showTaxRefund2(s);
       if (s.phone === 'pay') return this.phonePay(s);
       const qid = s.raise || s.quiz || s.reveal;
       const q = qid && this.W.quizzes[qid];
@@ -771,6 +792,7 @@ class ZoneScene extends Phaser.Scene {
 
   advance() {
     if (!this.busy) return;
+    if (this.mode === 'walk' || this.mode === 'anim2') return;   // 主角在自己走 / 顶头动画中
     if (this.mode === 'subline') return this.subAdvance && this.subAdvance();
     if (this.mode === 'screen') return this.primary && this.primary();
     if (this.mode === 'line' && this.pageNext) return this.pageNext();
@@ -827,7 +849,7 @@ class ZoneScene extends Phaser.Scene {
   clearUI() {
     this.ui.removeAll(true);
     this.primary = null;
-    if (this.hud) this.hud.setVisible(!this.phoneOpen);
+    if (this.hud) this.hud.setVisible(!this.phoneOpen && !this.cabin);   // 机舱里还没有日期，先不显示
     if (this.mimi && !this.phoneOpen) this.mimi.setVisible(true);
   }
 
@@ -1246,7 +1268,7 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin);
+Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
 
@@ -1258,7 +1280,9 @@ function enterGame(scene, world) {
     scene.scene.start('Zone', { zone: world.start });
   };
   if (scene.textures.exists('player')) scene.textures.remove('player');
+  if (scene.textures.exists('player_sit')) scene.textures.remove('player_sit');
   scene.load.spritesheet('player', playerFile(profile.look), { frameWidth: 32, frameHeight: 48 });
+  scene.load.image('player_sit', sitFile(profile.look));
   scene.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
   scene.load.once('complete', done);
   scene.load.start();
@@ -1281,7 +1305,7 @@ function startGame(profile) {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
-    scene: [BootScene, CreateTravelerScene, QuickCheckScene, ZoneScene]
+    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene]
   });
   window.__game = game; // 方便在 Console 里调试
 }
@@ -1312,4 +1336,5 @@ async function startWithFont(profile) {
   startGame(profile);
 }
 
-setupCreate(startWithFont);
+// 名字和生日改到机舱里的入境卡上填（B 12-10 的序章顺序），开头不再弹网页表单
+startWithFont({ name: '', zodiac: null, look: null });

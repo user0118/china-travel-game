@@ -139,6 +139,8 @@ export class CreateTravelerScene extends PrologueBase {
     this.situation = { passport: null, chinese: null, diet: null };
     this.toastShown = false;
     this.setupCamera();
+    // 从吸入视频的白屏淡进来
+    if (this.registry.get('whiteIn')) { this.registry.set('whiteIn', false); this.cameras.main.fadeIn(500, 255, 255, 255); }
 
     this.img(0, 0, 'room_bg');
     this.img(0, 0, 'ct_frame');

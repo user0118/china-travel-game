@@ -113,35 +113,7 @@
 <body>
   <div id="rotate">请横屏游玩<br>Please rotate your phone</div>
 
-  <!-- 创建角色 -->
-  <div id="create">
-    <form class="card" id="create-form" novalidate>
-      <div class="head">
-        <h1>年好！Nian Hao!</h1>
-        <p>Who's travelling? · 你是谁？</p>
-      </div>
-      <div class="cols">
-        <div class="stage">
-          <div id="zodiac" aria-live="polite"></div>
-          <div id="benming" hidden>2027 is your zodiac year · 本命年！</div>
-        </div>
-        <div>
-          <div class="row2">
-            <div>
-              <label class="field" for="in-name">Your name · 你的名字</label>
-              <input id="in-name" type="text" maxlength="12" autocomplete="off" placeholder="e.g. Alex">
-            </div>
-            <div>
-              <label class="field" for="in-birth">Birthday · 生日</label>
-              <input id="in-birth" type="date" min="1930-01-01" max="2026-12-31">
-            </div>
-          </div>
-          <p class="privacy">Your birthday stays in this browser. We don't upload or save it.<br>生日只在你的浏览器里计算，不上传、不保存。</p>
-          <div class="foot"><button id="go" type="submit" disabled>Next · 下一步 ▶</button></div>
-        </div>
-      </div>
-    </form>
-  </div>
+  <!-- 名字和生日改在游戏里机舱的入境卡上填（12-10），这里不再放网页表单 -->
 
   <!-- 穿越过场 -->
   <div id="warp" hidden>
