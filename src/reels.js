@@ -18,6 +18,7 @@ export class ReelsScene extends Phaser.Scene {
 
   preload() {
     this.load.json('rl_layout', DIR + 'prologue_reels_layout.json');
+    this.load.json('rl_comments', 'data/reel_comments.json');
   }
 
   create() {
@@ -81,13 +82,14 @@ export class ReelsScene extends Phaser.Scene {
 
     // 右边的操作提示
     // 右边的操作提示：深色底板，墙是浅色的
-    this.add.rectangle(440, 110, 190, 130, 0x40332E, 0.88).setOrigin(0).setDepth(5.9).setStrokeStyle(1, 0xD5AE72);
+    this.add.rectangle(440, 110, 190, 146, 0x40332E, 0.88).setOrigin(0).setDepth(5.9).setStrokeStyle(1, 0xD5AE72);
     const hint = (y, s) => this.add.text(450, y, s, { fontFamily: this.cfg().font, fontSize: '12px', color: '#F1E8D8', resolution: this.cfg().R, wordWrap: { width: 172 }, lineSpacing: 3 }).setDepth(6);
     this.hint1 = hint(120, 'Scroll, swipe up or press ↓\nfor the next post');
-    this.hint2 = hint(165, 'Tap the bookmark or press B\nto save a post to check');
-    this.counter = this.add.text(450, 214, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
+    this.hint2 = hint(165, 'Tap the bookmark or press B\nto save a post to check.\nTap the bubble to read comments.');
+    this.counter = this.add.text(450, 236, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
 
     this.showReel(0);
+    this.preloadVideo();
 
     // 往下刷：滚轮、↓ / 空格、在屏幕上往上滑
     this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); else if (dy < 0 && this.mode === 'list') this.scrollList(dy); });
@@ -95,6 +97,8 @@ export class ReelsScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-SPACE', () => this.nextReel());
     this.input.keyboard.on('keydown-S', () => this.nextReel());
     this.input.keyboard.on('keydown-B', () => this.toggleSave());
+    this.input.keyboard.on('keydown-C', () => this.toggleComments());
+    this.input.keyboard.on('keydown-ESC', () => this.closeComments());
     this.input.on('pointerdown', p => { this.dragY = p.y; });
     this.input.on('pointerup', p => {
       if (this.dragY != null && this.dragY - p.y > 30 * this.cfg().R) this.nextReel();
@@ -151,19 +155,20 @@ export class ReelsScene extends Phaser.Scene {
     };
     this.hits = [
       zone(RC.bookmark.hit_area, () => this.toggleSave()),
-      zone([RC.heart.pos[0] - 4, RC.heart.pos[1] - 4, 24, 24], () => this.toggleLike())
+      zone([RC.heart.pos[0] - 4, RC.heart.pos[1] - 4, 24, 24], () => this.toggleLike()),
+      zone([RC.comment.pos[0] - 4, RC.comment.pos[1] - 4, 24, 28], () => this.toggleComments())
     ];
   }
 
   toggleLike() {
-    if (this.mode === 'list' || this.sliding) return;
+    if (this.mode === 'list' || this.sliding || this.sheet) return;
     const i = this.index;
     if (this.liked.has(i)) this.liked.delete(i); else this.liked.add(i);
     this.page.heart.setTexture(this.liked.has(i) ? 'rl_heart_filled' : 'rl_heart');
   }
 
   toggleSave() {
-    if (this.mode === 'list' || this.sliding) return;
+    if (this.mode === 'list' || this.sliding || this.sheet) return;
     const r = this.L.reels[this.index];
     const on = !this.page.book.texture.key.endsWith('filled');
     this.page.book.setTexture(on ? 'rl_bookmark_filled' : 'rl_bookmark');
@@ -173,6 +178,49 @@ export class ReelsScene extends Phaser.Scene {
     }
     if (on) this.toast();
     this.counter.setText(`${this.index + 1} / ${this.L.reels.length}   ·   saved ${this.saved.length}`);
+  }
+
+  // ---------- 评论区：从手机底部弹出来 ----------
+  toggleComments() {
+    if (this.sheet) return this.closeComments();
+    if (this.mode === 'list' || this.mode === 'leaving' || this.sliding) return;
+    const r = this.L.reels[this.index];
+    const list = ((this.cache.json.get('rl_comments') || {}).comments || {})[r.id] || [];
+    const top = 112, h = S.h - top;   // 盖住屏幕下面大半
+    const sh = this.add.container(0, h);
+    const bg = this.add.graphics();
+    bg.fillStyle(0x1E1814, 0.45).fillRect(0, -top, S.w, top);         // 上面一条压暗，点它关闭
+    bg.fillStyle(0xF1E8D8, 1).fillRoundedRect(0, 0, S.w, h + 10, 8);
+    bg.fillStyle(0xC8BCA5, 1).fillRoundedRect(S.w / 2 - 14, 5, 28, 3, 1);   // 小把手
+    sh.add(bg);
+    sh.add(this.txt(S.w / 2, 12, `${r.comments} comments`, 10, this.col.bar, true));
+    sh.add(this.add.rectangle(8, 28, S.w - 16, 1, 0xC8BCA5).setOrigin(0));
+    let y = 36;
+    list.forEach(cm => {
+      sh.add(this.add.image(8, y, 'rl_av16', cm.avatar % 6).setOrigin(0));
+      sh.add(this.txt(30, y, cm.author, 8, '#7A6A5C'));
+      const t = this.add.text(30, y + 10, cm.en, { fontFamily: this.cfg().font, fontSize: '10px', color: this.col.bar, resolution: this.cfg().R, wordWrap: { width: 140, useAdvancedWrap: true }, lineSpacing: 1 }).setOrigin(0);
+      sh.add(t);
+      sh.add(this.add.image(176, y + 4, 'rl_heart').setOrigin(0).setScale(0.75).setTint(0xA8443B));
+      sh.add(this.txt(182, y + 18, cm.likes, 8, '#7A6A5C', true));
+      y += Math.max(30, t.height + 16);
+    });
+    if (!list.length) sh.add(this.txt(S.w / 2, 60, 'No comments yet.', 10, '#7A6A5C', true));
+    this.fixedLayer.add(sh);
+    sh.y = h;
+    this.tweens.add({ targets: sh, y: top, duration: 180, ease: 'Sine.out' });
+    this.sheet = sh;
+    // 点上面压暗的那一条关闭
+    this.sheetHit = this.add.zone(S.x, S.y, S.w, top).setOrigin(0).setDepth(8).setInteractive({ useHandCursor: true });
+    this.sheetHit.on('pointerdown', (p, x, yy, ev) => { ev.stopPropagation(); this.dragY = null; this.closeComments(); });
+  }
+
+  closeComments() {
+    const sh = this.sheet;
+    if (!sh) return;
+    this.sheet = null;
+    if (this.sheetHit) { this.sheetHit.destroy(); this.sheetHit = null; }
+    this.tweens.add({ targets: sh, y: S.h, duration: 150, ease: 'Sine.in', onComplete: () => sh.destroy() });
   }
 
   // 「Saved to your check list」提示条，1.2 秒
@@ -190,6 +238,7 @@ export class ReelsScene extends Phaser.Scene {
 
   // 下一条：当前这条往上滑出 268 px，下一条从下面滑进来（约 200 ms）
   nextReel() {
+    if (this.sheet) return this.closeComments();   // 评论区开着：先关评论区
     if (this.sliding || this.mode === 'list' || this.mode === 'leaving') return;
     if (this.index >= this.L.reels.length - 1) return this.openList();
     const cur = this.page;
@@ -223,7 +272,8 @@ export class ReelsScene extends Phaser.Scene {
     const f = this.fixedLayer;
     f.add(this.add.image(0, 0, 'rl_check_bg').setOrigin(0));
     f.add(this.txt(CL.time.x, CL.time.y, CL.time.text, CL.time.px, this.col.cream));
-    f.add(this.txt(CL.title.x_center, CL.title.y - 10, CL.title.text, 24, this.col.cream, true));
+    // 标题放在绿色横条正中（横条是屏幕第 18–46 行）
+    f.add(this.add.text(CL.title.x_center, 32, CL.title.text, { fontFamily: this.cfg().font, fontSize: '24px', color: this.col.cream, resolution: this.cfg().R }).setOrigin(0.5, 0.5));
     // 清单行：只列收藏过的说法
     const VP = CL.list_viewport, RW = CL.row;
     this.listC = this.add.container(0, 0);
@@ -233,7 +283,7 @@ export class ReelsScene extends Phaser.Scene {
     const thumbOf = id => RW.thumb.order.findIndex(s => s.endsWith(' ' + id));
     const rows = this.saved.map(id => this.L.reels.find(r => r.claim === id));
     if (!rows.length) {
-      this.listC.add(this.txt(100, VP.y + 20, 'Nothing saved.\nThat\'s OK! Mimi will\nshow you the claims.', 10, this.col.cream, true));
+      this.listC.add(this.txt(100, VP.y + 20, 'Nothing saved.\nThat\'s OK! Mimi will\nshow you the claims.', 10, this.col.row, true));
     }
     rows.forEach((r, i) => {
       const y = RW.first_y + i * RW.step;
@@ -273,6 +323,19 @@ export class ReelsScene extends Phaser.Scene {
     this.time.delayedCall(700, () => this.playSuckIn());
   }
 
+  // 吸入视频：一进刷手机就先在后台下载好，点按钮时马上能播
+  preloadVideo() {
+    const v = document.createElement('video');
+    v.src = PRO + 'transition/pr_suckin.mp4';
+    v.preload = 'auto';
+    v.playsInline = true;
+    Object.assign(v.style, { position: 'fixed', left: 0, top: 0, width: '1px', height: '1px', opacity: 0, pointerEvents: 'none', zIndex: 5, objectFit: 'fill' });
+    document.body.appendChild(v);
+    v.load();
+    this.vidEl = v;
+    this.events.once('shutdown', () => v.remove());
+  }
+
   playSuckIn() {
     const white = () => {
       if (this.whiteDone) return;
@@ -283,19 +346,23 @@ export class ReelsScene extends Phaser.Scene {
       this.time.delayedCall(500, () => this.scene.start('CreateTraveler'));
     };
     // 用网页自带的 <video> 播：在画面上盖一层，播完就拿掉。浏览器放不了（比如没有 H.264）就直接跳白屏
+    // 视频的第一帧就是发光的屏幕（B 的设计），所以真正开始播了才把它显示出来，中间不会闪白
     const canvas = this.game.canvas;
     const r = canvas.getBoundingClientRect();
-    const v = document.createElement('video');
-    v.src = PRO + 'transition/pr_suckin.mp4';
-    v.playsInline = true;
-    Object.assign(v.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', zIndex: 5, background: '#fff', objectFit: 'fill', imageRendering: 'pixelated' });
-    document.body.appendChild(v);
-    const end = () => { v.remove(); white(); };
+    const v = this.vidEl || document.createElement('video');
+    if (!this.vidEl) { v.src = PRO + 'transition/pr_suckin.mp4'; v.playsInline = true; document.body.appendChild(v); }
+    // 视频第一帧里的清单是 B 录的（收藏满的样子），和玩家真正收藏的不一定一样：0.4 秒淡进来，接得柔和一点
+    Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 0, pointerEvents: 'auto', cursor: 'pointer', transition: 'opacity 0.4s ease' });
+    let ended = false;
+    const end = () => { if (ended) return; ended = true; v.remove(); white(); };
+    v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true });
     v.addEventListener('ended', end);
     v.addEventListener('error', end);
+    v.currentTime = 0;
     const p = v.play();
     if (p && p.catch) p.catch(end);
-    // 保险：12 秒还没播完也往下走；按 Esc 可以跳过
+    // 保险：3 秒还没开始播（网太慢或浏览器放不了）就直接白屏；12 秒还没播完也往下走；按 Esc 可以跳过
+    this.time.delayedCall(3000, () => { if (v.style.opacity !== '1') end(); });
     this.time.delayedCall(12000, end);
     this.input.keyboard.once('keydown-ESC', end);
     v.addEventListener('click', end);
