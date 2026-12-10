@@ -506,7 +506,7 @@
   },
   "cards": {
     "sh-c1": {
-      "status": "draft",
+      "status": "tested",
       "title": {
         "en": "Setting up Alipay as a visitor",
         "zh": "外国游客如何设置支付宝"
@@ -514,32 +514,55 @@
       "steps": [
         {
           "en": "Before you fly: download Alipay and sign up with your own phone number.",
-          "zh": "出发前：下载支付宝，用自己的手机号注册。"
+          "zh": "出发前：下载支付宝，用自己国家的手机号注册。"
         },
         {
-          "en": "Verify your identity with your passport.",
-          "zh": "用护照完成实名认证。"
+          "en": "Verify your identity with your passport. It only takes a moment.",
+          "zh": "用护照完成实名认证，很快就好。"
         },
         {
-          "en": "Add your bank card.",
-          "zh": "绑定银行卡。"
+          "en": "Add your bank card. Visa, Mastercard, UnionPay, Amex, Diners Club, Discover and JCB are accepted.",
+          "zh": "绑定银行卡：Visa、万事达、银联、美国运通、大来卡、Discover、JCB 都可以。"
         },
         {
-          "en": "After you arrive: if the app asks for a Chinese phone number, add one.",
-          "zh": "到达后：如果 App 提示绑定中国手机号，再补绑。"
+          "en": "Pay by scanning the shop's QR code.",
+          "zh": "扫商家的二维码付款。"
         }
       ],
       "tips": [
         {
-          "en": "Not every function may work with a foreign card. Check before you rely on it.",
-          "zh": "境外卡不一定能用所有功能，出发前先确认。"
+          "en": "Payments of ¥200 or less have no Alipay fee. Above ¥200, Alipay adds 3%. Your own bank may also charge a foreign-currency fee.",
+          "zh": "单笔 200 元以内支付宝不收手续费；超过 200 元收 3%。你的发卡行可能另收外币手续费。"
         },
         {
-          "en": "Exchange rates and fees: to be reported after our field test.",
-          "zh": "汇率和手续费：实测后补充。"
+          "en": "After you have paid ¥15,000 in total with a foreign card, Alipay asks you to add more identity details before you can keep paying.",
+          "zh": "用外卡累计付满 15,000 元后，支付宝会要求补充身份信息才能继续付款。"
+        },
+        {
+          "en": "Foreign cards can pay shops, but cannot send red packets or transfer money to friends.",
+          "zh": "外卡可以付给商家，但不能发红包、不能转账给朋友。"
         }
       ],
-      "source": "Team member A's own experience (2024); re-test planned for 2026-12-05"
+      "icons": {
+        "_说明": "给 B 画每步 30×34 小图用",
+        "1": "通用绿色钱包图标（不画真实支付 App 的标志，B 12-10）",
+        "2": "护照",
+        "3": "银行卡（加号）",
+        "4": "二维码 + 扫描框"
+      },
+      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards). Alipay in-app notices: ¥15,000 identity limit; accepted card list; \"international service fee when the amount is over 200 yuan\" (test payment of ¥12.90 by Mastercard: fee ¥0.00).",
+      "_待补": "汇率：等银行入账，拿实际扣的马币和当天 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测",
+      "watch_out": [
+        {
+          "en": "Over ¥200? A 3% fee applies.",
+          "zh": "单笔超过 200 元收 3% 手续费。"
+        },
+        {
+          "en": "Set it up before you fly.",
+          "zh": "出发前就设置好。"
+        }
+      ],
+      "source_short": "Tested by our team, Dec 10, 2026"
     }
   }
 }
