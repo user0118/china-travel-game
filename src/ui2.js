@@ -264,7 +264,8 @@ export const Ui2Mixin = {
     if (!line._pages || line._pages.key !== cacheKey) {
       const probe = this.add.text(0, 0, '', { fontFamily: this.FONT, fontSize: size + 'px', wordWrap: { width, useAdvancedWrap: true } });
       const measure = str => { probe.setText(str); return probe.getWrappedText(); };
-      const list = paginate(full, measure, per, /[\u4e00-\u9fff]/.test(full)).map(measure);
+      // 中文为主才按中文断句（英文句子里夹一个「春节」不算）
+      const list = paginate(full, measure, per, (full.match(/[\u4e00-\u9fff]/g) || []).length > (full.match(/[A-Za-z]/g) || []).length).map(measure);
       probe.destroy();
       Object.defineProperty(line, '_pages', { value: { key: cacheKey, list }, writable: true, configurable: true, enumerable: false });
     }
@@ -425,7 +426,17 @@ export const Ui2Mixin = {
     } else if (!guessed) {
       this.ui.add(this.add.rectangle(ICON.x, ICON.y + Math.round(this.verdictY - 200), ICON.w, ICON.h, 0xFCE3BC).setOrigin(0));
     }
-    this.primary2(BTN[scr].Continue, () => this.next());
+    // Continue 之后由 Mimi 把解释（和小贴士）讲出来：卡片上没有地方放这段话
+    this.primary2(BTN[scr].Continue, () => {
+      const lines = [q.explanation, q.tip].filter(Boolean).map(t => ({ speaker: 'mimi', face: 'happy', text: t }));
+      const say = () => {
+        if (!lines.length) return this.next();
+        this.clearUI();
+        this.mode = 'screen';
+        this.say2(lines.shift(), say);
+      };
+      say();
+    });
   },
 
   // 服务卡

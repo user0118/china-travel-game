@@ -18,6 +18,10 @@ const MIMI_SPEED = 34;
 const STEP_PX = 3;              // 每走 3 个 sprite px 换一帧脚步
 const FOLLOW = 26;              // 咩咩离玩家多远（sprite px）才跟上
 const BUMP_X = 8, BUMP_FEET = 4;
+// 碰撞：每个人脚下占一块扁椭圆（左右 BODY_X × 透视比例，前后 BODY_FEET），两个人的椭圆不能叠在一起
+const BODY_X = 9, BODY_FEET = 4;
+// 一个场景最多几个走动的路人（B 的布局里多出来的先不放，画面不挤，也不容易被堵住）
+const MAX_WALKERS = 4;
 
 // 帧号：玩家、路人同一套（0–3 下、4–7 左、8–11 右、12–15 上，第 2 帧是站立）
 const WALK = { down: 0, left: 4, right: 8, up: 12 };
@@ -114,7 +118,11 @@ export const StageMixin = {
 
     // 走动的路人
     this.walkers = [];
+    let kept = 0, lastKept = false;
     (st.walkers || []).forEach(wk => {
+      // 人数上限：follow（母子）跟着前一个人留或不留
+      if (wk.mode === 'follow') { if (!lastKept) return; }
+      else { lastKept = kept < MAX_WALKERS; if (!lastKept) return; kept += 1; }
       // follow：跟着上一个路人走同一条路，错开一点（上海退税点的母子）
       if (wk.mode === 'follow') {
         const leader = this.walkers[this.walkers.length - 1];
@@ -209,6 +217,11 @@ export const StageMixin = {
         return dNew < c.r && dNew < dOld;
       });
       if (blocked) { a.moving = false; return; }
+    }
+    // 前面站着玩家：停下来等，玩家让开再走
+    if (len > 0.01 && this.pA) {
+      const nx = a.x + dx / len * Math.min(v, len), nf = a.feet + dy / len * Math.min(v, len);
+      if (this.bodyHit(this.pA, nx, nf, a.x, a.feet)) { a.moving = false; return; }
     }
     a.face = null;
     if (len <= v || len < 0.01) {
@@ -364,6 +377,18 @@ export const StageMixin = {
       else if (this.onFloor(pA.x, nf)) nx = pA.x;
       else { pA.moving = false; pA.goal = null; return false; }
     }
+    // 撞到人就停（也试着沿着人边上滑过去）；点 NPC 的路线不管碰撞，不然走不到站位
+    if (!free) {
+      const hitAt = (x, f) => this.npcs.find(n => n.actor && this.bodyHit(n.actor, x, f, pA.x, pA.feet));
+      let hit = hitAt(nx, nf);
+      if (hit && !hitAt(nx, pA.feet)) { nf = pA.feet; hit = null; }
+      else if (hit && !hitAt(pA.x, nf)) { nx = pA.x; hit = null; }
+      if (hit) {
+        if (!hit.id) this.bumpNpc(hit, time);
+        pA.moving = false; pA.goal = null;
+        return false;
+      }
+    }
     const step = Math.hypot(nx - pA.x, nf - pA.feet);
     if (step < 0.001) { pA.moving = false; pA.goal = null; return false; }
     this.commitMove(nx, nf, step / s);
@@ -373,6 +398,15 @@ export const StageMixin = {
     const hit = this.npcs.find(n => !n.id && n.actor && Math.abs(n.actor.x - nx) < BUMP_X * s && Math.abs(n.actor.feet - nf) < BUMP_FEET);
     if (hit) this.bumpNpc(hit, time);
     return true;
+  },
+
+  // 从 (ox, of) 走到 (x, f) 会不会撞上 b：新位置叠在一起、而且比原来更近才算撞（已经叠着的可以走开）
+  bodyHit(b, x, f, ox, of) {
+    if (!b || !b.spr || !b.spr.visible || b.spr.alpha < 0.5) return false;
+    const s = this.scaleAt(f), rx = BODY_X * s;
+    const e = (px, pf) => ((b.x - px) / rx) ** 2 + ((b.feet - pf) / BODY_FEET) ** 2;
+    const now = e(x, f);
+    return now < 1 && now < e(ox, of);
   },
 
   commitMove(x, feet, spriteDist) {
