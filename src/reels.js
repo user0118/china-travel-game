@@ -1,7 +1,8 @@
 // 《年好！》· 序章第一段：刷 #ChinaTravel 短视频（B 的 prologue_reels_v1）+ 被吸进手机（prologue_v1 的 transition）
 //
-// 第一人称：玩家拿着手机，一条一条往下刷。10 条带「说法」，点收藏，这条说法就进「To check」清单。
-// 刷完第 12 条打开清单，点「Create my traveler」→ 手机屏幕发光 → 播吸入视频 → 白屏 → 捏人画面。
+// 第一人称：玩家拿着手机，一条一条往下刷。10 条带「说法」，刷到就自动收藏（书签自己变实心 + 提示条），
+// 不用玩家点。评论区可以打开，评论旁边的小心心玩家自己点。
+// 刷完第 12 条再往下刷 → 手机屏幕发光 → 播吸入视频 → 白屏 → 捏人画面（不再出现「To check」清单）。
 // 坐标都在 assets/ui/prologue_reels_v1/prologue_reels_layout.json：原点是手机屏幕左上角（画布上的 220, 12），
 // 文字的 y 是字的顶边（这个包的写法，和后来的包不同）。
 
@@ -85,18 +86,17 @@ export class ReelsScene extends Phaser.Scene {
     this.add.rectangle(440, 110, 190, 146, 0x40332E, 0.88).setOrigin(0).setDepth(5.9).setStrokeStyle(1, 0xD5AE72);
     const hint = (y, s) => this.add.text(450, y, s, { fontFamily: this.cfg().font, fontSize: '12px', color: '#F1E8D8', resolution: this.cfg().R, wordWrap: { width: 172 }, lineSpacing: 3 }).setDepth(6);
     this.hint1 = hint(120, 'Scroll, swipe up or press ↓\nfor the next post');
-    this.hint2 = hint(165, 'Tap the bookmark or press B\nto save a post to check.\nTap the bubble to read comments.');
+    this.hint2 = hint(165, 'Posts with a claim are saved\nfor you automatically.\nTap the bubble or press C\nto read comments.');
     this.counter = this.add.text(450, 236, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
 
     this.showReel(0);
     this.preloadVideo();
 
     // 往下刷：滚轮、↓ / 空格、在屏幕上往上滑
-    this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); else if (dy < 0 && this.mode === 'list') this.scrollList(dy); });
+    this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); });
     this.input.keyboard.on('keydown-DOWN', () => this.nextReel());
     this.input.keyboard.on('keydown-SPACE', () => this.nextReel());
     this.input.keyboard.on('keydown-S', () => this.nextReel());
-    this.input.keyboard.on('keydown-B', () => this.toggleSave());
     this.input.keyboard.on('keydown-C', () => this.toggleComments());
     this.input.keyboard.on('keydown-ESC', () => this.closeComments());
     this.input.on('pointerdown', p => { this.dragY = p.y; });
@@ -140,8 +140,25 @@ export class ReelsScene extends Phaser.Scene {
     this.page = this.buildReelPage(i, 0);
     this.videoLayer.add(this.page.v);
     this.overLayer.add(this.page.o);
-    this.counter.setText(`${i + 1} / ${this.L.reels.length}   ·   saved ${this.saved.length}`);
+    this.updateCounter();
     this.makeHits();
+    // 带说法的帖子：停 0.5 秒自动收藏（书签变实心 + 提示条）
+    const r = this.L.reels[i];
+    if (r.claim && !this.saved.includes(r.claim)) {
+      this.autoSave = this.time.delayedCall(500, () => {
+        if (this.index !== i || this.mode === 'leaving') return;
+        this.saved.push(r.claim);
+        this.registry.set('checklist', [...this.saved]);
+        this.page.book.setTexture('rl_bookmark_filled');
+        this.tweens.add({ targets: this.page.book, scale: { from: 1.4, to: 1 }, duration: 200, ease: 'Back.out' });
+        if (!this.sheet) this.toast();   // 评论区开着就不弹提示条，书签变实心就够了
+        this.updateCounter();
+      });
+    }
+  }
+
+  updateCounter() {
+    this.counter.setText(`${this.index + 1} / ${this.L.reels.length}   ·   saved ${this.saved.length}`);
   }
 
   // 收藏、点赞的点击区（屏幕坐标 + 220, 12）
@@ -154,37 +171,24 @@ export class ReelsScene extends Phaser.Scene {
       return z;
     };
     this.hits = [
-      zone(RC.bookmark.hit_area, () => this.toggleSave()),
       zone([RC.heart.pos[0] - 4, RC.heart.pos[1] - 4, 24, 24], () => this.toggleLike()),
       zone([RC.comment.pos[0] - 4, RC.comment.pos[1] - 4, 24, 28], () => this.toggleComments())
     ];
   }
 
   toggleLike() {
-    if (this.mode === 'list' || this.sliding || this.sheet) return;
+    if (this.mode === 'leaving' || this.sliding || this.sheet) return;
     const i = this.index;
     if (this.liked.has(i)) this.liked.delete(i); else this.liked.add(i);
     this.page.heart.setTexture(this.liked.has(i) ? 'rl_heart_filled' : 'rl_heart');
   }
 
-  toggleSave() {
-    if (this.mode === 'list' || this.sliding || this.sheet) return;
-    const r = this.L.reels[this.index];
-    const on = !this.page.book.texture.key.endsWith('filled');
-    this.page.book.setTexture(on ? 'rl_bookmark_filled' : 'rl_bookmark');
-    if (r.claim) {
-      if (on && !this.saved.includes(r.claim)) this.saved.push(r.claim);
-      if (!on) this.saved = this.saved.filter(c => c !== r.claim);
-    }
-    if (on) this.toast();
-    this.counter.setText(`${this.index + 1} / ${this.L.reels.length}   ·   saved ${this.saved.length}`);
-  }
-
   // ---------- 评论区：从手机底部弹出来 ----------
   toggleComments() {
     if (this.sheet) return this.closeComments();
-    if (this.mode === 'list' || this.mode === 'leaving' || this.sliding) return;
+    if (this.mode === 'leaving' || this.sliding) return;
     const r = this.L.reels[this.index];
+    if (this.toastC) { this.toastC.destroy(); this.toastC = null; }
     const list = ((this.cache.json.get('rl_comments') || {}).comments || {})[r.id] || [];
     const top = 112, h = S.h - top;   // 盖住屏幕下面大半
     const sh = this.add.container(0, h);
@@ -196,13 +200,34 @@ export class ReelsScene extends Phaser.Scene {
     sh.add(this.txt(S.w / 2, 12, `${r.comments} comments`, 10, this.col.bar, true));
     sh.add(this.add.rectangle(8, 28, S.w - 16, 1, 0xC8BCA5).setOrigin(0));
     let y = 36;
-    list.forEach(cm => {
+    this.cLiked = this.cLiked || new Set();
+    list.forEach((cm, ci) => {
       sh.add(this.add.image(8, y, 'rl_av16', cm.avatar % 6).setOrigin(0));
       sh.add(this.txt(30, y, cm.author, 8, '#7A6A5C'));
       const t = this.add.text(30, y + 10, cm.en, { fontFamily: this.cfg().font, fontSize: '10px', color: this.col.bar, resolution: this.cfg().R, wordWrap: { width: 140, useAdvancedWrap: true }, lineSpacing: 1 }).setOrigin(0);
       sh.add(t);
-      sh.add(this.add.image(176, y + 4, 'rl_heart').setOrigin(0).setScale(0.75).setTint(0xA8443B));
-      sh.add(this.txt(182, y + 18, cm.likes, 8, '#7A6A5C', true));
+      // 小心心：玩家自己点，点了变实心、数字 +1，再点取消
+      const key = r.id + ':' + ci;
+      const base = Number(cm.likes);
+      const heart = this.add.image(176, y + 4, 'rl_heart').setOrigin(0).setScale(0.75);
+      const num = this.txt(182, y + 18, '', 8, '#7A6A5C', true)[0];
+      const paint = () => {
+        const on = this.cLiked.has(key);
+        heart.setTexture(on ? 'rl_heart_filled' : 'rl_heart');
+        if (on) heart.clearTint(); else heart.setTint(0xB3A594);   // 没点：灰色；点了：原色红心
+        num.setText(isNaN(base) ? String(cm.likes) : String(base + (on ? 1 : 0)));
+        num.setColor(on ? '#A8443B' : '#7A6A5C');
+      };
+      paint();
+      heart.setInteractive({ useHandCursor: true, hitArea: new Phaser.Geom.Rectangle(-4, -4, 24, 34), hitAreaCallback: Phaser.Geom.Rectangle.Contains });
+      heart.on('pointerdown', (p, x, yy, ev) => {
+        ev.stopPropagation(); this.dragY = null;
+        if (this.cLiked.has(key)) this.cLiked.delete(key); else this.cLiked.add(key);
+        paint();
+        this.tweens.add({ targets: heart, scale: { from: 1, to: 0.75 }, duration: 150, ease: 'Back.out' });
+      });
+      sh.add(heart);
+      sh.add(num);
       y += Math.max(30, t.height + 16);
     });
     if (!list.length) sh.add(this.txt(S.w / 2, 60, 'No comments yet.', 10, '#7A6A5C', true));
@@ -210,6 +235,7 @@ export class ReelsScene extends Phaser.Scene {
     sh.y = h;
     this.tweens.add({ targets: sh, y: top, duration: 180, ease: 'Sine.out' });
     this.sheet = sh;
+    (this.hits || []).forEach(h => h.disableInteractive());   // 评论区盖住右边那列按钮，先关掉它们
     // 点上面压暗的那一条关闭
     this.sheetHit = this.add.zone(S.x, S.y, S.w, top).setOrigin(0).setDepth(8).setInteractive({ useHandCursor: true });
     this.sheetHit.on('pointerdown', (p, x, yy, ev) => { ev.stopPropagation(); this.dragY = null; this.closeComments(); });
@@ -220,6 +246,7 @@ export class ReelsScene extends Phaser.Scene {
     if (!sh) return;
     this.sheet = null;
     if (this.sheetHit) { this.sheetHit.destroy(); this.sheetHit = null; }
+    (this.hits || []).forEach(h => h.active && h.setInteractive({ useHandCursor: true }));
     this.tweens.add({ targets: sh, y: S.h, duration: 150, ease: 'Sine.in', onComplete: () => sh.destroy() });
   }
 
@@ -239,8 +266,8 @@ export class ReelsScene extends Phaser.Scene {
   // 下一条：当前这条往上滑出 268 px，下一条从下面滑进来（约 200 ms）
   nextReel() {
     if (this.sheet) return this.closeComments();   // 评论区开着：先关评论区
-    if (this.sliding || this.mode === 'list' || this.mode === 'leaving') return;
-    if (this.index >= this.L.reels.length - 1) return this.openList();
+    if (this.sliding || this.mode === 'leaving') return;
+    if (this.index >= this.L.reels.length - 1) return this.leave();   // 刷完最后一条：直接被吸进手机
     const cur = this.page;
     const nxt = this.buildReelPage(this.index + 1, VIDEO_H);
     this.videoLayer.add(nxt.v);
@@ -257,65 +284,17 @@ export class ReelsScene extends Phaser.Scene {
     });
   }
 
-  // 刷完：打开「To check」清单
-  openList() {
-    this.mode = 'list';
-    (this.hits || []).forEach(h => h.destroy());
-    this.videoLayer.removeAll(true);
-    this.overLayer.removeAll(true);
-    this.fixedLayer.removeAll(true);
-    this.chrome.setVisible(false);
-    this.hint1.setText('These are the posts you saved.\nLet\'s go and check them!');
-    this.hint2.setText('');
-    this.counter.setText('');
-    const CL = this.L.checklist_screen;
-    const f = this.fixedLayer;
-    f.add(this.add.image(0, 0, 'rl_check_bg').setOrigin(0));
-    f.add(this.txt(CL.time.x, CL.time.y, CL.time.text, CL.time.px, this.col.cream));
-    // 标题放在绿色横条正中（横条是屏幕第 18–46 行）
-    f.add(this.add.text(CL.title.x_center, 32, CL.title.text, { fontFamily: this.cfg().font, fontSize: '24px', color: this.col.cream, resolution: this.cfg().R }).setOrigin(0.5, 0.5));
-    // 清单行：只列收藏过的说法
-    const VP = CL.list_viewport, RW = CL.row;
-    this.listC = this.add.container(0, 0);
-    const listMask = this.make.graphics({ add: false }).fillStyle(0xffffff).fillRect(S.x + VP.x, S.y + VP.y, VP.w, VP.h).createGeometryMask();
-    this.listC.setMask(listMask);
-    f.add(this.listC);
-    const thumbOf = id => RW.thumb.order.findIndex(s => s.endsWith(' ' + id));
-    const rows = this.saved.map(id => this.L.reels.find(r => r.claim === id));
-    if (!rows.length) {
-      this.listC.add(this.txt(100, VP.y + 20, 'Nothing saved.\nThat\'s OK! Mimi will\nshow you the claims.', 10, this.col.row, true));
-    }
-    rows.forEach((r, i) => {
-      const y = RW.first_y + i * RW.step;
-      this.listC.add(this.add.nineslice(RW.x, y, 'rl_row_9slice', null, RW.size[0], RW.size[1], RW.slice, RW.slice, RW.slice, RW.slice).setOrigin(0));
-      const th = thumbOf(r.claim);
-      if (th >= 0) this.listC.add(this.add.image(RW.x + RW.thumb.pos_in_row[0], y + RW.thumb.pos_in_row[1], 'rl_thumb', th).setOrigin(0));
-      const t = this.add.text(RW.x + RW.text.x, y, r.row, { fontFamily: this.cfg().font, fontSize: RW.text.px + 'px', color: this.col.row, resolution: this.cfg().R, wordWrap: { width: RW.text.width, useAdvancedWrap: true }, lineSpacing: 1 }).setOrigin(0);
-      t.y = y + (t.height > 14 ? RW.text.y_two_lines[0] : RW.text.y_one_line);
-      this.listC.add(t);
-      this.listC.add(this.add.image(RW.x + RW.checkbox.pos_in_row[0], y + RW.checkbox.pos_in_row[1], 'rl_checkbox').setOrigin(0));
-    });
-    this.listMax = Math.max(0, rows.length * RW.step - VP.h);
-    // 「Create my traveler」按钮
-    const B = CL.button;
-    f.add(this.add.nineslice(B.pos[0], B.pos[1], 'rl_btn_red_9slice', null, B.size[0], B.size[1], B.slice, B.slice, B.slice, B.slice).setOrigin(0));
-    f.add(this.txt(B.pos[0] + B.text.x_center, B.pos[1] + B.text.y, B.text.text, B.text.px, this.col.cream, true));
-    const z = this.add.zone(S.x + B.pos[0], S.y + B.pos[1], B.size[0], B.size[1]).setOrigin(0).setDepth(7).setInteractive({ useHandCursor: true });
-    z.on('pointerdown', () => this.leave());
-    this.input.keyboard.once('keydown-ENTER', () => this.leave());
-    // 收藏的说法记下来：后面题目卡写「From your check list」，结局报告也用这张清单
-    this.registry.set('checklist', [...this.saved]);
-  }
-
-  scrollList(dy) {
-    if (!this.listC || !this.listMax) return;
-    this.listC.y = Phaser.Math.Clamp(this.listC.y - dy * 0.3, -this.listMax, 0);
-  }
-
   // 被吸进手机：屏幕发光 0.7 秒 + 房间压暗 → 视频 → 白屏 0.5 秒 → 捏人画面
   leave() {
     if (this.mode === 'leaving') return;
     this.mode = 'leaving';
+    if (this.autoSave) this.autoSave.remove();
+    (this.hits || []).forEach(h => h.destroy());
+    this.hint1.setText('Whoa… the screen\nis glowing!');
+    this.hint2.setText('');
+    this.counter.setText('');
+    // 收藏的说法记下来：后面题目卡写「From your check list」，结局报告也用这张清单
+    this.registry.set('checklist', [...this.saved]);
     const glow = this.add.image(S.x, S.y, 'pr_glow').setOrigin(0).setDepth(4.5).setAlpha(0);
     const dim = this.add.rectangle(0, 0, 640, 360, 0x34101A, 0).setOrigin(0).setDepth(4.4);
     this.tweens.add({ targets: glow, alpha: 0.78, duration: 700 });
