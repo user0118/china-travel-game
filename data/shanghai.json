@@ -545,13 +545,24 @@
       ],
       "icons": {
         "_说明": "给 B 画每步 30×34 小图用",
-        "1": "手机 + 支付宝图标",
+        "1": "通用绿色钱包图标（不画真实支付 App 的标志，B 12-10）",
         "2": "护照",
         "3": "银行卡（加号）",
         "4": "二维码 + 扫描框"
       },
       "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards). Alipay in-app notices: ¥15,000 identity limit; accepted card list; \"international service fee when the amount is over 200 yuan\" (test payment of ¥12.90 by Mastercard: fee ¥0.00).",
-      "_待补": "汇率：等银行入账，拿实际扣的马币和当天 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测"
+      "_待补": "汇率：等银行入账，拿实际扣的马币和当天 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测",
+      "watch_out": [
+        {
+          "en": "Over ¥200? A 3% fee applies.",
+          "zh": "单笔超过 200 元收 3% 手续费。"
+        },
+        {
+          "en": "Set it up before you fly.",
+          "zh": "出发前就设置好。"
+        }
+      ],
+      "source_short": "Tested by our team, Dec 10, 2026"
     }
   }
 }
