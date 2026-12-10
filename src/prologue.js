@@ -127,6 +127,8 @@ export class CreateTravelerScene extends PrologueBase {
   constructor() { super('CreateTraveler'); }
 
   preload() {
+    // 从吸入视频的白屏过来：读素材的这一下先铺白底，不闪深色
+    if (this.registry.get('whiteIn')) this.cameras.main.setBackgroundColor('#FFFFFF');
     this.load.image('room_bg', ROOM);
     ['ct_frame', 'ct_haircolor_off', 'sel_ring_44', 'sel_ring_36', 'btn_next', 'dd_arrow_down', 'dd_arrow_up', 'menu_9slice', 'menu_row_sel_9slice']
       .forEach(k => this.load.image(k, CT + k + '.png'));

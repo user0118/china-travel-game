@@ -45,7 +45,12 @@ export const StageMixin = {
     return Math.max(0.2, 3 * (feet - h) / (356 - h));
   },
 
-  onFloor(x, feet) { return inPoly(x, feet, this.stage.floor_polygon); },
+  // 能站人的地面：B 的布局里有就用；没有就用区域里写的 floor；都没有就整片画面都能走（不会卡住）
+  onFloor(x, feet) {
+    const poly = this.stage.floor_polygon || (this.zone && this.zone.floor);
+    if (!poly) return feet > this.stage.horizon + 20 && feet <= 360 && x >= 0 && x <= 640;
+    return inPoly(x, feet, poly);
+  },
 
   // ---------- 建场景 ----------
   stageBuild() {
@@ -448,7 +453,8 @@ export const StageMixin = {
   // 调试（G）：绿 = 能站人的地面，蓝 = NPC 点击区，金点 = 站位，黄 = 触发点
   stageDebug(g) {
     const st = this.stage;
-    g.lineStyle(1, 0x00ff66, 1).strokePoints(st.floor_polygon.map(([x, y]) => ({ x, y })), true);
+    const fp = st.floor_polygon || this.zone.floor;
+    if (fp) g.lineStyle(1, 0x00ff66, 1).strokePoints(fp.map(([x, y]) => ({ x, y })), true);
     [...this.npcs, ...(this.objs || [])].forEach(n => { if (n.click) { g.lineStyle(1, n.obj ? 0xff9900 : 0x3399ff, 1).strokeRect(n.click.x, n.click.y, n.click.w, n.click.h); } });
     (st.keep_clear || []).forEach(c => g.lineStyle(1, 0xff66cc, 0.5).strokeCircle(c.x, c.feet, c.r));
     Object.values(st.stops || {}).forEach(sp => {
