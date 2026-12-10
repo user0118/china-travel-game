@@ -242,7 +242,7 @@ class ZoneScene extends Phaser.Scene {
     this.W = this.registry.get('world');
     this.profile = this.registry.get('profile');
     if (!this.registry.get('state')) {
-      this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' } });
+      this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' }, lang: 'en', showZh: false });
     }
     this.S = this.registry.get('state');
   }
@@ -330,10 +330,7 @@ class ZoneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-G', () => this.toggleDebug());
     this.input.keyboard.on('keydown', ev => { if (this.onKey) this.onKey(ev); });   // 付款键盘等
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => this.choiceGo && this.choiceGo[i] && this.choiceGo[i]()));
-    this.input.keyboard.on('keydown-C', () => {
-      this.S.showZh = this.S.showZh === false;
-      if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
-    });
+    this.input.keyboard.on('keydown-C', () => this.toggleLang());
 
     // 第一次进入这个区域时播放的对话
     const enterFlag = 'enter:' + this.zoneId;
@@ -343,6 +340,15 @@ class ZoneScene extends Phaser.Scene {
     } else {
       this.showIdleHint();
     }
+  }
+
+  // 中英切换：英文模式整个界面只有英文；中文模式对话框里换成中文（按 C 或点左上角的按钮）
+  toggleLang() {
+    this.S.lang = this.S.lang === 'zh' ? 'en' : 'zh';
+    this.S.showZh = this.S.lang === 'zh';
+    this.drawHud();
+    if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
+    else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose);
   }
 
   // 放进地图层 / 界面层
@@ -509,9 +515,8 @@ class ZoneScene extends Phaser.Scene {
     if (n.id || (n.bumpUntil && time < n.bumpUntil)) return;
     n.bumpUntil = time + 3000;
     const line = Phaser.Utils.Array.GetRandom(BUMP_LINES);
-    const showZh = this.S.showZh !== false;
-    const t1 = this.text(0, 0, line.en, 11, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5, 0);
-    const t2 = showZh ? this.text(0, t1.height + 1, line.zh, 10, CSS.soft).setOrigin(0.5, 0) : null;
+    const t1 = this.text(0, 0, this.S.lang === 'zh' ? line.zh : line.en, 11, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5, 0);
+    const t2 = null;
     const w = Math.max(t1.width, t2 ? t2.width : 0) + 12;
     const h = t1.height + (t2 ? t2.height + 1 : 0) + 8;
     const g = this.add.graphics();
@@ -822,7 +827,7 @@ class ZoneScene extends Phaser.Scene {
   clearUI() {
     this.ui.removeAll(true);
     this.primary = null;
-    if (this.hud) this.hud.setVisible(true);
+    if (this.hud) this.hud.setVisible(!this.phoneOpen);
     if (this.mimi && !this.phoneOpen) this.mimi.setVisible(true);
   }
 
@@ -1209,6 +1214,16 @@ class ZoneScene extends Phaser.Scene {
       if (!this.S.badges.includes(c)) img.setTintFill(C.coffee).setAlpha(0.35);
       this.hud.add(img);
     });
+    // 中英切换按钮：EN | 中文，当前语言高亮
+    const bx = GAME_W - 152 - 80, by = 10;
+    this.hud.add(this.add.rectangle(bx, by, 72, 22, C.coffee, 0.9).setOrigin(0).setStrokeStyle(1, C.gold));
+    const zhOn = this.S.lang === 'zh';
+    this.hud.add(this.add.rectangle(zhOn ? bx + 36 : bx, by, 36, 22, C.brick).setOrigin(0));
+    this.hud.add(this.text(bx + 18, by + 11, 'EN', 12, zhOn ? CSS.gold : CSS.cream).setOrigin(0.5));
+    this.hud.add(this.text(bx + 54, by + 11, '中文', 12, zhOn ? CSS.cream : CSS.gold).setOrigin(0.5));
+    const hit = this.add.rectangle(bx, by, 72, 22, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
+    hit.on('pointerdown', () => this.toggleLang());
+    this.hud.add(hit);
   }
 
   showIdleHint() {
