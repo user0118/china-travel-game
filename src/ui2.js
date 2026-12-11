@@ -120,6 +120,11 @@ export function mergeUi2(world, json, dir) {
     const spec = { ...v, _dir: dir };
     world.ui2[pack + '/' + k] = spec;
     if (!world.ui2[k]) world.ui2[k] = spec;
+    // 成都、潮汕的界面写着 same_layout_as（照北京哪一张的版式）：按钮的点击范围也照那一张
+    const base = /ui\.(\w+)/.exec(v.same_layout_as || '');
+    if (base && BTN[base[1]] && !BTN[k]) {
+      BTN[k] = base[1] === 'phrase_xiexie' ? { 'Got it': BTN.phrase_xiexie['Got it'] } : BTN[base[1]];
+    }
   });
   // 对话框、顶头特效、徽章、咩咩探头这些公用零件以第一个有它们的包（北京）为准
   if (json.dialog && typeof json.dialog === 'object' && !world.dialog2) { world.dialog2 = json.dialog; world.ui2base = dir; }
@@ -131,6 +136,12 @@ export function mergeUi2(world, json, dir) {
 export const Ui2Mixin = {
   // ---------- 小工具 ----------
   tk(spec, file) { return P + spec._dir + file; },        // 某张界面所在包里的图
+  // 每座城自己的那一套界面：城市文件里写 "ui": { "chapter_title": "chapter", ... }，北京的界面名换成这座城的
+  uiId(id) {
+    const city = this.zone && this.zone.city;
+    const a = city && this.W.ui2Alias && this.W.ui2Alias[city];
+    return (a && a[id]) || id;
+  },
   bk(file) { return P + this.W.ui2base + file; },         // 公用零件（北京包）
   u2key(file) { return P + file; },
   // 当前语言：英文模式只显示英文，中文模式显示中文（没有中文就退回英文）
@@ -152,6 +163,7 @@ export const Ui2Mixin = {
 
   // 一张界面：opts.text = { 序号 或 原文字: 新文字 / {text, x, y, size, color, rotate} / null(不画) }
   screen2(id, opts = {}) {
+    id = this.uiId(id);
     const spec = this.W.ui2[id];
     if (!spec) { this.showError('找不到界面', `beijing_v2_layout.json 的 ui 里没有「${id}」。`); return null; }
     const items = [];
@@ -356,11 +368,11 @@ export const Ui2Mixin = {
   showScreen2(s, after) {
     this.clearUI();
     this.mode = 'screen';
-    const id = s.screen;
+    const id = this.uiId(s.screen);
     this.screen2(id, { text: s.screenText });
     const done = after || (() => this.next());
     const spec = this.W.ui2[id];
-    const bid = id.split('/').pop();
+    const bid = BTN[id] ? id : id.split('/').pop();
     const btn = BTN[bid] && Object.values(BTN[bid])[0];
     if (btn) this.primary2(btn, done);
     else {
@@ -485,18 +497,22 @@ export const Ui2Mixin = {
     this.drawHud();
     this.clearUI();
     this.mode = 'screen';
-    const spec = this.W.ui2.badge_collected;
-    const show = c => (c === 'chengdu' ? 'xian' : c);   // 第三站暂用西安的 id
+    const spec = this.W.ui2[this.uiId('badge_collected')];
+    const show = c => (c === 'chengdu' ? 'xian' : c);   // 旧存档里第三站叫 xian
     const label = CITY_LABEL[city] || city;
     const extra = [];
+    // 北京那张要程序画徽章；成都、潮汕的徽章已经画进底图
     const bb = spec.badge_big;
-    const cityFile = city === 'xian' ? 'chengdu' : city;
-    extra.push(this.add.image(bb.x, bb.y, this.bk(`badges/badge_${cityFile}.png`)).setOrigin(0).setScale(bb.scale));
-    spec.badge_row.forEach(r => {
-      const got = this.S.badges.includes(show(r.city)) || this.S.badges.includes(r.city);
-      extra.push(this.add.image(r.x, r.y, this.bk(`badges/badge_${r.city}${got ? '' : '_locked'}.png`)).setOrigin(0).setScale(r.size / 32));
-    });
-    this.screen2('badge_collected', { text: { 'Beijing badge collected!': `${label} badge collected!`, '2 / 4': `${this.S.badges.length} / 4` }, extra });
+    if (bb) {
+      const cityFile = city === 'xian' ? 'chengdu' : city;
+      extra.push(this.add.image(bb.x, bb.y, this.bk(`badges/badge_${cityFile}.png`)).setOrigin(0).setScale(bb.scale));
+      spec.badge_row.forEach(r => {
+        const got = this.S.badges.includes(show(r.city)) || this.S.badges.includes(r.city);
+        extra.push(this.add.image(r.x, r.y, this.bk(`badges/badge_${r.city}${got ? '' : '_locked'}.png`)).setOrigin(0).setScale(r.size / 32));
+      });
+    }
+    const n = `${this.S.badges.length} / 4`;
+    this.screen2('badge_collected', { text: { 'Beijing badge collected!': `${label} badge collected!`, '2 / 4': n, '3 / 4': n, '4 / 4': n }, extra });
     this.primary2(BTN.badge_collected['Got it'], () => this.next());
   },
 
@@ -825,9 +841,144 @@ export const Ui2Mixin = {
     show();
   },
 
+  // ---------- 成都、潮汕的手机界面（订位、叫车、扫码点餐、民宿聊天） ----------
+  // 手机图放在 spec 的 (x, y)；字的坐标相对手机左上角，y 是字身中线。右下角是咩咩的对话框。
+  // opts.text：{原文字: 新文字 / {text, color…} / null}；opts.buttons：{按钮上的字: 点了做什么}，
+  // 第一个按钮也接空格；opts.mimi：{face, text: {en, zh}} 换掉咩咩那两行；opts.hits：[{rect, fn}] 额外的点击区
+  phone3(id, opts = {}) {
+    const spec = this.W.ui2[this.uiId(id)];
+    if (!spec) { this.showError('找不到界面', `ui 里没有「${id}」。`); return; }
+    this.clearUI();
+    this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    const ui = this.ui;
+    ui.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.59).setOrigin(0));
+    ui.add(this.add.image(spec.x, spec.y, this.tk(spec, spec.layer)).setOrigin(0));
+    const over = opts.text || {};
+    const drawn = [];
+    (spec.text || []).forEach(t => {
+      let v = over[t.text];
+      if (v === null) return;
+      if (typeof v === 'string') v = { text: v };
+      const items = this.t2({ ...t, x: t.x + spec.x, y: t.y + spec.y }, v || {});
+      items.forEach(o => ui.add(o));
+      drawn.push({ label: t.text, obj: items[0] });
+    });
+    (opts.extra || []).forEach(o => ui.add(o));
+    // 咩咩的对话框
+    const md = spec.mimi_dialog;
+    if (md && opts.mimi !== false) {
+      ui.add(this.add.image(0, 0, this.tk(spec, md.layer)).setOrigin(0));
+      const face = (opts.mimi && opts.mimi.face) || (/portrait_mimi_(\w+)/.exec(md.portrait) || [])[1] || 'smile';
+      const pf = `${this.W.ui2base}portraits/portrait_mimi_${face}.png`;
+      if (this.has2(pf)) ui.add(this.add.image(290, md.portrait_bottom || 350, P + pf).setOrigin(0, 1));
+      ui.add(this.add.rectangle(386, 274, 92, 18, 0x55645A).setOrigin(0).setStrokeStyle(2, 0xD9A441));
+      ui.add(this.add.text(432, 283, this.Lx({ en: 'Mimi', zh: '咩咩' }), { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', resolution: this.res() }).setOrigin(0.5));
+      const lines = opts.mimi && opts.mimi.text ? [this.Lx(opts.mimi.text)] : md.lines.map(l => l.text);
+      ui.add(this.add.text(390, 302, lines.join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.res(), lineSpacing: 4, wordWrap: { width: 230, useAdvancedWrap: true } }).setOrigin(0));
+    }
+    // 按钮：在画好的字周围放点击区
+    let first = null;
+    Object.entries(opts.buttons || {}).forEach(([label, fn]) => {
+      const d = drawn.find(x => x.label === label);
+      if (!d) return;
+      const b = d.obj.getBounds();
+      this.hot([b.x - 14, b.y - 5, b.width + 28, b.height + 10], fn);
+      if (!first) first = fn;
+    });
+    (opts.hits || []).forEach(h => this.hot(h.rect, h.fn, 0));
+    this.primary2(null, first || opts.space || (() => {}));
+    return drawn;
+  },
+
+  // 成都：订年夜饭（除夕全满，只能候补）
+  phoneBooking(s) {
+    const done = () => this.next();
+    this.phone3('booking', {
+      buttons: {
+        'Join waitlist': () => { this.S.flags['cd-waitlist'] = true; this.phone3('booking', { text: { '12 ahead': { text: "You're in!", color: '#3E7A4A' } }, mimi: { face: 'wink', text: { en: "We're on the waitlist. But let's not count on it!", zh: '排上候补了，不过别太指望。' } }, space: done }); this.hot([0, 0, 640, 360], done, 0); },
+        Back: done
+      }
+    });
+  },
+
+  // 潮汕：民宿聊天。长按（点）地址复制
+  phoneChat(s) {
+    const drawn = this.phone3('guesthouse_chat', { space: () => copy() });
+    const addr = drawn.filter(d => /汕头|××路/.test(d.label)).map(d => d.obj.getBounds());
+    let copied = false;
+    const copy = () => {
+      if (copied) return;
+      copied = true;
+      this.S.flags['cs-address'] = true;
+      const b = addr[0];
+      if (b) {
+        const t = this.add.text(b.x + b.width / 2, b.y - 14, this.Lx({ en: 'Copied!', zh: '已复制' }), { fontFamily: this.FONT, fontSize: '10px', color: '#FCEBC8', backgroundColor: '#3B1E14', padding: { x: 4, y: 2 }, resolution: this.res() }).setOrigin(0.5);
+        this.ui.add(t);
+      }
+      this.time.delayedCall(700, () => this.next());
+    };
+    if (addr.length) {
+      const x0 = Math.min(...addr.map(b => b.x)) - 6, y0 = Math.min(...addr.map(b => b.y)) - 4;
+      const x1 = Math.max(...addr.map(b => b.x + b.width)) + 6, y1 = Math.max(...addr.map(b => b.y + b.height)) + 4;
+      this.hot([x0, y0, x1 - x0, y1 - y0], copy);
+    }
+  },
+
+  // 潮汕：网约车。先空着目的地 → 贴上地址 → 叫车 → 司机快到了
+  phoneRide(s) {
+    const arriving = () => this.phone3('ride_arriving', { buttons: { Call: () => this.next(), Message: () => this.next() }, space: () => this.next() });
+    const filled = () => this.phone3('ride_request', { buttons: { 'Request ride': arriving } });
+    this.phone3('ride_request_empty', { buttons: { 'Where to?': filled }, text: { 'Request ride': { alpha: 0.45 } } });
+  },
+
+  // 潮汕：扫码点餐。菜单（No pork）→ 点卤猪脚看详情（含猪肉，跳过）→ 点两样不含猪肉的菜 → 购物车 → 下单
+  phoneOrder(s) {
+    const DISHES = [['牛肉丸粿条', 18, { en: 'Beef ball rice noodles', zh: '牛肉丸粿条' }], ['卤鹅片', 48, { en: 'Braised goose', zh: '卤鹅片' }], ['发粿', 6, { en: 'Fa kueh (steamed cake)', zh: '发粿' }], ['卤猪脚', 38, null]];
+    const picked = [];
+    const menu = () => {
+      const tick = Object.fromEntries(picked.map(n => [n, { text: n + ' ✓', color: '#3E7A4A' }]));
+      const drawn = this.phone3('order_menu', { text: tick, space: () => {} });
+      DISHES.forEach(([name, price, label]) => {
+        const d = drawn.find(x => x.label === name);
+        if (!d) return;
+        const b = d.obj.getBounds();
+        const spec = this.W.ui2[this.uiId('order_menu')];
+        this.hot([spec.x + 14, b.y - 8, 178, 42], () => (label ? add(name) : detail()), 0);
+      });
+    };
+    const add = name => {
+      if (!picked.includes(name)) picked.push(name);
+      if (picked.length >= 2) return cart();
+      menu();
+    };
+    const detail = () => this.phone3('order_detail', {
+      buttons: {
+        Skip: menu,
+        'Add anyway': () => this.phone3('order_detail', { mimi: { face: 'surprised', text: { en: "You said no pork! Let's skip it. Baa.", zh: '你说过不吃猪肉的！跳过吧。咩。' } }, buttons: { Skip: menu } })
+      }
+    });
+    const cart = () => {
+      const [a, b] = picked.map(n => DISHES.find(d => d[0] === n));
+      const total = a[1] + b[1];
+      const text = { '牛肉丸粿条': a[0], '¥18': '¥' + a[1], '卤鹅片': b[0], '¥48': '¥' + b[1], '¥66': '¥' + total, 'Order placed': null };
+      this.phone3('order_cart', {
+        text,
+        buttons: {
+          'Place order': () => {
+            this.S.flags['cs-ordered'] = true;
+            this.phone3('order_cart', { text: { ...text, 'Order placed': undefined }, mimi: { face: 'happy', text: { en: 'Order placed! Food is on the way. Baa.', zh: '下单啦！菜马上就来。咩。' } }, space: () => this.next() });
+            this.hot([0, 0, 640, 360], () => this.next(), 0);
+          }
+        }
+      });
+    };
+    menu();
+  },
+
   // ---------- 左上角：B 的日期倒计时牌 + 下一步 ----------
   drawHud2() {
-    const spec = this.W.ui2.hud_date_countdown;
+    const spec = this.W.ui2[this.uiId('hud_date_countdown')];
     const { date, goal } = this.S.hud;
     if (date) {
       // "February 2, 2027 · 3 days to New Year's Eve" → "Feb 2" + "3"

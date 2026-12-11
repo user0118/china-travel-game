@@ -85,6 +85,18 @@ export const StageMixin = {
     this.mimi = this.mA.spr;
     this.mA.parkedAt = { x: sp.x, feet: sp.feet };
     this.trail = [];
+    // 固定镜头（年夜饭、英歌表演）：玩家、咩咩摆好姿势不走动；坐着的只露上半身
+    if (st.fixedPose) {
+      [[this.pA, st.fixedPose.player], [this.mA, st.fixedPose.mimi]].forEach(([a, pose]) => {
+        a.fixedScale = pose.scale;
+        a.frameLock = pose.frame;
+        if (pose.crop) { a.spr.setCrop(0, 0, 32, pose.crop); if (a.shadow) { a.shadow.destroy(); a.shadow = null; } }
+        this.renderActor(a);
+      });
+      if (st.fg) [this.pA, this.mA].forEach(a => { a.depthBoost = 1000; this.renderActor(a); });
+    }
+    // 年夜饭的前景（桌子）：盖在桌后的人上面，两边坐着的玩家、咩咩再盖在它上面
+    if (st.fg) this.w(this.add.image(0, 0, st.id + '_stagefg').setOrigin(0).setDepth(900));
 
     // NPC：B 的 npcs 按精灵图对上区域里的 npcs（谁说什么话写在城市文件里）
     this.npcs = [];
@@ -112,7 +124,25 @@ export const StageMixin = {
     // 站着的路人
     (st.idlers || []).forEach(id => {
       const a = actor(id.sheet, id.start_frame || 0, id.x, id.feet, 'idler');
-      if (this.anims.exists(id.sheet + '-idle')) a.spr.play({ key: id.sheet + '-idle', startFrame: id.start_frame || 0 });
+      if (id.scale) { a.fixedScale = id.scale; this.renderActor(a); }
+      if (id.dance) {
+        // 英歌舞者：4 帧循环，每人从自己的第 start 帧开始，节拍错开
+        const key = id.sheet + '-dance';
+        if (!this.anims.exists(key)) this.anims.create({ key, frameRate: 1000 / id.dance.ms, repeat: -1, frames: this.anims.generateFrameNumbers(id.sheet, { start: 0, end: 3 }) });
+        a.spr.play({ key, startFrame: id.dance.start });
+      } else if (id.frames) {
+        // 坐着吃饭的客人：正面待机两帧交替
+        const key = id.sheet + '-seat';
+        if (!this.anims.exists(key)) this.anims.create({ key, frameRate: 1000 / (id.frame_ms || 533), repeat: -1, frames: id.frames.map(f => ({ key: id.sheet, frame: f })) });
+        a.spr.play(key);
+      } else if (id.crowd) a.spr.setFrame(STAND[id.face || 'down']);
+      else if (this.anims.exists(id.sheet + '-idle')) a.spr.play({ key: id.sheet + '-idle', startFrame: id.start_frame || 0 });
+      if (id.clip) {
+        // clip_below_y：从这一行往下不画（坐在桌子后面）；影子也不画
+        const top = id.feet - ORIGIN_Y * 48 * a.spr.scaleY;
+        a.spr.setCrop(0, 0, 32, Math.max(1, (id.clip - top) / a.spr.scaleY));
+        if (a.shadow) { a.shadow.destroy(); a.shadow = null; }
+      }
       this.npcs.push({ id: null, body: a.spr, actor: a, talk: [], solid: false, head: () => 46 * a.spr.scaleY + 4 });
     });
 
@@ -173,7 +203,8 @@ export const StageMixin = {
     const spr = a.spr;
     spr.setScale(s);
     let dip = 0;
-    if (a.kind === 'player' || a.kind === 'walker' || a.kind === 'mimi') {
+    if (a.frameLock != null) { if (spr.anims.isPlaying) spr.anims.stop(); spr.setFrame(a.frameLock); }
+    else if (a.kind === 'player' || a.kind === 'walker' || a.kind === 'mimi') {
       if (a.moving) {
         const idx = Math.floor(a.dist / STEP_PX) % 4;
         if (spr.anims.isPlaying) spr.anims.stop();
@@ -186,7 +217,7 @@ export const StageMixin = {
         spr.setFrame(STAND[a.face && a.kind === 'walker' ? a.face : a.dir] ?? STAND.down);
       }
     }
-    spr.setPosition(a.x, a.feet + dip).setDepth(a.feet);
+    spr.setPosition(a.x, a.feet + dip).setDepth(a.feet + (a.depthBoost || 0));
     if (a.shadow) {
       const w = 18 * s * 0.85;
       a.shadow.setPosition(a.x, a.feet).setDisplaySize(w, w * 14 / 64).setDepth(a.feet - 0.5).setAlpha(spr.alpha);
@@ -332,9 +363,10 @@ export const StageMixin = {
 
     const pA = this.pA;
     let moved = false;
-    if (!this.busy || pA.scripted) moved = this.movePlayer(time, dt);
+    if (this.stage.fixed) pA.moving = false;   // 固定镜头：不走动
+    else if (!this.busy || pA.scripted) moved = this.movePlayer(time, dt);
     else pA.moving = false;
-    this.followMimiStage(dt, moved);
+    if (!this.stage.fixed) this.followMimiStage(dt, moved);
     this.renderActor(pA);
     this.renderActor(this.mA);
     if (moved) this.checkSpots();

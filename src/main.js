@@ -14,6 +14,8 @@ import { StageMixin, MetroMixin } from './stage.js';
 import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
 import { ReelsScene } from './reels.js';
 import { CabinMixin, loadCabin, sitFile } from './cabin.js';
+import { TransitMixin, loadTransit } from './transit.js';
+import { EndingMixin } from './ending.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -48,7 +50,7 @@ const PLAYER = { walk: { down: 0, left: 4, right: 8, up: 12 }, stand: { down: 1,
 const EMOTE = { question: 0, heart: 1, smile: 2, dots: 3 };
 // 咩咩大头像（assets/mimi/portrait/mimi_portrait_badges.json）
 const FACE = { smile: 0, curious: 1, wink: 2, deadpan: 3, surprised: 4, happy: 5, worried: 6 };
-const BADGES = ['shanghai', 'beijing', 'xian', 'chaoshan'];
+const BADGES = ['shanghai', 'beijing', 'chengdu', 'chaoshan'];
 const MINI_BADGE = { shanghai: [14, 36], beijing: [29, 36], xian: [14, 42], chaoshan: [29, 42] };
 
 // ---------- 读数据的小工具：兼容「字符串」和「{en, zh}」两种写法 ----------
@@ -111,6 +113,7 @@ class BootScene extends Phaser.Scene {
       Object.assign(world.quizzes, city.quizzes || {});
       Object.assign(world.cards, city.cards || {});
       Object.entries(city.zones || {}).forEach(([id, z]) => { world.zones[id] = { ...z, id, city: city.city }; });
+      if (city.ui) { world.ui2Alias = world.ui2Alias || {}; world.ui2Alias[city.city] = city.ui; }
     });
     if (this.failed.length) return this.fail();
     // 透视场景：区域里写 "stage": "bj2_street"，背景就用 B 的透视图
@@ -119,7 +122,9 @@ class BootScene extends Phaser.Scene {
     (this.stageFiles || []).forEach(path => {
       const pack = this.cache.json.get(path);
       if (!pack) return;
-      (pack.scenes || []).forEach(s => { world.stages[s.id] = { ...s, _dir: dirOf(path) }; });
+      // 成都、潮汕包（12-11）的 scenes 是 {场景名: {...}}，格式不一样：先换成北京包的写法
+      const scenes = Array.isArray(pack.scenes) ? pack.scenes : convertScenes(pack.scenes || {}, dirOf(path), world);
+      scenes.forEach(s => { world.stages[s.id] = { ...s, _dir: dirOf(path) }; });
       if (pack.metro) world.metro = { ...pack.metro, _dir: dirOf(path) };
     });
     // B 的新界面（对话框、卡片、手机）
@@ -169,6 +174,10 @@ class BootScene extends Phaser.Scene {
     Object.values(world.stages).forEach(st => (st.walkers || []).forEach(wk => {
       if (!world.sprites[wk.sheet]) sheet(wk.sheet, st._dir + 'crowd/' + wk.sheet + '.png');
     }));
+    Object.values(world.stages).forEach(st => (st.idlers || []).forEach(id => {
+      if (id.crowd && !world.sprites[id.sheet]) sheet(id.sheet, st._dir + 'crowd/' + id.sheet + '.png');
+    }));
+    Object.values(world.stages).forEach(st => { if (st.fg) this.load.image(st.id + '_stagefg', st._dir + st.fg); });
     // 地铁过场：车厢、隧道、坐着的人、站着的人
     if (world.metro) {
       const m = world.metro, d = m._dir;
@@ -177,6 +186,16 @@ class BootScene extends Phaser.Scene {
       (m.standing || []).forEach(sd => sheet(sd.sheet, d + 'crowd/' + sd.sheet + '.png'));
     }
     (this.uiPacks || []).forEach(p => loadUi2(this, p.json, p.dir));
+    loadTransit(this);
+    // 成都、潮汕的 NPC 大头像：城市文件的 npcs 里写 portraitDir（包的文件夹），三种表情都读进来
+    Object.values(world.npcs).forEach(n => {
+      if (!n.portrait || !n.portraitDir) return;
+      world.portraitDir[n.portrait] = n.portraitDir;
+      ['smile', 'laugh', 'surprised'].forEach(e => {
+        const f = `${n.portraitDir}portraits/portrait_${n.portrait}_${e}.png`;
+        if (!this.textures.exists('u2:' + f)) this.load.image('u2:' + f, f);
+      });
+    });
     Object.values(world.zones).forEach(z => {
       this.load.image(z.id + '_bg', z.bg);
       if (z.fg) this.load.image(z.id + '_fg', z.fg);
@@ -779,6 +798,14 @@ class ZoneScene extends Phaser.Scene {
       if (s.wallet) return this.showWallet2(s);
       if (s.taxRefund) return this.showTaxRefund2(s);
       if (s.phone === 'pay') return this.phonePay(s);
+      if (s.transit) return this.showTransit(s);
+      if (s.wait) return this.waitStep(s.wait);
+      if (s.compare) return this.showCompare();
+      if (s.ending) return this.showEnding();
+      if (s.phone === 'booking') return this.phoneBooking(s);
+      if (s.phone === 'chat') return this.phoneChat(s);
+      if (s.phone === 'ride') return this.phoneRide(s);
+      if (s.phone === 'order') return this.phoneOrder(s);
       const qid = s.raise || s.quiz || s.reveal;
       const q = qid && this.W.quizzes[qid];
       if (q && q.card) {
@@ -1282,11 +1309,76 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin);
+Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
 
 // 序章结束：按玩家捏好的外观读入人物图，再进第一个区域
+// ---------- 成都、潮汕包的场景格式 → 北京包的格式（stage.js 只认后者） ----------
+// 新格式：player_start / mimi_start / stop_player / stop_mimi / face_after_stop，npcs 用 npc 字段，
+// 路人图写成 crowd/xxx.png，还有坐着的客人（clip_below_y）、年夜饭前景、英歌舞者、固定镜头的站位
+function convertScenes(scenes, dir, world) {
+  const out = [];
+  Object.entries(scenes).forEach(([id, c]) => {
+    if (id.startsWith('_') || !c || typeof c !== 'object') return;
+    const h = c.horizon || 186;
+    const sc = feet => 3 * (feet - h) / (356 - h);
+    const intScale = feet => Math.max(1, Math.round(sc(feet)));
+    const sheetKey = f => f.replace(/^.*\//, '').replace(/\.png$/, '');
+    const reg = name => { world.sprites[name] = dir + 'npc/' + name + '.png'; return name; };   // 新包的 NPC 图覆盖旧的同名图
+    const st = { id, bg: c.bg, tint: c.tint, horizon: h, npcs: [], idlers: [], walkers: [], stops: {}, keep_clear: [], dialog: c.dialog };
+    const ps = c.player_start || (c.player ? [c.player.x, c.player.feet] : [330, 356]);
+    const ms = c.mimi_start || (c.mimi ? [c.mimi.x, c.mimi.feet] : [430, 350]);
+    st.start = { player: { x: ps[0], feet: ps[1] }, mimi: { x: ms[0], feet: ms[1] } };
+    // 会说话的 NPC（bubble: true）：第一个用 B 给的站位，其他的站在 NPC 左边一点
+    let talkers = 0;
+    (c.npcs || []).forEach(n => {
+      const o = { sprite: reg(n.npc), x: n.x, feet: n.feet, scale: n.scale || intScale(n.feet), start_frame: n.start_frame || 0, bubble: n.bubble };
+      if (n.bubble) {
+        const k = 'talk' + (talkers ? talkers + 1 : '');
+        const s2 = o.scale;
+        o.click = [Math.round(n.x - 14 * s2), Math.round(n.feet - 44 * s2), Math.round(28 * s2), Math.round(46 * s2)];
+        o.stop = k;
+        st.stops[k] = talkers === 0 && c.stop_player
+          ? { player: c.stop_player, player_face: c.face_after_stop ?? 5, mimi: c.stop_mimi || [c.stop_player[0] + 54, c.stop_player[1] + 4], mimi_face: 0 }
+          : { player: [n.x - 46, n.feet + 4], player_face: 9, mimi: [n.x - 92, n.feet + 8], mimi_face: 0 };
+        st.keep_clear.push({ x: st.stops[k].player[0], feet: st.stops[k].player[1], r: 30 });
+        talkers += 1;
+      } else o.bubble = false;
+      st.npcs.push(o);
+    });
+    // 站着不动的人：路边的路人、年夜饭桌后的一家人、端菜的老板娘、英歌舞者、看表演的一家
+    (c.idle_passersby || []).forEach(n => st.idlers.push({ sheet: n.sheet, x: n.x, feet: n.feet, start_frame: n.phase || 0 }));
+    const fixedScale = c.fg || c.dancers ? 2 : null;   // 固定镜头的人物一律 2 倍（B 的说明）
+    [...(c.seated_behind_table || []), ...(c.standing || []), ...(c.family || [])].forEach(n =>
+      st.idlers.push({ sheet: reg(n.npc), x: n.x, feet: n.feet, start_frame: n.start_frame || 0, scale: fixedScale || intScale(n.feet) }));
+    (c.dancers || []).forEach(n => st.idlers.push({ sheet: reg(n.npc), x: n.x, feet: n.feet, scale: 2, dance: { start: n.start_frame || 0, ms: n.frame_ms || 200 } }));
+    (c.seated_diners || []).forEach(n => st.idlers.push({ sheet: sheetKey(n.sheet), x: n.x, feet: n.feet, scale: n.scale || 1, clip: n.clip_below_y, frames: n.frames, frame_ms: n.frame_ms, crowd: true }));
+    (c.walkers || []).forEach(w => {
+      const key = sheetKey(w.sheet);
+      if (w.static) {
+        const p0 = w.points[0];
+        st.idlers.push({ sheet: key, x: p0.x, feet: p0.feet, crowd: true, face: p0.face });
+        return;
+      }
+      st.walkers.push({ sheet: key, speed: w.speed || 15, start_offset_ms: w.offset_ms || 0, mode: 'waypoints', size: 1,
+        points: w.points.map(p => ({ x: p.x, feet: p.feet, pause_ms: p.pause_ms || 0, face: p.face })) });
+    });
+    // 固定镜头：年夜饭（前景桌子 + 两边坐着的玩家、咩咩）、英歌表演（玩家、咩咩侧站）
+    if (c.fg) st.fg = c.fg;
+    if (c.seated_sides || c.player && c.mimi && !c.player_start) {
+      st.fixed = true;
+      const side = w => (c.seated_sides || []).find(x => x.who === w);
+      const pl = side('player') || c.player, mi = side('mimi') || c.mimi;
+      st.start = { player: { x: pl.x, feet: pl.feet }, mimi: { x: mi.x, feet: mi.feet } };
+      st.fixedPose = { player: { frame: pl.frame, crop: pl.crop_rows, scale: 2 }, mimi: { frame: mi.frame, crop: mi.crop_rows, scale: 2 } };
+    }
+    if (c.dialog && c.dialog.delay_ms) st.dialogDelay = c.dialog.delay_ms;
+    out.push(st);
+  });
+  return out;
+}
+
 function enterGame(scene, world) {
   // 后台还在下其他章节的图：先显示 Loading，下完再进机舱
   if (scene.registry.get('assetsReady') === false) {

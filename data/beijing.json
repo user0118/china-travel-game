@@ -254,6 +254,7 @@
   },
   "dialogues": {
     "bj-arrive": [
+      { "transit": { "from": "shanghai", "to": "beijing", "by": "hsr_am" } },
       {
         "id": "bj-01",
         "subtitle": {
@@ -1000,7 +1001,7 @@
         "goal": ""
       },
       {
-        "goto": "xa-wall"
+        "goto": "cd-fair"
       }
     ]
   },
