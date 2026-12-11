@@ -789,8 +789,9 @@
       },
       "answer": false,
       "explanation": {
-        "en": "Chinese official media mostly call it \"Spring Festival\", and \"Chinese New Year\" is also widely used. The name 春节 itself dates from 1914.",
-        "zh": "中国官方媒体多用 Spring Festival，Chinese New Year 也通用。“春节”这个名称始于 1914 年。"
+        "en": "In China, the official English name is \"Spring Festival\". \"Chinese New Year\" is common too, and in other countries you may also hear \"Lunar New Year\". The name 春节 dates from 1914.",
+        "zh": "在中国，官方英文名是 Spring Festival，Chinese New Year 也很常用；在其他国家还常听到 Lunar New Year。“春节”这个名称始于 1914 年。",
+        "_12-10": "A 补了 Lunar New Year 一句（玩家常见的说法），待 C 核对"
       },
       "source": {
         "name": "People's Daily Online, 2025-02-13; Xinhua",

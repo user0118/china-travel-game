@@ -85,15 +85,18 @@ export class ReelsScene extends Phaser.Scene {
     // 右边的操作提示：深色底板，墙是浅色的
     this.add.rectangle(440, 110, 190, 146, 0x40332E, 0.88).setOrigin(0).setDepth(5.9).setStrokeStyle(1, 0xD5AE72);
     const hint = (y, s) => this.add.text(450, y, s, { fontFamily: this.cfg().font, fontSize: '12px', color: '#F1E8D8', resolution: this.cfg().R, wordWrap: { width: 172 }, lineSpacing: 3 }).setDepth(6);
-    this.hint1 = hint(120, 'Scroll, swipe up or press ↓\nfor the next post');
+    this.hint1 = hint(120, 'Scroll or swipe to move\nup and down (↑ ↓)');
     this.hint2 = hint(165, 'Posts with a claim are saved\nfor you automatically.\nTap the bubble or press C\nto read comments.');
     this.counter = this.add.text(450, 236, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
 
     this.showReel(0);
-    this.preloadVideo();
+    // 刷视频的画面出来了，才开始在后台下其他章节的图；吸入视频晚 4 秒再下，不跟第一屏抢网速
+    this.registry.get('startBackgroundLoad')?.();
+    this.time.delayedCall(4000, () => this.preloadVideo());
 
     // 往下刷：滚轮、↓ / 空格、在屏幕上往上滑
-    this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); });
+    this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); else if (dy < 0) this.prevReel(); });
+    this.input.keyboard.on('keydown-UP', () => this.prevReel());
     this.input.keyboard.on('keydown-DOWN', () => this.nextReel());
     this.input.keyboard.on('keydown-SPACE', () => this.nextReel());
     this.input.keyboard.on('keydown-S', () => this.nextReel());
@@ -102,6 +105,7 @@ export class ReelsScene extends Phaser.Scene {
     this.input.on('pointerdown', p => { this.dragY = p.y; });
     this.input.on('pointerup', p => {
       if (this.dragY != null && this.dragY - p.y > 30 * this.cfg().R) this.nextReel();
+      else if (this.dragY != null && p.y - this.dragY > 30 * this.cfg().R) this.prevReel();   // 往下拖：回上一条
       this.dragY = null;
     });
     this.cameras.main.fadeIn(500, 0, 0, 0);
@@ -284,6 +288,27 @@ export class ReelsScene extends Phaser.Scene {
     });
   }
 
+  // 上一条：当前这条往下滑出，上一条从上面滑进来
+  prevReel() {
+    if (this.sheet) return this.closeComments();
+    if (this.sliding || this.mode === 'leaving' || this.index === 0) return;
+    if (this.autoSave) this.autoSave.remove();
+    const cur = this.page;
+    const prv = this.buildReelPage(this.index - 1, -VIDEO_H);
+    this.videoLayer.add(prv.v);
+    this.overLayer.add(prv.o);
+    this.sliding = true;
+    if (this.toastC) { this.toastC.destroy(); this.toastC = null; }
+    this.tweens.add({
+      targets: [cur.v, cur.o, prv.v, prv.o], y: `+=${VIDEO_H}`, duration: 200, ease: 'Sine.inOut',
+      onComplete: () => {
+        this.index -= 1;
+        this.showReel(this.index);
+        this.sliding = false;
+      }
+    });
+  }
+
   // 被吸进手机：屏幕发光 0.7 秒 + 房间压暗 → 视频 → 白屏 0.5 秒 → 捏人画面
   leave() {
     if (this.mode === 'leaving') return;
@@ -328,8 +353,8 @@ export class ReelsScene extends Phaser.Scene {
     // 视频的第一帧就是发光的屏幕（B 的设计），所以真正开始播了才把它显示出来，中间不会闪白
     const canvas = this.game.canvas;
     const r = canvas.getBoundingClientRect();
-    const v = this.vidEl || document.createElement('video');
-    if (!this.vidEl) { v.src = PRO + 'transition/pr_suckin.mp4'; v.playsInline = true; document.body.appendChild(v); }
+    if (!this.vidEl) this.preloadVideo();
+    const v = this.vidEl;
     // 视频第一帧里的清单是 B 录的（收藏满的样子），和玩家真正收藏的不一定一样：0.4 秒淡进来，接得柔和一点
     Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 0, pointerEvents: 'auto', cursor: 'pointer', transition: 'opacity 0.4s ease' });
     let ended = false;
