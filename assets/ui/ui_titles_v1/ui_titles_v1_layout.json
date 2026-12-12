@@ -1,0 +1,378 @@
+{
+ "canvas": [
+  640,
+  360
+ ],
+ "note": "坐标都是游戏画布 640×360 的像素；图里没有字，字用 Fusion Pixel 写；y 是字身中线；bold = 画两次，第二次 x+1",
+ "chapter_title": {
+  "layer_open": "chapter/chapter_title_v2.png",
+  "layer_closed": "chapter/chapter_title_v2_closed.png",
+  "note": "全屏；替换 beijing_v2 的 chapter_title.png（灯笼左边的方块高光已去掉）。四城共用，只换字",
+  "anim": {
+   "sheet": "chapter/chapter_lantern_sheet.png",
+   "frame_size": [
+    274,
+    98
+   ],
+   "frames": 20,
+   "pos": [
+    194,
+    190
+   ],
+   "durations_ms": [
+    90,
+    90,
+    90,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    220,
+    220,
+    220,
+    220,
+    220,
+    220,
+    220,
+    220
+   ],
+   "loop_from_frame": 12,
+   "how": "先放 layer_closed（灯笼中间那一幅收起来），再把精灵图放在 pos 播第 0–11 帧（一次），之后第 12–19 帧循环（暖光呼吸 + 小星星）。精灵图每帧是那一块的完整画面，直接盖上去",
+   "number": "数字在第 8 帧出现：第 8 帧画 60 px（Fusion Pixel 12 的 5 倍），第 9 帧起回到 48 px，像盖章"
+  },
+  "text_layout": [
+   {
+    "text": "Chapter 2",
+    "x": 320,
+    "y": 44,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Beijing",
+    "x": 320,
+    "y": 99,
+    "size": 24,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Feb 2 · 26th of the 12th lunar month",
+    "x": 320,
+    "y": 160,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "3",
+    "x": 320,
+    "y": 240,
+    "size": 48,
+    "color": "#7A2818",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "days to New Year's Eve",
+    "x": 320,
+    "y": 298,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   }
+  ],
+  "cities": {
+   "shanghai": {
+    "chapter": "Chapter 1",
+    "city": "Shanghai",
+    "date": "Feb 1 · 25th of the 12th lunar month",
+    "number": "4",
+    "countdown": "days to New Year's Eve"
+   },
+   "beijing": {
+    "chapter": "Chapter 2",
+    "city": "Beijing",
+    "date": "Feb 2 · 26th of the 12th lunar month",
+    "number": "3",
+    "countdown": "days to New Year's Eve"
+   },
+   "chengdu": {
+    "chapter": "Chapter 3",
+    "city": "Chengdu",
+    "date": "Feb 4 · 28th of the 12th lunar month",
+    "number": "1",
+    "countdown": "day to New Year's Eve"
+   },
+   "chaoshan": {
+    "chapter": "Chapter 4",
+    "city": "Chaoshan",
+    "date": "Feb 5 · Shantou",
+    "number": "0",
+    "countdown": "New Year's Eve!"
+   }
+  }
+ },
+ "location_banner": {
+  "note": "每到一个新地点出现。所有地点一样宽（B 定的，照北京丰台站）：英文最多 31 个字符（16 px，248 px 宽）",
+  "pieces": {
+   "left": "location/loc_banner_left.png",
+   "mid": "location/loc_banner_mid.png",
+   "right": "location/loc_banner_right.png",
+   "left_size": [
+    108,
+    98
+   ],
+   "right_size": [
+    110,
+    98
+   ],
+   "mid_width_full": 248,
+   "how": "left 放在 (x0, top)，mid 用 nineslice 或 tileSprite 横向拉到 mid_width_full，right 接在后面"
+  },
+  "top": 36,
+  "x0": 87,
+  "width": 466,
+  "plaque": {
+   "x": 145,
+   "width": 348,
+   "top": 44,
+   "bottom": 102
+  },
+  "text": [
+   {
+    "text": "英文地名",
+    "x": 320,
+    "y": 66,
+    "size": 16,
+    "color": "#5C2418",
+    "anchor": "mm",
+    "bold": true
+   },
+   {
+    "text": "中文地名",
+    "x": 320,
+    "y": 89,
+    "size": 12,
+    "color": "#B23026",
+    "anchor": "mm"
+   }
+  ],
+  "divider": {
+   "color": "#E9A150",
+   "y": [
+    78,
+    79
+   ],
+   "left_x": [
+    171,
+    "cn_left - 10"
+   ],
+   "right_x": [
+    "cn_right + 9",
+    466
+   ],
+   "note": "cn_left / cn_right = 中文字左右边（中文宽 = 字数 × 12，居中在 x 320）。线在中文上方断开，照参考图"
+  },
+  "diamond": {
+   "file": "location/loc_banner_diamond.png",
+   "centers": [
+    "cn_left - 16",
+    "cn_right + 16"
+   ],
+   "y_center": 89
+  },
+  "space_chip": {
+   "file": "location/loc_space_chip.png",
+   "pos": [
+    564,
+    328
+   ],
+   "text": {
+    "text": "Space",
+    "x": 604,
+    "y": 340,
+    "size": 12,
+    "color": "#FDE4A0",
+    "anchor": "mm"
+   }
+  },
+  "unfold": {
+   "frame_ms": 60,
+   "mid_width": [
+    0,
+    0,
+    20,
+    54,
+    104,
+    154,
+    198,
+    228,
+    256,
+    260,
+    248,
+    248
+   ],
+   "how": "每一帧把 mid 设成这个宽度，left、right 跟着移动，整块保持在 x 320 居中（x0 = 320 − 总宽/2）。最后一帧后再出字、分隔线、菱形和 Space",
+   "hold_ms": "停留到玩家按 Space；淡出 200 ms"
+  },
+  "examples": [
+   [
+    "Beijing Fengtai Railway Station",
+    "北京丰台站"
+   ],
+   [
+    "Yuyuan Garden",
+    "豫园"
+   ]
+  ]
+ },
+ "city_card_beijing": {
+  "layer": "city_card/city_card_beijing.png",
+  "map": "transit_v2 map/china_map.png",
+  "card_xy": [
+   232,
+   17
+  ],
+  "pin_pointer": [
+   336,
+   127
+  ],
+  "text": [
+   {
+    "text": "Next: Beijing · 北京",
+    "x": 282,
+    "y": 38,
+    "size": 12,
+    "color": "#3B1E14",
+    "anchor": "lm",
+    "bold": true
+   },
+   {
+    "text": "1/4 · 3 days to New Year's Eve",
+    "x": 282,
+    "y": 54,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "bold": false
+   },
+   {
+    "text": "#2 in inbound travel",
+    "x": 246,
+    "y": 78,
+    "size": 16,
+    "color": "#3B1E14",
+    "anchor": "lm",
+    "bold": true
+   },
+   {
+    "text": "bookings, Spring Festival 2026",
+    "x": 246,
+    "y": 95,
+    "size": 12,
+    "color": "#3B1E14",
+    "anchor": "lm",
+    "bold": false
+   },
+   {
+    "text": "Source: Qunar booking data",
+    "x": 246,
+    "y": 113,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "bold": false
+   },
+   {
+    "text": "审图号：GS(2016)2923号",
+    "x": 10,
+    "y": 342,
+    "size": 12,
+    "color": "#6A3A2A",
+    "anchor": "lt",
+    "bold": false
+   }
+  ],
+  "route": "上海→北京 红色虚线（高铁）；上海 = 去过（金），北京 = 当前（红），成都、潮汕 = 没去（灰）"
+ },
+ "city_card_chengdu": {
+  "layer": "city_card/city_card_chengdu.png",
+  "map": "transit_v2 map/china_map.png",
+  "card_xy": [
+   137,
+   112
+  ],
+  "pin_pointer": [
+   241,
+   222
+  ],
+  "text": [
+   {
+    "text": "Next: Chengdu · 成都",
+    "x": 187,
+    "y": 133,
+    "size": 12,
+    "color": "#3B1E14",
+    "anchor": "lm",
+    "bold": true
+   },
+   {
+    "text": "2/4 · 1 day to New Year's Eve",
+    "x": 187,
+    "y": 149,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "bold": false
+   },
+   {
+    "text": "#4 in inbound travel",
+    "x": 151,
+    "y": 173,
+    "size": 16,
+    "color": "#3B1E14",
+    "anchor": "lm",
+    "bold": true
+   },
+   {
+    "text": "bookings, Spring Festival 2026",
+    "x": 151,
+    "y": 190,
+    "size": 12,
+    "color": "#3B1E14",
+    "anchor": "lm",
+    "bold": false
+   },
+   {
+    "text": "Source: Qunar booking data",
+    "x": 151,
+    "y": 208,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "bold": false
+   },
+   {
+    "text": "审图号：GS(2016)2923号",
+    "x": 10,
+    "y": 342,
+    "size": 12,
+    "color": "#6A3A2A",
+    "anchor": "lt",
+    "bold": false
+   }
+  ],
+  "route": "上海→北京、北京→成都 都是红色虚线（火车）；上海、北京 = 去过，成都 = 当前，潮汕 = 没去。只有成都→潮汕（飞机）是蓝色"
+ }
+}
