@@ -15,7 +15,7 @@
 | 顺序 | 画面 | 用到的素材 |
 |---|---|---|
 | 1 | 北京 → 成都路线过场：中国地图，弹出成都城市数据卡 | `transit_v2` 的地图 + `ui/city_card_chengdu` |
-| 2 | 高铁过场：北京丰台站坐卧铺（下午版，先车外、再车厢内） | `transit_v2/hsr_*`（不在本包） |
+| 2 | 动卧夜车过场：北京丰台站坐卧铺 → 夜行 → 包厢夜 / 晨 → 清晨到成都东站 | `transit_b32_v1`（不在本包） |
 | 3 | 章节字幕「Chapter 3 · Chengdu · Feb 4 · 1 · day to New Year's Eve」 | `ui/chapter` |
 | 4 | 新闻快报 77,000 | `ui/news` |
 | 5 | 题目卡 cd-q1（庙会都是初一才开？） | `ui/claim_q1` |
@@ -96,7 +96,7 @@
 - 卡片 = `ui_cards_v1` 九宫格 + 纸纹 + 旧地图 + 成都徽章，已经合成一张图。
 - 位置照 transit README：左上角 (城市x − 112, 城市y − 125)。
 - 文字：Next: Chengdu · 成都 / #4 in inbound travel bookings, Spring Festival 2026 / Source: Qunar booking data。
-- 北京→成都是蓝色虚线，由程序画。
+- 北京→成都是红色虚线（火车段；12/12 改，之前误写成蓝色），由程序画。
 
 ## 五、AI 与素材说明
 
