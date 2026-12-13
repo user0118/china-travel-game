@@ -1,6 +1,6 @@
 // 《年好！》  B 的新界面（beijing_v2，12-09）
 //
-// 所有底图都在 assets/beijing_v2/，文字的位置、字号、颜色都写在 beijing_v2_layout.json 的 ui / dialog / bonk 里。
+// 所有底图都在 assets/beijing_v2.1/，文字的位置、字号、颜色都写在 beijing_v2.1_layout.json 的 ui / dialog / bonk 里。
 // 这里按 B 的 README 叠：场景压暗 → 咩咩身体 → 底图 → 咩咩小手 → 印章 → 文字。
 // 按钮画在底图里，点击范围在下面的 BTN 表（从底图上量出来的按钮实际边界）。
 //
@@ -102,6 +102,10 @@ export function loadUi2(scene, json, dir) {
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
   walk(json.ui || Object.fromEntries(Object.entries(json).filter(([, v]) => v && v.layer))); walk(json.dialog); walk(json.bonk); walk(json.portraits);
+  // 12/13：ui 外面的卡片底图、每题的揭晓卡底图
+  Object.entries(json).forEach(([k, v]) => { if (k !== 'ui' && v && Array.isArray(v.texts) && typeof v.layer === 'string') files.add(v.layer); });
+  Object.values(json.cards || {}).forEach(c => { if (c.reveal && typeof c.reveal.layer === 'string') files.add(c.reveal.layer); });
+  if (json.data_story && json.data_story.pages) { Object.values(json.data_story.pages).forEach(pg => files.add(pg.layer)); files.add('mimi/mimi_point.png'); }
   if (json.dialog && typeof json.dialog === 'object') {   // 徽章、咩咩探头只在北京包里
     ['shanghai', 'beijing', 'chengdu', 'chaoshan'].forEach(c => { files.add(`badges/badge_${c}.png`); files.add(`badges/badge_${c}_locked.png`); });
     ['L', 'R'].forEach(s => ['wink', 'deadpan', 'curious'].forEach(f => ['body', 'hooves'].forEach(p => files.add(`mimi_peek/mimi_peek${s}_${f}_${p}.png`))));
@@ -113,12 +117,14 @@ export function loadUi2(scene, json, dir) {
 // 后来的包用「包名/界面名」存，例如 shanghai_v1/pay_pay
 export function mergeUi2(world, json, dir) {
   const pack = dir.replace(/\/$/, '').split('/').pop();
+  const alias = pack.replace(/\.\d+$/, '');   // shanghai_v1.1 也能用 shanghai_v1/界面名 找到
   world.ui2 = world.ui2 || {};
   // 单独一张卡的文件（比如 service_sh_c1_layout.json）没有 ui 这一层：顶层带 layer 的就当作界面
   const ui = json.ui || Object.fromEntries(Object.entries(json).filter(([, v]) => v && v.layer));
   Object.entries(ui).forEach(([k, v]) => {
     const spec = { ...v, _dir: dir };
     world.ui2[pack + '/' + k] = spec;
+    if (alias !== pack) world.ui2[alias + '/' + k] = spec;
     if (!world.ui2[k]) world.ui2[k] = spec;
     // 成都、潮汕的界面写着 same_layout_as（照北京哪一张的版式）：按钮的点击范围也照那一张
     const base = /ui\.(\w+)/.exec(v.same_layout_as || '');
@@ -128,6 +134,26 @@ export function mergeUi2(world, json, dir) {
   });
   // 对话框、顶头特效、徽章、咩咩探头这些公用零件以第一个有它们的包（北京）为准
   if (json.dialog && typeof json.dialog === 'object' && !world.dialog2) { world.dialog2 = json.dialog; world.ui2base = dir; }
+  // 12/13 的包：ui 外面还有几张卡（service_sh_c1、phrase_nihao、service_cs_c1…），字在 texts 里，
+  // 没写 layer 的照 same_layout_as 那张（北京包）的底图和咩咩
+  Object.entries(json).forEach(([k, v]) => {
+    if (k === 'ui' || !v || typeof v !== 'object' || !Array.isArray(v.texts)) return;
+    const b = (/ui\.(\w+)/.exec(v.same_layout_as || '') || [])[1];
+    const base = b && world.ui2[b];
+    const spec = { ...(base || {}), ...v, text: v.texts, _dir: v.layer ? dir : (base ? base._dir : dir) };
+    spec.mimi = base && base.mimi && typeof base.mimi === 'object' ? base.mimi : undefined;
+    if (spec.mimi) spec._mimiDir = base._dir;
+    world.ui2[k] = spec;
+    world.ui2[pack + '/' + k] = spec;
+    if (b && BTN[b] && !BTN[k]) BTN[k] = b === 'phrase_xiexie' ? { 'Got it': BTN.phrase_xiexie['Got it'] } : BTN[b];
+  });
+  // 数据新闻页（潮汕包 12/13：4 页，柱子、页码点都画在图里）
+  if (json.data_story && json.data_story.pages) world.dataStory = { ...json.data_story, _dir: dir };
+  // 题目卡 / 揭晓卡（12/13 起每题一套）：claim 照北京题目卡只换字，reveal 是新图层
+  if (json.cards && typeof json.cards === 'object') {
+    world.qcards = world.qcards || {};
+    Object.entries(json.cards).forEach(([qid, c]) => { world.qcards[qid] = { ...c, _dir: dir }; });
+  }
   if (json.bonk && !world.bonk2) world.bonk2 = json.bonk;
   world.portraitDir = world.portraitDir || {};
   if (json.portraits && typeof json.portraits === 'object') Object.keys(json.portraits).forEach(n => { if (!world.portraitDir[n]) world.portraitDir[n] = dir; });
@@ -165,7 +191,7 @@ export const Ui2Mixin = {
   screen2(id, opts = {}) {
     id = this.uiId(id);
     const spec = this.W.ui2[id];
-    if (!spec) { this.showError('找不到界面', `beijing_v2_layout.json 的 ui 里没有「${id}」。`); return null; }
+    if (!spec) { this.showError('找不到界面', `beijing_v2.1_layout.json 的 ui 里没有「${id}」。`); return null; }
     const items = [];
     if (opts.dim !== false && this.hud) this.hud.setVisible(false);   // 弹卡片时先藏左上角
     if (opts.dim !== false) {
@@ -173,9 +199,10 @@ export const Ui2Mixin = {
       else if (id !== 'chapter_title') items.push(this.add.rectangle(0, 0, 640, 360, 0x000000, 0.28).setOrigin(0));
     }
     const m = opts.mimi === false ? null : spec.mimi;
-    if (m) items.push(this.add.image(m.body.x, m.body.y, this.tk(spec, m.body.file)).setOrigin(0));
+    const md = spec._mimiDir || spec._dir;
+    if (m) items.push(this.add.image(m.body.x, m.body.y, P + md + m.body.file).setOrigin(0));
     items.push(this.add.image(0, 0, this.tk(spec, spec.layer)).setOrigin(0));
-    if (m) items.push(this.add.image(m.hooves.x, m.hooves.y, this.tk(spec, m.hooves.file)).setOrigin(0));
+    if (m) items.push(this.add.image(m.hooves.x, m.hooves.y, P + md + m.hooves.file).setOrigin(0));
     const over = opts.text || {};
     spec.text.forEach((t, i) => {
       let v = i in over ? over[i] : (t.text in over ? over[t.text] : undefined);
@@ -397,8 +424,14 @@ export const Ui2Mixin = {
   showClaim2(id, q, revealNow) {
     this.clearUI();
     this.mode = 'choice';
-    const scr = q.card.claim;
-    this.screen2(scr, { text: q.card.claimText });
+    let scr = q.card.claim;
+    const qc = this.W.qcards && this.W.qcards[id];
+    if (qc && qc.claim && qc.claim.texts) {   // B 12/13 的每题一套：照北京题目卡，字整套换掉
+      const b = (/ui\.(\w+)/.exec(qc.claim.same_layout_as || '') || [])[1] || scr || 'claim_train';
+      scr = 'qc:' + id;
+      this.W.ui2[scr] = { ...this.W.ui2[b], text: qc.claim.texts };
+    }
+    this.screen2(scr, { text: qc ? {} : q.card.claimText });
     const pick = guess => {
       this.S.guesses[id] = guess;
       if (revealNow) return this.showReveal2(id, q);
@@ -414,6 +447,8 @@ export const Ui2Mixin = {
 
   // 揭晓卡：TRUE / FALSE / 有坑（officially true, but…）；✓ / ✗ 按玩家猜的对错换
   showReveal2(id, q) {
+    const qc = this.W.qcards && this.W.qcards[id];
+    if (qc && qc.reveal && qc.reveal.layer) return this.showRevealCard(id, q, qc);
     this.clearUI();
     this.mode = 'screen';
     const scr = q.card.reveal;
@@ -442,6 +477,66 @@ export const Ui2Mixin = {
     // Continue 之后由 Mimi 把解释（和小贴士）讲出来：卡片上没有地方放这段话
     this.primary2(BTN[scr].Continue, () => {
       const lines = [q.explanation, q.tip].filter(Boolean).map(t => ({ speaker: 'mimi', face: 'happy', text: t }));
+      const say = () => {
+        if (!lines.length) return this.next();
+        this.clearUI();
+        this.mode = 'screen';
+        this.say2(lines.shift(), say);
+      };
+      say();
+    });
+  },
+
+  // B 12/13 的揭晓卡：每题一张图（印章、彩带、勾叉、小贴士框、Continue 都画在图里），解释和小贴士也写在卡上
+  showRevealCard(id, q, qc) {
+    this.clearUI();
+    this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    const R = qc.reveal;
+    const folk = qc.verdict === 'folk' || (R.texts || []).some(t => /folk saying/i.test(t.text));
+    const truth = q.answer === true || q.answer === 'true';
+    const guessed = id in this.S.guesses;
+    const right = guessed && this.S.guesses[id] === truth;
+    const items = [this.add.rectangle(0, 0, 640, 360, 0x000000, 0.28).setOrigin(0)];
+    const peek = R.mimi && typeof R.mimi === 'object' ? R.mimi : null;
+    const md = this.W.ui2base;   // 咩咩探头在北京包里
+    if (peek && this.has2(md + peek.body)) items.push(this.add.image(peek.x, peek.y, P + md + peek.body).setOrigin(0));
+    items.push(this.add.image(0, 0, P + qc._dir + R.layer).setOrigin(0));
+    if (peek && this.has2(md + peek.hooves)) items.push(this.add.image(peek.x, peek.y, P + md + peek.hooves).setOrigin(0));
+    let verdictY = null, cont = null;
+    (R.texts || []).forEach(t => {
+      let v = {};
+      if (!folk && (t.text === 'You guessed right!' || t.text === 'Not quite!')) {
+        verdictY = t.y;
+        if (!guessed) return;
+        v = right ? { text: 'You guessed right!', color: '#3A5E38' } : { text: 'Not quite!', color: '#A0461F' };
+      }
+      if (t.text === 'Continue') cont = t;
+      items.push(...this.t2(t, v));
+    });
+    // 图上画死的 ✓ / ✗：TRUE、有坑是 ✓，FALSE 是 ✗；跟玩家猜的对错不一样就换
+    if (verdictY != null) {
+      const dy = Math.round(verdictY - 200);
+      const baked = qc.verdict !== 'false';
+      if (!guessed) items.push(this.add.rectangle(ICON.x, ICON.y + dy, ICON.w, ICON.h, 0xFCE3BC).setOrigin(0));
+      else if (right !== baked) {
+        items.push(this.add.rectangle(ICON.x, ICON.y + dy, ICON.w, ICON.h, 0xFCE3BC).setOrigin(0));
+        items.push(this.add.image(0, dy, this.bk(right ? 'ui/reveal_true.png' : 'ui/reveal_false.png')).setOrigin(0).setCrop(ICON.x, ICON.y, ICON.w, ICON.h));
+      }
+    }
+    const a = R.continue_arrow;
+    if (a) {
+      const g = this.add.graphics();
+      g.fillStyle(col(a.color || '#FCEBC8'), 1);
+      g.fillTriangle(a.x, a.y - a.h / 2, a.x, a.y + a.h / 2, a.x + a.w, a.y);
+      items.push(g);
+    }
+    if (this.mimi) this.mimi.setVisible(false);
+    this.ui.add(items);
+    const rect = cont ? [cont.x - 54, cont.y - 9, 116, 18] : [337, 293, 108, 16];
+    // 卡上已经有解释和小贴士；中文模式再让咩咩用中文讲一遍
+    this.primary2(rect, () => {
+      const lines = this.S.lang === 'zh' ? [q.explanation, q.tip].filter(t => t && zh(t)).map(t => ({ speaker: 'mimi', face: 'happy', text: t })) : [];
       const say = () => {
         if (!lines.length) return this.next();
         this.clearUI();
@@ -870,13 +965,14 @@ export const Ui2Mixin = {
     const md = spec.mimi_dialog;
     if (md && opts.mimi !== false) {
       ui.add(this.add.image(0, 0, this.tk(spec, md.layer)).setOrigin(0));
-      const face = (opts.mimi && opts.mimi.face) || (/portrait_mimi_(\w+)/.exec(md.portrait) || [])[1] || 'smile';
+      const face0 = (opts.mimi && opts.mimi.face) || (/portrait_mimi_(\w+)/.exec(md.portrait) || [])[1] || 'smile';
+      const face = MIMI_FACE[face0] || 'smile';   // B 的大头像只有 6 种（happy 用 smile）
       const pf = `${this.W.ui2base}portraits/portrait_mimi_${face}.png`;
       if (this.has2(pf)) ui.add(this.add.image(290, md.portrait_bottom || 350, P + pf).setOrigin(0, 1));
       ui.add(this.add.rectangle(386, 274, 92, 18, 0x55645A).setOrigin(0).setStrokeStyle(2, 0xD9A441));
       ui.add(this.add.text(432, 283, this.Lx({ en: 'Mimi', zh: '咩咩' }), { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', resolution: this.res() }).setOrigin(0.5));
       const lines = opts.mimi && opts.mimi.text ? [this.Lx(opts.mimi.text)] : md.lines.map(l => l.text);
-      ui.add(this.add.text(390, 302, lines.join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.res(), lineSpacing: 4, wordWrap: { width: 230, useAdvancedWrap: true } }).setOrigin(0));
+      ui.add(this.add.text(390, 302, lines.join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.res(), lineSpacing: 4, wordWrap: { width: 205, useAdvancedWrap: true } }).setOrigin(0));
     }
     // 按钮：在画好的字周围放点击区
     let first = null;
@@ -933,24 +1029,55 @@ export const Ui2Mixin = {
     this.phone3('ride_request_empty', { buttons: { 'Where to?': filled }, text: { 'Request ride': { alpha: 0.45 } } });
   },
 
-  // 潮汕：扫码点餐。菜单（No pork）→ 点卤猪脚看详情（含猪肉，跳过）→ 点两样不含猪肉的菜 → 购物车 → 下单
+  // 潮汕：扫码点餐。菜单（No pork）→ 想点几样点几样（同一道可以多份）→ 卤猪脚含猪肉要跳过 → 购物车 → 下单
+  // 购物车底图只画了两行（粿条、卤鹅），所以先把那两行盖掉，按实际点的菜一行行画，菜的图从菜单上剪下来
   phoneOrder(s) {
-    const DISHES = [['牛肉丸粿条', 18, { en: 'Beef ball rice noodles', zh: '牛肉丸粿条' }], ['卤鹅片', 48, { en: 'Braised goose', zh: '卤鹅片' }], ['发粿', 6, { en: 'Fa kueh (steamed cake)', zh: '发粿' }], ['卤猪脚', 38, null]];
-    const picked = [];
+    // [菜单上的中文名, 价格, 英文/中文名, 菜单上这一行图的中心 y（手机里的坐标）]
+    const DISHES = [
+      ['牛肉丸粿条', 18, { en: 'Beef ball noodles', zh: '牛肉丸粿条', short: 'noodles' }, 124],
+      ['卤鹅片', 48, { en: 'Braised goose', zh: '卤鹅片', short: 'goose' }, 178],
+      ['发粿', 6, { en: 'Fa kueh', zh: '发粿', short: 'fa kueh' }, 231],
+      ['卤猪脚', 38, null, 284]
+    ];
+    const MAX_EACH = 3;
+    const qty = {};
+    const list = () => DISHES.filter(d => qty[d[0]]);
+    const total = () => list().reduce((n, d) => n + d[1] * qty[d[0]], 0);
+    const count = () => list().reduce((n, d) => n + qty[d[0]], 0);
+    const spec = () => this.W.ui2[this.uiId('order_menu')];
+    const menuTex = () => this.tk(spec(), spec().layer);
+    const said = { en: 'No English on the menu! Tap a dish to see more. Baa.', zh: '菜单没有英文！点一道菜看看。咩。' };
+    let mimiLine = null;
     const menu = () => {
-      const tick = Object.fromEntries(picked.map(n => [n, { text: n + ' ✓', color: '#3E7A4A' }]));
-      const drawn = this.phone3('order_menu', { text: tick, space: () => {} });
-      DISHES.forEach(([name, price, label]) => {
+      const S0 = spec();
+      // 价格旁边写份数
+      const extra = [];
+      DISHES.forEach(([name, , , cy]) => {
+        if (!qty[name]) return;
+        extra.push(...this.t2({ text: '×' + qty[name], x: S0.x + 150, y: S0.y + cy + 7, size: 12, color: '#3E7A4A', anchor: 'rm', bold: true }));
+      });
+      // 底部「View cart」条：点过菜才出现
+      if (count()) {
+        const g = this.add.graphics();
+        g.fillStyle(0xBF4932, 1).fillRoundedRect(S0.x + 24, S0.y + 312, 156, 20, 5);
+        g.lineStyle(2, 0xE9B95E, 1).strokeRoundedRect(S0.x + 24, S0.y + 312, 156, 20, 5);
+        extra.push(g, ...this.t2({ text: `View cart (${count()})   ¥${total()}`, x: S0.x + 102, y: S0.y + 322, size: 12, color: '#FCEBC8', anchor: 'mm', bold: true }));
+      }
+      const drawn = this.phone3('order_menu', { extra, mimi: mimiLine ? { face: 'happy', text: mimiLine } : { text: said }, space: count() ? cart : () => {} });
+      DISHES.forEach(([name, , label]) => {
         const d = drawn.find(x => x.label === name);
         if (!d) return;
         const b = d.obj.getBounds();
-        const spec = this.W.ui2[this.uiId('order_menu')];
-        this.hot([spec.x + 14, b.y - 8, 178, 42], () => (label ? add(name) : detail()), 0);
+        this.hot([S0.x + 14, b.y - 8, 178, 42], () => (label ? add(name) : detail()), 0);
       });
+      if (count()) this.hot([S0.x + 24, S0.y + 312, 156, 20], cart, 0);
     };
     const add = name => {
-      if (!picked.includes(name)) picked.push(name);
-      if (picked.length >= 2) return cart();
+      qty[name] = Math.min(MAX_EACH, (qty[name] || 0) + 1);
+      const d = DISHES.find(x => x[0] === name);
+      mimiLine = qty[name] >= MAX_EACH
+        ? { en: `${MAX_EACH} is plenty! Tap View cart when you're done.`, zh: `${MAX_EACH} 份够啦！点好了就看购物车。` }
+        : { en: `${d[2].en} added! Add more, or tap View cart.`, zh: `加了${d[2].zh}！还可以再点，点好了看购物车。` };
       menu();
     };
     const detail = () => this.phone3('order_detail', {
@@ -959,20 +1086,44 @@ export const Ui2Mixin = {
         'Add anyway': () => this.phone3('order_detail', { mimi: { face: 'surprised', text: { en: "You said no pork! Let's skip it. Baa.", zh: '你说过不吃猪肉的！跳过吧。咩。' } }, buttons: { Skip: menu } })
       }
     });
-    const cart = () => {
-      const [a, b] = picked.map(n => DISHES.find(d => d[0] === n));
-      const total = a[1] + b[1];
-      const text = { '牛肉丸粿条': a[0], '¥18': '¥' + a[1], '卤鹅片': b[0], '¥48': '¥' + b[1], '¥66': '¥' + total, 'Order placed': null };
+    // 购物车：最多三行（不含猪肉的菜只有三道）
+    const cart = (placed = false) => {
+      const C0 = this.W.ui2[this.uiId('order_cart')];
+      const rows = list();
+      const extra = [this.add.rectangle(C0.x + 24, C0.y + 64, 163, 124, 0xFEEACA).setOrigin(0)];
+      const dash = y => { const g = this.add.graphics(); g.fillStyle(0xE3C08E, 1); for (let x = 30; x < 182; x += 6) g.fillRect(C0.x + x, C0.y + y, 3, 1); return g; };
+      rows.forEach(([name, price, , my], i) => {
+        const cy = 84 + i * 40;
+        const ic = this.add.image(0, 0, menuTex()).setOrigin(0).setScale(0.8).setCrop(22, my - 20, 50, 40);
+        ic.setPosition(C0.x + 30 - 22 * 0.8, C0.y + cy - 16 - (my - 20) * 0.8);
+        extra.push(ic);
+        extra.push(...this.t2({ text: name, x: C0.x + 72, y: C0.y + cy - 8, size: 12, color: '#3B1E14', anchor: 'lm' }));
+        extra.push(...this.t2({ text: '¥' + price, x: C0.x + 72, y: C0.y + cy + 9, size: 16, color: '#3B1E14', anchor: 'lm' }));
+        extra.push(...this.t2({ text: '×' + qty[name], x: C0.x + 180, y: C0.y + cy, size: 12, color: '#3B1E14', anchor: 'rm' }));
+        extra.push(dash(cy + 20));
+      });
+      // 底图上原来那两行的字不画，Total 换成实际金额
+      const text = { '牛肉丸粿条': null, '¥18': null, '卤鹅片': null, '¥48': null, '×1': null, '¥66': '¥' + total(), 'Order placed': placed ? undefined : null };
+      if (placed) {
+        this.phone3('order_cart', { text, extra, mimi: { face: 'happy', text: { en: 'Order placed! Food is on the way. Baa.', zh: '下单啦！菜马上就来。咩。' } }, space: () => this.next() });
+        this.hot([0, 0, 640, 360], () => this.next(), 0);
+        return;
+      }
+      const names = rows.map(d => d[2].short || d[2].en.toLowerCase());
+      const what = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+      const line = { en: `${what[0].toUpperCase() + what.slice(1)}. Now place the order!`, zh: `${rows.map(d => d[2].zh).join('、')}，下单吧！` };
       this.phone3('order_cart', {
-        text,
+        text, extra, mimi: { face: 'wink', text: line },
         buttons: {
           'Place order': () => {
             this.S.flags['cs-ordered'] = true;
-            this.phone3('order_cart', { text: { ...text, 'Order placed': undefined }, mimi: { face: 'happy', text: { en: 'Order placed! Food is on the way. Baa.', zh: '下单啦！菜马上就来。咩。' } }, space: () => this.next() });
-            this.hot([0, 0, 640, 360], () => this.next(), 0);
+            this.S.order = rows.map(d => ({ dish: d[0], qty: qty[d[0]] }));
+            cart(true);
           }
         }
       });
+      // 左上角的小箭头：回菜单再加
+      this.hot([C0.x + 16, C0.y + 26, 30, 26], () => { mimiLine = null; menu(); }, 0);
     };
     menu();
   },

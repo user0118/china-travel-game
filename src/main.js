@@ -14,10 +14,20 @@ import { StageMixin, MetroMixin } from './stage.js';
 import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
 import { ReelsScene } from './reels.js';
 import { CabinMixin, loadCabin, sitFile } from './cabin.js';
-import { TransitMixin, loadTransit } from './transit.js';
+import { TransitMixin, loadTransit, sitNeutralFile } from './transit.js';
 import { EndingMixin } from './ending.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
+
+// 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
+// 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
+const DOTS = /( *)[\u00B7\u2219\u22C5\u30FB]( *)/g;
+export const undot = v => (typeof v === 'string' ? v.replace(DOTS, (m, a, b) => ' '.repeat(a.length + b.length >= 4 ? 3 : a.length + b.length >= 2 ? 2 : 1)) : v);
+(() => {
+  const T = Phaser.GameObjects.Text.prototype;
+  const setText = T.setText;
+  T.setText = function (v) { return setText.call(this, Array.isArray(v) ? v.map(undot) : undot(v)); };
+})();
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -128,13 +138,14 @@ class BootScene extends Phaser.Scene {
       const scenes = Array.isArray(pack.scenes) ? pack.scenes : convertScenes(pack.scenes || {}, dirOf(path), world);
       scenes.forEach(s => { world.stages[s.id] = { ...s, _dir: dirOf(path) }; });
       if (pack.metro) world.metro = { ...pack.metro, _dir: dirOf(path) };
+      if (pack.b32_v2) world.b32 = pack.b32_v2;   // 北京 → 成都动卧的坐标
     });
     // B 的新界面（对话框、卡片、手机）
     this.uiPacks = (this.uiFiles || []).map(path => ({ json: this.cache.json.get(path), dir: dirOf(path) })).filter(p => p.json);
     this.uiPacks.forEach(p => mergeUi2(world, p.json, p.dir));
     Object.values(world.zones).forEach(z => {
       if (z.metro) { if (world.metro) z.bg = world.metro._dir + 'bg/scene_metro_car.png'; delete z.layout; return; }
-      if (z.cabin) { z.bg = 'assets/prologue_v1/cabin/cabin_bg.png'; delete z.layout; return; }
+      if (z.cabin) { z.bg = 'assets/prologue_v1.1/cabin/cabin_bg.png'; delete z.layout; return; }
       if (!z.stage) return;
       const st = world.stages[z.stage];
       if (!st) { this.failed.push(`区域 ${z.id} 的 stage「${z.stage}」不在 game.json 的 stages 文件里`); return; }
@@ -154,7 +165,17 @@ class BootScene extends Phaser.Scene {
     if (test && !profile.name) profile.name = 'Alex';
     if (profile.look) sheet('player', playerFile(profile.look));
     if (profile.look) this.load.image('player_sit', sitFile(profile.look));
+    if (profile.look) this.load.image('player_sit_n', sitNeutralFile(profile.look));   // 高铁、白天机舱（不带暖色）
     world.prologue = this.cache.json.get('prologue');
+    // 序章的题目卡 / 揭晓卡（pr-q1、pr-q2）
+    if (world.prologue && world.prologue.cards) {
+      const d = game.prologue.replace(/[^/]*$/, '');
+      world.qcards = world.qcards || {};
+      Object.entries(world.prologue.cards).forEach(([k, c]) => {
+        world.qcards[k] = { ...c, _dir: d };
+        if (c.reveal && c.reveal.layer && !this.textures.exists('u2:' + d + c.reveal.layer)) this.load.image('u2:' + d + c.reveal.layer, d + c.reveal.layer);
+      });
+    }
     if (world.prologue) loadCabin(this, world.prologue, world);
     sheet('mimi', 'assets/mimi/mimi_sheet.png');
     sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
@@ -947,7 +968,7 @@ class ZoneScene extends Phaser.Scene {
     const info = this.W.npcs[line.speaker];
     if (info) {
       const nameEn = en(info.name), nameZh = zh(info.name);
-      const tag = this.text(tx + 8, y + 16, nameZh ? `${nameEn} • ${nameZh}` : nameEn, 11, CSS.cream, { fontStyle: 'bold' });
+      const tag = this.text(tx + 8, y + 16, nameZh ? `${nameEn}  ${nameZh}` : nameEn, 11, CSS.cream, { fontStyle: 'bold' });
       this.ui.add([this.add.rectangle(tx, y + 14, tag.width + 16, 16, C.brick).setOrigin(0), tag]);
     }
     // 英文台词 + 下面一行中文字幕（按 C 键开关中文）
@@ -1400,8 +1421,10 @@ function enterGame(scene, world) {
   };
   if (scene.textures.exists('player')) scene.textures.remove('player');
   if (scene.textures.exists('player_sit')) scene.textures.remove('player_sit');
+  if (scene.textures.exists('player_sit_n')) scene.textures.remove('player_sit_n');
   scene.load.spritesheet('player', playerFile(profile.look), { frameWidth: 32, frameHeight: 48 });
   scene.load.image('player_sit', sitFile(profile.look));
+  scene.load.image('player_sit_n', sitNeutralFile(profile.look));
   scene.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
   scene.load.once('complete', done);
   scene.load.start();

@@ -71,31 +71,21 @@ export const EndingMixin = {
     this.endButton(items, 'Make my card', () => this.showShareCard());
   },
 
-  // ---------- 数据新闻页（五页，占位） ----------
+  // ---------- 数据新闻页（B 12/13：4 页，数据是 A、C 的 YouTube 评论编码；C 的采访到了再加第 5 页） ----------
   showDataStory(page) {
     this.clearUI();
     this.mode = 'screen';
-    const spec = this.W.ui2.data_story;
-    const extra = [];
-    if (spec.mimi) extra.push(this.add.image(spec.mimi.x, spec.mimi.y, this.tk(spec, spec.mimi.file)).setOrigin(0));
-    // 柱子：先填描边色，再往里缩 2 px 填主色，红金交替
-    const ch = spec.chart;
-    if (ch) {
-      const g = this.add.graphics();
-      const hex = c => parseInt(c.replace('#', ''), 16);
-      ch.bars_x.forEach(([x0, x1], i) => {
-        const top = ch.placeholder_tops[(i + page) % ch.placeholder_tops.length];
-        const st = i % 2 ? ch.gold : ch.red;
-        const o = st.outline_px || 2;
-        g.fillStyle(hex(st.outline)).fillRect(x0, top, x1 - x0, ch.base_y - top);
-        g.fillStyle(hex(st.fill)).fillRect(x0 + o, top + o, x1 - x0 - o * 2, ch.base_y - top - o);
-      });
-      extra.push(g);
-    }
-    extra.push(this.t2({ text: `${page + 1} / 5`, x: 320, y: 306, size: 12, color: '#7A4224', anchor: 'mm' })[0]);
-    const items = this.screen2('data_story', { extra, mimi: false });
-    this.endButton(items, 'Next', () => (page < 4 ? this.showDataStory(page + 1) : this.showEnding()), true);
-    this.endButton(items, 'Skip', () => this.showEnding());
+    const D = this.W.dataStory;
+    const keys = D ? Object.keys(D.pages) : [];
+    if (!keys.length) return this.showEnding();
+    const pg = D.pages[keys[page]];
+    const id = 'data_story_' + keys[page];
+    this.W.ui2[id] = { layer: pg.layer, text: pg.text, _dir: D._dir };
+    const extra = [this.add.image(498, 100, 'u2:' + D._dir + 'mimi/mimi_point.png').setOrigin(0)];
+    const items = this.screen2(id, { extra, mimi: false });
+    const last = page >= keys.length - 1;
+    this.endButton(items, last ? 'Done' : 'Next', () => (last ? this.showEnding() : this.showDataStory(page + 1)), true);
+    if (!last) this.endButton(items, 'Skip', () => this.showEnding());
   },
 
   // ---------- 分享卡：玩家自己建的外观 + 咩咩，四座城 ----------

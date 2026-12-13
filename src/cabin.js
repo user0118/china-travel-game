@@ -5,10 +5,10 @@
 //   { "attendant": true }      空乘从布帘那里沿过道走过来，停在玩家旁边
 //   { "arrival": true }        入境卡：填姓、名、生日（名字和生日在这里输入，只存在浏览器里）
 //   { "zodiacCard": true }     生肖卡：按生日（以春节为界）算生肖
-// 坐标都在 assets/prologue_v1/prologue_v1_layout.json。
+// 坐标都在 assets/prologue_v1.1/prologue_v1.1_layout.json。
 import { zodiacOf, SPRING_FESTIVAL } from './cny.js';
 
-const PRO = 'assets/prologue_v1/';
+const PRO = 'assets/prologue_v1.1/';
 const P = 'u2:';
 const C = { text: '#4A2414', grey: '#8C7A68', cream: '#FCEBC8', red: 0xC0392B };
 // 入境卡上的输入框（量自 B 的预览图）
