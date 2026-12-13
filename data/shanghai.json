@@ -4,7 +4,7 @@
     "en": "Shanghai",
     "zh": "上海"
   },
-  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。 12-10 按 B 的 shanghai_v1 重排：边检大厅（sh-border）→ 机场（sh-airport，scenes_v1 新透视图）→ 地铁 → 豫园（sh-yuyuan）→ 地铁站退税点（sh-taxrefund）→ 北京。VectoRaith 的旧地图不再用。标 \"_占位\" 的是 A 先写的过场话，等 B / C 改。",
+  "_说明": "上海（负责人 A）。台词编号和资料库「上海 对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。 12-10 按 B 的 shanghai_v1 重排：边检大厅（sh-border）→ 机场（sh-airport，scenes_v1 新透视图）→ 地铁 → 豫园（sh-yuyuan）→ 地铁站退税点（sh-taxrefund）→ 北京。VectoRaith 的旧地图不再用。标 \"_占位\" 的是 A 先写的过场话，等 B / C 改。",
   "npcs": [
     {
       "id": "mimi",
@@ -273,14 +273,14 @@
       {
         "id": "sh-01",
         "subtitle": {
-          "en": "February 1, 2027 · 4 days to New Year's Eve · Shanghai Pudong Airport",
-          "zh": "2027年2月1日 · 距除夕4天 · 上海浦东机场"
+          "en": "February 1, 2027  4 days to New Year's Eve  Shanghai Pudong Airport",
+          "zh": "2027年2月1日  距除夕4天  上海浦东机场"
         },
         "screen": "chapter_title",
         "screenText": {
           "Chapter 2": "Chapter 1",
           "Beijing": "Shanghai",
-          "Feb 2 · 26th of the 12th lunar month": "Feb 1 · 25th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 1  25th of the 12th lunar month",
           "3": "4"
         }
       },
@@ -543,8 +543,8 @@
       {
         "id": "sh-14",
         "subtitle": {
-          "en": "Yuyuan Garden · Lantern Festival",
-          "zh": "豫园 · 灯会"
+          "en": "Yuyuan Garden  Lantern Festival",
+          "zh": "豫园  灯会"
         }
       },
       {
@@ -888,8 +888,8 @@
           "zh": "用护照完成实名认证，很快就好。"
         },
         {
-          "en": "Add your bank card. Visa, Mastercard, UnionPay, Amex, Diners Club, Discover and JCB are accepted.",
-          "zh": "绑定银行卡：Visa、万事达、银联、美国运通、大来卡、Discover、JCB 都可以。"
+          "en": "Add your card: Account > Bank Cards > Add Bank Card. Enter the card number, expiry date and CVV2, then agree and add.",
+          "zh": "绑卡：我的 → 银行卡 → 添加银行卡。填卡号、有效期和 CVV2，同意条款后添加。"
         },
         {
           "en": "Pay by scanning the shop's QR code.",
@@ -897,6 +897,10 @@
         }
       ],
       "tips": [
+        {
+          "en": "The app tells your card type from the number. Visa, Mastercard, UnionPay, Amex, Diners Club, Discover and JCB are accepted.",
+          "zh": "输入卡号后会自动识别卡种。Visa、万事达、银联、美国运通、大来卡、Discover、JCB 都可以。"
+        },
         {
           "en": "Payments of ¥200 or less have no Alipay fee. Above ¥200, Alipay adds 3%. Your own bank may also charge a foreign-currency fee.",
           "zh": "单笔 200 元以内支付宝不收手续费；超过 200 元收 3%。你的发卡行可能另收外币手续费。"
@@ -914,10 +918,10 @@
         "_说明": "给 B 画每步 30×34 小图用",
         "1": "通用绿色钱包图标（不画真实支付 App 的标志，B 12-10）",
         "2": "护照",
-        "3": "银行卡（加号）",
+        "3": "银行卡（加号）；可加小箭头表示从「我的」进去",
         "4": "二维码 + 扫描框"
       },
-      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards). Alipay in-app notices: ¥15,000 identity limit; accepted card list; \"international service fee when the amount is over 200 yuan\" (test payment of ¥12.90 by Mastercard: fee ¥0.00).",
+      "source": "Team member A and family, tested Dec 2026 (Malaysian phone numbers, passport verification, Mastercard and UnionPay cards). Card binding path checked Dec 13, 2026: Account > Bank Cards > Add Bank Card > card number, expiry, CVV2 > agree and add; no SMS code was asked. Alipay in-app notices: ¥15,000 identity limit after binding; accepted card list; \"international service fee when the amount is over 200 yuan\" (test payment of ¥12.90 by Mastercard: fee ¥0.00).",
       "_待补": "汇率：等银行入账，拿实际扣的马币和当天 Google 中间价比；红包 / 转账限制是之前查的资料，有空再实测",
       "watch_out": [
         {
@@ -929,7 +933,14 @@
           "zh": "出发前就设置好。"
         }
       ],
-      "source_short": "Tested by our team, Dec 10, 2026"
+      "source_short": "Tested by our team, Dec 2026",
+      "step_lines": {
+        "_说明": "给 B 的卡片版式用，每行最多 31 个字符",
+        "1": "Download Alipay and sign up.",
+        "2": "Verify your passport in the app.",
+        "3": "Account > Bank Cards > Add.",
+        "4": "Scan the shop's QR code to pay."
+      }
     }
   }
 }

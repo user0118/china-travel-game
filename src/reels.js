@@ -1,4 +1,4 @@
-// 《年好！》· 序章第一段：刷 #ChinaTravel 短视频（B 的 prologue_reels_v1）+ 被吸进手机（prologue_v1 的 transition）
+// 《年好！》  序章第一段：刷 #ChinaTravel 短视频（B 的 prologue_reels_v1）+ 被吸进手机（prologue_v1 的 transition）
 //
 // 第一人称：玩家拿着手机，一条一条往下刷。10 条带「说法」，刷到就自动收藏（书签自己变实心 + 提示条），
 // 不用玩家点。评论区可以打开，评论旁边的小心心玩家自己点。
@@ -162,7 +162,7 @@ export class ReelsScene extends Phaser.Scene {
   }
 
   updateCounter() {
-    this.counter.setText(`${this.index + 1} / ${this.L.reels.length}   ·   saved ${this.saved.length}`);
+    this.counter.setText(`${this.index + 1} / ${this.L.reels.length}     saved ${this.saved.length}`);
   }
 
   // 收藏、点赞的点击区（屏幕坐标 + 220, 12）

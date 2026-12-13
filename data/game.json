@@ -66,7 +66,8 @@
     "assets/shanghai_v1/shanghai_v1_layout.json",
     "assets/shanghai_v1/service_sh_c1_layout.json",
     "assets/chengdu_v1/chengdu_v1_layout.json",
-    "assets/chaoshan_v1/chaoshan_v1_layout.json"
+    "assets/chaoshan_v1/chaoshan_v1_layout.json",
+    "assets/ui/ui_titles_v1/ui_titles_v1_layout.json"
   ],
   "prologue": "assets/prologue_v1/prologue_v1_layout.json"
 }

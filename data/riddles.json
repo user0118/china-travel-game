@@ -1,0 +1,702 @@
+{
+ "_说明": "猜灯谜题库 v2（玩法说明 v2，2026-12-12）。36 题：custom 年俗（红灯笼）、character 字谜（金灯笼）、trivia 冷知识（蓝灯笼）各 12 题，难度 easy/medium/hard 各 4。options 第一个是答案，游戏里打乱。每局每类抽 3 题，按难度从易到难排，优先抽最近没出过的。",
+ "colors": {
+  "custom": "red",
+  "character": "gold",
+  "trivia": "blue"
+ },
+ "riddles": [
+  {
+   "id": "A1",
+   "category": "custom",
+   "difficulty": "easy",
+   "question": "I'm a red square on the door. Some people hang me upside down, because then I \"say\" that luck has arrived.",
+   "options": [
+    "Fu character 福",
+    "Couplet",
+    "Door god"
+   ],
+   "answer": "Fu character 福",
+   "explain": {
+    "en": "倒 (upside down) sounds like 到 (arrived): \"福倒了\" sounds like \"luck has arrived\".",
+    "zh": "「倒」和「到」同音，「福倒了」听起来像「福到了」。"
+   }
+  },
+  {
+   "id": "A2",
+   "category": "custom",
+   "difficulty": "easy",
+   "question": "We come in a pair, one on each side of the door, with a short line on top.",
+   "options": [
+    "Spring couplets",
+    "Paper cuts",
+    "Fu characters"
+   ],
+   "answer": "Spring couplets",
+   "explain": {
+    "en": "Two lines go on either side of the door, and a short one goes across the top.",
+    "zh": "上联、下联贴门两边，横批贴上面。"
+   }
+  },
+  {
+   "id": "A3",
+   "category": "custom",
+   "difficulty": "medium",
+   "question": "Round, white and sweet, I'm eaten on the 15th night of the first lunar month.",
+   "options": [
+    "Tangyuan",
+    "Mooncake",
+    "Zongzi"
+   ],
+   "answer": "Tangyuan",
+   "explain": {
+    "en": "Tangyuan are eaten at the Lantern Festival. Mooncakes are for Mid-Autumn, zongzi for the Dragon Boat Festival.",
+    "zh": "元宵节吃汤圆。月饼是中秋，粽子是端午。"
+   }
+  },
+  {
+   "id": "A4",
+   "category": "custom",
+   "difficulty": "easy",
+   "question": "Elders give me to kids. I'm red outside, with money and good wishes inside.",
+   "options": [
+    "Red envelope",
+    "Lucky bag",
+    "Lantern"
+   ],
+   "answer": "Red envelope",
+   "explain": {
+    "en": "A red envelope, also called \"lucky money\".",
+    "zh": "红包，又叫压岁钱。"
+   }
+  },
+  {
+   "id": "A5",
+   "category": "custom",
+   "difficulty": "easy",
+   "question": "There are twelve of us, and we take turns, one year each.",
+   "options": [
+    "Zodiac animals",
+    "Months",
+    "Dragons"
+   ],
+   "answer": "Zodiac animals",
+   "explain": {
+    "en": "The twelve zodiac animals take turns, one year each. 2027 is the Year of the Sheep.",
+    "zh": "十二生肖轮流，一年一个。2027 是羊年。"
+   }
+  },
+  {
+   "id": "A6",
+   "category": "custom",
+   "difficulty": "medium",
+   "question": "The whole family sits down to me on New Year's Eve.",
+   "options": [
+    "Reunion dinner",
+    "Breakfast",
+    "Picnic"
+   ],
+   "answer": "Reunion dinner",
+   "explain": {
+    "en": "The New Year's Eve reunion dinner.",
+    "zh": "年夜饭，也叫团圆饭。"
+   }
+  },
+  {
+   "id": "A7",
+   "category": "custom",
+   "difficulty": "medium",
+   "question": "Folded by hand and boiled, I'm a New Year's Eve favourite in northern China.",
+   "options": [
+    "Dumplings",
+    "Noodles",
+    "Buns"
+   ],
+   "answer": "Dumplings",
+   "explain": {
+    "en": "Many families in northern China make dumplings on New Year's Eve.",
+    "zh": "北方除夕常吃饺子。"
+   }
+  },
+  {
+   "id": "A8",
+   "category": "custom",
+   "difficulty": "hard",
+   "question": "Staying up late on New Year's Eve to see the new year in has a name. What is it?",
+   "options": [
+    "Shousui",
+    "Chunyun",
+    "Bainian"
+   ],
+   "answer": "Shousui",
+   "explain": {
+    "en": "Shousui means staying up. Chunyun is the holiday travel rush; bainian is New Year visiting.",
+    "zh": "守岁。春运是过年前后的大流动，拜年是新年互相问候。"
+   }
+  },
+  {
+   "id": "A9",
+   "category": "custom",
+   "difficulty": "medium",
+   "question": "Two dancers move me: a big head, a fluffy body and blinking eyes.",
+   "options": [
+    "Lion dance",
+    "Dragon boat",
+    "Kite"
+   ],
+   "answer": "Lion dance",
+   "explain": {
+    "en": "In a lion dance, two performers work the head and the tail.",
+    "zh": "舞狮由两个人一前一后表演。"
+   }
+  },
+  {
+   "id": "A10",
+   "category": "custom",
+   "difficulty": "hard",
+   "question": "Leave a little of me on the plate, so you have \"more than enough\" every year.",
+   "options": [
+    "Fish",
+    "Rice",
+    "Soup"
+   ],
+   "answer": "Fish",
+   "explain": {
+    "en": "鱼 (yú, fish) sounds like 余 (yú, surplus): \"may you have more than enough every year\".",
+    "zh": "鱼（yú）和余（yú）同音，「年年有余」。"
+   }
+  },
+  {
+   "id": "A11",
+   "category": "custom",
+   "difficulty": "hard",
+   "question": "My name sounds like \"higher every year\".",
+   "options": [
+    "Nian gao (rice cake)",
+    "Tangyuan",
+    "Spring roll"
+   ],
+   "answer": "Nian gao (rice cake)",
+   "explain": {
+    "en": "年糕 (nián gāo) sounds like 年高, \"higher every year\".",
+    "zh": "年糕谐音「年高」。"
+   }
+  },
+  {
+   "id": "A12",
+   "category": "custom",
+   "difficulty": "hard",
+   "question": "On the 15th night, the streets glow with me.",
+   "options": [
+    "Lanterns",
+    "Fireworks",
+    "Candles"
+   ],
+   "answer": "Lanterns",
+   "explain": {
+    "en": "The Lantern Festival is on the 15th of the first lunar month.",
+    "zh": "元宵节赏灯。"
+   }
+  },
+  {
+   "id": "B1",
+   "category": "character",
+   "difficulty": "easy",
+   "question": "The sun and the moon shine together.",
+   "options": [
+    "明",
+    "朋",
+    "旦"
+   ],
+   "answer": "明",
+   "char": {
+    "hanzi": "明",
+    "pinyin": "míng",
+    "meaning": "bright"
+   },
+   "parts": [
+    "日",
+    "月"
+   ],
+   "explain": {
+    "en": "日 + 月 = 明 (míng, \"bright\").",
+    "zh": "日 + 月 = 明。"
+   },
+   "question_zh": "日月同辉"
+  },
+  {
+   "id": "B2",
+   "category": "character",
+   "difficulty": "easy",
+   "question": "Two moons side by side.",
+   "options": [
+    "朋",
+    "明",
+    "多"
+   ],
+   "answer": "朋",
+   "char": {
+    "hanzi": "朋",
+    "pinyin": "péng",
+    "meaning": "friend"
+   },
+   "parts": [
+    "月",
+    "月"
+   ],
+   "explain": {
+    "en": "月 + 月 = 朋 (péng, \"friend\").",
+    "zh": "两个「月」并排。"
+   }
+  },
+  {
+   "id": "B3",
+   "category": "character",
+   "difficulty": "medium",
+   "question": "A big mouth swallows a small mouth.",
+   "options": [
+    "回",
+    "品",
+    "吕"
+   ],
+   "answer": "回",
+   "char": {
+    "hanzi": "回",
+    "pinyin": "huí",
+    "meaning": "return"
+   },
+   "parts": [
+    "口",
+    "口"
+   ],
+   "explain": {
+    "en": "口 + 口 = 回 (huí, \"return\").",
+    "zh": "大「口」里有小「口」。"
+   },
+   "question_zh": "大口吃小口"
+  },
+  {
+   "id": "B4",
+   "category": "character",
+   "difficulty": "easy",
+   "question": "A person rests against a tree.",
+   "options": [
+    "休",
+    "体",
+    "林"
+   ],
+   "answer": "休",
+   "char": {
+    "hanzi": "休",
+    "pinyin": "xiū",
+    "meaning": "rest"
+   },
+   "parts": [
+    "亻",
+    "木"
+   ],
+   "explain": {
+    "en": "亻 + 木 = 休 (xiū, \"rest\").",
+    "zh": "亻 + 木 = 休。"
+   }
+  },
+  {
+   "id": "B5",
+   "category": "character",
+   "difficulty": "easy",
+   "question": "Three trees make a forest.",
+   "options": [
+    "森",
+    "林",
+    "众"
+   ],
+   "answer": "森",
+   "char": {
+    "hanzi": "森",
+    "pinyin": "sēn",
+    "meaning": "forest"
+   },
+   "parts": [
+    "木",
+    "木",
+    "木"
+   ],
+   "explain": {
+    "en": "木 + 木 + 木 = 森 (sēn, \"forest\").",
+    "zh": "三个「木」。"
+   }
+  },
+  {
+   "id": "B6",
+   "category": "character",
+   "difficulty": "medium",
+   "question": "Three people together make a crowd.",
+   "options": [
+    "众",
+    "从",
+    "森"
+   ],
+   "answer": "众",
+   "char": {
+    "hanzi": "众",
+    "pinyin": "zhòng",
+    "meaning": "crowd"
+   },
+   "parts": [
+    "人",
+    "人",
+    "人"
+   ],
+   "explain": {
+    "en": "人 + 人 + 人 = 众 (zhòng, \"crowd\").",
+    "zh": "三个「人」。"
+   }
+  },
+  {
+   "id": "B7",
+   "category": "character",
+   "difficulty": "medium",
+   "question": "A woman and a child: that's good!",
+   "options": [
+    "好",
+    "妈",
+    "字"
+   ],
+   "answer": "好",
+   "char": {
+    "hanzi": "好",
+    "pinyin": "hǎo",
+    "meaning": "good"
+   },
+   "parts": [
+    "女",
+    "子"
+   ],
+   "explain": {
+    "en": "女 + 子 = 好 (hǎo, \"good\").",
+    "zh": "女 + 子 = 好。"
+   }
+  },
+  {
+   "id": "B8",
+   "category": "character",
+   "difficulty": "medium",
+   "question": "Small sits on top of big.",
+   "options": [
+    "尖",
+    "尘",
+    "太"
+   ],
+   "answer": "尖",
+   "char": {
+    "hanzi": "尖",
+    "pinyin": "jiān",
+    "meaning": "pointed"
+   },
+   "parts": [
+    "小",
+    "大"
+   ],
+   "explain": {
+    "en": "小 + 大 = 尖 (jiān, \"pointed\").",
+    "zh": "上小下大。"
+   }
+  },
+  {
+   "id": "B9",
+   "category": "character",
+   "difficulty": "hard",
+   "question": "A fish meets a sheep: so fresh!",
+   "options": [
+    "鲜",
+    "鳞",
+    "美"
+   ],
+   "answer": "鲜",
+   "char": {
+    "hanzi": "鲜",
+    "pinyin": "xiān",
+    "meaning": "fresh"
+   },
+   "parts": [
+    "鱼",
+    "羊"
+   ],
+   "explain": {
+    "en": "鱼 + 羊 = 鲜 (xiān, \"fresh\").",
+    "zh": "鱼 + 羊 = 鲜（羊年彩蛋）。"
+   }
+  },
+  {
+   "id": "B10",
+   "category": "character",
+   "difficulty": "hard",
+   "question": "A sheep stands on something big.",
+   "options": [
+    "美",
+    "羡",
+    "鲜"
+   ],
+   "answer": "美",
+   "char": {
+    "hanzi": "美",
+    "pinyin": "měi",
+    "meaning": "beautiful"
+   },
+   "parts": [
+    "羊",
+    "大"
+   ],
+   "explain": {
+    "en": "羊 + 大 = 美 (měi, \"beautiful\").",
+    "zh": "上面是羊，下面是大。"
+   }
+  },
+  {
+   "id": "B11",
+   "category": "character",
+   "difficulty": "hard",
+   "question": "A thousand li meet each other.",
+   "options": [
+    "重",
+    "量",
+    "野"
+   ],
+   "answer": "重",
+   "char": {
+    "hanzi": "重",
+    "pinyin": "zhòng",
+    "meaning": "heavy"
+   },
+   "parts": [
+    "千",
+    "里"
+   ],
+   "explain": {
+    "en": "千 + 里 = 重 (zhòng, \"heavy\").",
+    "zh": "千 + 里 = 重。"
+   },
+   "question_zh": "千里相逢"
+  },
+  {
+   "id": "B12",
+   "category": "character",
+   "difficulty": "hard",
+   "question": "One bite takes the tail off a cow.",
+   "options": [
+    "告",
+    "牢",
+    "吉"
+   ],
+   "answer": "告",
+   "char": {
+    "hanzi": "告",
+    "pinyin": "gào",
+    "meaning": "tell"
+   },
+   "parts": [
+    "牛",
+    "口"
+   ],
+   "explain": {
+    "en": "牛 + 口 = 告 (gào, \"tell\").",
+    "zh": "「牛」去掉下面一竖，加「口」。"
+   },
+   "question_zh": "一口咬掉牛尾巴"
+  },
+  {
+   "id": "C1",
+   "category": "trivia",
+   "difficulty": "easy",
+   "question": "When does your Chinese zodiac sign change?",
+   "options": [
+    "At Spring Festival",
+    "On January 1",
+    "On your birthday"
+   ],
+   "answer": "At Spring Festival",
+   "explain": {
+    "en": "The zodiac year starts at Spring Festival, not on January 1.",
+    "zh": "按春节换（pr-q1）。"
+   }
+  },
+  {
+   "id": "C2",
+   "category": "trivia",
+   "difficulty": "easy",
+   "question": "2027 is the Year of the…",
+   "options": [
+    "Goat",
+    "Horse",
+    "Monkey"
+   ],
+   "answer": "Goat",
+   "explain": {
+    "en": "2027 is the Year of the Goat (羊, also called the Sheep).",
+    "zh": "羊年。官方英文用 Goat（央行 2027 生肖纪念币）。"
+   },
+   "_待核": "⚠ 游戏其他地方（生肖卡、分享卡）都写 Sheep，要统一"
+  },
+  {
+   "id": "C3",
+   "category": "trivia",
+   "difficulty": "easy",
+   "question": "Spring Festival 2027 falls on…",
+   "options": [
+    "February 6",
+    "January 29",
+    "February 17"
+   ],
+   "answer": "February 6",
+   "explain": {
+    "en": "Spring Festival 2027 is on February 6.",
+    "zh": "2027 春节是 2 月 6 日。"
+   }
+  },
+  {
+   "id": "C4",
+   "category": "trivia",
+   "difficulty": "easy",
+   "question": "Before the New Year, hundreds of millions of people travel home. This huge trip is called…",
+   "options": [
+    "Chunyun",
+    "Shousui",
+    "Miaohui"
+   ],
+   "answer": "Chunyun",
+   "explain": {
+    "en": "Chunyun, the Spring Festival travel rush.",
+    "zh": "春运（原 A13 移过来）。"
+   }
+  },
+  {
+   "id": "C5",
+   "category": "trivia",
+   "difficulty": "medium",
+   "question": "Spring Festival joined UNESCO's intangible heritage list in…",
+   "options": [
+    "2024",
+    "2008",
+    "2020"
+   ],
+   "answer": "2024",
+   "explain": {
+    "en": "It was inscribed on December 4, 2024.",
+    "zh": "2024 年 12 月 4 日列入（人民网）。"
+   }
+  },
+  {
+   "id": "C6",
+   "category": "trivia",
+   "difficulty": "medium",
+   "question": "Yingge, the stick dance you saw on New Year's Day, comes from…",
+   "options": [
+    "Chaoshan, Guangdong",
+    "Chengdu, Sichuan",
+    "Beijing"
+   ],
+   "answer": "Chaoshan, Guangdong",
+   "explain": {
+    "en": "Yingge is a traditional folk dance of the Chaoshan area.",
+    "zh": "英歌舞是潮汕地区的传统民间舞蹈。"
+   },
+   "_待核": "⚠ 出处待补（国家级非遗名录）"
+  },
+  {
+   "id": "C7",
+   "category": "trivia",
+   "difficulty": "medium",
+   "question": "What can a foreign visitor use to buy train tickets online?",
+   "options": [
+    "Passport",
+    "Driver's licence",
+    "Student card"
+   ],
+   "answer": "Passport",
+   "explain": {
+    "en": "Register with your passport (Beijing chapter, bj-c1).",
+    "zh": "用护照注册购票（北京章 bj-c1）。"
+   }
+  },
+  {
+   "id": "C8",
+   "category": "trivia",
+   "difficulty": "medium",
+   "question": "What were \"peach-wood charms\" the ancestors of?",
+   "options": [
+    "Spring couplets",
+    "Red envelopes",
+    "Lanterns"
+   ],
+   "answer": "Spring couplets",
+   "explain": {
+    "en": "Peach-wood charms (桃符) were the ancestors of spring couplets.",
+    "zh": "桃符是春联的前身（梦境第 4 幕）。"
+   }
+  },
+  {
+   "id": "C9",
+   "category": "trivia",
+   "difficulty": "hard",
+   "question": "In what year was it officially named \"Spring Festival\"?",
+   "options": [
+    "1914",
+    "1949",
+    "1800"
+   ],
+   "answer": "1914",
+   "explain": {
+    "en": "The name 春节 was set in 1914.",
+    "zh": "1914 年定名（梦境第 6 幕）。"
+   }
+  },
+  {
+   "id": "C10",
+   "category": "trivia",
+   "difficulty": "hard",
+   "question": "Which dynasty's calendar set the first lunar month as the start of the year, in 104 BC?",
+   "options": [
+    "Han",
+    "Tang",
+    "Song"
+   ],
+   "answer": "Han",
+   "explain": {
+    "en": "The Han dynasty's Taichu calendar, 104 BC.",
+    "zh": "汉代太初历（梦境第 2 幕）。"
+   }
+  },
+  {
+   "id": "C11",
+   "category": "trivia",
+   "difficulty": "hard",
+   "question": "Tang-dynasty Chang'an lifted its night curfew for which festival?",
+   "options": [
+    "Lantern Festival",
+    "New Year's Eve",
+    "Mid-Autumn"
+   ],
+   "answer": "Lantern Festival",
+   "explain": {
+    "en": "The Lantern Festival (上元节).",
+    "zh": "上元节（梦境第 3 幕）。"
+   }
+  },
+  {
+   "id": "C12",
+   "category": "trivia",
+   "difficulty": "hard",
+   "question": "In Shanghai, where can you get an instant tax refund right inside a metro station?",
+   "options": [
+    "Yuyuan Station",
+    "People's Square",
+    "Pudong Airport only"
+   ],
+   "answer": "Yuyuan Station",
+   "explain": {
+    "en": "In October 2026, Shanghai's first in-metro instant refund point opened at Yuyuan Station.",
+    "zh": "2026 年 10 月，上海首个地铁「即买即退」退付点在豫园站开设（上观新闻）。"
+   }
+  }
+ ]
+}

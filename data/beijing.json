@@ -4,7 +4,7 @@
     "en": "Beijing",
     "zh": "北京"
   },
-  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。 12-09 按 B 的 beijing_v2 重排：庙会门口（bj-gate）→ 地铁 → 年货街（bj-street）→ 地铁（夜）→ 丰台站（bj-fengtai）。糖葫芦挪到庙会门口（B 把糖葫芦摊主画在那里），bj-17b 的扫码买糖葫芦先拿掉（付款界面只做了春联那套）。标了 \"_占位\": true 的台词是 A 先写的过场话，等 B / C 改。",
+  "_说明": "北京（负责人 B）。台词编号和资料库「北京 对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。 12-09 按 B 的 beijing_v2 重排：庙会门口（bj-gate）→ 地铁 → 年货街（bj-street）→ 地铁（夜）→ 丰台站（bj-fengtai）。糖葫芦挪到庙会门口（B 把糖葫芦摊主画在那里），bj-17b 的扫码买糖葫芦先拿掉（付款界面只做了春联那套）。标了 \"_占位\": true 的台词是 A 先写的过场话，等 B / C 改。",
   "npcs": [
     {
       "id": "vendor",
@@ -254,12 +254,19 @@
   },
   "dialogues": {
     "bj-arrive": [
-      { "transit": { "from": "shanghai", "to": "beijing", "by": "hsr_am" } },
+      {
+        "transit": {
+          "from": "shanghai",
+          "to": "beijing",
+          "by": "hsr_am",
+          "card": "city_card_beijing"
+        }
+      },
       {
         "id": "bj-01",
         "subtitle": {
-          "en": "February 2, 2027 · 3 days to New Year's Eve · Beijing",
-          "zh": "2027年2月2日 · 距除夕3天 · 北京"
+          "en": "February 2, 2027  3 days to New Year's Eve  Beijing",
+          "zh": "2027年2月2日  距除夕3天  北京"
         },
         "screen": "chapter_title"
       },
@@ -689,12 +696,12 @@
       {
         "id": "bj-18",
         "subtitle": {
-          "en": "February 3, 2027 · 2 days to New Year's Eve · Beijing",
-          "zh": "2027年2月3日 · 距除夕2天 · 北京"
+          "en": "February 3, 2027  2 days to New Year's Eve  Beijing",
+          "zh": "2027年2月3日  距除夕2天  北京"
         },
         "screen": "chapter_title",
         "screenText": {
-          "Feb 2 · 26th of the 12th lunar month": "Feb 3 · 27th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 3  27th of the 12th lunar month",
           "3": "2"
         }
       },
@@ -734,40 +741,15 @@
       },
       {
         "id": "bj-24",
-        "task": {
-          "en": "Search Beijing → Chengdu for the evening of Feb 3. D965: second class and sleeper are Sold out. Only 2 deluxe sleeper berths are left, at ¥1840: about three times the ¥598 second-class fare.",
-          "zh": "查北京 → 成都、2/3 晚上的车：D965 的二等座、动卧显示 Sold out，只剩 2 张高级动卧，¥1840，约是二等座 ¥598 的三倍。"
-        }
+        "phone": "12306",
+        "_说明": "12306 模拟 App（B 的 ui_12306_v2）。刷新 2 次或连点 Sold out 3 次，咩咩在 App 里说 bj-25 并给三个选项；结果写进 flags"
       },
       {
-        "id": "bj-25",
-        "speaker": "mimi",
-        "text": {
-          "en": "Sold out? Only the deluxe sleeper is left, and it costs way more!",
-          "zh": "没票？只剩高级动卧，贵得多！"
-        },
-        "face": "worried"
+        "if": "bj-window",
+        "run": "bj-route-b"
       },
       {
-        "id": "bj-25d",
-        "speaker": "mimi",
-        "text": {
-          "en": "At New Year, lots of people head home by high-speed train, so seats on popular trains go fast.",
-          "zh": "过年的时候，很多人坐高铁回家，热门车次的座位一下就没了。"
-        },
-        "face": "worried"
-      },
-      {
-        "id": "bj-25e",
-        "speaker": "mimi",
-        "text": {
-          "en": "Refreshing won't bring seats back. Try another train, or ask at the station window. Baa.",
-          "zh": "一直刷新也刷不出票。试试别的车次，或者去车站窗口问问。咩。"
-        },
-        "face": "smile"
-      },
-      {
-        "run": "bj-ticket-choice"
+        "run": "bj-route-a"
       }
     ],
     "bj-ticket-choice": [
@@ -830,21 +812,24 @@
     ],
     "bj-route-a": [
       {
-        "id": "bj-26",
-        "speaker": "app",
+        "id": "bj-27",
+        "speaker": "mimi",
         "text": {
-          "en": "Payment successful. Your ticket is ready.",
-          "zh": "付款成功，车票已出。"
-        }
+          "en": "We got a seat! Next stop: Beijing Fengtai Railway Station.",
+          "zh": "订到座位了！下一站，北京丰台站。"
+        },
+        "face": "happy",
+        "unless": "bj-berth"
       },
       {
-        "id": "bj-27",
+        "id": "bj-27b",
         "speaker": "mimi",
         "text": {
           "en": "We got a berth! Next stop: Beijing Fengtai Railway Station.",
           "zh": "订到铺位了！下一站，北京丰台站。"
         },
-        "face": "happy"
+        "face": "happy",
+        "if": "bj-berth"
       },
       {
         "goto": "bj-metro-2"

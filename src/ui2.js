@@ -1,4 +1,4 @@
-// 《年好！》· B 的新界面（beijing_v2，12-09）
+// 《年好！》  B 的新界面（beijing_v2，12-09）
 //
 // 所有底图都在 assets/beijing_v2/，文字的位置、字号、颜色都写在 beijing_v2_layout.json 的 ui / dialog / bonk 里。
 // 这里按 B 的 README 叠：场景压暗 → 咩咩身体 → 底图 → 咩咩小手 → 印章 → 文字。
@@ -386,8 +386,9 @@ export const Ui2Mixin = {
 
   // 章节字幕（B 的全屏图），同时更新左上角日期
   showChapter2(s) {
-    const parts = en(s.subtitle).split(' · ');
-    if (/\d{4}/.test(parts[0])) { this.S.hud.date = parts.slice(0, 2).join(' · '); this.drawHud(); }
+    const parts = en(s.subtitle).split(/\s{2,}/);
+    if (/\d{4}/.test(parts[0])) { this.S.hud.date = parts.slice(0, 2).join('  '); this.drawHud(); }
+    if (this.titlesReady && this.titlesReady()) return this.showChapterAnim(s);   // B 的新灯笼动画（ui_titles_v1）
     this.showScreen2(s);
     this.hud.setVisible(false);
   },
@@ -981,7 +982,7 @@ export const Ui2Mixin = {
     const spec = this.W.ui2[this.uiId('hud_date_countdown')];
     const { date, goal } = this.S.hud;
     if (date) {
-      // "February 2, 2027 · 3 days to New Year's Eve" → "Feb 2" + "3"
+      // "February 2, 2027  3 days to New Year's Eve" → "Feb 2" + "3"
       const m = /^([A-Za-z]{3})[a-z]*\s+(\d+)/.exec(date);
       const n = /(\d+)\s+days?/.exec(date);
       const eve = /New Year's Eve$/.test(date) && !n;

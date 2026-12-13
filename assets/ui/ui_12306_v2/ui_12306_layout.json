@@ -105,8 +105,8 @@
    "color": "text_main",
    "one_line": true,
    "s1": "Beijing [icon_train_small] Chengdu  (icon at text_end+3, y 52; second word at text_end+22). With Chinese subtitles on: 北京 [icon] 成都",
-   "s2": "Book · 预订",
-   "s3": "Payment · 支付结果"
+   "s2": "Book  预订",
+   "s3": "Payment  支付结果"
   }
  },
  "s1_list": {
@@ -297,7 +297,7 @@
      "y": "row_y + 19",
      "px": 8,
      "color": "text_secondary",
-     "example": "Upper ¥1840 · Lower ¥2070"
+     "example": "Upper ¥1840  Lower ¥2070"
     }
    },
    "left_row": {
@@ -562,7 +562,7 @@
     "y": 72,
     "px": 10,
     "color": "text_secondary",
-    "example": "Car 01 · Berth 5 Upper (sleeper) / Car 05 · Seat 8F (seat) — game data"
+    "example": "Car 01  Berth 5 Upper (sleeper) / Car 05  Seat 8F (seat) — game data"
    },
    "order_no": {
     "x": 10,

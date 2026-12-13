@@ -12,7 +12,7 @@
     "deco_knot": [290, -6],
     "deco_newspaper": [16, 30],
     "deco_cloud_watermark": [232, 36],
-    "text_header": { "x_right": 296, "y": 16, "px": 12, "color": "text_secondary", "example": "Chengdu · 成都 · 2/4" },
+    "text_header": { "x_right": 296, "y": 16, "px": 12, "color": "text_secondary", "example": "Chengdu  成都  2/4" },
     "text_number": { "x": 62, "y": 36, "px": 24, "color": "text_main" },
     "text_caption": { "x": 24, "y": 78, "width": 272, "line_height": 16, "max_lines": 2, "px": 12 },
     "divider_cloud": { "x_center": 160, "y": 116 },
@@ -44,7 +44,7 @@
     "pin_pointer": "(cityX - 8, cardY + 110)  -- its top 2 rows cover the card's bottom outline",
     "badge": [12, 12],
     "deco_mapdoodle": [120, 36],
-    "text_title": { "x": 50, "y": 13, "px": 12, "bold": true, "example": "Next: Chengdu · 成都" },
+    "text_title": { "x": 50, "y": 13, "px": 12, "bold": true, "example": "Next: Chengdu  成都" },
     "text_date": { "x": 50, "y": 30, "px": 10, "color": "text_secondary" },
     "text_data": { "x": 14, "y": 52, "width": 196, "line_height": 17, "max_lines": 2 },
     "text_source": { "x": 14, "y": 88, "px": 10, "color": "text_secondary" }

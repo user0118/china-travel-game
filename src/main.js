@@ -1,4 +1,4 @@
-// 《年好！Nian Hao!》 · 主程序
+// 《年好！Nian Hao!》  主程序
 // 规范见《已定决策清单》：画布 640×360，地块 32×32，只按整数倍放大
 // 流程：创建角色 → 穿越 → 读取 data/game.json 和各城市文件 → 按区域（zone）进入 B 画的地图
 //
@@ -16,6 +16,8 @@ import { ReelsScene } from './reels.js';
 import { CabinMixin, loadCabin, sitFile } from './cabin.js';
 import { TransitMixin, loadTransit } from './transit.js';
 import { EndingMixin } from './ending.js';
+import { App12306Mixin, load12306 } from './app12306.js';
+import { TitlesMixin, loadTitles } from './titles.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -187,6 +189,8 @@ class BootScene extends Phaser.Scene {
     }
     (this.uiPacks || []).forEach(p => loadUi2(this, p.json, p.dir));
     loadTransit(this);
+    load12306(this);
+    loadTitles(this);
     // 成都、潮汕的 NPC 大头像：城市文件的 npcs 里写 portraitDir（包的文件夹），三种表情都读进来
     Object.values(world.npcs).forEach(n => {
       if (!n.portrait || !n.portraitDir) return;
@@ -600,7 +604,7 @@ class ZoneScene extends Phaser.Scene {
     this.debugMove = pointer => {
       const x = Math.floor(pointer.worldX), y = Math.floor(pointer.worldY);
       const col = Math.floor(x / TILE), row = Math.floor(y / TILE);
-      this.debugT.setText(`x ${x}, y ${y}   ·   格子：第 ${row} 行，第 ${col} 列   ·   玩家脚下 x ${Math.round(this.player.x)}, y ${Math.round(this.player.y)}`);
+      this.debugT.setText(`x ${x}, y ${y}     格子：第 ${row} 行，第 ${col} 列     玩家脚下 x ${Math.round(this.player.x)}, y ${Math.round(this.player.y)}`);
     };
     this.input.on('pointermove', this.debugMove, this);
     const g = this.w(this.add.graphics().setDepth(DEPTH_FX + 1));
@@ -730,7 +734,7 @@ class ZoneScene extends Phaser.Scene {
   // =====================================================================
   // 步骤类型（写在 dialogues 里）：
   //   { speaker, text, face }      一句台词；face = 咩咩的表情 smile/curious/wink/deadpan/surprised/happy/worried
-  //   { subtitle: {en, zh} }       章节字幕（日期 · 距除夕 X 天 · 地点），同时更新左上角
+  //   { subtitle: {en, zh} }       章节字幕（日期  距除夕 X 天  地点），同时更新左上角
   //   { notice: {zh, en} }         告示牌（中文），咩咩下一句帮玩家翻译
   //   { raise: "sh-q2" }           抛出说法：玩家先猜对或错，任务完成后才揭晓
   //   { reveal: "sh-q2" }          揭晓：Checked! + 答案 + 出处
@@ -803,6 +807,7 @@ class ZoneScene extends Phaser.Scene {
       if (s.compare) return this.showCompare();
       if (s.ending) return this.showEnding();
       if (s.phone === 'booking') return this.phoneBooking(s);
+      if (s.phone === '12306') return this.phone12306(s);
       if (s.phone === 'chat') return this.phoneChat(s);
       if (s.phone === 'ride') return this.phoneRide(s);
       if (s.phone === 'order') return this.phoneOrder(s);
@@ -818,7 +823,7 @@ class ZoneScene extends Phaser.Scene {
     }
     if (s.choose) return this.showChoose(s.choose);
     if (s.phrase) return this.showPhrase(s.phrase);
-    if (s.subtitle) return this.showSubtitle(s.subtitle);
+    if (s.subtitle) return this.titlesReady && this.titlesReady() ? this.showLocation(s.subtitle) : this.showSubtitle(s.subtitle);
     if (s.notice) return this.showNotice(s.notice);
     if (s.raise) return this.showRaise(s.raise);
     if (s.reveal) return this.showReveal(s.reveal);
@@ -965,12 +970,12 @@ class ZoneScene extends Phaser.Scene {
   showSubtitle(sub) {
     this.clearUI();
     this.mode = 'subtitle';
-    // 「日期 · 距除夕 X 天 · 地点」：有日期就更新左上角；只有地点也可以
-    const parts = en(sub).split(' · ');
+    // 「日期  距除夕 X 天  地点」：有日期就更新左上角；只有地点也可以
+    const parts = en(sub).split(/\s{2,}/);
     const hasDate = /\d{4}/.test(parts[0]);
-    const top = hasDate ? parts.slice(0, 2).join('  ·  ') : '';
-    const place = hasDate ? parts.slice(2).join(' · ') : parts.join(' · ');
-    if (hasDate) { this.S.hud.date = parts.slice(0, 2).join(' · '); this.drawHud(); }
+    const top = hasDate ? parts.slice(0, 2).join('   ') : '';
+    const place = hasDate ? parts.slice(2).join('  ') : parts.join('  ');
+    if (hasDate) { this.S.hud.date = parts.slice(0, 2).join('  '); this.drawHud(); }
     this.hud.setVisible(false);
     this.ui.add(this.add.rectangle(0, 0, GAME_W, GAME_H, C.coffee, 0.82).setOrigin(0));
     this.ui.add(this.add.rectangle(GAME_W / 2, 182, 360, 1, C.gold).setOrigin(0.5));
@@ -1016,7 +1021,7 @@ class ZoneScene extends Phaser.Scene {
     const y = Math.max(8, Math.round((GAME_H - h) / 2) - 20);
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(x + 20, y + 18, '#ChinaTravel  ·  A POST SAYS…', 11, CSS.brick, { fontStyle: 'bold' }));
+    this.ui.add(this.text(x + 20, y + 18, '#ChinaTravel   A POST SAYS…', 11, CSS.brick, { fontStyle: 'bold' }));
     let yy = y + 46;
     qt.setPosition(x + 20, yy); this.ui.add(qt); yy += qt.height;
     if (sub) { yy += 6; sub.setPosition(x + 20, yy); this.ui.add(sub); yy += sub.height; }
@@ -1028,8 +1033,8 @@ class ZoneScene extends Phaser.Scene {
       this.next();
     };
     this.keyChoice = pick;
-    this.ui.add(this.button(x + 40, yy, 170, 40, 'TRUE · 对', () => pick(true)));
-    this.ui.add(this.button(x + 238, yy, 170, 40, 'FALSE · 错', () => pick(false)));
+    this.ui.add(this.button(x + 40, yy, 170, 40, 'TRUE  对', () => pick(true)));
+    this.ui.add(this.button(x + 238, yy, 170, 40, 'FALSE  错', () => pick(false)));
   }
 
   // ---------- 揭晓：Checked! ----------
@@ -1064,7 +1069,7 @@ class ZoneScene extends Phaser.Scene {
       this.ui.add(this.text(x + 20, yy, '★ Tip: ' + en(q.tip), 11, CSS.brick, { wordWrap: { width: w - 40, useAdvancedWrap: true } }));
     }
     const s = q.source || {};
-    const src = typeof s === 'string' ? s : [en(s.name), s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join(' · ');
+    const src = typeof s === 'string' ? s : [en(s.name), s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join('  ');
     if (src) this.ui.add(this.text(x + 20, y + h - 68, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
     this.ui.add(this.button(x + w - 150, y + h - 46, 130, 30, 'Continue ▶', () => this.next()));
   }
@@ -1080,7 +1085,7 @@ class ZoneScene extends Phaser.Scene {
     const wrap = { width: w - 40, useAdvancedWrap: true };
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(x + 20, y + 14, 'SERVICE CARD · ' + id.toUpperCase() + (c.status === 'draft' ? '  (DRAFT)' : ''), 10, CSS.brick, { fontStyle: 'bold' }));
+    this.ui.add(this.text(x + 20, y + 14, 'SERVICE CARD  ' + id.toUpperCase() + (c.status === 'draft' ? '  (DRAFT)' : ''), 10, CSS.brick, { fontStyle: 'bold' }));
     let title = this.text(x + 20, y + 30, en(c.title), 16, CSS.coffee, { fontStyle: 'bold', wordWrap: wrap });
     if (title.height > 64) { title.destroy(); title = this.text(x + 20, y + 30, en(c.title), 13, CSS.coffee, { fontStyle: 'bold', wordWrap: wrap }); }
     this.ui.add(title);
@@ -1133,7 +1138,7 @@ class ZoneScene extends Phaser.Scene {
     this.ui.add(this.frame(x, y, bw + 40, h));
     this.ui.add(this.text(x + 20, y + 16, 'WHAT WILL YOU DO?', 11, CSS.brick, { fontStyle: 'bold' }));
     options.forEach((o, i) => {
-      const label = en(o.label) + (zh(o.label) && this.S.showZh !== false ? '  ·  ' + zh(o.label) : '');
+      const label = en(o.label) + (zh(o.label) && this.S.showZh !== false ? '   ' + zh(o.label) : '');
       const go = () => {
         if (o.set) [].concat(o.set).forEach(f => { this.S.flags[f] = true; });
         if (o.run) this.play(o.run, this.onDialogueDone);
@@ -1151,7 +1156,7 @@ class ZoneScene extends Phaser.Scene {
     const x = 150, y = 50, w = 340, h = 230;
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(GAME_W / 2, y + 22, 'NEW YEAR WORD CARD · 吉祥话卡', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 22, 'NEW YEAR WORD CARD  吉祥话卡', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
     const wrap = { width: w - 40, useAdvancedWrap: true, align: 'center' };
     const body = this.text(GAME_W / 2, y + 90, en(p.front), 16, CSS.coffee, { fontStyle: 'bold', wordWrap: wrap, align: 'center' }).setOrigin(0.5);
     const sub = this.text(GAME_W / 2, y + 128, this.S.showZh !== false ? (zh(p.front) || '') : '', 11, CSS.soft, { wordWrap: wrap, align: 'center' }).setOrigin(0.5);
@@ -1177,7 +1182,7 @@ class ZoneScene extends Phaser.Scene {
     const x = 170, y = 60, w = 300, h = 210;
     this.ui.add(this.dim());
     this.ui.add(this.frame(x, y, w, h));
-    this.ui.add(this.text(GAME_W / 2, y + 24, 'NEW YEAR PHRASE · 拜年话', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 24, 'NEW YEAR PHRASE  拜年话', 10, CSS.brick, { fontStyle: 'bold' }).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, y + 72, t.zh, 36, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, y + 112, t.pinyin || '', 15, CSS.brick).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, y + 136, '“' + en(t.en || t.meaning) + '”', 12, CSS.soft).setOrigin(0.5));
@@ -1215,7 +1220,7 @@ class ZoneScene extends Phaser.Scene {
     this.tweens.add({ targets: b, y: y + 84, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.ui.add(b);
     const label = { shanghai: 'Shanghai', beijing: 'Beijing', xian: "Xi'an", chaoshan: 'Chaoshan' }[city] || city;
-    this.ui.add(this.text(GAME_W / 2, y + 132, label + ` · ${this.S.badges.length} / 4`, 13, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
+    this.ui.add(this.text(GAME_W / 2, y + 132, label + `  ${this.S.badges.length} / 4`, 13, CSS.coffee, { fontStyle: 'bold' }).setOrigin(0.5));
     this.ui.add(this.button(x + w / 2 - 65, y + h - 46, 130, 30, 'Yay! ▶', () => this.next()));
   }
 
@@ -1291,7 +1296,7 @@ class ZoneScene extends Phaser.Scene {
 
   showIdleHint() {
     this.clearUI();
-    const hint = this.stage ? 'Arrow keys or click: walk  ·  Click someone: talk' : 'Arrow keys: walk  ·  Space: talk';
+    const hint = this.stage ? 'Arrow keys or click: walk   Click someone: talk' : 'Arrow keys: walk   Space: talk';
     this.ui.add(this.add.rectangle(GAME_W / 2, 341, this.stage ? 380 : 300, 20, C.coffee, 0.85).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, 341, hint, 10, CSS.cream).setOrigin(0.5));
   }
@@ -1309,7 +1314,7 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin);
+Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, App12306Mixin, TitlesMixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
 
