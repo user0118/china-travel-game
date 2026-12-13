@@ -388,6 +388,7 @@ export const Ui2Mixin = {
   showChapter2(s) {
     const parts = en(s.subtitle).split(' · ');
     if (/\d{4}/.test(parts[0])) { this.S.hud.date = parts.slice(0, 2).join(' · '); this.drawHud(); }
+    if (this.titlesReady && this.titlesReady()) return this.showChapterAnim(s);   // B 的新灯笼动画（ui_titles_v1）
     this.showScreen2(s);
     this.hud.setVisible(false);
   },

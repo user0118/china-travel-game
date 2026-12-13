@@ -258,7 +258,8 @@
         "transit": {
           "from": "shanghai",
           "to": "beijing",
-          "by": "hsr_am"
+          "by": "hsr_am",
+          "card": "city_card_beijing"
         }
       },
       {

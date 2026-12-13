@@ -1,0 +1,167 @@
+{
+ "song": {
+  "id": "drum_awakening",
+  "en": "Drum Awakening",
+  "zh": "出巡",
+  "bpm": 90,
+  "length_ms": 21600,
+  "audio": [
+   "assets/audio/yingge/drum_awakening_demo.ogg",
+   "assets/audio/yingge/drum_awakening_demo.mp3"
+  ],
+  "source": "原创：tools/make_yingge_demo.py 用 numpy 合成（Claude 写的代码，没有采样、没有现成音乐），可自由使用；记进 AI 使用记录"
+ },
+ "lanes": [
+  {
+   "key": "ArrowLeft",
+   "alt": "D",
+   "sound": "big drum 大鼓"
+  },
+  {
+   "key": "ArrowUp",
+   "alt": "F",
+   "sound": "small drum 小鼓"
+  },
+  {
+   "key": "ArrowRight",
+   "alt": "J",
+   "sound": "sticks 对棍"
+  },
+  {
+   "key": "ArrowDown",
+   "alt": "K",
+   "sound": "cymbal 钹"
+  }
+ ],
+ "judge_ms": {
+  "perfect": 100,
+  "good": 200
+ },
+ "note": "time = 从音频开头算起的毫秒；第 1 小节（0–2667 ms）是数拍，没有音符。判定以音频播放时间为准。",
+ "notes": [
+  {
+   "time": 2667,
+   "lane": 0
+  },
+  {
+   "time": 3333,
+   "lane": 2
+  },
+  {
+   "time": 4000,
+   "lane": 0
+  },
+  {
+   "time": 4667,
+   "lane": 2
+  },
+  {
+   "time": 5333,
+   "lane": 0
+  },
+  {
+   "time": 6000,
+   "lane": 1
+  },
+  {
+   "time": 6667,
+   "lane": 0
+  },
+  {
+   "time": 7333,
+   "lane": 3
+  },
+  {
+   "time": 8000,
+   "lane": 0
+  },
+  {
+   "time": 8667,
+   "lane": 2
+  },
+  {
+   "time": 9000,
+   "lane": 2
+  },
+  {
+   "time": 9333,
+   "lane": 0
+  },
+  {
+   "time": 10000,
+   "lane": 1
+  },
+  {
+   "time": 10667,
+   "lane": 0
+  },
+  {
+   "time": 11333,
+   "lane": 1
+  },
+  {
+   "time": 12000,
+   "lane": 2
+  },
+  {
+   "time": 12333,
+   "lane": 2
+  },
+  {
+   "time": 12667,
+   "lane": 3
+  },
+  {
+   "time": 13333,
+   "lane": 0
+  },
+  {
+   "time": 13667,
+   "lane": 1
+  },
+  {
+   "time": 14000,
+   "lane": 0
+  },
+  {
+   "time": 14667,
+   "lane": 2
+  },
+  {
+   "time": 15000,
+   "lane": 2
+  },
+  {
+   "time": 15333,
+   "lane": 1
+  },
+  {
+   "time": 16000,
+   "lane": 0
+  },
+  {
+   "time": 16667,
+   "lane": 1
+  },
+  {
+   "time": 17000,
+   "lane": 1
+  },
+  {
+   "time": 17333,
+   "lane": 2
+  },
+  {
+   "time": 18000,
+   "lane": 3
+  },
+  {
+   "time": 18667,
+   "lane": 0
+  },
+  {
+   "time": 19333,
+   "lane": 3
+  }
+ ]
+}

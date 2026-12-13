@@ -70,6 +70,19 @@ export const TransitMixin = {
         const f = c === cfg.to ? 1 : i < toIdx ? 2 : 0;
         layer.add(this.add.image(C[c][0], C[c][1], 'tr_marker', f).setOrigin(0.5));
       });
+      // 走过的路段先画好（火车红、飞机蓝，全游戏只有成都→潮汕是飞机）
+      const past = this.add.graphics();
+      layer.add(past);
+      for (let i = 0; i < ORDER.indexOf(cfg.from); i++) {
+        const a = C[ORDER[i]], b = C[ORDER[i + 1]];
+        if (!a || !b) continue;
+        past.lineStyle(2, ORDER[i + 1] === 'chaoshan' ? 0x3D6FB6 : 0xB8412E, 0.8);
+        const L2 = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        for (let d = 0; d < L2; d += 8) {
+          const e = Math.min(d + 5, L2);
+          past.lineBetween(a[0] + (b[0] - a[0]) * d / L2, a[1] + (b[1] - a[1]) * d / L2, a[0] + (b[0] - a[0]) * e / L2, a[1] + (b[1] - a[1]) * e / L2);
+        }
+      }
       // 路线：虚线一段一段画出来，小图标跟着走
       const g = this.add.graphics();
       layer.add(g);
@@ -100,6 +113,8 @@ export const TransitMixin = {
             const [cx, cy] = card.card_xy;
             const box = this.add.container(0, 0).setAlpha(0);
             box.add(this.add.image(cx, cy, this.tk(card, card.layer)).setOrigin(0));
+            // 卡下面的小尖角指着城市（城市x − 8, 卡片y + 110）
+            if (card.pin_pointer && this.textures.exists('tr_pin')) box.add(this.add.image(card.pin_pointer[0], card.pin_pointer[1], 'tr_pin').setOrigin(0));
             (card.text || []).forEach(t => this.t2(t).forEach(o => box.add(o)));
             layer.add(box);
             this.tweens.add({ targets: box, alpha: 1, duration: 300 });
