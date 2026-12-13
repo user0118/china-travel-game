@@ -1,4 +1,4 @@
-// 《年好！》· 标题类界面（B 的 ui_titles_v1，README_ui_titles_v1.md）
+// 《年好！》  标题类界面（B 的 ui_titles_v1，README_ui_titles_v1.md）
 //
 //   章节字幕：{ "subtitle": …, "screen": "chapter_title" } 改播新的灯笼动画（四城共用，只换字）
 //     底图 chapter_title_v2_closed → 精灵图 0–11 帧播一次（第 8 帧数字 60 px，第 9 帧起 48 px，像盖章）→ 12–19 帧循环
@@ -31,10 +31,10 @@ export const TitlesMixin = {
     const base = L.cities[city] || L.cities.beijing;
     const t = { ...base };
     // 同一章的第二天（北京 2/3）：日期和倒计时照这一步的字幕改；农历：2/1 = 腊月廿五
-    const m = /^(\w+) (\d+), \d{4} · (\d+) days? to/.exec(en(s.subtitle) || '');
+    const m = /^(\w+) (\d+), \d{4}\W+(\d+) days? to/.exec(en(s.subtitle) || '');
     if (m && MONTHS[m[1]] && !base.date.startsWith(`${MONTHS[m[1]]} ${m[2]} `)) {
       const day = Number(m[2]);
-      t.date = `${MONTHS[m[1]]} ${day} · ${ord(24 + day)} of the 12th lunar month`;
+      t.date = `${MONTHS[m[1]]} ${day}  ${ord(24 + day)} of the 12th lunar month`;
       t.number = m[3];
       t.countdown = m[3] === '1' ? "day to New Year's Eve" : "days to New Year's Eve";
     }
@@ -85,12 +85,12 @@ export const TitlesMixin = {
   // ---------- 地名牌 ----------
   showLocation(sub) {
     const L = this.cache.json.get('tt_layout').location_banner;
-    const parts = en(sub).split(' · ');
+    const parts = en(sub).split(/\s{2,}/);
     const hasDate = /\d{4}/.test(parts[0]);
-    if (hasDate) { this.S.hud.date = parts.slice(0, 2).join(' · '); this.drawHud(); }
-    const enText = (hasDate ? parts.slice(1) : parts).join(' · ');
-    const zparts = (zh(sub) || '').split(' · ');
-    const zhText = zh(sub) ? (hasDate ? zparts.slice(1) : zparts).join(' · ') : '';
+    if (hasDate) { this.S.hud.date = parts.slice(0, 2).join('  '); this.drawHud(); }
+    const enText = (hasDate ? parts.slice(1) : parts).join('  ');
+    const zparts = (zh(sub) || '').split(/\s{2,}/);
+    const zhText = zh(sub) ? (hasDate ? zparts.slice(1) : zparts).join('  ') : '';
     this.clearUI();
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);

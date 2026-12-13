@@ -52,7 +52,7 @@
   "dialogues": {
     "cs-arrive": [
       { "transit": { "from": "chengdu", "to": "chaoshan", "by": "plane", "card": "city_card_chaoshan" } },
-      { "subtitle": { "en": "February 5, 2027 · New Year's Eve · Chaoshan", "zh": "2027年2月5日 · 除夕 · 潮汕" }, "screen": "chapter_title" },
+      { "subtitle": { "en": "February 5, 2027  New Year's Eve  Chaoshan", "zh": "2027年2月5日  除夕  潮汕" }, "screen": "chapter_title" },
       { "screen": "news_flash", "_说明": "汕头、揭阳、潮州 2026 春节增速前三（携程国内预订）" },
       { "speaker": "mimi", "text": { "en": "Chaoshan! It's New Year's Eve! First, let's find a place to stay tonight.", "zh": "潮汕！今天就是除夕！先找个今晚住的地方。" }, "face": "happy", "_占位": true },
       { "phone": "chat" },
@@ -78,7 +78,7 @@
       { "speaker": "cs-driver", "text": { "en": "Always check the plate before you get in. Happy New Year!", "zh": "上车前记得核对车牌。新年快乐！" }, "_占位": true }
     ],
     "cs-guesthouse-arrive": [
-      { "subtitle": { "en": "Cozy Homestay · Evening", "zh": "民宿 · 傍晚" } },
+      { "subtitle": { "en": "Cozy Homestay  Evening", "zh": "民宿  傍晚" } },
       { "goal": "Check in with the owner", "target": "npc:cs-host" }
     ],
     "cs-checkin": [
@@ -107,7 +107,7 @@
       { "goto": "ep-morning" }
     ],
     "ep-morning-arrive": [
-      { "subtitle": { "en": "February 6, 2027 · New Year's Day · Chaoshan", "zh": "2027年2月6日 · 大年初一 · 潮汕" } },
+      { "subtitle": { "en": "February 6, 2027  New Year's Day  Chaoshan", "zh": "2027年2月6日  大年初一  潮汕" } },
       { "goal": "Wish the family a happy New Year", "target": "npc:cs-host" }
     ],
     "ep-greet": [

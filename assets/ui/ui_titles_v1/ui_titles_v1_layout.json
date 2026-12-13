@@ -65,7 +65,7 @@
     "font": "latin"
    },
    {
-    "text": "Feb 2 · 26th of the 12th lunar month",
+    "text": "Feb 2  26th of the 12th lunar month",
     "x": 320,
     "y": 160,
     "size": 12,
@@ -96,28 +96,28 @@
    "shanghai": {
     "chapter": "Chapter 1",
     "city": "Shanghai",
-    "date": "Feb 1 · 25th of the 12th lunar month",
+    "date": "Feb 1  25th of the 12th lunar month",
     "number": "4",
     "countdown": "days to New Year's Eve"
    },
    "beijing": {
     "chapter": "Chapter 2",
     "city": "Beijing",
-    "date": "Feb 2 · 26th of the 12th lunar month",
+    "date": "Feb 2  26th of the 12th lunar month",
     "number": "3",
     "countdown": "days to New Year's Eve"
    },
    "chengdu": {
     "chapter": "Chapter 3",
     "city": "Chengdu",
-    "date": "Feb 4 · 28th of the 12th lunar month",
+    "date": "Feb 4  28th of the 12th lunar month",
     "number": "1",
     "countdown": "day to New Year's Eve"
    },
    "chaoshan": {
     "chapter": "Chapter 4",
     "city": "Chaoshan",
-    "date": "Feb 5 · Shantou",
+    "date": "Feb 5  Shantou",
     "number": "0",
     "countdown": "New Year's Eve!"
    }
@@ -250,7 +250,7 @@
   ],
   "text": [
    {
-    "text": "Next: Beijing · 北京",
+    "text": "Next: Beijing  北京",
     "x": 282,
     "y": 38,
     "size": 12,
@@ -259,7 +259,7 @@
     "bold": true
    },
    {
-    "text": "1/4 · 3 days to New Year's Eve",
+    "text": "1/4  3 days to New Year's Eve",
     "x": 282,
     "y": 54,
     "size": 10,
@@ -319,7 +319,7 @@
   ],
   "text": [
    {
-    "text": "Next: Chengdu · 成都",
+    "text": "Next: Chengdu  成都",
     "x": 187,
     "y": 133,
     "size": 12,
@@ -328,7 +328,7 @@
     "bold": true
    },
    {
-    "text": "2/4 · 1 day to New Year's Eve",
+    "text": "2/4  1 day to New Year's Eve",
     "x": 187,
     "y": 149,
     "size": 10,

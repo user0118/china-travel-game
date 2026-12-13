@@ -4,7 +4,7 @@
     "en": "Shanghai",
     "zh": "上海"
   },
-  "_说明": "上海（负责人 A）。台词编号和资料库「上海·对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。 12-10 按 B 的 shanghai_v1 重排：边检大厅（sh-border）→ 机场（sh-airport，scenes_v1 新透视图）→ 地铁 → 豫园（sh-yuyuan）→ 地铁站退税点（sh-taxrefund）→ 北京。VectoRaith 的旧地图不再用。标 \"_占位\" 的是 A 先写的过场话，等 B / C 改。",
+  "_说明": "上海（负责人 A）。台词编号和资料库「上海 对话」表一一对应；没有编号的是游戏里额外加的提示句。 12-07 按资料库更新：sh-q1 停用，免签改揭晓 sh-q6；sh-q2 改成「现金没人收」；加 sh-14b/14c（没烟花）。sh-q4（春节商店关门，待 C 核实）、sh-q5（支付宝，待 A 实测）、sh-q7（退税，等 A-29 做年货任务）题目还没接进对话。 12-07 教中文改成拜年话：上海教「新年快乐」。 12-10 按 B 的 shanghai_v1 重排：边检大厅（sh-border）→ 机场（sh-airport，scenes_v1 新透视图）→ 地铁 → 豫园（sh-yuyuan）→ 地铁站退税点（sh-taxrefund）→ 北京。VectoRaith 的旧地图不再用。标 \"_占位\" 的是 A 先写的过场话，等 B / C 改。",
   "npcs": [
     {
       "id": "mimi",
@@ -273,14 +273,14 @@
       {
         "id": "sh-01",
         "subtitle": {
-          "en": "February 1, 2027 · 4 days to New Year's Eve · Shanghai Pudong Airport",
-          "zh": "2027年2月1日 · 距除夕4天 · 上海浦东机场"
+          "en": "February 1, 2027  4 days to New Year's Eve  Shanghai Pudong Airport",
+          "zh": "2027年2月1日  距除夕4天  上海浦东机场"
         },
         "screen": "chapter_title",
         "screenText": {
           "Chapter 2": "Chapter 1",
           "Beijing": "Shanghai",
-          "Feb 2 · 26th of the 12th lunar month": "Feb 1 · 25th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 1  25th of the 12th lunar month",
           "3": "4"
         }
       },
@@ -543,8 +543,8 @@
       {
         "id": "sh-14",
         "subtitle": {
-          "en": "Yuyuan Garden · Lantern Festival",
-          "zh": "豫园 · 灯会"
+          "en": "Yuyuan Garden  Lantern Festival",
+          "zh": "豫园  灯会"
         }
       },
       {

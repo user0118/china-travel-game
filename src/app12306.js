@@ -1,9 +1,9 @@
-// 《年好！》· 北京一幕：12306 模拟购票 App（B 的 ui_12306_v2，README_ui_12306.md）
+// 《年好！》  北京一幕：12306 模拟购票 App（B 的 ui_12306_v2，README_ui_12306.md）
 //
 // 对话里写 { "phone": "12306" }。流程：
 //   ① 车次列表（2/3 北京 → 成都：G323 / D965 / D967）：点车次卡展开席别，一次只展开一张；拖动 / 滚轮滚动
-//      · 刷新 2 次，或连点 Sold out 3 次 → 咩咩说 bj-25，给三个选项：换车 / 去车站窗口 / 硬买高级动卧
-//      · 点 D965 高级动卧的 Book → 咩咩 bj-25b：Buy it anyway / Let me look again
+//       刷新 2 次，或连点 Sold out 3 次 → 咩咩说 bj-25，给三个选项：换车 / 去车站窗口 / 硬买高级动卧
+//       点 D965 高级动卧的 Book → 咩咩 bj-25b：Buy it anyway / Let me look again
 //   ② 订票确认 → Purchase → Paying… 0.8 秒 → ③ 支付成功 → Done 关手机
 // 结果写进 flags：bj-ticket（买到了）、bj-berth（买的是卧铺）、bj-window（去窗口）、bj-deluxe（买了高级动卧）。
 // 坐标都在 assets/ui/ui_12306_v2/ui_12306_layout.json；手机里的坐标以手机左上角 (24, 4) 为原点，文字 y 是字的顶边。
@@ -224,7 +224,7 @@ export const App12306Mixin = {
             tx(c, 18, ry + Y.n, cls(name), 12, 'text_main');
             tx(c, 180, ry + Y.p, '¥' + price, 12, 'text_price', 1);
             if (leftTxt) tx(c, 180, ry + Y.l, leftTxt, 8, 'text_good', 1);
-            if (berth) tx(c, 18, ry + 19, `Upper ¥${extra.upper} · Lower ¥${extra.lower}`, 8, 'text_secondary');
+            if (berth) tx(c, 18, ry + 19, `Upper ¥${extra.upper}  Lower ¥${extra.lower}`, 8, 'text_secondary');
             const btn = img(c, 190, ry + Y.b, state === 'book' ? 'btn_book' : 'btn_soldout');
             tx(c, 214, ry + Y.b + 4, state === 'book' ? (zhOn() ? '预订' : 'Book') : (zhOn() ? '售罄' : 'Sold out'), 10, state === 'book' ? 'text_on_red' : 'soldout_text', 0.5);
             const by = VIEW.y + y + ry + Y.b - scroll;
@@ -385,7 +385,7 @@ export const App12306Mixin = {
       img(c, 0, 60, 'ticket_perf');
       img(c, 10, 71, berth ? 'icon_berth' : 'icon_seat');
       tx(c, 26, 71, cls(seat[0]), 12, 'text_main');
-      tx(c, 246, 72, berth ? 'Car 01 · Berth 5 Upper' : 'Car 05 · Seat 8F', 10, 'text_secondary', 1);
+      tx(c, 246, 72, berth ? 'Car 01  Berth 5 Upper' : 'Car 05  Seat 8F', 10, 'text_secondary', 1);
       tx(c, 10, 85, 'Order No. NH0203-0001', 8, 'text_secondary');
       nine(page, 12, 292, 'btn_outline_9slice', 124, 24, 6);
       tx(page, 74, 298, zhOn() ? '订单详情' : 'Order details', 12, '#B4402A', 0.5);

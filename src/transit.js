@@ -1,4 +1,4 @@
-// 《年好！》· 城市之间的交通过场（B 的 transit_v2，README_transit.md）
+// 《年好！》  城市之间的交通过场（B 的 transit_v2，README_transit.md）
 //
 // 对话里写 { "transit": { "from": "beijing", "to": "chengdu", "by": "hsr_pm", "card": "city_card_chengdu" } }
 //   1. 中国地图：路线从 A 城画到 B 城（高铁红色、飞机蓝色虚线），小火车 / 小飞机沿路线走；

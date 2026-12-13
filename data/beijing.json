@@ -4,7 +4,7 @@
     "en": "Beijing",
     "zh": "北京"
   },
-  "_说明": "北京（负责人 B）。台词编号和资料库「北京·对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。 12-09 按 B 的 beijing_v2 重排：庙会门口（bj-gate）→ 地铁 → 年货街（bj-street）→ 地铁（夜）→ 丰台站（bj-fengtai）。糖葫芦挪到庙会门口（B 把糖葫芦摊主画在那里），bj-17b 的扫码买糖葫芦先拿掉（付款界面只做了春联那套）。标了 \"_占位\": true 的台词是 A 先写的过场话，等 B / C 改。",
+  "_说明": "北京（负责人 B）。台词编号和资料库「北京 对话」表一一对应。第二天（bj-18 起）目前没有车站地图，先在同一张街景上用字幕过场。 12-07 按资料库 v3.1 更新：庙会先抛出 bj-q2；加葫芦吉祥话卡、糖葫芦二选一；买票改成 D965 卖完 → 三选一（换车次 / 去窗口 / 硬买高级动卧），北京丰台出发；去掉候补；下一站成都（地图暂用西安占位）。 12-07 教中文改成拜年话：北京教「恭喜发财」，摊主回「红包拿来」。 12-09 按 B 的 beijing_v2 重排：庙会门口（bj-gate）→ 地铁 → 年货街（bj-street）→ 地铁（夜）→ 丰台站（bj-fengtai）。糖葫芦挪到庙会门口（B 把糖葫芦摊主画在那里），bj-17b 的扫码买糖葫芦先拿掉（付款界面只做了春联那套）。标了 \"_占位\": true 的台词是 A 先写的过场话，等 B / C 改。",
   "npcs": [
     {
       "id": "vendor",
@@ -265,8 +265,8 @@
       {
         "id": "bj-01",
         "subtitle": {
-          "en": "February 2, 2027 · 3 days to New Year's Eve · Beijing",
-          "zh": "2027年2月2日 · 距除夕3天 · 北京"
+          "en": "February 2, 2027  3 days to New Year's Eve  Beijing",
+          "zh": "2027年2月2日  距除夕3天  北京"
         },
         "screen": "chapter_title"
       },
@@ -696,12 +696,12 @@
       {
         "id": "bj-18",
         "subtitle": {
-          "en": "February 3, 2027 · 2 days to New Year's Eve · Beijing",
-          "zh": "2027年2月3日 · 距除夕2天 · 北京"
+          "en": "February 3, 2027  2 days to New Year's Eve  Beijing",
+          "zh": "2027年2月3日  距除夕2天  北京"
         },
         "screen": "chapter_title",
         "screenText": {
-          "Feb 2 · 26th of the 12th lunar month": "Feb 3 · 27th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 3  27th of the 12th lunar month",
           "3": "2"
         }
       },

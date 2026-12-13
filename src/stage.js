@@ -1,11 +1,11 @@
-// 《年好！》· 透视场景（B 的 scenes_v1）
+// 《年好！》  透视场景（B 的 scenes_v1）
 //
 // 区域里写 "stage": "bj2_street"，ZoneScene 就不用格子地图，改用这里的规则：
-//   · 一张 640×360 的背景，镜头不动
-//   · 人物越往下越大：scale(feet) = 3 × (feet − horizon) / (356 − horizon)
-//   · 按脚底（feet）排前后，越靠下越在前面
-//   · 只能站在 floor_polygon（能站人的地面）里面
-//   · 路人按 walkers 的路线走，idlers 站着播待机动画
+//    一张 640×360 的背景，镜头不动
+//    人物越往下越大：scale(feet) = 3 × (feet − horizon) / (356 − horizon)
+//    按脚底（feet）排前后，越靠下越在前面
+//    只能站在 floor_polygon（能站人的地面）里面
+//    路人按 walkers 的路线走，idlers 站着播待机动画
 // 玩家有三种走法（12-08 和 B 定的：多好过少）：
 //   1. 方向键 / WASD：左右横走，上下往街里走或往回走，边走边缩放
 //   2. 点地面：走到点的位置
