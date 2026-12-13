@@ -16,6 +16,7 @@ import { ReelsScene } from './reels.js';
 import { CabinMixin, loadCabin, sitFile } from './cabin.js';
 import { TransitMixin, loadTransit } from './transit.js';
 import { EndingMixin } from './ending.js';
+import { App12306Mixin, load12306 } from './app12306.js';
 
 const GAME_W = 640;
 const GAME_H = 360;
@@ -187,6 +188,7 @@ class BootScene extends Phaser.Scene {
     }
     (this.uiPacks || []).forEach(p => loadUi2(this, p.json, p.dir));
     loadTransit(this);
+    load12306(this);
     // 成都、潮汕的 NPC 大头像：城市文件的 npcs 里写 portraitDir（包的文件夹），三种表情都读进来
     Object.values(world.npcs).forEach(n => {
       if (!n.portrait || !n.portraitDir) return;
@@ -803,6 +805,7 @@ class ZoneScene extends Phaser.Scene {
       if (s.compare) return this.showCompare();
       if (s.ending) return this.showEnding();
       if (s.phone === 'booking') return this.phoneBooking(s);
+      if (s.phone === '12306') return this.phone12306(s);
       if (s.phone === 'chat') return this.phoneChat(s);
       if (s.phone === 'ride') return this.phoneRide(s);
       if (s.phone === 'order') return this.phoneOrder(s);
@@ -1309,7 +1312,7 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin);
+Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, App12306Mixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
 
