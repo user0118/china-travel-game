@@ -9,12 +9,12 @@
     "badge_collected": "chaoshan_v1/badge_collected"
   },
   "npcs": [
-    { "id": "cs-cook", "name": { "en": "Noodle Shop Owner", "zh": "粿条店老板" }, "sprite": "npc_cs_restaurant_owner", "portrait": "cs_restaurant_owner", "portraitDir": "assets/chaoshan_v1/" },
-    { "id": "cs-driver", "name": { "en": "Driver", "zh": "司机" }, "sprite": "npc_cs_driver", "portrait": "cs_driver", "portraitDir": "assets/chaoshan_v1/" },
-    { "id": "cs-host", "name": { "en": "Guesthouse Owner", "zh": "民宿老板" }, "sprite": "npc_cs_owner", "portrait": "cs_owner", "portraitDir": "assets/chaoshan_v1/" },
-    { "id": "cs-hostwife", "name": { "en": "Owner's Wife", "zh": "老板娘" }, "sprite": "npc_cs_owner_wife", "portrait": "cs_owner_wife", "portraitDir": "assets/chaoshan_v1/" },
-    { "id": "cs-grandma", "name": { "en": "Grandma", "zh": "阿嬷" }, "sprite": "npc_cs_grandma", "portrait": "cs_grandma", "portraitDir": "assets/chaoshan_v1/" },
-    { "id": "cs-daughter", "name": { "en": "Daughter", "zh": "女儿" }, "sprite": "npc_cs_daughter", "portrait": "cs_daughter", "portraitDir": "assets/chaoshan_v1/" }
+    { "id": "cs-cook", "name": { "en": "Noodle Shop Owner", "zh": "粿条店老板" }, "sprite": "npc_cs_restaurant_owner", "portrait": "cs_restaurant_owner", "portraitDir": "assets/chaoshan_v1.1/" },
+    { "id": "cs-driver", "name": { "en": "Driver", "zh": "司机" }, "sprite": "npc_cs_driver", "portrait": "cs_driver", "portraitDir": "assets/chaoshan_v1.1/" },
+    { "id": "cs-host", "name": { "en": "Guesthouse Owner", "zh": "民宿老板" }, "sprite": "npc_cs_owner", "portrait": "cs_owner", "portraitDir": "assets/chaoshan_v1.1/" },
+    { "id": "cs-hostwife", "name": { "en": "Owner's Wife", "zh": "老板娘" }, "sprite": "npc_cs_owner_wife", "portrait": "cs_owner_wife", "portraitDir": "assets/chaoshan_v1.1/" },
+    { "id": "cs-grandma", "name": { "en": "Grandma", "zh": "阿嬷" }, "sprite": "npc_cs_grandma", "portrait": "cs_grandma", "portraitDir": "assets/chaoshan_v1.1/" },
+    { "id": "cs-daughter", "name": { "en": "Daughter", "zh": "女儿" }, "sprite": "npc_cs_daughter", "portrait": "cs_daughter", "portraitDir": "assets/chaoshan_v1.1/" }
   ],
   "zones": {
     "cs-street": {
@@ -66,7 +66,7 @@
       { "speaker": "mimi", "text": { "en": "Let's set the menu to \"No pork\" first.", "zh": "先把菜单设成「不含猪肉」。" }, "face": "smile", "_占位": true },
       { "phone": "order" },
       { "set": "cs-ordered" },
-      { "speaker": "cs-cook", "text": { "en": "Beef balls and goose, coming right up!", "zh": "牛肉丸、卤鹅，马上来！" }, "_占位": true },
+      { "speaker": "cs-cook", "text": { "en": "Got your order. Coming right up!", "zh": "收到，马上就来！" }, "_占位": true },
       { "speaker": "mimi", "text": { "en": "Yum! Now let's check in at the guesthouse before dinner.", "zh": "好吃！年夜饭前先去民宿办入住。" }, "face": "happy", "_占位": true },
       { "goal": "" },
       { "goto": "cs-guesthouse" }

@@ -1037,7 +1037,7 @@
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false",
-        "_说明": "卡上的字在 assets/beijing_v2/beijing_v2_layout.json 的 ui 里；要改字可以在这里写 claimText / revealText：{\"原文字\": \"新文字\"}"
+        "_说明": "卡上的字在 assets/beijing_v2.1/beijing_v2.1_layout.json 的 ui 里；要改字可以在这里写 claimText / revealText：{\"原文字\": \"新文字\"}"
       }
     }
   },
