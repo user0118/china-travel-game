@@ -602,13 +602,40 @@
       },
       {
         "screen": "tax_shopping",
-        "_说明": "年货小票：品名、价格、退税门槛等 C"
+        "screenText": {
+          "New Year shopping 年货": "TAX FREE  退税商店",
+          "¥12.00": {
+            "text": "¥38.00",
+            "x": 378
+          },
+          "¥28.00": {
+            "text": "¥88.00",
+            "x": 378
+          },
+          "¥36.00": {
+            "text": "¥162.00",
+            "x": 378
+          },
+          "¥76.00": {
+            "text": "¥288.00",
+            "x": 352
+          }
+        },
+        "_说明": "C 12/12：同一家 TAX FREE 店、同日合计 ¥288（门槛是同日同店满 ¥200，商消费发〔2025〕84号）"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "\"Tax refund available\"? A post said you can only get that money back at a Shanghai airport.",
-          "zh": "“可以退税”？有个帖子说，只能在上海的机场退。"
+          "en": "¥288 in one shop on one day. Over ¥200, so we can get a tax refund!",
+          "zh": "同一天在同一家店买了 ¥288，满 ¥200，可以退税！"
+        },
+        "face": "happy"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "But a post said you can only get that money back at a Shanghai airport.",
+          "zh": "不过有个帖子说，只能在上海的机场退。"
         },
         "face": "curious",
         "_占位": true
@@ -676,11 +703,10 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Now let's check that tax refund post. There's a refund point at the metro station.",
-          "zh": "现在去查查退税那个帖子。地铁站里有退税点。"
+          "en": "Now let's check that tax refund post. Yuyuan Station has an instant tax refund point.",
+          "zh": "现在去查查退税那个帖子。豫园站有即买即退退付点。"
         },
-        "face": "smile",
-        "_占位": true
+        "face": "smile"
       },
       {
         "goal": ""
@@ -701,6 +727,35 @@
     ],
     "sh-taxrefund-arrive": [
       {
+        "screen": "news_flash_sh",
+        "screenText": {
+          "Shanghai: #1 in inbound": "Yuyuan Station: Shanghai's first metro",
+          "travel bookings, Spring Festival 2026.": "instant tax refund point, Oct 2026.",
+          "Source: Qunar booking data  as of 2026": "Source: Xinhua, Oct 7, 2026; Shanghai Observer"
+        },
+        "screenCover": [
+          [
+            316,
+            100,
+            72,
+            52,
+            "#FCE3BC"
+          ]
+        ],
+        "screenAdd": [
+          {
+            "text": "1st",
+            "x": 352,
+            "y": 126,
+            "size": 48,
+            "color": "#B0442E",
+            "anchor": "mm",
+            "bold": true
+          }
+        ],
+        "_说明": "C 12/12：豫园站「地铁迎客厅」即买即退退付点，上海首个（新华社 2026-10-07 https://www.news.cn/20261007/8867160816b3409793a5c51f5af2fdea/c.html ；上观新闻 https://finance.sina.cn/2026-10-09/detail-iniuqqhr3162044.d.html）。底图上的 #1 用 screenCover 盖掉，改写 1st"
+      },
+      {
         "goal": "Get your tax refund at the counter",
         "target": "npc:taxstaff"
       }
@@ -709,14 +764,28 @@
       {
         "speaker": "taxstaff",
         "text": {
-          "en": "Tax refund? Your passport and receipt, please.",
-          "zh": "办退税？请出示护照和购物小票。"
-        },
-        "_占位": true
+          "en": "Instant tax refund? Your passport and receipt, please. Then tap a credit card. It's only a hold, as a deposit.",
+          "zh": "办即买即退？请出示护照和小票，再刷一下信用卡。只是预授权担保，不扣钱。"
+        }
       },
       {
         "taxRefund": true,
-        "_说明": "退税单：点 Cash / Card 切换；金额等 C"
+        "amount": 31.68,
+        "screenText": {
+          "Refund amount": "288 × 11%",
+          "Card": "E-pay",
+          "Please collect your": "Your credit card is held as a",
+          "refund at the counter.": "deposit. Leave within 28 days."
+        },
+        "_说明": "C 12/12：288 × 11% = ¥31.68（含代理机构手续费）。信用卡是预授权担保，退税款选现金或电子支付领取；28 天内从口岸离境，不然从信用卡扣回。出处见 sh-q7 的 sources"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "¥31.68 back: 11% of ¥288, after the agent's fee. We must leave China within 28 days, or the money comes off the card.",
+          "zh": "退回 ¥31.68，是 ¥288 的 11%（已扣代理机构手续费）。要在 28 天内离境，不然会从信用卡扣回。"
+        },
+        "face": "wink"
       },
       {
         "speaker": "mimi",
@@ -868,7 +937,38 @@
           "A post says: Beijing's temple fairs": "A post says: you can only claim tax",
           "open before New Year.": "back at the airport of that city."
         }
-      }
+      },
+      "sources": [
+        {
+          "name": "Xinhua: Yuyuan Station metro instant tax refund point, 2026-10-07",
+          "url": "https://www.news.cn/20261007/8867160816b3409793a5c51f5af2fdea/c.html"
+        },
+        {
+          "name": "Shanghai Observer (via Sina), 2026-10-09",
+          "url": "https://finance.sina.cn/2026-10-09/detail-iniuqqhr3162044.d.html"
+        },
+        {
+          "name": "MOFCOM etc. [2025] No. 84: same shop, same day, ¥200 minimum",
+          "url": "https://m.gmw.cn/2025-04/27/content_1304024382.htm"
+        },
+        {
+          "name": "Shenzhen government: refund rates 11% / 8%",
+          "url": "https://www.sz.gov.cn/hdjl/ywzsk/rmzfkabgs/tgcs/content/post_11978751.html"
+        },
+        {
+          "name": "State Taxation Administration notice: instant refund, credit card pre-authorization",
+          "url": "https://jiangsu.chinatax.gov.cn/art/2025/4/27/art_22318_500190.html"
+        },
+        {
+          "name": "STA policy explainer",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5239601/content.html"
+        },
+        {
+          "name": "MOFCOM 2026 No. 74: leave within 28 days, finish at any departure port",
+          "url": "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm"
+        }
+      ],
+      "_C_12-12": "C 补充的退税出处（门槛、退税率、预授权、28 天）"
     }
   },
   "cards": {

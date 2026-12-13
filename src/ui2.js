@@ -396,7 +396,10 @@ export const Ui2Mixin = {
     this.clearUI();
     this.mode = 'screen';
     const id = this.uiId(s.screen);
-    this.screen2(id, { text: s.screenText });
+    // screenCover：[x, y, w, h, 颜色] 盖掉底图上画死的东西（比如快讯卡的大数字）；screenAdd：再写几行字
+    const extra = (s.screenCover || []).map(([x, y, w, h, c]) => this.add.rectangle(x, y, w, h, col(c || '#FCE3BC')).setOrigin(0));
+    (s.screenAdd || []).forEach(t => extra.push(...this.t2(t)));
+    this.screen2(id, { text: s.screenText, extra });
     const done = after || (() => this.next());
     const spec = this.W.ui2[id];
     const bid = BTN[id] ? id : id.split('/').pop();
@@ -923,14 +926,14 @@ export const Ui2Mixin = {
     const show = () => {
       this.clearUI();
       this.mode = 'screen';
-      const over = { 'A•••••••': this.idInfo().pass };
+      const over = { ...(s.screenText || {}), 'A•••••••': this.idInfo().pass };
       if (amt) over['¥76.00'] = amt;
       this.screen2(card ? 'tax_refund_card' : 'tax_refund_cash', { text: over });
       this.hot(BTN.tax_refund.Cash, () => { card = false; show(); });
       this.hot(BTN.tax_refund.Card, () => { card = true; show(); });
       this.keyChoice = v => { card = !v; show(); };
       this.primary2(BTN.tax_refund.Confirm, () => {
-        this.S.flags[card ? 'refund-card' : 'refund-cash'] = true;
+        this.S.flags[card ? 'refund-epay' : 'refund-cash'] = true;   // 右边那个按钮现在写 E-pay（电子支付领取）
         this.next();
       });
     };
