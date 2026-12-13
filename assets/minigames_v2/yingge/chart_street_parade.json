@@ -1,0 +1,477 @@
+{
+ "song": "Street Parade",
+ "song_zh": "对棍",
+ "level": 2,
+ "audio": [
+  "audio/street_parade.ogg",
+  "audio/street_parade.mp3"
+ ],
+ "bpm": 120.0,
+ "offset_ms": 495,
+ "length_ms": 74000,
+ "first_note_ms": 6245,
+ "lanes": {
+  "L": "ArrowLeft / D",
+  "D": "ArrowDown / F",
+  "U": "ArrowUp / J",
+  "R": "ArrowRight / K"
+ },
+ "judge": {
+  "perfect_ms": 100,
+  "good_ms": 200,
+  "perfect_score": 300,
+  "good_score": 100
+ },
+ "note_speed_px_per_beat": 140,
+ "judge_x": 110,
+ "timing": "音符时间以音频播放位置为准（Phaser: sound.seek × 1000），不要用帧计时；音符 x = judge_x + (time_ms − 播放位置) / (60000 / bpm) × note_speed_px_per_beat",
+ "notes": [
+  {
+   "time_ms": 6245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 6495,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 6495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 7245,
+   "lane": "U"
+  },
+  {
+   "time_ms": 7495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 7995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 8495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 8745,
+   "lane": "L"
+  },
+  {
+   "time_ms": 9495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 9745,
+   "lane": "R"
+  },
+  {
+   "time_ms": 9995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 10495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 10995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 11995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 13495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 13995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 14245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 14495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 15245,
+   "lane": "R"
+  },
+  {
+   "time_ms": 15495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 15995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 16495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 16745,
+   "lane": "L"
+  },
+  {
+   "time_ms": 17495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 17745,
+   "lane": "U"
+  },
+  {
+   "time_ms": 17995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 18495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 18995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 19995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 21245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 21495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 21995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 22245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 22995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 23245,
+   "lane": "R"
+  },
+  {
+   "time_ms": 23995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 24495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 24745,
+   "lane": "R"
+  },
+  {
+   "time_ms": 24995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 25495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 26995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 27995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 29245,
+   "lane": "L"
+  },
+  {
+   "time_ms": 29495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 29995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 30245,
+   "lane": "L"
+  },
+  {
+   "time_ms": 30995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 31245,
+   "lane": "R"
+  },
+  {
+   "time_ms": 31995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 32495,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 32495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 32745,
+   "lane": "R"
+  },
+  {
+   "time_ms": 32995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 33495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 34995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 35995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 37495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 38245,
+   "lane": "L"
+  },
+  {
+   "time_ms": 38495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 39245,
+   "lane": "U"
+  },
+  {
+   "time_ms": 39495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 39995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 40495,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 40495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 41495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 41995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 42495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 42995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 43995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 45495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 45995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 46245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 46495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 47245,
+   "lane": "U"
+  },
+  {
+   "time_ms": 47495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 47995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 48495,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 48495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 49495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 49995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 50495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 50495,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 50995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 53245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 53495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 53995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 54245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 54995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 55245,
+   "lane": "R"
+  },
+  {
+   "time_ms": 55495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 55995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 56495,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 56495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 56745,
+   "lane": "R"
+  },
+  {
+   "time_ms": 56995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 57495,
+   "lane": "D"
+  },
+  {
+   "time_ms": 58995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 59995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 61245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 61495,
+   "lane": "R"
+  },
+  {
+   "time_ms": 61995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 62245,
+   "lane": "D"
+  },
+  {
+   "time_ms": 62995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 63245,
+   "lane": "R"
+  },
+  {
+   "time_ms": 63995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 64495,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 64495,
+   "lane": "U"
+  },
+  {
+   "time_ms": 64995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 65495,
+   "lane": "L"
+  },
+  {
+   "time_ms": 66995,
+   "lane": "R"
+  }
+ ]
+}

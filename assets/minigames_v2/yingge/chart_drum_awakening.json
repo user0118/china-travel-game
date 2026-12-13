@@ -1,0 +1,222 @@
+{
+ "song": "Drum Awakening",
+ "song_zh": "出巡",
+ "level": 1,
+ "audio": [
+  "audio/drum_awakening.ogg",
+  "audio/drum_awakening.mp3"
+ ],
+ "bpm": 90.0,
+ "offset_ms": 660,
+ "length_ms": 66000,
+ "first_note_ms": 8660,
+ "lanes": {
+  "L": "ArrowLeft / D",
+  "D": "ArrowDown / F",
+  "U": "ArrowUp / J",
+  "R": "ArrowRight / K"
+ },
+ "judge": {
+  "perfect_ms": 100,
+  "good_ms": 200,
+  "perfect_score": 300,
+  "good_score": 100
+ },
+ "note_speed_px_per_beat": 140,
+ "judge_x": 110,
+ "timing": "音符时间以音频播放位置为准（Phaser: sound.seek × 1000），不要用帧计时；音符 x = judge_x + (time_ms − 播放位置) / (60000 / bpm) × note_speed_px_per_beat",
+ "notes": [
+  {
+   "time_ms": 8660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 9993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 11327,
+   "lane": "R"
+  },
+  {
+   "time_ms": 11993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 12660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 13327,
+   "lane": "D"
+  },
+  {
+   "time_ms": 14660,
+   "lane": "U"
+  },
+  {
+   "time_ms": 16660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 17993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 18660,
+   "lane": "L"
+  },
+  {
+   "time_ms": 19327,
+   "lane": "R"
+  },
+  {
+   "time_ms": 20660,
+   "lane": "U"
+  },
+  {
+   "time_ms": 21993,
+   "lane": "R"
+  },
+  {
+   "time_ms": 22660,
+   "lane": "D"
+  },
+  {
+   "time_ms": 23327,
+   "lane": "U"
+  },
+  {
+   "time_ms": 25327,
+   "lane": "R"
+  },
+  {
+   "time_ms": 27327,
+   "lane": "U"
+  },
+  {
+   "time_ms": 28660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 29327,
+   "lane": "L"
+  },
+  {
+   "time_ms": 29993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 30660,
+   "lane": "D"
+  },
+  {
+   "time_ms": 31327,
+   "lane": "R"
+  },
+  {
+   "time_ms": 32660,
+   "lane": "L"
+  },
+  {
+   "time_ms": 33327,
+   "lane": "U"
+  },
+  {
+   "time_ms": 33993,
+   "lane": "R"
+  },
+  {
+   "time_ms": 35993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 37993,
+   "lane": "R"
+  },
+  {
+   "time_ms": 39327,
+   "lane": "U"
+  },
+  {
+   "time_ms": 39993,
+   "lane": "D"
+  },
+  {
+   "time_ms": 40660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 41327,
+   "lane": "L"
+  },
+  {
+   "time_ms": 41993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 43327,
+   "lane": "R"
+  },
+  {
+   "time_ms": 43993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 44660,
+   "lane": "D"
+  },
+  {
+   "time_ms": 45327,
+   "lane": "L"
+  },
+  {
+   "time_ms": 46660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 47993,
+   "lane": "D"
+  },
+  {
+   "time_ms": 48660,
+   "lane": "U"
+  },
+  {
+   "time_ms": 49993,
+   "lane": "R"
+  },
+  {
+   "time_ms": 51327,
+   "lane": "U"
+  },
+  {
+   "time_ms": 52660,
+   "lane": "R"
+  },
+  {
+   "time_ms": 53993,
+   "lane": "U"
+  },
+  {
+   "time_ms": 54660,
+   "lane": "L"
+  },
+  {
+   "time_ms": 55327,
+   "lane": "R"
+  },
+  {
+   "time_ms": 55993,
+   "lane": "D"
+  },
+  {
+   "time_ms": 56660,
+   "lane": "U"
+  },
+  {
+   "time_ms": 58660,
+   "lane": "L"
+  }
+ ]
+}

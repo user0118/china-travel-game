@@ -1,0 +1,99 @@
+{
+ "song": "Drum Awakening (demo)",
+ "audio": [
+  "yingge_demo.ogg",
+  "yingge_demo.mp3"
+ ],
+ "bpm": 96,
+ "offset_ms": 0,
+ "length_ms": 20000,
+ "lead_in_ms": 5000,
+ "lanes": {
+  "L": "ArrowLeft / D",
+  "D": "ArrowDown / F",
+  "U": "ArrowUp / J",
+  "R": "ArrowRight / K"
+ },
+ "judge": {
+  "perfect_ms": 100,
+  "good_ms": 200,
+  "perfect_score": 300,
+  "good_score": 100
+ },
+ "note_speed_px_per_beat": 140,
+ "judge_x": 110,
+ "timing": "音符时间以音频播放位置为准（Phaser: sound.seek × 1000），不要用帧计时；音符 x = judge_x + (time_ms − 播放位置) / (60000 / bpm) × note_speed_px_per_beat",
+ "rhythm": "「咚 咚 锵 ·」两拍一组：大鼓、大鼓、钹 + 小锣 + 木棍；每 4 小节一下大锣，第 4 小节末堂鼓滚奏",
+ "notes": [
+  {
+   "time_ms": 5625,
+   "lane": "L",
+   "beat": 9.0
+  },
+  {
+   "time_ms": 6875,
+   "lane": "D",
+   "beat": 11.0
+  },
+  {
+   "time_ms": 7500,
+   "lane": "U",
+   "beat": 12.0
+  },
+  {
+   "time_ms": 8125,
+   "lane": "R",
+   "beat": 13.0
+  },
+  {
+   "time_ms": 9375,
+   "lane": "U",
+   "beat": 15.0
+  },
+  {
+   "time_ms": 10625,
+   "lane": "L",
+   "beat": 17.0
+  },
+  {
+   "time_ms": 11875,
+   "lane": "R",
+   "beat": 19.0
+  },
+  {
+   "time_ms": 12500,
+   "lane": "D",
+   "beat": 20.0
+  },
+  {
+   "time_ms": 13125,
+   "lane": "L",
+   "beat": 21.0
+  },
+  {
+   "time_ms": 14375,
+   "lane": "L",
+   "beat": 23.0
+  },
+  {
+   "time_ms": 15625,
+   "lane": "R",
+   "beat": 25.0
+  },
+  {
+   "time_ms": 16875,
+   "lane": "R",
+   "beat": 27.0
+  },
+  {
+   "time_ms": 17500,
+   "lane": "U",
+   "beat": 28.0
+  },
+  {
+   "time_ms": 18125,
+   "lane": "D",
+   "beat": 29.0
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "version": "beijing_v2.1",
+ "date": "2026-12-13",
+ "canvas": [
+  640,
+  360
+ ],
+ "b32_v2": {
+  "replaces": "transit/b32（旧的动卧，B 不满意，没打过包）",
+  "order": [
+   "丰台站站台（夜）：玩家、咩咩往右走上车",
+   "包厢（夜）：窗外灯光往左跑",
+   "成都东站站台（清晨）：两人往右走下车"
+  ],
+  "platform_beijing": {
+   "bg": "transit/b32_v2/b32v2_platform_beijing.png",
+   "mimi": {
+    "frames": "mimi_sheet 第 12–15 帧（向右走）",
+    "x_start": 120,
+    "top_y": 208,
+    "scale": 3
+   },
+   "player": {
+    "frames": "player 第 8–11 帧（向右走）",
+    "x_start": 196,
+    "top_y": 208,
+    "scale": 3
+   },
+   "walk": "两人每帧往右 8 px，160 ms 一帧",
+   "x_is": "左上角 x"
+  },
+  "room": {
+   "bg": "transit/b32_v2/b32v2_room_night_glassless.png（窗玻璃已挖空）",
+   "full": "b32v2_room_night.png 是没挖空的原图，只给参考",
+   "behind_window": {
+    "color": "#0E142C",
+    "lights": "14 个小灯点往左跑：远的 1×1、速度 40 px/s；近的 7×1、速度 160 px/s；颜色 #FFD68C / #FFAA6E",
+    "pole": "每隔一段一根 4 px 宽的电线杆影子 #080C1A，速度 260 px/s"
+   },
+   "shake": "每 1 秒整个包厢往下 1 px 再回来（车厢晃）"
+  },
+  "platform_chengdu": {
+   "bg": "transit/b32_v2/b32v2_platform_chengdu.png",
+   "mimi": {
+    "frames": "12–15",
+    "x_start": 300,
+    "top_y": 210,
+    "scale": 3
+   },
+   "player": {
+    "frames": "8–11",
+    "x_start": 380,
+    "top_y": 208,
+    "scale": 3
+   }
+  }
+ }
+}

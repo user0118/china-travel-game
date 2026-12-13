@@ -1,0 +1,1690 @@
+{
+ "version": "chaoshan_v1.1",
+ "date": "2026-12-13",
+ "canvas": [
+  640,
+  360
+ ],
+ "cards_note": {
+  "claim": "题目卡底图、咩咩、按钮都用 beijing_v2 的（claim_train = From your check list，claim_temple_fair = Mimi's question / Grandma says），只换字",
+  "reveal": "揭晓卡是新图层（含印章、彩带、勾叉、分隔线、小贴士框、Continue 按钮），卡片高度跟着内容变；咩咩探头 body 在卡片下、hooves 在卡片上",
+  "text": "y 是大写字母高度的中线；bold = 画两次，第二次 x + 1 px；Continue 按钮的小三角用 continue_arrow 画"
+ },
+ "cards": {
+  "cs-q1": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_train",
+    "layer": "beijing_v2 ui/claim_train.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "From your check list",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Firecrackers all night,",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "everywhere!\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Seen on #ChinaTravel",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_cs-q1.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "A post says: firecrackers all night,",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "everywhere!",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Each city sets its own rules. Many urban",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "areas ban firecrackers, even at New Year.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: ask locals where it's allowed.",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: to be added by C",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "cs-q2": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_train",
+    "layer": "beijing_v2 ui/claim_train.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "From your check list",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Guests HAVE to give every",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "kid a red envelope.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Seen on #ChinaTravel",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_cs-q2.png",
+    "card_rect": [
+     51,
+     57,
+     432,
+     258
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 162,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 270.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "A post says: guests have to give every",
+      "x": 87,
+      "y": 121,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "kid a red envelope.",
+      "x": 87,
+      "y": 141,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 175,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Guests aren't expected to. Warm wishes",
+      "x": 87,
+      "y": 219,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "or a small gift are welcome.",
+      "x": 87,
+      "y": 237,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: to be added by C",
+      "x": 87,
+      "y": 272,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 274.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "cs-q3": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_temple_fair",
+    "layer": "beijing_v2 ui/claim_temple_fair.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi's question",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Any guesthouse in China",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "can take foreign guests.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi is not sure either",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "but",
+   "reveal": {
+    "layer": "ui/cards/reveal_cs-q3.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_wink_body.png",
+     "hooves": "mimi_peek/mimi_peekR_wink_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "Mimi asked: can any guesthouse take",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "foreign guests?",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "You guessed right!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#3A5E38",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "They aren't allowed to refuse you, but some",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "small ones worry about the paperwork.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: message the host before",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "you book.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: to be added by C",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "cs-q4": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_temple_fair",
+    "layer": "beijing_v2 ui/claim_temple_fair.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Grandma says",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Next year is a blind",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "year: no Lichun day.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Grandma's New Year saying",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "folk",
+   "reveal": {
+    "layer": "ui/cards/reveal_cs-q4.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_curious_body.png",
+     "hooves": "mimi_peek/mimi_peekR_curious_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "Grandma says: next year is a \"blind",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "year\" with no Lichun (start of spring).",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "A folk saying, not a fact!",
+      "x": 87,
+      "y": 148,
+      "size": 16,
+      "color": "#5A3C8A",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "The Year of the Goat runs Feb 6, 2027 to Jan 25,",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "2028, between two Lichun days (Feb 4).",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: just listen politely. It's a",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "saying, not a rule.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: calendar check by C",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  }
+ },
+ "folk_saying": "cs-q4 用新的第四种结论「FOLK SAYING」：紫色印章，结果行写 \"A folk saying, not a fact!\"（#5A3C8A），不画勾叉；咩咩用 curious。题目卡上照样有 True / False，选哪个都进这张揭晓卡",
+ "service_cs_c1": {
+  "layer": "ui/service_cs_c1.png",
+  "same_layout_as": "beijing_v2 ui.service_bj_c2（3 步）",
+  "texts": [
+   {
+    "text": "Service card",
+    "x": 320,
+    "y": 25,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Small guesthouse?",
+    "x": 278,
+    "y": 61,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Message first",
+    "x": 278,
+    "y": 83,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "1",
+    "x": 168,
+    "y": 134,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Message the host before you book.",
+    "x": 198,
+    "y": 134.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "2",
+    "x": 168,
+    "y": 180,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Ask if they can host foreign guests.",
+    "x": 198,
+    "y": 180.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "3",
+    "x": 168,
+    "y": 226,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Bring your passport to check in.",
+    "x": 198,
+    "y": 226.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Watch out!",
+    "x": 184,
+    "y": 284.0,
+    "size": 12,
+    "color": "#2A140C",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Can't register you? Try another",
+    "x": 268,
+    "y": 277,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "place, or a hotel nearby.",
+    "x": 268,
+    "y": 292,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Source: to be added by C",
+    "x": 196,
+    "y": 316,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Last checked: Dec 2026",
+    "x": 196,
+    "y": 329,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Save to handbook",
+    "x": 444.0,
+    "y": 325.0,
+    "size": 12,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   }
+  ],
+  "when": "cs-q3 揭晓之后"
+ },
+ "beefball": {
+  "when": "CS-2 入住后、年夜饭前，跟老板学捶牛肉丸（特写小互动）",
+  "bg": "scenes/beefball/scene_cs_beefball_bg.png",
+  "meat": {
+   "center": [
+    320,
+    262
+   ],
+   "stages": [
+    "beef_chunk（第 1–2 下）",
+    "beef_mince（第 3–5 下）",
+    "beef_paste（第 6–8 下）"
+   ],
+   "anchor": "中心"
+  },
+  "mallets": {
+   "up": "scenes/beefball/beef_mallets_up.png",
+   "down": "scenes/beefball/beef_mallets_down.png",
+   "xy": [
+    0,
+    0
+   ],
+   "note": "640×360 整层，袖子已经接到画面顶端"
+  },
+  "spark": {
+   "L": {
+    "file": "spark_L.png",
+    "xy": [
+     214,
+     228
+    ]
+   },
+   "R": {
+    "file": "spark_R.png",
+    "xy": [
+     399,
+     228
+    ]
+   },
+   "when": "落下那一帧（左上角）"
+  },
+  "taps": 8,
+  "rhythm": "举起 260 ms → 落下 110 ms（带火花）→ 落下 90 ms；玩家按空格或点画面，跟着节奏捶 8 下",
+  "end": [
+   "hand_ball：x = 320 − w/2 + 10，y = 168，停 700 ms",
+   "ball 沿抛物线飞进锅：x = 330 + (546 − 330)t，y = 230 + (172 − 230)t − 70·sin(πt)，6 帧 × 70 ms；ball 左上角 = (x − 13, y − 12)",
+   "splash_s → m → l → m，每帧 90 ms，底边中点贴在汤面 (546, 176)"
+  ],
+  "texts": [
+   {
+    "text": "Tap on the beat!",
+    "x": 320,
+    "y": 24,
+    "size": 16,
+    "bold": true,
+    "color": "#FCEBC8",
+    "outline": "#3B1E14 1 px"
+   },
+   {
+    "text": "k / 8",
+    "x": 320,
+    "y": 44,
+    "size": 12,
+    "color": "#FCEBC8",
+    "outline": "#3B1E14 1 px"
+   },
+   {
+    "text": "Hand-beaten Chaoshan beef balls!",
+    "x": 320,
+    "y": 24,
+    "size": 16,
+    "bold": true,
+    "color": "#FCEBC8",
+    "outline": "#3B1E14 1 px",
+    "when": "结束"
+   }
+  ]
+ },
+ "shousui": {
+  "when": "年夜饭之后，CS-3 同一间屋子（守岁）",
+  "bg": "scenes/shousui/scene_cs4_shousui_bg.png",
+  "order": "bg → 老板一家（2 倍，站在桌子后面）→ shousui_table_fg → 玩家、咩咩（3 倍，前排）→ 泡泡 / 横批 / 字",
+  "family": {
+   "scale": 2,
+   "feet_y": 262,
+   "anchor": "底边中点",
+   "x": {
+    "grandma": 252,
+    "owner": 300,
+    "owner_wife_nodish": 348,
+    "daughter": 392
+   },
+   "frames": "站立 4 帧，各从不同帧开始"
+  },
+  "player": {
+   "frame": 1,
+   "scale": 3,
+   "x": 160,
+   "feet_y": 356,
+   "note": "第 1 帧两只脚都着地"
+  },
+  "mimi": {
+   "frame": 0,
+   "scale": 3,
+   "x": 484,
+   "feet_y": 356
+  },
+  "clock": {
+   "center": [
+    320,
+    72
+   ],
+   "r": 12,
+   "hands": "时针长 6、宽 2；分针长 9.6、宽 1；颜色 #3A150C，中心点 #B23026；从 23:50 走到 0:00"
+  },
+  "fireworks": {
+   "window": [
+    262,
+    96,
+    380,
+    150
+   ],
+   "note": "零点后窗外放小烟花（代码画，跟大厅一样的画法，缩小在窗框里）"
+  },
+  "countdown": [
+   {
+    "n": 3,
+    "who": [
+     "daughter"
+    ]
+   },
+   {
+    "n": 2,
+    "who": [
+     "daughter",
+     "owner"
+    ]
+   },
+   {
+    "n": 1,
+    "who": [
+     "grandma",
+     "owner",
+     "owner_wife_nodish",
+     "daughter"
+    ]
+   }
+  ],
+  "bubble_small": {
+   "file": "ui/bubble_20x16.png",
+   "anchor": "尾巴尖 = (头的 x, 168)，图片左上角 = (x − 10, 147)",
+   "text": {
+    "text": "3! / 2! / 1!",
+    "size": 8,
+    "bold": true,
+    "color": "#4A2414"
+   }
+  },
+  "midnight": {
+   "bubbles": {
+    "file": "ui/bubble_44x16.png",
+    "who": [
+     "grandma（x 252, 尖 168）",
+     "owner_wife（x 348, 尖 168）",
+     "玩家（x 160, 尖 206）",
+     "咩咩（x 484, 尖 206）"
+    ],
+    "text": {
+     "text": "新年好！",
+     "size": 8,
+     "color": "#B23026"
+    }
+   },
+   "banner": {
+    "file": "ui/banner_red_150x34.png",
+    "drop": "从 y = −34 往下滑到 y = 30，4 帧 × 140 ms；x = 245",
+    "ropes": "两根绳 x = 259、381，宽 2，#B0783C，从 y 0 画到横批顶",
+    "text": {
+     "text": "新 年 好",
+     "x": 320,
+     "y": 47,
+     "size": 16,
+     "bold": true,
+     "color": "#F6C85A",
+     "when": "横批停好后"
+    }
+   }
+  },
+  "note": "字号 8 是 B 指定的例外（泡泡太小）"
+ },
+ "cabin_day_v2": {
+  "replaces": "cabin_pack 的 cabin_day（俯视）",
+  "bg": "transit/cabin_day_v2/cabin_day_bg.png（序章机舱改成白天，后排换了一班路人）",
+  "fg": "transit/cabin_day_v2/cabin_day_fg_armrests.png",
+  "seat": {
+   "player": {
+    "file": "sprites/player_sit_neutral/player_sit_{style}_{hair}_{skin}_{coat}.png",
+    "anchor": "底边中点 x = 428，底 y = 342（左上角 = (int(428 − w/2), 342 − h)）",
+    "keep_rows": 109
+   },
+   "mimi": {
+    "file": "sprites/mimi_sit_neutral.png",
+    "top_left": [
+     476,
+     216
+    ],
+    "keep_rows": 95
+   },
+   "order": "bg → 玩家整张 → 咩咩整张 → fg_armrests → 玩家只画第 0～keep_rows 行 → 咩咩只画第 0～keep_rows 行（跟序章机舱一样）",
+   "neutral": "这套坐姿图把序章的暖色 #FFECDC 去掉了；序章机舱继续用 prologue_v1 那套",
+   "file_note": "坐姿图用 shanghai_v1.1 的 sprites/player_sit_neutral 和 mimi_sit_neutral（不用 setTint）"
+  },
+  "belts": "belt_player、belt_mimi 画在最上面，位置 (0, 0)"
+ },
+ "data_story": {
+  "replaces": "chaoshan_v1 的 ui/data_story.png（占位）",
+  "pages": {
+   "p1": {
+    "layer": "ui/data_story/data_story_p1.png",
+    "text": [
+     {
+      "text": "Data Story",
+      "x": 317,
+      "y": 38,
+      "size": 24,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Comments a year",
+      "x": 177,
+      "y": 99,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Key finding",
+      "x": 413,
+      "y": 126,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "1,873",
+      "x": 103.0,
+      "y": 136,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2023",
+      "x": 103.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "1,788",
+      "x": 160.0,
+      "y": 142,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2024",
+      "x": 160.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "1,535",
+      "x": 215.0,
+      "y": 156,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2025",
+      "x": 215.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "1,450",
+      "x": 271.0,
+      "y": 161,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2026",
+      "x": 271.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Every year, thousands",
+      "x": 348,
+      "y": 174,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "comment on New Year",
+      "x": 348,
+      "y": 193,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "travel videos in China.",
+      "x": 348,
+      "y": 212,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "Source: 131 YouTube videos, 2023-26",
+      "x": 429,
+      "y": 267,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Skip",
+      "x": 99,
+      "y": 306,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Next",
+      "x": 491,
+      "y": 306,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": false
+     }
+    ]
+   },
+   "p2": {
+    "layer": "ui/data_story/data_story_p2.png",
+    "text": [
+     {
+      "text": "Data Story",
+      "x": 317,
+      "y": 38,
+      "size": 24,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "What people say",
+      "x": 177,
+      "y": 99,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Key finding",
+      "x": 413,
+      "y": 126,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "44%",
+      "x": 103.0,
+      "y": 143,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Reaction",
+      "x": 103.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "16%",
+      "x": 160.0,
+      "y": 209,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Claim",
+      "x": 160.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "4%",
+      "x": 215.0,
+      "y": 238,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Question",
+      "x": 215.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "2%",
+      "x": 271.0,
+      "y": 242,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Experience",
+      "x": 271.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "1 in 6 comments claims",
+      "x": 348,
+      "y": 174,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "a \"fact\" about China;",
+      "x": 348,
+      "y": 193,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "only 1 in 25 asks.",
+      "x": 348,
+      "y": 212,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "Source: 400 coded comments",
+      "x": 429,
+      "y": 267,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Skip",
+      "x": 99,
+      "y": 306,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Next",
+      "x": 491,
+      "y": 306,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": false
+     }
+    ]
+   },
+   "p3": {
+    "layer": "ui/data_story/data_story_p3.png",
+    "text": [
+     {
+      "text": "Data Story",
+      "x": 317,
+      "y": 38,
+      "size": 24,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Claims by topic",
+      "x": 177,
+      "y": 99,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Key finding",
+      "x": 413,
+      "y": 126,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "13",
+      "x": 103.0,
+      "y": 145,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Customs",
+      "x": 103.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "11",
+      "x": 160.0,
+      "y": 160,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Food",
+      "x": 160.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "9",
+      "x": 215.0,
+      "y": 176,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Safety",
+      "x": 215.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "8",
+      "x": 271.0,
+      "y": 184,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Transport",
+      "x": 271.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Most claims are about",
+      "x": 348,
+      "y": 174,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "customs and food, so we",
+      "x": 348,
+      "y": 193,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "check them city by city.",
+      "x": 348,
+      "y": 212,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "Source: 83 claims and questions",
+      "x": 429,
+      "y": 267,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Skip",
+      "x": 99,
+      "y": 306,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Next",
+      "x": 491,
+      "y": 306,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": false
+     }
+    ]
+   },
+   "p4": {
+    "layer": "ui/data_story/data_story_p4.png",
+    "text": [
+     {
+      "text": "Data Story",
+      "x": 317,
+      "y": 38,
+      "size": 24,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Visa talk",
+      "x": 177,
+      "y": 99,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "Key finding",
+      "x": 413,
+      "y": 126,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "2",
+      "x": 103.0,
+      "y": 231,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2023",
+      "x": 103.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "4",
+      "x": 160.0,
+      "y": 216,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2024",
+      "x": 160.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "12",
+      "x": 215.0,
+      "y": 153,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2025",
+      "x": 215.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "3",
+      "x": 271.0,
+      "y": 223,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": true
+     },
+     {
+      "text": "2026",
+      "x": 271.0,
+      "y": 263,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Visa talk peaked in 2025.",
+      "x": 348,
+      "y": 174,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "Even so, practical",
+      "x": 348,
+      "y": 193,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "questions stay rare.",
+      "x": 348,
+      "y": 212,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": false
+     },
+     {
+      "text": "Per 1,000 comments, keyword match",
+      "x": 429,
+      "y": 267,
+      "size": 10,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Skip",
+      "x": 99,
+      "y": 306,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "bold": false
+     },
+     {
+      "text": "Done",
+      "x": 491,
+      "y": 306,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": false
+     }
+    ]
+   }
+  },
+  "mimi": "chaoshan_v1 mimi/mimi_point.png，位置不变",
+  "bg": "EP-1 初一街头，压暗同 v1",
+  "data": "A、C 的 YouTube 评论编码（2023–2026 四个春节、131 条视频、6,646 条评论，编码 400 条）",
+  "last_button": "第 4 页按钮写 Done",
+  "interview": "C 的采访到了以后加第 5 页「What travelers told us」（用原来对话框里的人像），页码点改回 5 个"
+ }
+}

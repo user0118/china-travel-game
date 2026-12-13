@@ -1,0 +1,1342 @@
+{
+ "version": "shanghai_v1.1",
+ "date": "2026-12-13",
+ "canvas": [
+  640,
+  360
+ ],
+ "cards_note": {
+  "claim": "题目卡底图、咩咩、按钮都用 beijing_v2 的（claim_train = From your check list，claim_temple_fair = Mimi's question / Grandma says），只换字",
+  "reveal": "揭晓卡是新图层（含印章、彩带、勾叉、分隔线、小贴士框、Continue 按钮），卡片高度跟着内容变；咩咩探头 body 在卡片下、hooves 在卡片上",
+  "text": "y 是大写字母高度的中线；bold = 画两次，第二次 x + 1 px；Continue 按钮的小三角用 continue_arrow 画"
+ },
+ "cards": {
+  "sh-q2": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_train",
+    "layer": "beijing_v2 ui/claim_train.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "From your check list",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"China is 100% cashless.",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Nobody takes cash.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Seen on #ChinaTravel",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_sh-q2.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "A post says: China is 100% cashless,",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "so nobody takes cash.",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Since Feb 1, 2026, shops that take payment face",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "to face must accept RMB cash and give change.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: mobile pay is easiest, but carry",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "a little cash as a backup.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: People's Bank of China, 2025-12",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "sh-q3": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_train",
+    "layer": "beijing_v2 ui/claim_train.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "From your check list",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Its only English name is",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Chinese New Year.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Seen on #ChinaTravel",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_sh-q3.png",
+    "card_rect": [
+     51,
+     57,
+     432,
+     258
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 162,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 270.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "A post says: the only English name is",
+      "x": 87,
+      "y": 121,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "\"Chinese New Year\".",
+      "x": 87,
+      "y": 141,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 175,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "China officially calls it the Spring Festival.",
+      "x": 87,
+      "y": 219,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "\"Chinese New Year\" is widely used too.",
+      "x": 87,
+      "y": 237,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: to be added by C",
+      "x": 87,
+      "y": 272,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 274.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "sh-q4": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_train",
+    "layer": "beijing_v2 ui/claim_train.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "From your check list",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Everything shuts down",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "for a whole week.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Seen on #ChinaTravel",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_sh-q4.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "A post says: everything shuts down",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "for a whole week.",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Malls and convenience stores stay open.",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Some small shops close for a few days.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: check opening hours on a map",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "app before you go.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: to be added by C",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "sh-q5": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_temple_fair",
+    "layer": "beijing_v2 ui/claim_temple_fair.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi's question",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Foreign visitors can pay",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "with Alipay in China.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi is not sure either",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "but",
+   "reveal": {
+    "layer": "ui/cards/reveal_sh-q5.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_wink_body.png",
+     "hooves": "mimi_peek/mimi_peekR_wink_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "Mimi asked: can foreign visitors pay",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "with Alipay in China?",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "You guessed right!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#3A5E38",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Yes, you can link a foreign card, but",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "larger payments may carry a small fee.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: set it up before your trip",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "and keep a little cash too.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: to be added by A",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "sh-q6": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_train",
+    "layer": "beijing_v2 ui/claim_train.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "From your check list",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Visa-free entry ends in",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "2026. Get a visa!\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Seen on #ChinaTravel",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_sh-q6.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "A post says: visa-free entry ends in",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "2026, so you need a visa for 2027.",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Visa-free entry for 49 countries now runs to",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Dec 31, 2028, up to 30 days each visit.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: rules differ by country. Check",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "the National Immigration Administration.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: MFA Consular Dept, 2026-12-01",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "sh-q7": {
+   "claim": {
+    "same_layout_as": "beijing_v2 ui.claim_temple_fair",
+    "layer": "beijing_v2 ui/claim_temple_fair.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi's question",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Shop in Shanghai, claim",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "the refund in Shanghai.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi is not sure either",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_sh-q7.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "Mimi asked: do I have to claim the tax",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "refund in Shanghai?",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Since Sep 1, 2026 you can claim it at any",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "departure port in China.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: leave within 28 days and show",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "your goods at customs.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: State Tax Admin., 2026",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  }
+ },
+ "service_sh_c1": {
+  "layer": "ui/service_sh_c1.png",
+  "same_layout_as": "beijing_v2 ui.service_bj_c1（跟 sh-c2 一样的版式）",
+  "mimi": "同 service_bj_c1",
+  "texts": [
+   {
+    "text": "Service card",
+    "x": 320,
+    "y": 25,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Pay by phone",
+    "x": 278,
+    "y": 61,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "in four steps",
+    "x": 278,
+    "y": 83,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "1",
+    "x": 168,
+    "y": 123,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Download Alipay and sign up.",
+    "x": 198,
+    "y": 123.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "2",
+    "x": 168,
+    "y": 161,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Verify your passport in the app.",
+    "x": 198,
+    "y": 161.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "3",
+    "x": 168,
+    "y": 199,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Account > Bank Cards > Add.",
+    "x": 198,
+    "y": 199.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "4",
+    "x": 168,
+    "y": 237,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Scan the shop's QR code to pay.",
+    "x": 198,
+    "y": 237.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Watch out!",
+    "x": 184,
+    "y": 284.0,
+    "size": 12,
+    "color": "#2A140C",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Big payments may have a small fee.",
+    "x": 268,
+    "y": 277,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Keep a little cash as a backup.",
+    "x": 268,
+    "y": 292,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Source: team test, Dec 2026",
+    "x": 196,
+    "y": 321,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "",
+    "x": 196,
+    "y": 334,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Save to handbook",
+    "x": 444.0,
+    "y": 325.0,
+    "size": 12,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   }
+  ],
+  "note": "四步文字是 A 的实测；标题、Watch out、Source 是草稿，等 A 确认"
+ },
+ "phrase_nihao": {
+  "same_layout_as": "beijing_v2 ui.phrase_xiexie",
+  "texts": [
+   {
+    "text": "Phrase Card",
+    "x": 320,
+    "y": 70,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin",
+    "bold": true
+   },
+   {
+    "text": "你好",
+    "x": 316,
+    "y": 151,
+    "size": 36,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "cjk",
+    "rotate": 0
+   },
+   {
+    "text": "nǐ hǎo",
+    "x": 320,
+    "y": 216,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Hello",
+    "x": 320,
+    "y": 247,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Play",
+    "x": 253,
+    "y": 287,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Got it",
+    "x": 413,
+    "y": 287,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "New phrase!",
+    "x": 500,
+    "y": 56,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   }
+  ],
+  "audio": "等 C 录音"
+ },
+ "badge_1of4": {
+  "same_layout_as": "beijing_v2 ui.badge_collected",
+  "texts": [
+   {
+    "text": "Shanghai badge collected!",
+    "x": 320,
+    "y": 54,
+    "size": 20,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin",
+    "bold": true
+   },
+   {
+    "text": "1 / 4",
+    "x": 436,
+    "y": 226,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin",
+    "bold": true
+   },
+   {
+    "text": "Got it",
+    "x": 320,
+    "y": 285,
+    "size": 20,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin",
+    "bold": true
+   }
+  ],
+  "badges": "大徽章 badge_shanghai；下面一排：上海原图，北京、成都、潮汕用 _locked"
+ },
+ "hsr_in_v2": {
+  "replaces": "transit_v2 的 hsr_in（俯视）",
+  "when": "上海 → 北京的高铁，先看车外（hsr_out 不变），再切到车厢里",
+  "bg": "transit/hsr_in_v2/hsr_in_bg.png",
+  "fg": "transit/hsr_in_v2/hsr_in_fg_armrests.png",
+  "seat": {
+   "player": {
+    "file": "sprites/player_sit_neutral/player_sit_{style}_{hair}_{skin}_{coat}.png",
+    "anchor": "底边中点 x = 428，底 y = 342（左上角 = (int(428 − w/2), 342 − h)）",
+    "keep_rows": 109
+   },
+   "mimi": {
+    "file": "sprites/mimi_sit_neutral.png",
+    "top_left": [
+     476,
+     216
+    ],
+    "keep_rows": 95
+   },
+   "order": "bg → 玩家整张 → 咩咩整张 → fg_armrests → 玩家只画第 0～keep_rows 行 → 咩咩只画第 0～keep_rows 行（跟序章机舱一样）",
+   "neutral": "这套坐姿图把序章的暖色 #FFECDC 去掉了；序章机舱继续用 prologue_v1 那套"
+  },
+  "tint": "坐姿图 setTint(0xFFF6EC)（早晨的暖光）",
+  "belts": "高铁没有安全带，不画"
+ }
+}

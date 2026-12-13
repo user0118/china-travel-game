@@ -1,0 +1,1000 @@
+{
+ "song": "Victory Dance",
+ "song_zh": "嘉年华",
+ "level": 3,
+ "audio": [
+  "audio/victory_dance.ogg",
+  "audio/victory_dance.mp3"
+ ],
+ "bpm": 150.0,
+ "offset_ms": 395,
+ "length_ms": 88400,
+ "first_note_ms": 7795,
+ "lanes": {
+  "L": "ArrowLeft / D",
+  "D": "ArrowDown / F",
+  "U": "ArrowUp / J",
+  "R": "ArrowRight / K"
+ },
+ "judge": {
+  "perfect_ms": 100,
+  "good_ms": 200,
+  "perfect_score": 300,
+  "good_score": 100
+ },
+ "note_speed_px_per_beat": 140,
+ "judge_x": 110,
+ "timing": "音符时间以音频播放位置为准（Phaser: sound.seek × 1000），不要用帧计时；音符 x = judge_x + (time_ms − 播放位置) / (60000 / bpm) × note_speed_px_per_beat",
+ "notes": [
+  {
+   "time_ms": 7795,
+   "lane": "R"
+  },
+  {
+   "time_ms": 7995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 8195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 8395,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 8395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 8595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 8995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 9195,
+   "lane": "U"
+  },
+  {
+   "time_ms": 9395,
+   "lane": "R"
+  },
+  {
+   "time_ms": 9795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 9995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 9995,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 10195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 10395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 10795,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 11595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 11995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 12795,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 12895,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 12995,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 13095,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 13795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 13995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 14395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 14595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 14795,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 14795,
+   "lane": "R"
+  },
+  {
+   "time_ms": 14995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 15195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 15395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 15595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 15995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 16195,
+   "lane": "U"
+  },
+  {
+   "time_ms": 16395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 16395,
+   "lane": "R",
+   "tag": "double"
+  },
+  {
+   "time_ms": 16595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 16795,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 17995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 17995,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 18395,
+   "lane": "R",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 20395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 20595,
+   "lane": "U"
+  },
+  {
+   "time_ms": 20795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 20995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 21195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 21395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 21595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 21795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 21995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 22195,
+   "lane": "U"
+  },
+  {
+   "time_ms": 22395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 22595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 22795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 22795,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 22995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 23195,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 24395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 24795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 25595,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 25695,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 25795,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 25895,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 26795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 26995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 27195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 27395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 27595,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 27595,
+   "lane": "U"
+  },
+  {
+   "time_ms": 27795,
+   "lane": "R"
+  },
+  {
+   "time_ms": 27995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 28195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 28395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 28595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 28995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 29195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 29395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 29595,
+   "lane": "L",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 30795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 31195,
+   "lane": "R",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 32995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 33195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 33395,
+   "lane": "R"
+  },
+  {
+   "time_ms": 33795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 33995,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 33995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 34195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 34595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 34795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 34995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 35395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 35595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 35595,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 35795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 35995,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 37195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 37595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 38395,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 38495,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 38595,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 38695,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 39395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 39595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 39995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 40195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 40395,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 40395,
+   "lane": "R"
+  },
+  {
+   "time_ms": 40595,
+   "lane": "U"
+  },
+  {
+   "time_ms": 40795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 40995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 41195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 41595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 41795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 41995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 41995,
+   "lane": "R",
+   "tag": "double"
+  },
+  {
+   "time_ms": 42195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 42395,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 43595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 43995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 45595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 46395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 46795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 47195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 47595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 47995,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 48795,
+   "lane": "L",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 49595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 49995,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 49995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 50395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 51195,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 51295,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 51395,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 51495,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 51995,
+   "lane": "L",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 52795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 53195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 53595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 53995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 54395,
+   "lane": "L",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 55195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 55995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 56395,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 56395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 56795,
+   "lane": "R",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 58595,
+   "lane": "U"
+  },
+  {
+   "time_ms": 58795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 58995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 59195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 59395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 59595,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 59595,
+   "lane": "U"
+  },
+  {
+   "time_ms": 59795,
+   "lane": "R"
+  },
+  {
+   "time_ms": 60195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 60395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 60595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 60995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 61195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 61195,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 61395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 61595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 61995,
+   "lane": "L",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 62795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 63195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 63995,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 64095,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 64195,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 64295,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 64995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 65195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 65395,
+   "lane": "R"
+  },
+  {
+   "time_ms": 65595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 65795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 65995,
+   "lane": "D",
+   "tag": "double"
+  },
+  {
+   "time_ms": 65995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 66195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 66595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 66795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 67195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 67395,
+   "lane": "R"
+  },
+  {
+   "time_ms": 67595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 67595,
+   "lane": "R",
+   "tag": "double"
+  },
+  {
+   "time_ms": 67795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 67995,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 69195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 69195,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 69595,
+   "lane": "U"
+  },
+  {
+   "time_ms": 71595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 71795,
+   "lane": "R"
+  },
+  {
+   "time_ms": 71995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 72195,
+   "lane": "D"
+  },
+  {
+   "time_ms": 72395,
+   "lane": "U"
+  },
+  {
+   "time_ms": 72595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 72795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 72995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 73195,
+   "lane": "U"
+  },
+  {
+   "time_ms": 73395,
+   "lane": "R"
+  },
+  {
+   "time_ms": 73595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 73795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 73995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 73995,
+   "lane": "R",
+   "tag": "double"
+  },
+  {
+   "time_ms": 74195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 74395,
+   "lane": "D",
+   "hold_ms": 600
+  },
+  {
+   "time_ms": 75595,
+   "lane": "L"
+  },
+  {
+   "time_ms": 75595,
+   "lane": "R",
+   "tag": "double"
+  },
+  {
+   "time_ms": 75995,
+   "lane": "R"
+  },
+  {
+   "time_ms": 76795,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 76895,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 76995,
+   "lane": "U",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 77095,
+   "lane": "R",
+   "tag": "roll"
+  },
+  {
+   "time_ms": 77795,
+   "lane": "D"
+  },
+  {
+   "time_ms": 77995,
+   "lane": "L"
+  },
+  {
+   "time_ms": 78195,
+   "lane": "U"
+  },
+  {
+   "time_ms": 78395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 78795,
+   "lane": "L",
+   "tag": "double"
+  },
+  {
+   "time_ms": 78795,
+   "lane": "R"
+  },
+  {
+   "time_ms": 78995,
+   "lane": "U"
+  },
+  {
+   "time_ms": 79195,
+   "lane": "L"
+  },
+  {
+   "time_ms": 79395,
+   "lane": "D"
+  },
+  {
+   "time_ms": 79595,
+   "lane": "R"
+  },
+  {
+   "time_ms": 79795,
+   "lane": "U"
+  },
+  {
+   "time_ms": 80195,
+   "lane": "R"
+  },
+  {
+   "time_ms": 80395,
+   "lane": "L"
+  },
+  {
+   "time_ms": 80395,
+   "lane": "U",
+   "tag": "double"
+  },
+  {
+   "time_ms": 80595,
+   "lane": "D"
+  },
+  {
+   "time_ms": 80795,
+   "lane": "L"
+  },
+  {
+   "time_ms": 81995,
+   "lane": "D"
+  },
+  {
+   "time_ms": 82395,
+   "lane": "U"
+  }
+ ]
+}
