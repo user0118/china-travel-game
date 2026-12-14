@@ -442,8 +442,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Keep each payment under ¥200 and there's no card fee. Baa.",
-          "zh": "每笔付 200 元以下，就没有手续费。咩。"
+          "en": "Keep each payment under ¥200 and Alipay charges no fee. Your bank may still add about 1–2% for the exchange rate.",
+          "zh": "每笔付 200 元以下，支付宝不收手续费。不过你的银行换汇时可能会多收 1% 到 2%。"
         },
         "face": "wink"
       },
@@ -682,6 +682,38 @@
         "_占位": true
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Want to know the price? Ask like this!",
+          "zh": "想知道价钱？这样问！"
+        },
+        "face": "wink",
+        "id": "sh-15b"
+      },
+      {
+        "screen": "phrase_nihao",
+        "screenText": {
+          "你好": "多少钱",
+          "nǐ hǎo": "duōshao qián",
+          "Hello": "How much is it?"
+        },
+        "_说明": "12/14：上海原来教「新年快乐」，改教「多少钱」（问价钱马上用得到）；用 B 的出示卡版式换字"
+      },
+      {
+        "speaker": "player",
+        "text": {
+          "en": "Duōshao qián?",
+          "zh": "多少钱？"
+        }
+      },
+      {
+        "speaker": "yyvendor",
+        "text": {
+          "en": "Lantern ¥38, gift box ¥88, silk scarf ¥162. All for you?",
+          "zh": "灯笼 38，礼盒 88，丝巾 162。都要吗？"
+        }
+      },
+      {
         "screen": "tax_shopping",
         "screenText": {
           "New Year shopping 年货": "TAX FREE  退税商店",
@@ -766,32 +798,6 @@
       },
       {
         "reveal": "sh-q4"
-      },
-      {
-        "id": "sh-18",
-        "speaker": "mimi",
-        "text": {
-          "en": "Whatever you call it, here's how to wish people a happy one. Your first New Year phrase!",
-          "zh": "不管叫它什么，拜年都这么说。教你第一句拜年话！"
-        },
-        "face": "happy"
-      },
-      {
-        "id": "sh-18a",
-        "teach": {
-          "zh": "新年快乐",
-          "pinyin": "xīnnián kuàilè",
-          "en": "Happy New Year"
-        }
-      },
-      {
-        "id": "sh-18b",
-        "speaker": "mimi",
-        "text": {
-          "en": "Say it to everyone you meet this week. Baa.",
-          "zh": "这几天见到谁都可以说。咩。"
-        },
-        "face": "wink"
       },
       {
         "speaker": "mimi",
@@ -1128,7 +1134,12 @@
         "Tip: set it up before your trip": "Tip: pay ¥200 or less at a time",
         "and keep a little cash too.": "to skip the 3% fee.",
         "Source: to be added by A": "Source: Sina Finance, 2023"
-      }
+      },
+      "tested": {
+        "en": "Tested by our team, Dec 10, 2026: ¥12.90 cost RM8.14 on a Malaysian card, about 1.6% above that day's mid-market rate (0.6209). No Alipay fee under ¥200; the extra is the bank's exchange rate.",
+        "zh": "组员 2026-12-10 实测：用马来西亚的卡付 12.90 元，扣 RM8.14，比当天中间价（0.6209）高约 1.6%。200 元以下支付宝不收手续费，多出来的是银行的汇率差。"
+      },
+      "_实测": "A 12/10：¥12.9 → RM8.14；当天中间价 1 CNY = 0.6209 MYR（currency-converter.org.uk 收盘价），按中间价应付 RM8.01，多 RM0.13（1.63%）"
     }
   },
   "cards": {

@@ -308,14 +308,10 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "He brought you hot water! Say thank you: 谢谢.",
-          "zh": "他给你倒了热水！说声谢谢。"
+          "en": "Hot water! Remember the word from Beijing? Say 谢谢!",
+          "zh": "热水！还记得在北京学的那句吗？说谢谢！"
         },
         "face": "happy"
-      },
-      {
-        "screen": "phrase_xiexie",
-        "_说明": "B 的出示卡「谢谢 xièxie Thank you」（beijing_v2.1 phrase_xiexie）"
       },
       {
         "speaker": "player",
