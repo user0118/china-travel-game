@@ -1,0 +1,607 @@
+{
+ "canvas": [
+  640,
+  360
+ ],
+ "note": "all coordinates in 640x360 game pixels; images are drawn at 1x (already at their final size) unless a scale is given",
+ "transition": {
+  "order": "reels -> To check -> tap \"Create my traveler\" -> glow -> video -> white -> create traveler screen",
+  "glow": {
+   "file": "transition/screen_glow.png",
+   "x": 220,
+   "y": 12,
+   "alpha_from": 0,
+   "alpha_to": 0.78,
+   "ms": 700,
+   "room_dim": {
+    "color": "#34101A",
+    "alpha_to": 0.25,
+    "ms": 700
+   },
+   "note": "the video starts on exactly this glowing frame"
+  },
+  "video": {
+   "file": "transition/pr_suckin.mp4",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 24,
+   "seconds": 8.0,
+   "audio": true,
+   "fit": "scale to 640x360 canvas (x0.5) or play full-screen",
+   "ends_on": "white"
+  },
+  "after_video": {
+   "hold_white_ms": 500,
+   "fade_to": "create traveler screen",
+   "fade_ms": 500
+  }
+ },
+ "cabin": {
+  "layers_bottom_to_top": [
+   "cabin/cabin_bg.png (0,0) - 7 passengers in rows 2-3 already baked in",
+   "player sitter (full)",
+   "mimi sitter (full)",
+   "cabin/cabin_fg_armrests.png (0,0) - hides only hips / thigh sides",
+   "player sitter again, cropped to rows 0..keep_rows (arms, hands, head back in front of the armrests)",
+   "mimi sitter again, cropped to rows 0..keep_rows",
+   "cabin/belt_player.png (0,0)",
+   "cabin/belt_mimi.png (0,0)",
+   "attendant",
+   "announce bar",
+   "dialog"
+  ],
+  "player_sit": {
+   "file": "sprites/player_sit/player_sit_{style}_{hair}_{skin}_{coat}.png",
+   "top_left": [
+    390,
+    198
+   ],
+   "note2": "every hairstyle has its own height: place by bottom-centre (x=428, bottom=342), top-left = (int(428 - w/2), 342 - h)",
+   "keep_rows": 109,
+   "scale": 1,
+   "note": "same names as player_pack (hijab: hair = none); 435 files, already x1.7"
+  },
+  "mimi_sit": {
+   "file": "sprites/mimi_sit.png",
+   "top_left": [
+    476,
+    216
+   ],
+   "keep_rows": 95,
+   "scale": 1,
+   "note": "already x1.9"
+  },
+  "tint": "#FFECDC (already multiplied into the seated sprites and the attendant stop frame)",
+  "attendant": {
+   "walk_sheet": "sprites/npc/npc_cabin_attendant_walk_down.png",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "ms_per_frame": 180,
+   "from": {
+    "x": 320,
+    "feet": 212
+   },
+   "to": {
+    "x": 326,
+    "feet": 354
+   },
+   "ms": 3360,
+   "ease": "0.65*linear + 0.35*smoothstep",
+   "scale_from_feet": "3.5*(feet-135)/(354-135)  (tween scale, the one allowed non-integer case while moving)",
+   "stop_frame": {
+    "file": "sprites/npc/npc_cabin_attendant_idle_stop.png",
+    "top_left": [
+     270,
+     186
+    ],
+    "note": "already x3.5"
+   },
+   "tint": "#FFECDC"
+  },
+  "wake_up": {
+   "from_white_ms": 1000,
+   "then": "announce bar",
+   "then2": "attendant walks in",
+   "then3": "dialog"
+  },
+  "announce": {
+   "bar": "cabin/announce_bar_9slice.png",
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "h": 26,
+   "y": 10,
+   "centre_x": 320,
+   "width": "24 + text width + 12",
+   "icon": {
+    "file": "cabin/icon_speaker.png",
+    "dx": 9,
+    "dy": 9
+   },
+   "text": {
+    "dx": 24,
+    "cy": 23,
+    "size": 12,
+    "color": "#FCEBC8",
+    "font": "Fusion Pixel",
+    "type_ms_per_char": 22
+   },
+   "placeholder_text": "Ladies and gentlemen, we will land in Shanghai shortly.",
+   "show_ms": 1800,
+   "in_out_ms": 200
+  },
+  "dialog": {
+   "style": "dialog v2 (see beijing_v2.2 dialog)",
+   "speaker": "Cabin attendant",
+   "portrait": "portraits/portrait_pr_cabin_attendant_smile.png",
+   "placeholder_lines": [
+    "Good morning! We'll be landing in",
+    "Shanghai in about 30 minutes."
+   ]
+  }
+ },
+ "ui": {
+  "dim": {
+   "color": "#000000",
+   "alpha": 0.35,
+   "note": "dim the cabin behind the cards"
+  },
+  "zodiac_card": {
+   "file": "ui/zodiac_card.png",
+   "x": 0,
+   "y": 0,
+   "texts": [
+    {
+     "text": "Your zodiac",
+     "x": 320.0,
+     "y": 43.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm"
+    },
+    {
+     "text": "Zodiac years start at",
+     "x": 320.0,
+     "y": 255.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm"
+    },
+    {
+     "text": "Spring Festival, not Jan 1.",
+     "x": 320.0,
+     "y": 270.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm"
+    },
+    {
+     "text": "Got it",
+     "x": 320.5,
+     "y": 299.5,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm"
+    }
+   ],
+   "slots": {
+    "ribbon": {
+     "file": "ui/zodiac_ribbon/zodiac_ribbon_{Animal}.png",
+     "x": 223,
+     "y": 197,
+     "note": "arched ribbon with the zodiac name baked in, one file per animal"
+    },
+    "zodiac_circle": {
+     "cx": 320,
+     "cy": 140,
+     "r": 49,
+     "note": "put the zodiac animal (zodiac_sheet.png, 16x16) here at x4 (64x64), centred"
+    }
+   },
+   "animals": [
+    "Rat",
+    "Ox",
+    "Tiger",
+    "Rabbit",
+    "Dragon",
+    "Snake",
+    "Horse",
+    "Goat",
+    "Monkey",
+    "Rooster",
+    "Dog",
+    "Pig"
+   ],
+   "note": "zodiac animal art: zodiac pack (zodiac/README_zodiac.md)"
+  }
+ },
+ "version": "prologue_v1.2",
+ "cards_note": {
+  "claim": "题目卡底图、咩咩、按钮都用 beijing_v2.2 的（claim_train = From your check list，claim_temple_fair = Mimi's question / Grandma says），只换字",
+  "reveal": "揭晓卡是新图层（含印章、彩带、勾叉、分隔线、小贴士框、Continue 按钮），卡片高度跟着内容变；咩咩探头 body 在卡片下、hooves 在卡片上",
+  "text": "y 是大写字母高度的中线；bold = 画两次，第二次 x + 1 px；Continue 按钮的小三角用 continue_arrow 画"
+ },
+ "cards": {
+  "pr-q1": {
+   "claim": {
+    "same_layout_as": "beijing_v2.2 ui.claim_temple_fair",
+    "layer": "beijing_v2.2 ui/claim_temple_fair.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi's question",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Your Chinese zodiac sign",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "changes on January 1st.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi is not sure either",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2.2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_pr-q1.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2.2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "Mimi asked: does your zodiac sign",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "change on January 1st?",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "The zodiac year starts at Spring Festival. Born",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "in Jan or early Feb? You may be the year before!",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: look up the Spring Festival",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "date of your birth year.",
+      "x": 125,
+      "y": 261,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: Xinhua, 2015",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  },
+  "pr-q2": {
+   "claim": {
+    "same_layout_as": "beijing_v2.2 ui.claim_temple_fair",
+    "layer": "beijing_v2.2 ui/claim_temple_fair.png",
+    "texts": [
+     {
+      "text": "Claim check",
+      "x": 320,
+      "y": 52,
+      "size": 20,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi's question",
+      "x": 332.0,
+      "y": 95.0,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "\"Your zodiac year is your",
+      "x": 320.0,
+      "y": 146,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "luckiest year.\"",
+      "x": 320.0,
+      "y": 170,
+      "size": 20,
+      "color": "#4A2414",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "Mimi is not sure either",
+      "x": 320.0,
+      "y": 198,
+      "size": 12,
+      "color": "#7A4224",
+      "anchor": "mm",
+      "font": "latin"
+     },
+     {
+      "text": "True",
+      "x": 237,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     },
+     {
+      "text": "False",
+      "x": 388,
+      "y": 252.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "lm",
+      "font": "latin"
+     }
+    ],
+    "mimi": "beijing_v2.2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
+   },
+   "verdict": "false",
+   "reveal": {
+    "layer": "ui/cards/reveal_pr-q2.png",
+    "card_rect": [
+     51,
+     30,
+     432,
+     312
+    ],
+    "mimi": {
+     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 189,
+     "order": "body 在卡片下面，hooves 在卡片上面",
+     "from": "beijing_v2.2 的 mimi_peek/"
+    },
+    "continue_arrow": {
+     "x": 440,
+     "y": 297.0,
+     "w": 6,
+     "h": 8,
+     "color": "#FCEBC8"
+    },
+    "texts": [
+     {
+      "text": "Mimi asked: is your zodiac year",
+      "x": 87,
+      "y": 94,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "your luckiest year?",
+      "x": 87,
+      "y": 114,
+      "size": 16,
+      "color": "#4A2414",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "Not quite!",
+      "x": 109,
+      "y": 148,
+      "size": 16,
+      "color": "#A0461F",
+      "anchor": "lm",
+      "bold": true
+     },
+     {
+      "text": "By tradition it's a year to be careful, not an",
+      "x": 87,
+      "y": 192,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "extra-lucky one. Many people wear red that year.",
+      "x": 87,
+      "y": 210,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Tip: it's a folk custom, not a rule.",
+      "x": 125,
+      "y": 246,
+      "size": 12,
+      "color": "#4A2414",
+      "anchor": "lm"
+     },
+     {
+      "text": "Source: Hunan Today, 2024",
+      "x": 87,
+      "y": 299,
+      "size": 12,
+      "color": "#7A5A42",
+      "anchor": "lm"
+     },
+     {
+      "text": "Continue",
+      "x": 385.0,
+      "y": 301.0,
+      "size": 16,
+      "color": "#FCEBC8",
+      "anchor": "mm",
+      "bold": true
+     }
+    ]
+   }
+  }
+ },
+ "changes_1213": "12/13 新增的部分在这些 key：cards_note、cards",
+ "changes_1214": [
+  "pr-q1: 揭晓卡文字/图层更新",
+  "pr-q2: 揭晓卡文字/图层更新",
+  "生肖列表 Sheep → Goat（羊年统一叫 Year of the Goat）",
+  "入境卡 arrival_card 搬到 shanghai_v1.2（在上海海关填）；生肖卡、pr-q1/q2 留在机舱（空姐叫醒那段）",
+  "生肖彩带 zodiac_ribbon_Sheep.png 换成 zodiac_ribbon_Goat.png（字烤在图里）",
+  "新增梦境视频 dream/dream_video.mp4（B 剪的成片，转成网页能播的 H.264 1280×720）"
+ ],
+ "dream_video": {
+  "file": "dream/dream_video.mp4",
+  "poster": "dream/dream_poster.png",
+  "size": [
+   1280,
+   720
+  ],
+  "duration_s": 74.1,
+  "codec": "H.264 + AAC，faststart（网页边下边播）",
+  "subtitles": "中英字幕已经压在画面里，代码不用另外画字",
+  "where": "序章第 3 步「穿越」：吸进像素世界的转场（transition/pr_suckin.mp4）之后接这段；可以 Skip",
+  "scale": "播放时等比缩到 640×360 画布（正好 ½），或全屏",
+  "note": "B 剪的成片（12/13）。最后一句字幕还写 Year of the Sheep，B 改成 Goat 后会再给一版，文件名不变"
+ },
+ "story_order_1214": [
+  "1 刷视频（可跳过）",
+  "2 创建角色",
+  "3 穿越（可跳过）：pr_suckin 转场 + 梦境视频",
+  "4 空姐叫醒（可跳过）：广播、空乘、咩咩登场、生肖卡、pr-q1/pr-q2",
+  "5 开始界面",
+  "6 第 1 章上海：在海关填入境卡（arrival_card 已搬到 shanghai_v1.2）"
+ ]
+}
