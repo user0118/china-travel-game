@@ -10,7 +10,7 @@ C 12/14 的核查结果已经改进卡片文字；对话台词见 Project 的 `c
 - 生肖列表 Sheep → Goat（羊年统一叫 Year of the Goat）
 - 入境卡 arrival_card 搬到 shanghai_v1.2（在上海海关填）；生肖卡、pr-q1/q2 留在机舱（空姐叫醒那段）
 - 生肖彩带 zodiac_ribbon_Sheep.png 换成 zodiac_ribbon_Goat.png（字烤在图里）
-- 新增梦境视频 dream/dream_video.mp4（B 剪的成片，转成网页能播的 H.264 1280×720）
+- 新增梦境视频 dream/dream_video.mp4（B 剪的 12/14 版，字幕已是 Goat；转成网页能播的 H.264 1280×720）
 - **序章顺序（B 12/14 定）**：刷视频（可跳过）→ 创建角色 → 穿越（可跳过，转场 + 梦境视频）→ 空姐叫醒（可跳过，生肖卡和 pr-q1/q2 在这段）→ 开始界面 → 上海海关填入境卡
 - 梦境视频在 `dream/`，JSON 的 `dream_video` 写了接在哪、怎么缩放
 

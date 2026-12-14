@@ -580,7 +580,7 @@
   "生肖列表 Sheep → Goat（羊年统一叫 Year of the Goat）",
   "入境卡 arrival_card 搬到 shanghai_v1.2（在上海海关填）；生肖卡、pr-q1/q2 留在机舱（空姐叫醒那段）",
   "生肖彩带 zodiac_ribbon_Sheep.png 换成 zodiac_ribbon_Goat.png（字烤在图里）",
-  "新增梦境视频 dream/dream_video.mp4（B 剪的成片，转成网页能播的 H.264 1280×720）"
+  "新增梦境视频 dream/dream_video.mp4（B 剪的 12/14 版，字幕已是 Goat；转成网页能播的 H.264 1280×720）"
  ],
  "dream_video": {
   "file": "dream/dream_video.mp4",
@@ -594,7 +594,7 @@
   "subtitles": "中英字幕已经压在画面里，代码不用另外画字",
   "where": "序章第 3 步「穿越」：吸进像素世界的转场（transition/pr_suckin.mp4）之后接这段；可以 Skip",
   "scale": "播放时等比缩到 640×360 画布（正好 ½），或全屏",
-  "note": "B 剪的成片（12/13）。最后一句字幕还写 Year of the Sheep，B 改成 Goat 后会再给一版，文件名不变"
+  "note": "B 剪的成片（12/14 版，最后一句字幕已改成 Year of the Goat）"
  },
  "story_order_1214": [
   "1 刷视频（可跳过）",
