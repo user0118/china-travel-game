@@ -42,7 +42,7 @@ export function setupCreate(onDone) {
     const z = zodiacOf($('in-birth').value);
     const out = $('zodiac');
     if (z) {
-      out.innerHTML = `<img class="zimg" src="assets/ui/zodiac/zodiac_${z.en.toLowerCase()}.png" alt=""> Your zodiac  你的生肖：<b>${z.en} ${z.zh}</b>`;
+      out.innerHTML = `<img class="zimg" src="assets/ui/zodiac/zodiac_${z.file || z.en.toLowerCase()}.png" alt=""> Your zodiac  你的生肖：<b>${z.en} ${z.zh}</b>`;
       $('benming').hidden = z.zh !== '羊';
     } else {
       out.textContent = 'Enter your birthday to see your zodiac  输入生日查看生肖';

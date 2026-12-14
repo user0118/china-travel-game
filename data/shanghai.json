@@ -285,13 +285,42 @@
         }
       },
       {
-        "id": "sh-02",
         "speaker": "mimi",
         "text": {
-          "en": "We made it, {name}! Welcome to Shanghai.",
-          "zh": "我们到啦，{name}！欢迎来到上海。"
+          "en": "We made it! Welcome to Shanghai. First stop: immigration. Let's fill in the arrival card here.",
+          "zh": "我们到啦！欢迎来到上海。先过边检，就在这里填入境卡吧。"
         },
-        "face": "happy"
+        "face": "happy",
+        "id": "sh-02"
+      },
+      {
+        "arrival": true,
+        "_说明": "12/14：入境卡在落地后的边检现场填（C：国家移民管理局）"
+      },
+      {
+        "zodiacCard": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "2027 is the Year of the Goat, and it's your zodiac year! A post says that makes it your luckiest year…",
+          "zh": "2027 是羊年，正好是你的本命年！有帖子说本命年最走运……"
+        },
+        "face": "happy",
+        "if": "benming"
+      },
+      {
+        "if": "benming",
+        "quiz": "pr-q2",
+        "_说明": "资料库 v3：属羊的玩家才出现；生日在入境卡上填，所以放在填完卡之后"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Nice to meet you properly, {name}! Baa.",
+          "zh": "正式认识一下，{name}！咩。"
+        },
+        "face": "smile"
       },
       {
         "id": "sh-03",
@@ -783,7 +812,7 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "A sheep lantern! It's the Year of the Sheep, so that's basically me. Baa.",
+          "en": "A goat lantern! It's the Year of the Goat. 羊 means goat or sheep, so that's basically me. Baa.",
           "zh": "羊年花灯！今年是羊年，这不就是我嘛。咩。"
         },
         "face": "happy"

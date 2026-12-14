@@ -39,9 +39,11 @@ export function loadCabin(scene, layout, world) {
   img('pr_zodiac', PRO + 'ui/zodiac_card.png');
   img('pr_mimi_body', PRO + 'ui/layers/mimi_happy_body_clean.png');
   img('pr_mimi_hooves', PRO + 'ui/layers/mimi_happy_hooves.png');
-  (layout.ui.zodiac_card.animals || []).forEach(a => {
+  // 羊年叫 Goat：彩带用 zodiac_ribbon_Goat.png（从 B 的彩带上拼的字），生肖小图还是 zodiac_sheep.png
+  (layout.ui.zodiac_card.animals || []).forEach(a0 => {
+    const a = a0 === 'Sheep' ? 'Goat' : a0;
     img('pr_ribbon_' + a, `${PRO}ui/zodiac_ribbon/zodiac_ribbon_${a}.png`);
-    img('pr_zodiac_' + a, `assets/ui/zodiac/zodiac_${a.toLowerCase()}.png`);
+    img('pr_zodiac_' + a, `assets/ui/zodiac/zodiac_${a0.toLowerCase()}.png`);
   });
   // 空乘的大头像：对话框按 portraitDir 找
   world.portraitDir = world.portraitDir || {};
@@ -75,6 +77,43 @@ export const CabinMixin = {
     this.npcs = [];
     this.trail = [];
     if (!this.anims.exists('pr-att-walk')) this.anims.create({ key: 'pr-att-walk', repeat: -1, frameRate: 1000 / L.attendant.ms_per_frame, frames: this.anims.generateFrameNumbers('pr_att_walk', { start: 0, end: 3 }) });
+  },
+
+  // 12/14：一开始玩家在座位上睡着（头上飘 z），空乘过来叫醒他收小桌板
+  cabinSleep() {
+    const L = this.cabin.player_sit || {};
+    const x0 = 446, y0 = 196;
+    this.zzz = [];
+    const spawn = i => {
+      if (!this.zzz) return;
+      const t = this.w(this.add.text(x0, y0, i % 2 ? 'Z' : 'z', { fontFamily: this.FONT, fontSize: (i % 2 ? 24 : 16) + 'px', color: '#FCEBC8', stroke: '#40332E', strokeThickness: 3, resolution: this.res() }).setDepth(8).setAlpha(0));
+      this.zzz.push(t);
+      this.tweens.add({ targets: t, x: x0 + 18 + (i % 3) * 4, y: y0 - 34, alpha: { from: 1, to: 0 }, duration: 1600, onComplete: () => t.destroy() });
+    };
+    let i = 0;
+    this.zzzEv = this.time.addEvent({ delay: 550, loop: true, callback: () => spawn(i++) });
+    this.sleepDim = this.w(this.add.rectangle(0, 0, 640, 360, 0x0E142C, 0.5).setOrigin(0).setDepth(7));
+    if (this.mimi) this.mimi.setVisible(true);
+    this.next();
+  },
+
+  cabinWake() {
+    if (this.zzzEv) this.zzzEv.remove();
+    (this.zzz || []).forEach(t => t.destroy());
+    this.zzz = null;
+    if (this.sleepDim) this.tweens.add({ targets: this.sleepDim, alpha: 0, duration: 400, onComplete: () => this.sleepDim.destroy() });
+    this.cameras.main.flash(250, 255, 246, 236);
+    // 头上冒问号（emotes 第 0 帧）：刚醒，迷迷糊糊
+    const ex = this.w(this.add.sprite(452, 214, 'emotes', 0).setOrigin(0.5, 1).setDepth(8));
+    this.time.delayedCall(700, () => ex.destroy());
+    this.time.delayedCall(450, () => this.next());
+  },
+
+  // 序章可以跳过：机舱右上角的 Skip 直接进上海（入境卡、生肖卡在上海边检，不会漏掉）
+  cabinSkipButton() {
+    const t = this.u(this.add.text(628, 10, 'Skip  ▶▶', { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', backgroundColor: '#40332E', padding: { x: 6, y: 3 }, resolution: this.res() }).setOrigin(1, 0).setDepth(9000).setInteractive({ useHandCursor: true }));
+    const go = () => { if (this.leaving) return; t.destroy(); this.clearDom && this.clearDom(); this.goto('sh-border'); };
+    t.on('pointerdown', go);
   },
 
   // 顶部广播字幕条
@@ -254,7 +293,7 @@ export const CabinMixin = {
       this.profile.zodiac = z;
       this.profile.nationality = val.nationality;
       this.registry.set('profile', this.profile);
-      if (z.en === 'Sheep') this.S.flags.benming = true;   // 2027 是羊年：本命年
+      if (z.en === 'Goat' || z.en === 'Sheep') this.S.flags.benming = true;   // 2027 是羊年：本命年
       this.clearDom();
       this.next();
     };
@@ -268,7 +307,9 @@ export const CabinMixin = {
     this.clearUI();
     this.mode = 'screen';
     const U = this.W.prologue.ui.zodiac_card;
-    const z = this.profile.zodiac || { en: 'Sheep', zh: '羊' };
+    let z = this.profile.zodiac || { en: 'Goat', zh: '羊' };
+    if (z.en === 'Sheep') z = { ...z, en: 'Goat' };   // 12/14 以前存档里写的是 Sheep
+    if (z.en === 'Goat') this.S.flags.benming = true;
     this.cabinDim();
     this.ui.add(this.add.image(0, 0, 'pr_zodiac').setOrigin(0));
     const zc = U.slots.zodiac_circle;

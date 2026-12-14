@@ -102,9 +102,10 @@ export const SPRING_FESTIVAL = {
   2027: '02-06'
 };
 
+// 组里 12/14 定：羊年统一叫 Year of the Goat（B 的生肖小图文件名还是 sheep）
 export const ZODIAC = [
   { en: 'Rat', zh: '鼠' }, { en: 'Ox', zh: '牛' }, { en: 'Tiger', zh: '虎' }, { en: 'Rabbit', zh: '兔' },
-  { en: 'Dragon', zh: '龙' }, { en: 'Snake', zh: '蛇' }, { en: 'Horse', zh: '马' }, { en: 'Sheep', zh: '羊' },
+  { en: 'Dragon', zh: '龙' }, { en: 'Snake', zh: '蛇' }, { en: 'Horse', zh: '马' }, { en: 'Goat', zh: '羊', file: 'sheep' },
   { en: 'Monkey', zh: '猴' }, { en: 'Rooster', zh: '鸡' }, { en: 'Dog', zh: '狗' }, { en: 'Pig', zh: '猪' }
 ];
 

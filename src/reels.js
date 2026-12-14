@@ -73,6 +73,18 @@ export class ReelsScene extends Phaser.Scene {
     this.overLayer = this.add.container(S.x, S.y).setDepth(3).setMask(this.mask);
     this.fixedLayer = this.add.container(S.x, S.y).setDepth(3.5).setMask(this.mask);
     this.add.image(212, 4, 'rl_phone').setOrigin(0).setDepth(4);
+    // 序章可以跳过（12/14）：刷视频和吸入视频都不看，直接去捏人。清单记成所有带说法的帖子，后面题目卡照样写「From your check list」
+    const skip = this.add.text(628, 10, 'Skip  ▶▶', { fontFamily: this.cfg().font, fontSize: '12px', color: '#FCEBC8', backgroundColor: '#40332E', padding: { x: 6, y: 3 }, resolution: this.cfg().R })
+      .setOrigin(1, 0).setDepth(30).setInteractive({ useHandCursor: true });
+    skip.on('pointerdown', () => {
+      if (this.whiteDone) return;
+      this.whiteDone = true;
+      this.registry.set('checklist', this.L.reels.map(r => r.claim).filter(Boolean));
+      if (this.vidEl) this.vidEl.remove();
+      this.registry.set('whiteIn', true);
+      this.add.rectangle(0, 0, 640, 360, 0xFFFFFF, 1).setOrigin(0).setDepth(40);
+      this.time.delayedCall(300, () => this.scene.start('CreateTraveler'));
+    });
     this.add.image(0, 0, 'rl_hand_front').setOrigin(0).setDepth(5);
 
     // 顶栏的字（不跟着滑）

@@ -25,7 +25,9 @@ import { TitlesMixin, loadTitles } from './titles.js';
 // 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
 const DOTS = /( *)[\u00B7\u2219\u22C5\u30FB]( *)/g;
 // 也不要出现 lunar（老师 12 月提醒过）：B 包里的日期、卡片文字在画的时候替换
-const LUNAR = [[/\bLunar New Year\b/gi, 'New Year'], [/\blunar month\b/gi, 'month'], [/\blunar\b/gi, 'Chinese']];
+const LUNAR = [[/\bLunar New Year\b/gi, 'New Year'], [/\blunar month\b/gi, 'month'], [/\blunar\b/gi, 'Chinese'],
+  // 羊年统一叫 Year of the Goat（12/14 定）
+  [/Year of the Sheep/g, 'Year of the Goat'], [/YearOfTheSheep/g, 'YearOfTheGoat']];
 export const undot = v => (typeof v === 'string'
   ? LUNAR.reduce((t, [re, to]) => t.replace(re, to), v.replace(DOTS, (m, a, b) => ' '.repeat(a.length + b.length >= 4 ? 3 : a.length + b.length >= 2 ? 2 : 1)))
   : v);
@@ -343,6 +345,7 @@ class ZoneScene extends Phaser.Scene {
     if (zone.cabin) {
       // 序章：机舱（src/cabin.js）
       this.cabinBuild();
+      this.cabinSkipButton();
       cam.centerOn(GAME_W / 2, GAME_H / 2);
       this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false));
     } else if (zone.metro) {
@@ -833,6 +836,8 @@ class ZoneScene extends Phaser.Scene {
       if (s.station) return this.showStation2();
       if (s.phone === 'signup') return this.phoneSignup(s);
       if (s.border) return this.showBorder2();
+      if (s.sleep) return this.cabinSleep();
+      if (s.wake) return this.cabinWake();
       if (s.announce) return this.showAnnounce(s);
       if (s.attendant) return this.attendantWalk();
       if (s.arrival) return this.showArrival();

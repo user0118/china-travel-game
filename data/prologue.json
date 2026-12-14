@@ -21,11 +21,25 @@
   "dialogues": {
     "pr-cabin": [
       {
+        "sleep": true,
+        "_说明": "12/14：玩家在座位上睡着做梦，空乘来叫醒（入境卡改到上海边检填）"
+      },
+      {
+        "wait": 1500
+      },
+      {
         "announce": {
-          "en": "Ladies and gentlemen, we will land in Shanghai shortly.",
-          "zh": "女士们，先生们，我们即将降落上海。"
+          "en": "Ladies and gentlemen, we will soon be landing in Shanghai.",
+          "zh": "女士们、先生们，飞机即将降落上海。"
         },
-        "_占位": true
+        "_出处": "C 12/14"
+      },
+      {
+        "announce": {
+          "en": "Haven't filled in your arrival card online? You can do it at immigration after landing.",
+          "zh": "还没在网上填入境卡？落地后在边检现场也可以填。"
+        },
+        "_出处": "C 12/14：纸质卡和扫码填报都在落地后的边检现场（国家移民管理局）"
       },
       {
         "attendant": true
@@ -33,33 +47,36 @@
       {
         "speaker": "attendant",
         "text": {
-          "en": "Good morning! We'll be landing in Shanghai in about 30 minutes.",
-          "zh": "早上好！我们大约 30 分钟后降落上海。"
-        },
-        "_占位": true
+          "en": "Excuse me, we're landing soon. Please put your tray table up and your seat back upright.",
+          "zh": "打扰一下，我们快降落了。请收起小桌板，调直座椅靠背。"
+        }
+      },
+      {
+        "wake": true
+      },
+      {
+        "speaker": "player",
+        "text": {
+          "en": "Huh? Oh! Sorry, I was dreaming.",
+          "zh": "啊？哦！不好意思，我在做梦。"
+        }
       },
       {
         "speaker": "attendant",
         "text": {
-          "en": "Here is your arrival card. Please fill it in before we land.",
-          "zh": "这是您的入境卡，请在降落前填好。"
+          "en": "No arrival card yet? At immigration, scan the QR code or fill in a paper card. It's free.",
+          "zh": "还没填入境卡？到了边检扫二维码，或者填一张纸质卡，不收费。"
         },
-        "_占位": true
+        "_出处": "C 12/14"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Psst! Remember me from your dream? Let's fill in that card together. Baa.",
-          "zh": "嘘！还记得梦里的我吗？我们一起把卡填好吧。咩。"
+          "en": "Psst! Remember me from your dream? Baa! I'm Mimi. 2027 is the Year of the Goat, so this is my year!",
+          "zh": "嘘！还记得梦里的我吗？咩！我是咩咩。2027 年是羊年，正好是我的年！"
         },
         "face": "happy",
-        "_占位": true
-      },
-      {
-        "arrival": true
-      },
-      {
-        "zodiacCard": true
+        "_出处": "C 12/14"
       },
       {
         "speaker": "mimi",
@@ -71,30 +88,24 @@
       },
       {
         "quiz": "pr-q1",
-        "_说明": "资料库 v3 没写位置；放在生肖卡之后"
+        "_说明": "资料库 v3 没写位置；放在机舱"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "2027 is the Year of the Sheep, and it's your zodiac year! A post says that makes it your luckiest year…",
-          "zh": "2027 是羊年，正好是你的本命年！有帖子说本命年最走运……"
-        },
-        "face": "happy",
-        "if": "benming"
-      },
-      {
-        "if": "benming",
-        "quiz": "pr-q2",
-        "_说明": "资料库 v3：创建角色后，属羊的玩家才出现"
-      },
-      {
-        "speaker": "mimi",
-        "text": {
-          "en": "Nice to meet you properly, {name}! Next stop: Shanghai. Baa.",
-          "zh": "正式认识一下，{name}！下一站：上海。咩。"
+          "en": "New Year's Day is February 6. The holiday runs nine days, Feb 5 to 13.",
+          "zh": "大年初一是 2 月 6 日，假期从 2 月 5 日放到 13 日，一共 9 天。"
         },
         "face": "smile",
-        "_占位": true
+        "_出处": "C 12/14：国务院办公厅 2027 年节假日安排"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Next stop: Shanghai. Baa.",
+          "zh": "下一站：上海。咩。"
+        },
+        "face": "smile"
       },
       {
         "goto": "sh-border"
