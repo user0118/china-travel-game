@@ -330,7 +330,7 @@
         "id": "bj-03",
         "notice": {
           "zh": "春节文化庙会，拟于正月初一至初七举办，布展期间闭园。",
-          "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the Lunar New Year. The park is closed during setup."
+          "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the New Year. The park is closed during setup."
         },
         "screen": "notice_temple_fair"
       },
@@ -701,7 +701,7 @@
         },
         "screen": "chapter_title",
         "screenText": {
-          "Feb 2  26th of the 12th lunar month": "Feb 3  27th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 3  27th of the 12th month",
           "3": "2"
         }
       },

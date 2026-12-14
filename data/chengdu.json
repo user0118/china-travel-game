@@ -1,6 +1,9 @@
 {
   "city": "chengdu",
-  "name": { "en": "Chengdu", "zh": "成都" },
+  "name": {
+    "en": "Chengdu",
+    "zh": "成都"
+  },
   "_说明": "第 3 章成都（2027-02-04 腊月廿八，距除夕 1 天）。画面和顺序照 B 的 assets/chengdu_v1（README 第一节）。台词、解释都是 A 按 B 的占位字写的草稿（标 _占位 / _待C），等 C 的台词定稿再换。",
   "ui": {
     "chapter_title": "chapter",
@@ -10,136 +13,486 @@
     "service_cd_c1": "service"
   },
   "npcs": [
-    { "id": "cd-staff", "name": { "en": "Temple Fair Staff", "zh": "庙会工作人员" }, "sprite": "npc_cd_fair_staff", "portrait": "cd_fair_staff", "portraitDir": "assets/chengdu_v1/" },
-    { "id": "cd-performer", "name": { "en": "Performer", "zh": "三国扮演者" }, "sprite": "npc_cd_sanguo_performer", "portrait": "cd_sanguo_performer", "portraitDir": "assets/chengdu_v1/" },
-    { "id": "cd-waiter", "name": { "en": "Waiter", "zh": "服务员" }, "sprite": "npc_cd_waiter", "portrait": "cd_waiter", "portraitDir": "assets/chengdu_v1/" }
+    {
+      "id": "cd-staff",
+      "name": {
+        "en": "Temple Fair Staff",
+        "zh": "庙会工作人员"
+      },
+      "sprite": "npc_cd_fair_staff",
+      "portrait": "cd_fair_staff",
+      "portraitDir": "assets/chengdu_v1/"
+    },
+    {
+      "id": "cd-performer",
+      "name": {
+        "en": "Performer",
+        "zh": "三国扮演者"
+      },
+      "sprite": "npc_cd_sanguo_performer",
+      "portrait": "cd_sanguo_performer",
+      "portraitDir": "assets/chengdu_v1/"
+    },
+    {
+      "id": "cd-waiter",
+      "name": {
+        "en": "Waiter",
+        "zh": "服务员"
+      },
+      "sprite": "npc_cd_waiter",
+      "portrait": "cd_waiter",
+      "portraitDir": "assets/chengdu_v1/"
+    }
   ],
   "zones": {
     "cd-fair": {
       "_说明": "CD-1 武侯祠大庙会（白天）。走到庙会工作人员面前 → 揭晓 cd-q1",
       "stage": "CD1_temple_fair",
       "enter": "cd-arrive",
-      "npcs": [{ "id": "cd-staff", "talk": [{ "unless": "cd-fair", "dialogue": "cd-fair" }, { "dialogue": "cd-staff-again" }] }]
+      "npcs": [
+        {
+          "id": "cd-staff",
+          "talk": [
+            {
+              "unless": "cd-fair",
+              "dialogue": "cd-fair"
+            },
+            {
+              "dialogue": "cd-staff-again"
+            }
+          ]
+        }
+      ]
     },
     "cd-lantern": {
       "_说明": "CD-2 熊猫灯会（晚上）。三国扮演者讲哪里不能拍 → 揭晓 cd-q4",
       "stage": "CD2_lantern_festival",
       "enter": "cd-lantern-arrive",
-      "npcs": [{ "id": "cd-performer", "talk": [{ "unless": "cd-lantern", "dialogue": "cd-lantern" }, { "dialogue": "cd-performer-again" }] }]
+      "npcs": [
+        {
+          "id": "cd-performer",
+          "talk": [
+            {
+              "unless": "cd-lantern",
+              "dialogue": "cd-lantern"
+            },
+            {
+              "dialogue": "cd-performer-again"
+            }
+          ]
+        }
+      ]
     },
     "cd-restaurant": {
       "_说明": "CD-3 川菜馆。服务员：订满了，递热水 → 揭晓 cd-q2 → 服务卡 → cd-q3 → 不辣 → 徽章",
       "stage": "CD3_restaurant",
       "enter": "cd-restaurant-arrive",
-      "npcs": [{ "id": "cd-waiter", "talk": [{ "unless": "cd-dinner", "dialogue": "cd-restaurant" }, { "dialogue": "cd-waiter-again" }] }]
+      "npcs": [
+        {
+          "id": "cd-waiter",
+          "talk": [
+            {
+              "unless": "cd-dinner",
+              "dialogue": "cd-restaurant"
+            },
+            {
+              "dialogue": "cd-waiter-again"
+            }
+          ]
+        }
+      ]
     }
   },
   "dialogues": {
     "cd-arrive": [
-      { "transit": { "from": "beijing", "to": "chengdu", "by": "sleeper", "card": "city_card_chengdu" } },
-      { "id": "cd-01", "subtitle": { "en": "February 4, 2027  1 day to New Year's Eve  Chengdu", "zh": "2027年2月4日  距除夕1天  成都" }, "screen": "chapter_title" },
-      { "screen": "news_flash", "_说明": "成都 2026 春节入境游客 7.7 万人次，增长 47.2%（资料库 N16）" },
-      { "speaker": "mimi", "text": { "en": "Chengdu! Pandas, hotpot, and a temple fair at Wuhou Shrine!", "zh": "成都！熊猫、火锅，还有武侯祠的庙会！" }, "face": "happy", "_占位": true },
-      { "speaker": "mimi", "text": { "en": "Wait. In Beijing the temple fair hadn't opened yet. Is it the same everywhere?", "zh": "等等，北京的庙会还没开。是不是每个地方都一样？" }, "face": "curious", "_占位": true },
-      { "raise": "cd-q1" },
-      { "goal": "Ask the temple fair staff", "target": "npc:cd-staff" }
+      {
+        "transit": {
+          "from": "beijing",
+          "to": "chengdu",
+          "by": "sleeper",
+          "card": "city_card_chengdu"
+        }
+      },
+      {
+        "id": "cd-01",
+        "subtitle": {
+          "en": "February 4, 2027  1 day to New Year's Eve  Chengdu",
+          "zh": "2027年2月4日  距除夕1天  成都"
+        },
+        "screen": "chapter_title"
+      },
+      {
+        "screen": "news_flash",
+        "_说明": "成都 2026 春节入境游客 7.7 万人次，增长 47.2%（资料库 N16）"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Chengdu! Pandas, hotpot, and a temple fair at Wuhou Shrine!",
+          "zh": "成都！熊猫、火锅，还有武侯祠的庙会！"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Wait. In Beijing the temple fair hadn't opened yet. Is it the same everywhere?",
+          "zh": "等等，北京的庙会还没开。是不是每个地方都一样？"
+        },
+        "face": "curious",
+        "_占位": true
+      },
+      {
+        "raise": "cd-q1"
+      },
+      {
+        "goal": "Ask the temple fair staff",
+        "target": "npc:cd-staff"
+      }
     ],
     "cd-fair": [
-      { "speaker": "cd-staff", "text": { "en": "The fair opened two days ago! Come on in, it's on all week.", "zh": "庙会前天就开了！进来逛吧，要办一整周。" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "It's already open! So not every temple fair waits for New Year's Day.", "zh": "已经开了！原来不是每个庙会都等到初一。" }, "face": "surprised", "_占位": true },
-      { "reveal": "cd-q1" },
-      { "set": "cd-fair" },
-      { "speaker": "mimi", "text": { "en": "Tonight there's a panda lantern show. Let's go after dark!", "zh": "今晚有熊猫灯会，天黑了去看！" }, "face": "happy", "_占位": true },
-      { "goal": "" },
-      { "goto": "cd-lantern" }
+      {
+        "speaker": "cd-staff",
+        "text": {
+          "en": "The fair opened two days ago! Come on in, it's on all week.",
+          "zh": "庙会前天就开了！进来逛吧，要办一整周。"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "It's already open! So not every temple fair waits for New Year's Day.",
+          "zh": "已经开了！原来不是每个庙会都等到初一。"
+        },
+        "face": "surprised",
+        "_占位": true
+      },
+      {
+        "reveal": "cd-q1"
+      },
+      {
+        "set": "cd-fair"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Tonight there's a panda lantern show. Let's go after dark!",
+          "zh": "今晚有熊猫灯会，天黑了去看！"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "cd-lantern"
+      }
     ],
     "cd-staff-again": [
-      { "speaker": "cd-staff", "text": { "en": "Enjoy the fair!", "zh": "好好逛！" }, "_占位": true }
+      {
+        "speaker": "cd-staff",
+        "text": {
+          "en": "Enjoy the fair!",
+          "zh": "好好逛！"
+        },
+        "_占位": true
+      }
     ],
     "cd-lantern-arrive": [
-      { "subtitle": { "en": "Panda Lantern Festival  Evening", "zh": "熊猫灯会  晚上" } },
-      { "speaker": "mimi", "text": { "en": "So pretty! I want to film everything. A post said you can film anything you like in public…", "zh": "好美！我想全都拍下来。有帖子说在公共场所什么都能拍……" }, "face": "happy", "_占位": true },
-      { "raise": "cd-q4" },
-      { "goal": "Ask the performer about photos", "target": "npc:cd-performer" }
+      {
+        "subtitle": {
+          "en": "Panda Lantern Festival  Evening",
+          "zh": "熊猫灯会  晚上"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "So pretty! I want to film everything. A post said you can film anything you like in public…",
+          "zh": "好美！我想全都拍下来。有帖子说在公共场所什么都能拍……"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "raise": "cd-q4"
+      },
+      {
+        "goal": "Ask the performer about photos",
+        "target": "npc:cd-performer"
+      }
     ],
     "cd-lantern": [
-      { "speaker": "cd-performer", "text": { "en": "Photos? Go ahead! Just not inside that hall over there.", "zh": "拍照？拍吧！就是那边的殿里不能拍。" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "Some places say no photos. And it's polite to ask before filming people up close.", "zh": "有些地方不让拍。近距离拍人之前，最好先问一句。" }, "face": "smile", "_占位": true },
-      { "reveal": "cd-q4" },
-      { "set": "cd-lantern" },
-      { "speaker": "mimi", "text": { "en": "Tomorrow is New Year's Eve! Let's book a big dinner.", "zh": "明天就是除夕！我们订一顿年夜饭吧。" }, "face": "happy", "_占位": true },
-      { "raise": "cd-q2" },
-      { "phone": "booking" },
-      { "speaker": "mimi", "text": { "en": "Let's walk over and ask in person.", "zh": "我们直接去店里问问。" }, "face": "smile", "_占位": true },
-      { "goal": "" },
-      { "goto": "cd-restaurant" }
+      {
+        "speaker": "cd-performer",
+        "text": {
+          "en": "Photos? Go ahead! Just not inside that hall over there.",
+          "zh": "拍照？拍吧！就是那边的殿里不能拍。"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Some places say no photos. And it's polite to ask before filming people up close.",
+          "zh": "有些地方不让拍。近距离拍人之前，最好先问一句。"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "reveal": "cd-q4"
+      },
+      {
+        "set": "cd-lantern"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Tomorrow is New Year's Eve! Let's book a big dinner.",
+          "zh": "明天就是除夕！我们订一顿年夜饭吧。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "raise": "cd-q2"
+      },
+      {
+        "phone": "booking"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Let's walk over and ask in person.",
+          "zh": "我们直接去店里问问。"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "cd-restaurant"
+      }
     ],
     "cd-performer-again": [
-      { "speaker": "cd-performer", "text": { "en": "Happy New Year! Mind the hall!", "zh": "新年快乐！殿里别拍哦！" }, "_占位": true }
+      {
+        "speaker": "cd-performer",
+        "text": {
+          "en": "Happy New Year! Mind the hall!",
+          "zh": "新年快乐！殿里别拍哦！"
+        },
+        "_占位": true
+      }
     ],
     "cd-restaurant-arrive": [
-      { "goal": "Talk to the waiter", "target": "npc:cd-waiter" }
+      {
+        "goal": "Talk to the waiter",
+        "target": "npc:cd-waiter"
+      }
     ],
     "cd-restaurant": [
-      { "speaker": "cd-waiter", "text": { "en": "Sorry, New Year's Eve is fully booked. Here, have some hot water!", "zh": "不好意思，除夕订满了。来，先喝杯热水！" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "Fully booked! Lots of families eat out on New Year's Eve, so tables go weeks ahead.", "zh": "订满了！很多人家除夕在外面吃，桌子几周前就订完了。" }, "face": "worried", "_占位": true },
-      { "reveal": "cd-q2" },
-      { "card": "cd-c1" },
-      { "speaker": "mimi", "text": { "en": "One more from your check list…", "zh": "清单上还有一条……" }, "face": "curious", "_占位": true },
-      { "quiz": "cd-q3" },
-      { "speaker": "mimi", "text": { "en": "Sichuan food can be very spicy. If you can't take the heat, say this!", "zh": "川菜可能很辣。吃不了辣，就说这句！" }, "face": "wink", "_占位": true },
-      { "screen": "phrase" },
-      { "set": "cd-dinner" },
-      { "badge": "chengdu" },
-      { "speaker": "mimi", "text": { "en": "Chengdu badge, done! Tomorrow is New Year's Eve. Let's fly to Chaoshan!", "zh": "成都徽章到手！明天就是除夕，我们飞潮汕！" }, "face": "happy", "_占位": true },
-      { "goal": "" },
-      { "goto": "cs-street" }
+      {
+        "speaker": "cd-waiter",
+        "text": {
+          "en": "Sorry, New Year's Eve is fully booked. Here, have some hot water!",
+          "zh": "不好意思，除夕订满了。来，先喝杯热水！"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "He brought you hot water! Say thank you: 谢谢.",
+          "zh": "他给你倒了热水！说声谢谢。"
+        },
+        "face": "happy"
+      },
+      {
+        "screen": "phrase_xiexie",
+        "_说明": "B 的出示卡「谢谢 xièxie Thank you」（beijing_v2.1 phrase_xiexie）"
+      },
+      {
+        "speaker": "player",
+        "text": {
+          "en": "Xièxie!",
+          "zh": "谢谢！"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Fully booked! Lots of families eat out on New Year's Eve, so tables go weeks ahead.",
+          "zh": "订满了！很多人家除夕在外面吃，桌子几周前就订完了。"
+        },
+        "face": "worried",
+        "_占位": true
+      },
+      {
+        "reveal": "cd-q2"
+      },
+      {
+        "card": "cd-c1"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "One more from your check list…",
+          "zh": "清单上还有一条……"
+        },
+        "face": "curious",
+        "_占位": true
+      },
+      {
+        "quiz": "cd-q3"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Sichuan food can be very spicy. If you can't take the heat, say this!",
+          "zh": "川菜可能很辣。吃不了辣，就说这句！"
+        },
+        "face": "wink",
+        "_占位": true
+      },
+      {
+        "screen": "phrase"
+      },
+      {
+        "set": "cd-dinner"
+      },
+      {
+        "badge": "chengdu"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Chengdu badge, done! Tomorrow is New Year's Eve. Let's fly to Chaoshan!",
+          "zh": "成都徽章到手！明天就是除夕，我们飞潮汕！"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "cs-street"
+      }
     ],
     "cd-waiter-again": [
-      { "speaker": "cd-waiter", "text": { "en": "More hot water?", "zh": "再来点热水？" }, "_占位": true }
+      {
+        "speaker": "cd-waiter",
+        "text": {
+          "en": "More hot water?",
+          "zh": "再来点热水？"
+        },
+        "_占位": true
+      }
     ]
   },
   "quizzes": {
     "cd-q1": {
-      "question": { "en": "Every city's temple fair opens on New Year's Day.", "zh": "每座城市的庙会都是大年初一才开。" },
+      "question": {
+        "en": "Every city's temple fair opens on New Year's Day.",
+        "zh": "每座城市的庙会都是大年初一才开。"
+      },
       "answer": false,
-      "explanation": { "en": "Not every fair waits for New Year's Day. Beijing's big fairs start on the first day, but Chengdu's fair at Wuhou Shrine usually opens a few days before. Check each fair's dates.", "zh": "不是每个庙会都等到初一。北京的大庙会初一才开，成都武侯祠的庙会通常提前几天就开了。去之前查一下各自的日期。" },
-      "tip": { "en": "Look up the official fair page or city tourism account before you go.", "zh": "去之前看看庙会官网或城市文旅账号。" },
+      "explanation": {
+        "en": "Not every fair waits for New Year's Day. Beijing's big fairs start on the first day, but Chengdu's fair at Wuhou Shrine usually opens a few days before. Check each fair's dates.",
+        "zh": "不是每个庙会都等到初一。北京的大庙会初一才开，成都武侯祠的庙会通常提前几天就开了。去之前查一下各自的日期。"
+      },
+      "tip": {
+        "en": "Look up the official fair page or city tourism account before you go.",
+        "zh": "去之前看看庙会官网或城市文旅账号。"
+      },
       "_待C": "开幕日期要 C 用 2026 年成都大庙会的官方攻略核对（README：cd-q1 官方攻略链接）",
-      "card": { "claim": "claim_q1", "reveal": "reveal_q1" }
+      "card": {
+        "claim": "claim_q1",
+        "reveal": "reveal_q1"
+      }
     },
     "cd-q2": {
-      "question": { "en": "No need to book New Year's Eve dinner. Just walk in.", "zh": "年夜饭不用订，直接去就行。" },
+      "question": {
+        "en": "No need to book New Year's Eve dinner. Just walk in.",
+        "zh": "年夜饭不用订，直接去就行。"
+      },
       "answer": false,
-      "explanation": { "en": "New Year's Eve dinner is one of the busiest meals of the year. Popular restaurants are often booked weeks ahead, and some close or only serve set menus that night.", "zh": "年夜饭是一年里最忙的一顿。热门餐馆往往几周前就订满了，有的当晚关门或只做套餐。" },
+      "explanation": {
+        "en": "New Year's Eve dinner is one of the busiest meals of the year. Popular restaurants are often booked weeks ahead, and some close or only serve set menus that night.",
+        "zh": "年夜饭是一年里最忙的一顿。热门餐馆往往几周前就订满了，有的当晚关门或只做套餐。"
+      },
       "_待C": "出处待 C 补（README：cd-q2 的出处）",
-      "card": { "claim": "claim_q2", "reveal": "reveal_q2" }
+      "card": {
+        "claim": "claim_q2",
+        "reveal": "reveal_q2"
+      }
     },
     "cd-q3": {
-      "question": { "en": "Chinese food is just restaurant food, not heritage.", "zh": "中餐只是馆子里的菜，算不上非遗。" },
+      "question": {
+        "en": "Chinese food is just restaurant food, not heritage.",
+        "zh": "中餐只是馆子里的菜，算不上非遗。"
+      },
       "answer": false,
-      "explanation": { "en": "Many Chinese cooking skills are listed as intangible cultural heritage. In Sichuan, the way Pixian bean paste is made, a key flavour of Sichuan food, is on the national list.", "zh": "很多中国烹饪技艺都列入了非物质文化遗产。在四川，川菜的灵魂郫县豆瓣，它的传统制作技艺就在国家级名录里。" },
+      "explanation": {
+        "en": "Many Chinese cooking skills are listed as intangible cultural heritage. In Sichuan, the way Pixian bean paste is made, a key flavour of Sichuan food, is on the national list.",
+        "zh": "很多中国烹饪技艺都列入了非物质文化遗产。在四川，川菜的灵魂郫县豆瓣，它的传统制作技艺就在国家级名录里。"
+      },
       "_待C": "例子和依据待 C 核对（README：cd-q3 的依据）",
-      "card": { "claim": "claim_q3", "reveal": "reveal_q3" }
+      "card": {
+        "claim": "claim_q3",
+        "reveal": "reveal_q3"
+      }
     },
     "cd-q4": {
-      "question": { "en": "You can film anything you like in public.", "zh": "在公共场所什么都能拍。" },
+      "question": {
+        "en": "You can film anything you like in public.",
+        "zh": "在公共场所什么都能拍。"
+      },
       "answer": false,
-      "explanation": { "en": "Most streets and festivals are fine to film, but some halls, temples and museums say no photos. It's also polite to ask before filming people up close.", "zh": "大多数街道和节庆活动都能拍，但有些殿堂、寺庙、博物馆禁止拍照。近距离拍人之前，也最好先问一声。" },
+      "explanation": {
+        "en": "Most streets and festivals are fine to film, but some halls, temples and museums say no photos. It's also polite to ask before filming people up close.",
+        "zh": "大多数街道和节庆活动都能拍，但有些殿堂、寺庙、博物馆禁止拍照。近距离拍人之前，也最好先问一声。"
+      },
       "_待C": "依据待 C 补（README：cd-q4 的依据）",
-      "card": { "claim": "claim_q4", "reveal": "reveal_q4" }
+      "card": {
+        "claim": "claim_q4",
+        "reveal": "reveal_q4"
+      }
     }
   },
   "cards": {
     "cd-c1": {
       "status": "draft",
-      "title": { "en": "Book New Year's Eve dinner early", "zh": "年夜饭要早订" },
+      "title": {
+        "en": "Book New Year's Eve dinner early",
+        "zh": "年夜饭要早订"
+      },
       "steps": [
-        { "en": "Popular places fill up weeks ahead.", "zh": "热门餐馆几周前就订满。" },
-        { "en": "Book online or call the restaurant.", "zh": "网上订或打电话给餐馆。" },
-        { "en": "Full? Join the waitlist, or try lunch.", "zh": "满了？排候补，或者改吃午饭。" }
+        {
+          "en": "Popular places fill up weeks ahead.",
+          "zh": "热门餐馆几周前就订满。"
+        },
+        {
+          "en": "Book online or call the restaurant.",
+          "zh": "网上订或打电话给餐馆。"
+        },
+        {
+          "en": "Full? Join the waitlist, or try lunch.",
+          "zh": "满了？排候补，或者改吃午饭。"
+        }
       ],
-      "tips": [{ "en": "Some restaurants close or only serve set menus that night.", "zh": "有些餐馆当晚关门或只做套餐。" }],
+      "tips": [
+        {
+          "en": "Some restaurants close or only serve set menus that night.",
+          "zh": "有些餐馆当晚关门或只做套餐。"
+        }
+      ],
       "source": "to be added by C"
     }
   }

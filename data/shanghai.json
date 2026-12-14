@@ -280,7 +280,7 @@
         "screenText": {
           "Chapter 2": "Chapter 1",
           "Beijing": "Shanghai",
-          "Feb 2  26th of the 12th lunar month": "Feb 1  25th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 1  25th of the 12th month",
           "3": "4"
         }
       },
@@ -397,6 +397,26 @@
       },
       {
         "card": "sh-c1"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Card added! So foreign visitors really can pay with Alipay? Let's check.",
+          "zh": "卡绑好了！所以外国游客真的能用支付宝？查一下。"
+        },
+        "face": "curious",
+        "id": "sh-09a"
+      },
+      {
+        "quiz": "sh-q5"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Keep each payment under ¥200 and there's no card fee. Baa.",
+          "zh": "每笔付 200 元以下，就没有手续费。咩。"
+        },
+        "face": "wink"
       },
       {
         "id": "sh-10",
@@ -566,6 +586,18 @@
         "face": "wink"
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "The stalls are all open! But a post said everything in China shuts down for a whole week at New Year…",
+          "zh": "摊位都开着！不过有帖子说，春节期间中国什么都关门一周……"
+        },
+        "face": "curious",
+        "id": "sh-14a"
+      },
+      {
+        "raise": "sh-q4"
+      },
+      {
         "id": "sh-15",
         "speaker": "mimi",
         "text": {
@@ -593,10 +625,30 @@
     ],
     "sh-stall": [
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Want to ask about prices? Start with a hello!",
+          "zh": "想问价钱？先打个招呼！"
+        },
+        "face": "happy",
+        "id": "sh-15a"
+      },
+      {
+        "screen": "phrase_nihao",
+        "_说明": "B 的出示卡「你好 nǐ hǎo Hello」（shanghai_v1.1 phrase_nihao）"
+      },
+      {
+        "speaker": "player",
+        "text": {
+          "en": "Nǐ hǎo!",
+          "zh": "你好！"
+        }
+      },
+      {
         "speaker": "yyvendor",
         "text": {
-          "en": "Happy New Year! Lanterns, sweets, scarves. Take a look!",
-          "zh": "新年好！灯笼、糖果、围巾，随便看看！"
+          "en": "Nǐ hǎo! Happy New Year! Lanterns, sweets, scarves. Take a look!",
+          "zh": "你好！新年好！灯笼、糖果、围巾，随便看看！"
         },
         "_占位": true
       },
@@ -673,6 +725,18 @@
       },
       {
         "reveal": "sh-q3"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked again! Look around: the shops are open. Most big stores stay open over New Year.",
+          "zh": "再核查一条！你看，店都开着。大部分大商店春节照常营业。"
+        },
+        "face": "wink",
+        "id": "sh-17a"
+      },
+      {
+        "reveal": "sh-q4"
       },
       {
         "id": "sh-18",
@@ -849,6 +913,9 @@
           "A post says: Beijing's temple fairs": "A post says: cash is useless in China,",
           "open before New Year.": "only mobile pay works."
         }
+      },
+      "cardText": {
+        "Source: People's Bank of China, 2025-12": "Source: PBOC, 2025"
       }
     },
     "sh-q3": {
@@ -858,14 +925,14 @@
       },
       "answer": false,
       "explanation": {
-        "en": "In China, the official English name is \"Spring Festival\". \"Chinese New Year\" is common too, and in other countries you may also hear \"Lunar New Year\". The name 春节 dates from 1914.",
-        "zh": "在中国，官方英文名是 Spring Festival，Chinese New Year 也很常用；在其他国家还常听到 Lunar New Year。“春节”这个名称始于 1914 年。",
-        "_12-10": "A 补了 Lunar New Year 一句（玩家常见的说法），待 C 核对"
+        "en": "In China, the official English name is \"Spring Festival\". \"Chinese New Year\" is common too. The name 春节 dates from 1914.",
+        "zh": "在中国，官方英文名是 Spring Festival，Chinese New Year 也很常用。“春节”这个名称始于 1914 年。",
+        "_12-10": "12-14：老师提醒不要用 lunar，删掉 Lunar New Year 那一句"
       },
       "source": {
-        "name": "People's Daily Online, 2025-02-13; Xinhua",
-        "url": "https://en.people.cn/n3/2025/0213/c90000-20276127.html",
-        "checked": "2026-11-30"
+        "name": "Xinhua, 2018-02-15 (via Sina)",
+        "url": "https://news.sina.cn/2018-02-15/detail-ifyrrhct8305932.d.html",
+        "checked": "2026-12-14"
       },
       "card": {
         "claim": "claim_temple_fair",
@@ -878,6 +945,9 @@
           "A post says: Beijing's temple fairs": "A post says: \"Chinese New Year\" is",
           "open before New Year.": "the only English name for 春节."
         }
+      },
+      "cardText": {
+        "Source: to be added by C": "Source: Xinhua, 2018"
       }
     },
     "sh-q6": {
@@ -905,6 +975,9 @@
           "A post says: Beijing's temple fairs": "A post says: visa-free entry ends",
           "open before New Year.": "in 2026, so you need a visa for 2027."
         }
+      },
+      "cardText": {
+        "Source: MFA Consular Dept, 2026-12-01": "Source: MFA, Dec 2026"
       }
     },
     "sh-q7": {
@@ -969,6 +1042,64 @@
         }
       ],
       "_C_12-12": "C 补充的退税出处（门槛、退税率、预授权、28 天）"
+    },
+    "sh-q4": {
+      "question": {
+        "en": "Everything in China shuts down for a whole week at New Year.",
+        "zh": "春节期间中国什么都关门一周。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Malls and convenience stores stay open. Some small shops close for a few days.",
+        "zh": "商场和便利店照常开门，有些小店会休息几天。"
+      },
+      "tip": {
+        "en": "Check opening hours on a map app before you go.",
+        "zh": "出门前在地图 App 上看一下营业时间。"
+      },
+      "source": {
+        "name": "MOFCOM press conference, Feb 2026 (via Sina)",
+        "url": "https://finance.sina.com.cn/tech/roll/2026-02-11/doc-inhmmmmm7684740.shtml",
+        "checked": "2026-12-14"
+      },
+      "_出处": "C 12/14：2026 春节前 20 大连锁超市门店开业率超 99%，约 1/3 延长营业",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false"
+      },
+      "cardText": {
+        "Source: to be added by C": "Source: MOFCOM, Feb 2026"
+      }
+    },
+    "sh-q5": {
+      "question": {
+        "en": "Foreign visitors can pay with Alipay in China.",
+        "zh": "外国游客在中国可以用支付宝付款。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "Yes, you can link a foreign card. Payments over ¥200 carry a 3% fee, and red envelopes and transfers aren't supported yet.",
+        "zh": "可以，能绑外国银行卡。单笔超过 200 元收 3% 手续费，暂时不能发红包、转账。"
+      },
+      "tip": {
+        "en": "Pay ¥200 or less at a time to skip the 3% fee.",
+        "zh": "每笔付 200 元以下，就不收 3% 手续费。"
+      },
+      "source": {
+        "name": "Sina Finance, 2023-07-21",
+        "url": "https://finance.sina.com.cn/jinrong/yh/2023-07-21/doc-imzcmwwm8219109.shtml",
+        "checked": "2026-12-14"
+      },
+      "_出处": "C 12/14：外卡单笔 ≤200 元免手续费，>200 元收 3%；汇率等 A 的实测",
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_but"
+      },
+      "cardText": {
+        "Tip: set it up before your trip": "Tip: pay ¥200 or less at a time",
+        "and keep a little cash too.": "to skip the 3% fee.",
+        "Source: to be added by A": "Source: Sina Finance, 2023"
+      }
     }
   },
   "cards": {

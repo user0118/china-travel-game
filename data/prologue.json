@@ -62,14 +62,30 @@
         "zodiacCard": true
       },
       {
-        "if": "benming",
         "speaker": "mimi",
         "text": {
-          "en": "2027 is the Year of the Sheep, and it's your zodiac year! Lucky you. Baa.",
-          "zh": "2027 是羊年，正好是你的本命年！运气真好。咩。"
+          "en": "Wait. A post said your zodiac animal changes on January 1. Is that right?",
+          "zh": "等等，有帖子说生肖在 1 月 1 日换。是这样吗？"
         },
-        "face": "wink",
-        "_占位": true
+        "face": "curious"
+      },
+      {
+        "quiz": "pr-q1",
+        "_说明": "资料库 v3 没写位置；放在生肖卡之后"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "2027 is the Year of the Sheep, and it's your zodiac year! A post says that makes it your luckiest year…",
+          "zh": "2027 是羊年，正好是你的本命年！有帖子说本命年最走运……"
+        },
+        "face": "happy",
+        "if": "benming"
+      },
+      {
+        "if": "benming",
+        "quiz": "pr-q2",
+        "_说明": "资料库 v3：创建角色后，属羊的玩家才出现"
       },
       {
         "speaker": "mimi",
@@ -85,6 +101,55 @@
       }
     ]
   },
-  "quizzes": {},
+  "quizzes": {
+    "pr-q1": {
+      "question": {
+        "en": "Your Chinese zodiac animal changes on January 1.",
+        "zh": "生肖在 1 月 1 日换。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "The zodiac year starts at Spring Festival, not on January 1. Born in January or early February? You may be the year before.",
+        "zh": "生肖年从春节开始算，不是 1 月 1 日。1 月或 2 月初出生的，可能属上一年的生肖。"
+      },
+      "tip": {
+        "en": "Look up the Spring Festival date of your birth year.",
+        "zh": "查一下你出生那年春节是哪天。"
+      },
+      "source": {
+        "name": "Xinhua (People's Daily Overseas), 2015-02-05",
+        "checked": "2026-12-14"
+      },
+      "_出处": "C 12/14：《生肖起点 立春？正月初一？》民间多按正月初一换生肖",
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_false"
+      }
+    },
+    "pr-q2": {
+      "question": {
+        "en": "Your zodiac year is your luckiest year.",
+        "zh": "本命年是最走运的一年。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "By tradition it's a year to be careful, not an extra-lucky one. Many people wear red that year.",
+        "zh": "按民俗，本命年要小心，不是特别走运的一年。很多人这一年穿红。"
+      },
+      "tip": {
+        "en": "It's a folk custom, not a rule.",
+        "zh": "这是民俗，不是规定。"
+      },
+      "source": {
+        "name": "Hunan Today, 2024-01",
+        "checked": "2026-12-14"
+      },
+      "_出处": "C 12/14：维持「错」；民俗说本命年要小心，「最走运」把民俗说反了",
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_false"
+      }
+    }
+  },
   "cards": {}
 }

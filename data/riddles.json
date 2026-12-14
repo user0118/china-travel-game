@@ -42,7 +42,7 @@
    "id": "A3",
    "category": "custom",
    "difficulty": "medium",
-   "question": "Round, white and sweet, I'm eaten on the 15th night of the first lunar month.",
+   "question": "Round, white and sweet, I'm eaten on the 15th night of the New Year.",
    "options": [
     "Tangyuan",
     "Mooncake",
@@ -194,7 +194,7 @@
    ],
    "answer": "Lanterns",
    "explain": {
-    "en": "The Lantern Festival is on the 15th of the first lunar month.",
+    "en": "The Lantern Festival is on the 15th day of the New Year.",
     "zh": "元宵节赏灯。"
    }
   },
@@ -654,7 +654,7 @@
    "id": "C10",
    "category": "trivia",
    "difficulty": "hard",
-   "question": "Which dynasty's calendar set the first lunar month as the start of the year, in 104 BC?",
+   "question": "Which dynasty's calendar made Zhengyue, the first month, the start of the year in 104 BC?",
    "options": [
     "Han",
     "Tang",

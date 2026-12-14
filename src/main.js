@@ -24,7 +24,11 @@ import { TitlesMixin, loadTitles } from './titles.js';
 // 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
 // 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
 const DOTS = /( *)[\u00B7\u2219\u22C5\u30FB]( *)/g;
-export const undot = v => (typeof v === 'string' ? v.replace(DOTS, (m, a, b) => ' '.repeat(a.length + b.length >= 4 ? 3 : a.length + b.length >= 2 ? 2 : 1)) : v);
+// 也不要出现 lunar（老师 12 月提醒过）：B 包里的日期、卡片文字在画的时候替换
+const LUNAR = [[/\bLunar New Year\b/gi, 'New Year'], [/\blunar month\b/gi, 'month'], [/\blunar\b/gi, 'Chinese']];
+export const undot = v => (typeof v === 'string'
+  ? LUNAR.reduce((t, [re, to]) => t.replace(re, to), v.replace(DOTS, (m, a, b) => ' '.repeat(a.length + b.length >= 4 ? 3 : a.length + b.length >= 2 ? 2 : 1)))
+  : v);
 (() => {
   const T = Phaser.GameObjects.Text.prototype;
   const setText = T.setText;
@@ -1410,9 +1414,11 @@ function convertScenes(scenes, dir, world) {
       st.fixed = true;
       const side = w => (c.seated_sides || []).find(x => x.who === w);
       const pl = side('player') || c.player, mi = side('mimi') || c.mimi;
-      st.start = { player: { x: pl.x, feet: pl.feet }, mimi: { x: mi.x, feet: mi.feet } };
-      // 不再裁成上半身：裁口浮在椅面上面，看起来像腿没了（组员 12/14 反馈）。画全身，站在各自的椅子旁边
-      st.fixedPose = { player: { frame: pl.frame, scale: 2 }, mimi: { frame: mi.frame, scale: 2 } };
+      // 坐着只露上半身（B 的设定）：B 写的 feet 是露出来那截的下缘（裁口落在椅面上），
+      // 不是整个人的脚底，所以脚底要再往下 (48 − 裁到第几行) × 2
+      const feetOf = o => o.feet + (o.crop_rows ? (48 - o.crop_rows) * 2 : 0);
+      st.start = { player: { x: pl.x, feet: feetOf(pl) }, mimi: { x: mi.x, feet: feetOf(mi) } };
+      st.fixedPose = { player: { frame: pl.frame, crop: pl.crop_rows, scale: 2 }, mimi: { frame: mi.frame, crop: mi.crop_rows, scale: 2 } };
     }
     if (c.dialog && c.dialog.delay_ms) st.dialogDelay = c.dialog.delay_ms;
     out.push(st);
