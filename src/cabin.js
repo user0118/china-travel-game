@@ -5,10 +5,10 @@
 //   { "attendant": true }      空乘从布帘那里沿过道走过来，停在玩家旁边
 //   { "arrival": true }        入境卡：填姓、名、生日（名字和生日在这里输入，只存在浏览器里）
 //   { "zodiacCard": true }     生肖卡：按生日（以春节为界）算生肖
-// 坐标都在 assets/prologue_v1.1/prologue_v1.1_layout.json。
+// 坐标都在 assets/prologue_v1.2/prologue_v1.2_layout.json。
 import { zodiacOf, SPRING_FESTIVAL } from './cny.js';
 
-const PRO = 'assets/prologue_v1.1/';
+const PRO = 'assets/prologue_v1.2/';
 const P = 'u2:';
 const C = { text: '#4A2414', grey: '#8C7A68', cream: '#FCEBC8', red: 0xC0392B };
 // 入境卡上的输入框（量自 B 的预览图）
@@ -35,15 +35,15 @@ export function loadCabin(scene, layout, world) {
   img('pr_mimi_sit', PRO + 'sprites/mimi_sit.png');
   img('pr_att_stop', PRO + 'sprites/npc/npc_cabin_attendant_idle_stop.png');
   if (!scene.textures.exists('pr_att_walk')) scene.load.spritesheet('pr_att_walk', PRO + 'sprites/npc/npc_cabin_attendant_walk_down.png', { frameWidth: 32, frameHeight: 48 });
-  img('pr_arrival', PRO + 'ui/arrival_card.png');
+  img('pr_arrival', 'assets/shanghai_v1.2/ui/arrival_card.png');   // 12/14：入境卡搬进上海包（SH-0 边检填）
   img('pr_zodiac', PRO + 'ui/zodiac_card.png');
   img('pr_mimi_body', PRO + 'ui/layers/mimi_happy_body_clean.png');
   img('pr_mimi_hooves', PRO + 'ui/layers/mimi_happy_hooves.png');
-  // 羊年叫 Goat：彩带用 zodiac_ribbon_Goat.png（从 B 的彩带上拼的字），生肖小图还是 zodiac_sheep.png
+  // 羊年叫 Goat：彩带是 B 12/14 的 zodiac_ribbon_Goat.png；生肖小图的文件名还是 zodiac_sheep.png
   (layout.ui.zodiac_card.animals || []).forEach(a0 => {
     const a = a0 === 'Sheep' ? 'Goat' : a0;
     img('pr_ribbon_' + a, `${PRO}ui/zodiac_ribbon/zodiac_ribbon_${a}.png`);
-    img('pr_zodiac_' + a, `assets/ui/zodiac/zodiac_${a0.toLowerCase()}.png`);
+    img('pr_zodiac_' + a, `assets/ui/zodiac/zodiac_${a === 'Goat' ? 'sheep' : a.toLowerCase()}.png`);
   });
   // 空乘的大头像：对话框按 portraitDir 找
   world.portraitDir = world.portraitDir || {};
@@ -202,7 +202,8 @@ export const CabinMixin = {
   showArrival() {
     this.clearUI();
     this.mode = 'screen';
-    const U = this.W.prologue.ui.arrival_card;
+    // 12/14：入境卡的版式搬进上海包了（序章包里没有了）
+    const U = this.W.prologue.ui.arrival_card || this.W.arrivalCard;
     this.cabinDim();
     const m = U.slots.mimi;
     this.ui.add(this.add.image(m.x, m.y, 'pr_mimi_body').setOrigin(0));

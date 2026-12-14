@@ -7,7 +7,7 @@
 // 文字的 y 是字的顶边（这个包的写法，和后来的包不同）。
 
 const DIR = 'assets/ui/prologue_reels_v1/';
-const PRO = 'assets/prologue_v1.1/';
+const PRO = 'assets/prologue_v1.2/';
 const S = { x: 220, y: 12, w: 200, h: 336 };   // 手机屏幕
 const VIDEO_H = 268;
 const TONE = 'medium';                          // 还没捏人，手先用中等肤色（B 的说明）
@@ -104,7 +104,6 @@ export class ReelsScene extends Phaser.Scene {
     this.showReel(0);
     // 刷视频的画面出来了，才开始在后台下其他章节的图；吸入视频晚 4 秒再下，不跟第一屏抢网速
     this.registry.get('startBackgroundLoad')?.();
-    this.time.delayedCall(4000, () => this.preloadVideo());
 
     // 往下刷：滚轮、↓ / 空格、在屏幕上往上滑
     this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); else if (dy < 0) this.prevReel(); });
@@ -336,7 +335,8 @@ export class ReelsScene extends Phaser.Scene {
     const dim = this.add.rectangle(0, 0, 640, 360, 0x34101A, 0).setOrigin(0).setDepth(4.4);
     this.tweens.add({ targets: glow, alpha: 0.78, duration: 700 });
     this.tweens.add({ targets: dim, fillAlpha: 0.25, duration: 700 });
-    this.time.delayedCall(700, () => this.playSuckIn());
+    // 12/14：吸入视频挪到捏人、前测之后（跟梦境视频连着播，见 videos.js），这里点了直接白屏去捏人
+    this.time.delayedCall(700, () => this.toCreate());
   }
 
   // 吸入视频：一进刷手机就先在后台下载好，点按钮时马上能播
@@ -352,6 +352,16 @@ export class ReelsScene extends Phaser.Scene {
     this.events.once('shutdown', () => v.remove());
   }
 
+  toCreate() {
+    if (this.whiteDone) return;
+    this.whiteDone = true;
+    const w = this.add.rectangle(0, 0, 640, 360, 0xFFFFFF, 1).setOrigin(0).setDepth(20).setAlpha(0);
+    this.tweens.add({ targets: w, alpha: 1, duration: 400 });
+    this.registry.set('whiteIn', true);
+    this.time.delayedCall(500, () => this.scene.start('CreateTraveler'));
+  }
+
+  // 旧的：在刷视频这一屏直接播吸入视频（12/14 起不用了，留着备查）
   playSuckIn() {
     const white = () => {
       if (this.whiteDone) return;

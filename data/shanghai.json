@@ -664,7 +664,7 @@
       },
       {
         "screen": "phrase_nihao",
-        "_说明": "B 的出示卡「你好 nǐ hǎo Hello」（shanghai_v1.1 phrase_nihao）"
+        "_说明": "B 的出示卡「你好 nǐ hǎo Hello」（shanghai_v1.2 phrase_nihao）"
       },
       {
         "speaker": "player",
@@ -948,9 +948,6 @@
           "A post says: Beijing's temple fairs": "A post says: cash is useless in China,",
           "open before New Year.": "only mobile pay works."
         }
-      },
-      "cardText": {
-        "Source: People's Bank of China, 2025-12": "Source: PBOC, 2025"
       }
     },
     "sh-q3": {
@@ -980,9 +977,6 @@
           "A post says: Beijing's temple fairs": "A post says: \"Chinese New Year\" is",
           "open before New Year.": "the only English name for 春节."
         }
-      },
-      "cardText": {
-        "Source: to be added by C": "Source: Xinhua, 2018"
       }
     },
     "sh-q6": {
@@ -1010,9 +1004,6 @@
           "A post says: Beijing's temple fairs": "A post says: visa-free entry ends",
           "open before New Year.": "in 2026, so you need a visa for 2027."
         }
-      },
-      "cardText": {
-        "Source: MFA Consular Dept, 2026-12-01": "Source: MFA, Dec 2026"
       }
     },
     "sh-q7": {
@@ -1101,9 +1092,6 @@
       "card": {
         "claim": "claim_train",
         "reveal": "reveal_false"
-      },
-      "cardText": {
-        "Source: to be added by C": "Source: MOFCOM, Feb 2026"
       }
     },
     "sh-q5": {
@@ -1129,11 +1117,6 @@
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_but"
-      },
-      "cardText": {
-        "Tip: set it up before your trip": "Tip: pay ¥200 or less at a time",
-        "and keep a little cash too.": "to skip the 3% fee.",
-        "Source: to be added by A": "Source: Sina Finance, 2023"
       },
       "tested": {
         "en": "Tested by our team, Dec 10, 2026: ¥12.90 cost RM8.14 on a Malaysian card, about 1.6% above that day's mid-market rate (0.6209). No Alipay fee under ¥200; the extra is the bank's exchange rate.",

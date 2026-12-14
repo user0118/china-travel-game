@@ -21,7 +21,7 @@
       },
       "sprite": "npc_cd_fair_staff",
       "portrait": "cd_fair_staff",
-      "portraitDir": "assets/chengdu_v1/"
+      "portraitDir": "assets/chengdu_v1.1/"
     },
     {
       "id": "cd-performer",
@@ -31,7 +31,7 @@
       },
       "sprite": "npc_cd_sanguo_performer",
       "portrait": "cd_sanguo_performer",
-      "portraitDir": "assets/chengdu_v1/"
+      "portraitDir": "assets/chengdu_v1.1/"
     },
     {
       "id": "cd-waiter",
@@ -41,7 +41,7 @@
       },
       "sprite": "npc_cd_waiter",
       "portrait": "cd_waiter",
-      "portraitDir": "assets/chengdu_v1/"
+      "portraitDir": "assets/chengdu_v1.1/"
     }
   ],
   "zones": {
@@ -479,13 +479,13 @@
           "zh": "网上订或打电话给餐馆。"
         },
         {
-          "en": "Full? Join the waitlist, or try lunch.",
-          "zh": "满了？排候补，或者改吃午饭。"
+          "en": "Full? Try lunch or an off-peak slot.",
+          "zh": "满了？改吃午饭，或者订不热门的时段。"
         }
       ],
       "tips": [
         {
-          "en": "Some restaurants close or only serve set menus that night.",
+          "en": "Some close early or only serve set menus that night.",
           "zh": "有些餐馆当晚关门或只做套餐。"
         }
       ],

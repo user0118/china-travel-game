@@ -10,16 +10,16 @@
   ],
   "stages": [
     "assets/scenes/scenes_v1_layout.json",
-    "assets/beijing_v2.1/beijing_v2.1_layout.json",
-    "assets/shanghai_v1.1/shanghai_v1.1_layout.json",
-    "assets/chengdu_v1/chengdu_v1_layout.json",
-    "assets/chaoshan_v1.1/chaoshan_v1.1_layout.json"
+    "assets/beijing_v2.2/beijing_v2.2_layout.json",
+    "assets/shanghai_v1.2/shanghai_v1.2_layout.json",
+    "assets/chengdu_v1.1/chengdu_v1.1_layout.json",
+    "assets/chaoshan_v1.2/chaoshan_v1.2_layout.json"
   ],
   "sprites": {
-    "npc_bj_couplet_vendor": "assets/beijing_v2.1/npc/npc_bj_couplet_vendor.png",
-    "npc_bj_tanghulu_vendor": "assets/beijing_v2.1/npc/npc_bj_tanghulu_vendor.png",
+    "npc_bj_couplet_vendor": "assets/beijing_v2.2/npc/npc_bj_couplet_vendor.png",
+    "npc_bj_tanghulu_vendor": "assets/beijing_v2.2/npc/npc_bj_tanghulu_vendor.png",
     "npc_bj_ticket_helper": "assets/npc/beijing/npc_bj_ticket_helper.png",
-    "npc_bj_window_clerk": "assets/beijing_v2.1/npc/npc_bj_window_clerk.png",
+    "npc_bj_window_clerk": "assets/beijing_v2.2/npc/npc_bj_window_clerk.png",
     "npc_cabin_attendant_idle": "assets/npc/cabin/npc_cabin_attendant_idle.png",
     "npc_cabin_attendant_walk_down": "assets/npc/cabin/npc_cabin_attendant_walk_down.png",
     "npc_cs_daughter": "assets/npc/chaoshan/npc_cs_daughter.png",
@@ -45,9 +45,9 @@
     "npc_passerby_p11": "assets/npc/passerby/npc_passerby_p11.png",
     "npc_passerby_p12": "assets/npc/passerby/npc_passerby_p12.png",
     "npc_sh_airport_staff": "assets/npc/shanghai/npc_sh_airport_staff.png",
-    "npc_sh_border_officer": "assets/shanghai_v1.1/npc/npc_sh_border_officer.png",
+    "npc_sh_border_officer": "assets/shanghai_v1.2/npc/npc_sh_border_officer.png",
     "npc_sh_shop_clerk": "assets/npc/shanghai/npc_sh_shop_clerk.png",
-    "npc_sh_taxrefund_staff": "assets/shanghai_v1.1/npc/npc_sh_taxrefund_staff.png",
+    "npc_sh_taxrefund_staff": "assets/shanghai_v1.2/npc/npc_sh_taxrefund_staff.png",
     "npc_sh_yuyuan_vendor": "assets/npc/shanghai/npc_sh_yuyuan_vendor.png",
     "npc_xa_driver": "assets/npc/xian/npc_xa_driver.png",
     "npc_xa_fu_vendor": "assets/npc/xian/npc_xa_fu_vendor.png",
@@ -62,11 +62,11 @@
     "npc_xa_wall_staff": "assets/npc/xian/npc_xa_wall_staff.png"
   },
   "ui": [
-    "assets/beijing_v2.1/beijing_v2.1_layout.json",
-    "assets/shanghai_v1.1/shanghai_v1.1_layout.json",
-    "assets/chengdu_v1/chengdu_v1_layout.json",
-    "assets/chaoshan_v1.1/chaoshan_v1.1_layout.json",
+    "assets/beijing_v2.2/beijing_v2.2_layout.json",
+    "assets/shanghai_v1.2/shanghai_v1.2_layout.json",
+    "assets/chengdu_v1.1/chengdu_v1.1_layout.json",
+    "assets/chaoshan_v1.2/chaoshan_v1.2_layout.json",
     "assets/ui/ui_titles_v1/ui_titles_v1_layout.json"
   ],
-  "prologue": "assets/prologue_v1.1/prologue_v1.1_layout.json"
+  "prologue": "assets/prologue_v1.2/prologue_v1.2_layout.json"
 }
