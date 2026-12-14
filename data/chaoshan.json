@@ -411,6 +411,15 @@
       {
         "speaker": "mimi",
         "text": {
+          "en": "No firecrackers here… but red couplets, lanterns and a loud gong scare Nian too. I'll show you later!",
+          "zh": "这里不放鞭炮……不过红春联、灯笼和响亮的锣也能吓跑年兽。之后带你玩！"
+        },
+        "face": "wink",
+        "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
           "en": "Wait, do guests have to give every kid a red envelope? A post said so!",
           "zh": "等等，客人必须给每个小孩发红包吗？有帖子这么说！"
         },
@@ -502,6 +511,23 @@
         "_出处": "C 12/14 定稿"
       },
       {
+        "speaker": "cs-grandma",
+        "text": {
+          "en": "Mahjong after dinner, that's our tradition!",
+          "zh": "吃完饭打麻将，这是我们家的传统！"
+        },
+        "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "I can't play real mahjong yet… but I'm great at matching tiles!",
+          "zh": "真正的麻将我还不会……不过配对消牌我可厉害了！"
+        },
+        "face": "happy",
+        "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
+      },
+      {
         "speaker": "mimi",
         "text": {
           "en": "新年好, xīn nián hǎo: Happy New Year! Stay up past midnight, then say it to everyone.",
@@ -580,6 +606,15 @@
         },
         "face": "smile",
         "_出处": "C 12/14 定稿：2027 场次还没出，不写具体时间"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "I want to dance like that! The fair teaches the beats. Let's try it later!",
+          "zh": "我也想那样跳！庙会可以学鼓点，等会儿去试试！"
+        },
+        "face": "happy",
+        "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
       },
       {
         "badge": "chaoshan"

@@ -11,10 +11,10 @@ export const MG = 'assets/minigames_v2.2/';
 const KEY = 'nianhao_fair_v1';
 
 export const GAMES = {
-  nian: { name: 'Chase Away Nian', stamp: 'Nian Chaser', scene: null },
+  nian: { name: 'Chase Away Nian', stamp: 'Nian Chaser', scene: 'Nian' },
   lantern: { name: 'Lantern Riddles', stamp: 'Riddle Master', scene: 'Riddle' },
-  yingge: { name: 'Yingge Beats', stamp: 'Yingge Star', scene: null },
-  mahjong: { name: 'Mahjong Match', stamp: 'Tile Master', scene: null }
+  yingge: { name: 'Yingge Beats', stamp: 'Yingge Star', scene: 'Yingge' },
+  mahjong: { name: 'Mahjong Match', stamp: 'Tile Master', scene: 'Mahjong' }
 };
 const GRADES = ['C', 'B', 'A', 'S'];
 
@@ -35,15 +35,18 @@ export function saveResult(game, res) {
   const r = loadRec();
   const g = r.games[game] || {};
   const prevBest = g.best;
-  const newRecord = prevBest != null && (game === 'mahjong' ? res.score < prevBest : res.score > prevBest);
-  if (prevBest == null || newRecord) g.best = res.score;
+  const newRecord = prevBest != null && (res.cleared !== false || game !== 'mahjong') && (game === 'mahjong' ? res.score < prevBest : res.score > prevBest);
+  const counts = res.cleared !== false || game !== 'mahjong';   // 麻将没清空：时间不算纪录
+  if (counts && (prevBest == null || newRecord)) g.best = res.score;
   if (!g.grade || GRADES.indexOf(res.grade) > GRADES.indexOf(g.grade)) g.grade = res.grade;
   if (res.combo != null) g.combo = Math.max(g.combo || 0, res.combo);
   r.games[game] = g;
-  const firstClear = !r.stamps[game];
-  r.stamps[game] = true;
+  // 印章：第一次「通关」才给（三条命用完不算通关）
+  const cleared = res.cleared !== false;
+  const firstClear = cleared && !r.stamps[game];
+  if (cleared) r.stamps[game] = true;
   saveRec(r);
-  return { best: g.best, newRecord, firstClear };
+  return { best: g.best, newRecord, firstClear, stamped: !!r.stamps[game] };
 }
 
 // ---------- 基类 ----------
@@ -234,8 +237,8 @@ export class MiniScene extends Phaser.Scene {
     const lay = this.L.common.cards.layers;
     c.add(this.add.image(lay.grade_medal.x, lay.grade_medal.y, 'mg_grade_medal').setOrigin(0));
     c.add(this.add.image(182, 162, 'mg_grade_' + res.grade));
-    const shown = game === 'mahjong' ? s => fmtTime(s) : s => String(s);
-    const words = { 1234: shown(res.score), 5678: shown(saved.best) };
+    const shown = game === 'mahjong' ? s => (s == null ? '—' : fmtTime(s)) : s => (s == null ? '—' : String(s));
+    const words = { 1234: game === 'mahjong' && res.cleared === false ? '—' : shown(res.score), 5678: shown(saved.best) };
     tx.forEach(t => {
       if (t.text === 'New record!') return;
       this.T(t, words[t.text] ? { text: words[t.text] } : {}).forEach(o => c.add(o));
@@ -247,7 +250,7 @@ export class MiniScene extends Phaser.Scene {
     // 印章：拿到了就盖在红圈里；这一局是第一次通关，就做一个盖下去的动作
     c.add(this.add.image(lay.stamp_ring.x, lay.stamp_ring.y, 'mg_stamp_ring').setOrigin(0));
     const cx = lay.stamp_ring.x + lay.stamp_ring.w / 2, cy = lay.stamp_ring.y + lay.stamp_ring.h / 2;
-    const st = this.add.image(cx, cy, 'mg_stampt_' + game);
+    const st = this.add.image(cx, cy, 'mg_stampt_' + game).setVisible(saved.stamped);
     c.add(st);
     if (saved.firstClear) {
       st.setScale(2.2).setAlpha(0);
