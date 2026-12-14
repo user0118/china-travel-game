@@ -1,3 +1,4 @@
+import { playVideos, PROLOGUE_VIDEOS } from './videos.js';
 // 序章：创建旅行者（Create my traveler）→ 免签提示条 → 前测（Quick check）
 // 美术和坐标都来自 B：
 //   assets/ui/ui_create_traveler/ui_create_traveler_layout.json
@@ -420,6 +421,7 @@ export class QuickCheckScene extends PrologueBase {
     // 前测答案只放在这次游戏的内存里（不上传），结局核查报告拿来对比
     this.registry.set('pretest', { ...this.answers });
     this.cameras.main.fadeOut(400, 0, 0, 0);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.registry.get('cfg').enterGame(this));
+    // 前测之后「穿越」：吸入视频 + 梦境视频（B 12/14 的顺序），都可以 Skip，播完进机舱
+    this.cameras.main.once('camerafadeoutcomplete', () => playVideos(this, PROLOGUE_VIDEOS, () => this.registry.get('cfg').enterGame(this)));
   }
 }

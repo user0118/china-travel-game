@@ -1,6 +1,6 @@
 // 《年好！》  B 的新界面（beijing_v2，12-09）
 //
-// 所有底图都在 assets/beijing_v2.1/，文字的位置、字号、颜色都写在 beijing_v2.1_layout.json 的 ui / dialog / bonk 里。
+// 所有底图都在 assets/beijing_v2.2/，文字的位置、字号、颜色都写在 beijing_v2.2_layout.json 的 ui / dialog / bonk 里。
 // 这里按 B 的 README 叠：场景压暗 → 咩咩身体 → 底图 → 咩咩小手 → 印章 → 文字。
 // 按钮画在底图里，点击范围在下面的 BTN 表（从底图上量出来的按钮实际边界）。
 //
@@ -117,7 +117,7 @@ export function loadUi2(scene, json, dir) {
 // 后来的包用「包名/界面名」存，例如 shanghai_v1/pay_pay
 export function mergeUi2(world, json, dir) {
   const pack = dir.replace(/\/$/, '').split('/').pop();
-  const alias = pack.replace(/\.\d+$/, '');   // shanghai_v1.1 也能用 shanghai_v1/界面名 找到
+  const alias = pack.replace(/\.\d+$/, '');   // shanghai_v1.2 也能用 shanghai_v1/界面名 找到
   world.ui2 = world.ui2 || {};
   // 单独一张卡的文件（比如 service_sh_c1_layout.json）没有 ui 这一层：顶层带 layer 的就当作界面
   const ui = json.ui || Object.fromEntries(Object.entries(json).filter(([, v]) => v && v.layer));
@@ -138,7 +138,8 @@ export function mergeUi2(world, json, dir) {
   // 没写 layer 的照 same_layout_as 那张（北京包）的底图和咩咩
   Object.entries(json).forEach(([k, v]) => {
     if (k === 'ui' || !v || typeof v !== 'object' || !Array.isArray(v.texts)) return;
-    const b = (/ui\.(\w+)/.exec(v.same_layout_as || '') || [])[1];
+    // 没写 same_layout_as 的服务卡（比如 service_sh_c2）照北京 service_bj_c1 的版式
+    const b = (/ui\.(\w+)/.exec(v.same_layout_as || '') || [])[1] || (/^service_/.test(k) && world.ui2.service_bj_c1 ? 'service_bj_c1' : undefined);
     const base = b && world.ui2[b];
     const spec = { ...(base || {}), ...v, text: v.texts, _dir: v.layer ? dir : (base ? base._dir : dir) };
     spec.mimi = base && base.mimi && typeof base.mimi === 'object' ? base.mimi : undefined;
@@ -191,7 +192,7 @@ export const Ui2Mixin = {
   screen2(id, opts = {}) {
     id = this.uiId(id);
     const spec = this.W.ui2[id];
-    if (!spec) { this.showError('找不到界面', `beijing_v2.1_layout.json 的 ui 里没有「${id}」。`); return null; }
+    if (!spec) { this.showError('找不到界面', `beijing_v2.2_layout.json 的 ui 里没有「${id}」。`); return null; }
     const items = [];
     if (opts.dim !== false && this.hud) this.hud.setVisible(false);   // 弹卡片时先藏左上角
     if (opts.dim !== false) {
@@ -995,12 +996,20 @@ export const Ui2Mixin = {
     return drawn;
   },
 
-  // 成都：订年夜饭（除夕全满，只能候补）
+  // 成都：订年夜饭（B 12/14：没有候补了。除夕晚饭 17:00、19:00 都满，只剩 12:00 午饭，按 Book lunch）
   phoneBooking(s) {
     const done = () => this.next();
     this.phone3('booking', {
       buttons: {
-        'Join waitlist': () => { this.S.flags['cd-waitlist'] = true; this.phone3('booking', { text: { '12 ahead': { text: "You're in!", color: '#3E7A4A' } }, mimi: { face: 'wink', text: { en: "We're on the waitlist. But let's not count on it!", zh: '排上候补了，不过别太指望。' } }, space: done }); this.hot([0, 0, 640, 360], done, 0); },
+        'Book lunch': () => {
+          this.S.flags['cd-lunch'] = true;
+          this.phone3('booking', {
+            text: { Open: { text: 'Booked', color: '#3E7A4A' }, 'Book lunch': { text: 'Booked!', color: '#FCEBC8' } },
+            mimi: { face: 'wink', text: { en: 'Lunch on Feb 5 is booked! Dinner is full everywhere online.', zh: '2 月 5 日的午饭订好了！网上的晚饭都满了。' } },
+            space: done
+          });
+          this.hot([0, 0, 640, 360], done, 0);
+        },
         Back: done
       }
     });
@@ -1112,7 +1121,11 @@ export const Ui2Mixin = {
       // 底图上原来那两行的字不画，Total 换成实际金额
       const text = { '牛肉丸粿条': null, '¥18': null, '卤鹅片': null, '¥48': null, '×1': null, '¥66': '¥' + total(), 'Order placed': placed ? undefined : null };
       if (placed) {
-        this.phone3('order_cart', { text, extra, mimi: { face: 'happy', text: { en: 'Order placed! Food is on the way. Baa.', zh: '下单啦！菜马上就来。咩。' } }, space: () => this.next() });
+        // C 12/14：金额在 200 元以下，外卡不收手续费（跟 sh-q5 对上）
+        const t = total();
+        const say = t < 200 ? { en: `¥${t}? Under ¥200, so no card fee. Baa.`, zh: `${t} 块？不到 200，外卡没有手续费。咩。` }
+          : { en: `¥${t}. Over ¥200, so the foreign card fee applies.`, zh: `${t} 块，超过 200，外卡要收手续费。` };
+        this.phone3('order_cart', { text, extra, mimi: { face: 'happy', text: say }, space: () => this.next() });
         this.hot([0, 0, 640, 360], () => this.next(), 0);
         return;
       }

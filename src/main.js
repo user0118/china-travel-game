@@ -147,13 +147,14 @@ class BootScene extends Phaser.Scene {
       scenes.forEach(s => { world.stages[s.id] = { ...s, _dir: dirOf(path) }; });
       if (pack.metro) world.metro = { ...pack.metro, _dir: dirOf(path) };
       if (pack.b32_v2) world.b32 = pack.b32_v2;   // 北京 → 成都动卧的坐标
+      if (pack.ui && pack.ui.arrival_card) world.arrivalCard = pack.ui.arrival_card;   // 12/14 起在上海包
     });
     // B 的新界面（对话框、卡片、手机）
     this.uiPacks = (this.uiFiles || []).map(path => ({ json: this.cache.json.get(path), dir: dirOf(path) })).filter(p => p.json);
     this.uiPacks.forEach(p => mergeUi2(world, p.json, p.dir));
     Object.values(world.zones).forEach(z => {
       if (z.metro) { if (world.metro) z.bg = world.metro._dir + 'bg/scene_metro_car.png'; delete z.layout; return; }
-      if (z.cabin) { z.bg = 'assets/prologue_v1.1/cabin/cabin_bg.png'; delete z.layout; return; }
+      if (z.cabin) { z.bg = 'assets/prologue_v1.2/cabin/cabin_bg.png'; delete z.layout; return; }
       if (!z.stage) return;
       const st = world.stages[z.stage];
       if (!st) { this.failed.push(`区域 ${z.id} 的 stage「${z.stage}」不在 game.json 的 stages 文件里`); return; }

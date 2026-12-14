@@ -1,5 +1,5 @@
 // 《年好！》年货庙会小游戏：四个游戏共用的东西
-//   素材：assets/minigames_v2/（B 12/13 整包），坐标都在 minigames_v2_layout.json
+//   素材：assets/minigames_v2.2/（B 12/13 整包），坐标都在 minigames_v2.2_layout.json
 //   规则：Project 里的 小游戏_玩法说明_v2.md；和 README 不一样的地方以 README 为准
 //
 //   - 本地纪录（localStorage，读写都包 try/catch，读不到就当第一次玩）
@@ -7,7 +7,7 @@
 //     规则卡、暂停卡、结算卡；结束、重开、退出时清掉计时器、tween、按键和声音
 //   - 小游戏只把结果（分数、评级）交回大厅，印章和纪录由大厅那边的 saveResult 写入
 
-export const MG = 'assets/minigames_v2/';
+export const MG = 'assets/minigames_v2.2/';
 const KEY = 'nianhao_fair_v1';
 
 export const GAMES = {
@@ -67,7 +67,7 @@ export class MiniScene extends Phaser.Scene {
   img(key, file) { if (!this.textures.exists(key)) this.load.image(key, MG + file); }
   static loadCommon(scene) {
     const im = (k, f) => { if (!scene.textures.exists(k)) scene.load.image(k, MG + f); };
-    if (!scene.cache.json.exists('mg_layout')) scene.load.json('mg_layout', MG + 'minigames_v2_layout.json');
+    if (!scene.cache.json.exists('mg_layout')) scene.load.json('mg_layout', MG + 'minigames_v2.2_layout.json');
     ['card_howto', 'card_pause', 'card_result', 'grade_medal', 'new_record_ribbon', 'stamp_ring', 'stamp_handle'].forEach(n => im('mg_' + n, `common/cards/${n}.png`));
     GRADES.forEach(g => im('mg_grade_' + g, `common/cards/grade_${g}.png`));
     ['nian', 'lantern', 'yingge', 'mahjong', 'locked'].forEach(n => { im('mg_stamp_' + n, `common/stamps/stamp_${n}.png`); im('mg_stampt_' + n, `common/stamps/stamp_${n}_tilt.png`); });

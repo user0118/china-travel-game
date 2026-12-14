@@ -20,7 +20,7 @@
       },
       "sprite": "npc_cs_restaurant_owner",
       "portrait": "cs_restaurant_owner",
-      "portraitDir": "assets/chaoshan_v1.1/"
+      "portraitDir": "assets/chaoshan_v1.2/"
     },
     {
       "id": "cs-driver",
@@ -30,7 +30,7 @@
       },
       "sprite": "npc_cs_driver",
       "portrait": "cs_driver",
-      "portraitDir": "assets/chaoshan_v1.1/"
+      "portraitDir": "assets/chaoshan_v1.2/"
     },
     {
       "id": "cs-host",
@@ -40,7 +40,7 @@
       },
       "sprite": "npc_cs_owner",
       "portrait": "cs_owner",
-      "portraitDir": "assets/chaoshan_v1.1/"
+      "portraitDir": "assets/chaoshan_v1.2/"
     },
     {
       "id": "cs-hostwife",
@@ -50,7 +50,7 @@
       },
       "sprite": "npc_cs_owner_wife",
       "portrait": "cs_owner_wife",
-      "portraitDir": "assets/chaoshan_v1.1/"
+      "portraitDir": "assets/chaoshan_v1.2/"
     },
     {
       "id": "cs-grandma",
@@ -60,7 +60,7 @@
       },
       "sprite": "npc_cs_grandma",
       "portrait": "cs_grandma",
-      "portraitDir": "assets/chaoshan_v1.1/"
+      "portraitDir": "assets/chaoshan_v1.2/"
     },
     {
       "id": "cs-daughter",
@@ -70,7 +70,7 @@
       },
       "sprite": "npc_cs_daughter",
       "portrait": "cs_daughter",
-      "portraitDir": "assets/chaoshan_v1.1/"
+      "portraitDir": "assets/chaoshan_v1.2/"
     }
   ],
   "zones": {
@@ -212,10 +212,11 @@
       {
         "speaker": "cs-cook",
         "text": {
-          "en": "Welcome! Scan the code on the table to order.",
-          "zh": "欢迎！扫桌上的码点餐。"
+          "en": "Scan the code on the table to order. Our beef balls are the best!",
+          "zh": "扫桌上的码点菜。我们的牛肉丸最好吃！"
         },
-        "_占位": true
+        "id": "cs-03",
+        "_出处": "C 12/14 定稿"
       },
       {
         "speaker": "mimi",
@@ -359,6 +360,15 @@
         }
       },
       {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Tonight we \"gather round the stove\": New Year's Eve dinner. Try the blood clams!",
+          "zh": "今晚围炉，吃年夜饭。尝尝血蚶！"
+        },
+        "id": "cs-06",
+        "_出处": "C 12/14 定稿"
+      },
+      {
         "speaker": "cs-grandma",
         "text": {
           "en": "Eat, eat! There's plenty!",
@@ -440,12 +450,33 @@
         "_说明": "对比卡：只给入境卡上选马来西亚的玩家看（卡上写的是 In Malaysia）。四行内容等 C"
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Red envelopes: in Malaysia, elders give to the unmarried young, and bosses give staff too. Here, elders give to kids.",
+          "zh": "红包：在马来西亚，长辈给未婚的年轻人，老板也给员工。这里是长辈给小孩。"
+        },
+        "face": "smile",
+        "if": "compare-shown",
+        "_出处": "C 12/14 定稿（对比卡翻完后，可选）"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Mandarins: bring big ones in pairs. The host swaps two back to you!",
+          "zh": "桔子：带大的，要成双。主人会换两个给你带回去！"
+        },
+        "face": "wink",
+        "if": "compare-shown",
+        "_出处": "C 12/14 定稿"
+      },
+      {
         "speaker": "cs-grandma",
         "text": {
-          "en": "The new year has no Lichun. A \"widow year\". Bad for weddings!",
-          "zh": "新的一年没有立春，是寡年，不宜结婚！"
+          "en": "No Lichun this year. A \"widow year\". Bad for weddings!",
+          "zh": "今年没有立春，是寡年，不宜结婚！"
         },
-        "id": "cs-09"
+        "id": "cs-09",
+        "_出处": "C 12/14 定稿（C 写阿华的姑妈；场景里是阿嬷，卡上也写 Grandma says）"
       },
       {
         "quiz": "cs-q4"
@@ -453,20 +484,32 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "That's a folk saying. The calendar part is true: no Lichun from Feb 6 to Jan 25.",
-          "zh": "这是民间说法。历法那部分是真的：从 2 月 6 日到明年 1 月 25 日确实没有立春。"
+          "en": "That's a folk saying. A year without Lichun, the Beginning of Spring, is called a no-spring year, or a widow year.",
+          "zh": "这是民间说法。没有立春这个节气的年份，叫无春年，俗称寡年。"
         },
         "face": "smile",
-        "id": "cs-09a"
+        "id": "cs-09a",
+        "_出处": "组员 12/14 补充的定义（去掉了 lunar）"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Let's wish everyone a happy New Year!",
-          "zh": "我们给大家拜个年吧！"
+          "en": "The calendar part is true: no Lichun from Feb 6 to Jan 25.",
+          "zh": "历法那部分是真的：从 2 月 6 日到明年 1 月 25 日确实没有立春。"
         },
-        "face": "smile",
-        "_占位": true
+        "face": "wink",
+        "id": "cs-09b",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "新年好, xīn nián hǎo: Happy New Year! Stay up past midnight, then say it to everyone.",
+          "zh": "新年好！守岁过了午夜，就对大家说这句。"
+        },
+        "face": "happy",
+        "id": "cs-10",
+        "_出处": "C 12/14 定稿"
       },
       {
         "screen": "phrase_xinnianhao"
@@ -530,6 +573,15 @@
         "_占位": true
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Yingge teams parade through the streets over New Year.",
+          "zh": "过年期间，英歌队会在街上巡游。"
+        },
+        "face": "smile",
+        "_出处": "C 12/14 定稿：2027 场次还没出，不写具体时间"
+      },
+      {
         "badge": "chaoshan"
       },
       {
@@ -574,9 +626,6 @@
           "open before New Year.": "everywhere at New Year?"
         }
       },
-      "cardText": {
-        "Source: to be added by C": "Source: Shantou People's Congress, 2022"
-      },
       "source": {
         "name": "Shantou People's Congress, 2022",
         "url": "https://rd.shantou.gov.cn/rd/cwhhy/202206/e13a3103913d4dac9909f638a1685c9c.shtml",
@@ -605,9 +654,6 @@
       "card": {
         "claim": "claim_train",
         "reveal": "reveal_false"
-      },
-      "cardText": {
-        "Source: to be added by C": "Source: CSSN, 2022"
       }
     },
     "cs-q3": {
@@ -633,23 +679,18 @@
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_but"
-      },
-      "cardText": {
-        "Tip: message the host before": "Tip: message the host first",
-        "you book.": "and bring your passport.",
-        "Source: to be added by C": "Source: MPS & NIA, 2024"
       }
     },
     "cs-q4": {
       "question": {
-        "en": "The new year is a \"widow year\" with no Lichun, so it's bad for weddings.",
-        "zh": "新的一年没有立春，是寡年，不宜结婚。"
+        "en": "No Lichun this year, so it's a \"widow year\", bad for weddings.",
+        "zh": "今年没有立春，是寡年，不宜结婚。"
       },
       "answer": false,
       "verdict": "folk",
       "explanation": {
-        "en": "That's a folk saying. The calendar part is true: no Lichun from Feb 6, 2027 to Jan 25, 2028.",
-        "zh": "这是民间说法。历法那部分是真的：2027 年 2 月 6 日到 2028 年 1 月 25 日之间确实没有立春。"
+        "en": "That's a folk saying. A year without Lichun, the Beginning of Spring, is called a no-spring year, or a widow year. The calendar part is true: no Lichun from Feb 6, 2027 to Jan 25, 2028.",
+        "zh": "这是民间说法。没有立春节气的年份叫无春年，俗称寡年。历法那部分是真的：2027 年 2 月 6 日到 2028 年 1 月 25 日之间确实没有立春。"
       },
       "tip": {
         "en": "Just listen politely. It's a saying, not a rule.",
@@ -669,7 +710,8 @@
         "year: no Lichun day.\"": "year: no Lichun day.\"",
         "Grandma says: next year is a \"blind": "Grandma says: the new year is a \"widow",
         "Source: calendar check by C": "Source: Taipei City Gov. almanac"
-      }
+      },
+      "_说明_cardText": "B 12/14 的卡还写 blind year（盲年），C 的台词写 widow year（寡年），先在这里把卡上的字换成 widow，等 B 改图层文字后删掉"
     }
   },
   "cards": {
@@ -684,10 +726,7 @@
         "url": "https://xinwen.bjd.com.cn/content/s666cdba1e4b035c6ca5ec4b7.html",
         "checked": "2026-12-14"
       },
-      "_说明": "卡面是 B 的 service_cs_c1；C 12/14：标题、三步、Watch out 都可以用",
-      "cardText": {
-        "Source: to be added by C": "Source: MPS, MOFCOM & NIA, 2024"
-      }
+      "_说明": "卡面是 B 的 service_cs_c1；C 12/14：标题、三步、Watch out 都可以用"
     }
   }
 }

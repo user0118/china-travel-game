@@ -5,10 +5,10 @@
 //   { "attendant": true }      空乘从布帘那里沿过道走过来，停在玩家旁边
 //   { "arrival": true }        入境卡：填姓、名、生日（名字和生日在这里输入，只存在浏览器里）
 //   { "zodiacCard": true }     生肖卡：按生日（以春节为界）算生肖
-// 坐标都在 assets/prologue_v1.1/prologue_v1.1_layout.json。
+// 坐标都在 assets/prologue_v1.2/prologue_v1.2_layout.json。
 import { zodiacOf, SPRING_FESTIVAL } from './cny.js';
 
-const PRO = 'assets/prologue_v1.1/';
+const PRO = 'assets/prologue_v1.2/';
 const P = 'u2:';
 const C = { text: '#4A2414', grey: '#8C7A68', cream: '#FCEBC8', red: 0xC0392B };
 // 入境卡上的输入框（量自 B 的预览图）
@@ -35,15 +35,15 @@ export function loadCabin(scene, layout, world) {
   img('pr_mimi_sit', PRO + 'sprites/mimi_sit.png');
   img('pr_att_stop', PRO + 'sprites/npc/npc_cabin_attendant_idle_stop.png');
   if (!scene.textures.exists('pr_att_walk')) scene.load.spritesheet('pr_att_walk', PRO + 'sprites/npc/npc_cabin_attendant_walk_down.png', { frameWidth: 32, frameHeight: 48 });
-  img('pr_arrival', PRO + 'ui/arrival_card.png');
+  img('pr_arrival', 'assets/shanghai_v1.2/ui/arrival_card.png');   // 12/14：入境卡搬进上海包（SH-0 边检填）
   img('pr_zodiac', PRO + 'ui/zodiac_card.png');
   img('pr_mimi_body', PRO + 'ui/layers/mimi_happy_body_clean.png');
   img('pr_mimi_hooves', PRO + 'ui/layers/mimi_happy_hooves.png');
-  // 羊年叫 Goat：彩带用 zodiac_ribbon_Goat.png（从 B 的彩带上拼的字），生肖小图还是 zodiac_sheep.png
+  // 羊年叫 Goat：彩带是 B 12/14 的 zodiac_ribbon_Goat.png；生肖小图的文件名还是 zodiac_sheep.png
   (layout.ui.zodiac_card.animals || []).forEach(a0 => {
     const a = a0 === 'Sheep' ? 'Goat' : a0;
     img('pr_ribbon_' + a, `${PRO}ui/zodiac_ribbon/zodiac_ribbon_${a}.png`);
-    img('pr_zodiac_' + a, `assets/ui/zodiac/zodiac_${a0.toLowerCase()}.png`);
+    img('pr_zodiac_' + a, `assets/ui/zodiac/zodiac_${a === 'Goat' ? 'sheep' : a.toLowerCase()}.png`);
   });
   // 空乘的大头像：对话框按 portraitDir 找
   world.portraitDir = world.portraitDir || {};
@@ -93,11 +93,47 @@ export const CabinMixin = {
     let i = 0;
     this.zzzEv = this.time.addEvent({ delay: 550, loop: true, callback: () => spawn(i++) });
     this.sleepDim = this.w(this.add.rectangle(0, 0, 640, 360, 0x0E142C, 0.5).setOrigin(0).setDepth(7));
+    this.closeEyes();
     if (this.mimi) this.mimi.setVisible(true);
     this.next();
   },
 
+  // 睡着时闭眼：坐姿图每种发型宽度不同，眼睛位置也跟着变，所以在图上现场找——
+  // 头部那几行里，浅色高光点下面接着深色瞳孔的就是眼睛。用旁边的肤色盖住，再画一条下弯的短线
+  closeEyes() {
+    if (!this.player || !this.textures.exists('player_sit')) return;
+    const T = this.textures, key = 'player_sit';
+    const src = T.get(key).getSourceImage();
+    const px = (x, y) => T.getPixel(x, y, key);
+    const isHi = c => c && c.alpha > 200 && c.red > 240 && c.green > 215 && c.blue > 190;
+    const isDark = c => c && c.alpha > 200 && c.red < 110 && c.green < 60 && c.blue < 60;
+    const eyes = [];
+    for (let y = 28; y < 64 && eyes.length < 2; y++) {
+      for (let x = 2; x < src.width - 2; x++) {
+        if (isHi(px(x, y)) && isDark(px(x, y + 2)) && !eyes.some(e => Math.abs(e.x - x) < 6)) eyes.push({ x, y });
+      }
+    }
+    if (eyes.length !== 2) return;
+    const g = this.add.graphics().setDepth(this.player.depth + 0.5);
+    const ox = this.player.x, oy = this.player.y;
+    eyes.forEach(e => {
+      // 眼睛范围：高光往左右各扩一格，往下到瞳孔结束
+      let x0 = e.x - 1, x1 = e.x + 1;
+      while (x0 > 0 && isDark(px(x0, e.y + 2))) x0--;
+      while (x1 < src.width - 1 && isDark(px(x1, e.y + 2))) x1++;
+      let y1 = e.y + 2;
+      while (isDark(px(e.x, y1 + 1))) y1++;
+      const skin = px(x0, e.y + 1);
+      g.fillStyle(Phaser.Display.Color.GetColor(skin.red, skin.green, skin.blue), 1).fillRect(ox + x0 + 1, oy + e.y, x1 - x0 - 1, y1 - e.y + 1);
+      const mid = e.y + Math.floor((y1 - e.y) / 2) + 1;
+      g.fillStyle(0x58251F, 1).fillRect(ox + x0 + 1, mid, x1 - x0 - 1, 1);   // 闭着的眼
+      g.fillRect(ox + x0, mid - 1, 1, 1).fillRect(ox + x1, mid - 1, 1, 1);  // 两头往上翘一点
+    });
+    this.eyesClosed = this.w(g);
+  },
+
   cabinWake() {
+    if (this.eyesClosed) { this.eyesClosed.destroy(); this.eyesClosed = null; }
     if (this.zzzEv) this.zzzEv.remove();
     (this.zzz || []).forEach(t => t.destroy());
     this.zzz = null;
@@ -202,7 +238,8 @@ export const CabinMixin = {
   showArrival() {
     this.clearUI();
     this.mode = 'screen';
-    const U = this.W.prologue.ui.arrival_card;
+    // 12/14：入境卡的版式搬进上海包了（序章包里没有了）
+    const U = this.W.prologue.ui.arrival_card || this.W.arrivalCard;
     this.cabinDim();
     const m = U.slots.mimi;
     this.ui.add(this.add.image(m.x, m.y, 'pr_mimi_body').setOrigin(0));

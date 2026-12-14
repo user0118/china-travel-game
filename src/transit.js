@@ -3,9 +3,9 @@
 // 对话里写 { "transit": { "from": "beijing", "to": "chengdu", "by": "hsr_pm", "card": "city_card_chengdu" } }
 //   1. 中国地图：路线从 A 城画到 B 城（高铁红色、飞机蓝色虚线），小火车 / 小飞机沿路线走；
 //      到了就在城市圆点上方弹出城市数据卡（card 是 ui 里的界面名，没有就不弹）。点一下或按空格继续
-//   2. 交通过场：hsr_am / hsr_pm = 高铁车外 → 车厢内（玩家和咩咩坐着，shanghai_v1.1 的 hsr_in_v2）；
-//      plane = 飞机在云海上 → 白天机舱（chaoshan_v1.1 的 cabin_day_v2）；
-//      sleeper = 动卧 B32 v2（beijing_v2.1）：丰台站站台走上车 → 夜里的包厢 → 成都东站站台走下车
+//   2. 交通过场：hsr_am / hsr_pm = 高铁车外 → 车厢内（玩家和咩咩坐着，shanghai_v1.2 的 hsr_in_v2）；
+//      plane = 飞机在云海上 → 白天机舱（chaoshan_v1.2 的 cabin_day_v2）；
+//      sleeper = 动卧 B32 v2（beijing_v2.2）：丰台站站台走上车 → 夜里的包厢 → 成都东站站台走下车
 //   3. 淡出，接着往下走对话
 // 地图依据自然资源部标准地图 GS(2016)2923 号，左下角必须写审图号（城市卡的字里已经有，没有卡时这里补上）。
 
@@ -34,7 +34,7 @@ export function loadTransit(scene) {
   if (!scene.textures.exists('tr_pin')) scene.load.image('tr_pin', 'assets/ui/cards/pin_pointer.png');
 }
 
-const SH = 'assets/shanghai_v1.1/', CS = 'assets/chaoshan_v1.1/', BJ = 'assets/beijing_v2.1/';
+const SH = 'assets/shanghai_v1.2/', CS = 'assets/chaoshan_v1.2/', BJ = 'assets/beijing_v2.2/';
 // 坐着的玩家（不带暖色那套）：按底边中点 (428, 342) 放；咩咩左上角 (476, 216)；扶手前面只再画上半身
 const SIT = { px: 428, pb: 342, pKeep: 109, m: [476, 216], mKeep: 95 };
 export function sitNeutralFile(look) {

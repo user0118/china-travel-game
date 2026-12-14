@@ -21,7 +21,7 @@
       },
       "sprite": "npc_cd_fair_staff",
       "portrait": "cd_fair_staff",
-      "portraitDir": "assets/chengdu_v1/"
+      "portraitDir": "assets/chengdu_v1.1/"
     },
     {
       "id": "cd-performer",
@@ -31,7 +31,7 @@
       },
       "sprite": "npc_cd_sanguo_performer",
       "portrait": "cd_sanguo_performer",
-      "portraitDir": "assets/chengdu_v1/"
+      "portraitDir": "assets/chengdu_v1.1/"
     },
     {
       "id": "cd-waiter",
@@ -41,7 +41,7 @@
       },
       "sprite": "npc_cd_waiter",
       "portrait": "cd_waiter",
-      "portraitDir": "assets/chengdu_v1/"
+      "portraitDir": "assets/chengdu_v1.1/"
     }
   ],
   "zones": {
@@ -155,10 +155,11 @@
       {
         "speaker": "cd-staff",
         "text": {
-          "en": "The fair opened two days ago! Come on in, it's on all week.",
-          "zh": "庙会前天就开了！进来逛吧，要办一整周。"
+          "en": "The fair's already on! Come on in.",
+          "zh": "庙会已经开了！进来吧。"
         },
-        "_占位": true
+        "id": "cd-03a",
+        "_出处": "C 12/14 定稿"
       },
       {
         "speaker": "mimi",
@@ -229,10 +230,11 @@
       {
         "speaker": "cd-performer",
         "text": {
-          "en": "Photos? Go ahead! Just not inside that hall over there.",
-          "zh": "拍照？拍吧！就是那边的殿里不能拍。"
+          "en": "Photos? Go ahead! Just not where the sign says no.",
+          "zh": "拍照？随便拍！有禁拍牌子的地方不行。"
         },
-        "_占位": true
+        "id": "cd-05d",
+        "_出处": "C 12/14 定稿"
       },
       {
         "speaker": "mimi",
@@ -252,11 +254,12 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Tomorrow is New Year's Eve! Let's book a big dinner.",
-          "zh": "明天就是除夕！我们订一顿年夜饭吧。"
+          "en": "Dinner time! A post says you can just walk in for New Year's Eve dinner, no booking needed. Let's check it out!",
+          "zh": "吃饭啦！有帖子说年夜饭不用订，直接去就行。我们去查查看！"
         },
-        "face": "happy",
-        "_占位": true
+        "face": "curious",
+        "id": "cd-07",
+        "_出处": "C 12/14 定稿"
       },
       {
         "raise": "cd-q2"
@@ -284,10 +287,9 @@
       {
         "speaker": "cd-performer",
         "text": {
-          "en": "Happy New Year! Mind the hall!",
-          "zh": "新年快乐！殿里别拍哦！"
-        },
-        "_占位": true
+          "en": "Happy New Year! Mind the signs!",
+          "zh": "新年好！注意禁拍牌子！"
+        }
       }
     ],
     "cd-restaurant-arrive": [
@@ -300,10 +302,20 @@
       {
         "speaker": "cd-waiter",
         "text": {
-          "en": "Sorry, New Year's Eve is fully booked. Here, have some hot water!",
-          "zh": "不好意思，除夕订满了。来，先喝杯热水！"
+          "en": "Sorry, New Year's Eve is fully booked. Most people reserved weeks ago!",
+          "zh": "不好意思，除夕晚上都订满了。大部分人几个星期前就订好了！"
         },
-        "_占位": true
+        "id": "cd-07b",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "cd-waiter",
+        "text": {
+          "en": "It's cold out. Here, have some hot water!",
+          "zh": "外面冷，来，喝点热水！"
+        },
+        "id": "cd-08",
+        "_出处": "C 12/14 定稿"
       },
       {
         "speaker": "mimi",
@@ -323,11 +335,32 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Fully booked! Lots of families eat out on New Year's Eve, so tables go weeks ahead.",
-          "zh": "订满了！很多人家除夕在外面吃，桌子几周前就订完了。"
+          "en": "Chinamaxxing, step one. Baa.",
+          "zh": "入乡随俗第一步。咩。"
         },
-        "face": "worried",
-        "_占位": true
+        "face": "wink",
+        "id": "cd-09",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Bāshì! That's Chengdu for \"so good, so comfy.\"",
+          "zh": "巴适！成都话的「舒服、好得很」。"
+        },
+        "face": "happy",
+        "id": "cd-09a",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked! Popular restaurants fill up long before New Year's Eve. Book early, or try lunch.",
+          "zh": "核查完毕！热门餐厅很早就订满了。要提前订，或者改吃午饭。"
+        },
+        "face": "wink",
+        "id": "cd-07c",
+        "_出处": "C 12/14 定稿"
       },
       {
         "reveal": "cd-q2"
@@ -338,11 +371,12 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "One more from your check list…",
-          "zh": "清单上还有一条……"
+          "en": "Another post says Chinese food is just restaurant dishes, not cultural heritage. Hmm. Let's check it out!",
+          "zh": "还有帖子说中餐只是饭馆里的菜，算不上非遗。嗯……我们查查看！"
         },
         "face": "curious",
-        "_占位": true
+        "id": "cd-07d",
+        "_出处": "C 12/14 定稿"
       },
       {
         "quiz": "cd-q3"
@@ -350,11 +384,22 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Sichuan food can be very spicy. If you can't take the heat, say this!",
-          "zh": "川菜可能很辣。吃不了辣，就说这句！"
+          "en": "Checked! In December 2026, Chinese cuisine joined UNESCO's intangible heritage list. This is its first Spring Festival since!",
+          "zh": "核查完毕！2026 年 12 月，中餐列入联合国教科文组织非遗名录。这是之后的第一个春节！"
+        },
+        "face": "happy",
+        "id": "cd-07e",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Here's a handy one for ordering: 不辣 (bú là), \"not spicy.\"",
+          "zh": "点菜好用的一句：不辣。"
         },
         "face": "wink",
-        "_占位": true
+        "id": "cd-10",
+        "_出处": "C 12/14 定稿"
       },
       {
         "screen": "phrase"
@@ -368,11 +413,20 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Chengdu badge, done! Tomorrow is New Year's Eve. Let's fly to Chaoshan!",
-          "zh": "成都徽章到手！明天就是除夕，我们飞潮汕！"
+          "en": "Chengdu badge, done!",
+          "zh": "成都徽章到手！"
+        },
+        "face": "happy"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Next stop: Chaoshan, down south. We're having New Year's Eve dinner there! Baa.",
+          "zh": "下一站：南边的潮汕，我们去那里吃年夜饭！咩。"
         },
         "face": "happy",
-        "_占位": true
+        "id": "cd-12",
+        "_出处": "B 原稿，C 没核到"
       },
       {
         "goal": ""
@@ -479,13 +533,13 @@
           "zh": "网上订或打电话给餐馆。"
         },
         {
-          "en": "Full? Join the waitlist, or try lunch.",
-          "zh": "满了？排候补，或者改吃午饭。"
+          "en": "Full? Try lunch or an off-peak slot.",
+          "zh": "满了？改吃午饭，或者订不热门的时段。"
         }
       ],
       "tips": [
         {
-          "en": "Some restaurants close or only serve set menus that night.",
+          "en": "Some close early or only serve set menus that night.",
           "zh": "有些餐馆当晚关门或只做套餐。"
         }
       ],
