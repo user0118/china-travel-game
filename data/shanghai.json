@@ -350,12 +350,30 @@
     ],
     "sh-officer": [
       {
-        "id": "sh-05",
         "speaker": "officer",
         "text": {
-          "en": "Welcome to China. Your passport, please.",
-          "zh": "欢迎来到中国。请出示护照。"
-        }
+          "en": "Passport and arrival card, please.",
+          "zh": "请出示护照和入境卡。"
+        },
+        "id": "sh-05",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "officer",
+        "text": {
+          "en": "Four fingers of your left hand on the scanner, then the right, then both thumbs. Now look at the camera.",
+          "zh": "左手四指放上去，再右手，再两个拇指。看一下镜头。"
+        },
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Fingerprints are only for ages 14 to 70.",
+          "zh": "只有 14 到 70 岁的人要按指纹。"
+        },
+        "face": "wink",
+        "_出处": "C 12/14 定稿"
       },
       {
         "border": true,
@@ -506,12 +524,12 @@
           "en": "Convenience Store",
           "zh": "便利店"
         },
-        "amount": 30,
+        "amount": 36,
         "hint": {
-          "en": "Let's pay by phone. It's ¥30: type 30, then tap Pay.",
-          "zh": "试试手机付款。一共 30 元：输入 30，再点 Pay。"
+          "en": "Let's pay by phone. It's ¥36: type 36, then tap Pay.",
+          "zh": "试试手机付款。一共 36 元：输入 36，再点 Pay。"
         },
-        "_说明": "金额是 B 的占位，等 C"
+        "_说明": "C 12/14：¥36（200 元以下，正好对上 sh-q5「200 元以下免手续费」）"
       },
       {
         "id": "sh-12",
@@ -737,21 +755,21 @@
         "_说明": "C 12/12：同一家 TAX FREE 店、同日合计 ¥288（门槛是同日同店满 ¥200，商消费发〔2025〕84号）"
       },
       {
-        "speaker": "mimi",
+        "speaker": "yyvendor",
         "text": {
-          "en": "¥288 in one shop on one day. Over ¥200, so we can get a tax refund!",
-          "zh": "同一天在同一家店买了 ¥288，满 ¥200，可以退税！"
+          "en": "Over ¥200 in our shop today? You can get your tax back right away.",
+          "zh": "今天在本店买满 200 元，可以马上退税。"
         },
-        "face": "happy"
+        "_出处": "C 12/14 定稿"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "But a post said you can only get that money back at a Shanghai airport.",
-          "zh": "不过有个帖子说，只能在上海的机场退。"
+          "en": "I read you can only get the refund in the city where you shop. True?",
+          "zh": "我看到说只能在购物的城市退税，是真的吗？"
         },
         "face": "curious",
-        "_占位": true
+        "_出处": "C 12/14 定稿"
       },
       {
         "raise": "sh-q7"
@@ -863,9 +881,10 @@
       {
         "speaker": "taxstaff",
         "text": {
-          "en": "Instant tax refund? Your passport and receipt, please. Then tap a credit card. It's only a hold, as a deposit.",
-          "zh": "办即买即退？请出示护照和小票，再刷一下信用卡。只是预授权担保，不扣钱。"
-        }
+          "en": "Passport and receipt, please.",
+          "zh": "请出示护照和购物单据。"
+        },
+        "_出处": "C 12/14 定稿"
       },
       {
         "taxRefund": true,
@@ -879,23 +898,43 @@
         "_说明": "C 12/12：288 × 11% = ¥31.68（含代理机构手续费）。信用卡是预授权担保，退税款选现金或电子支付领取；28 天内从口岸离境，不然从信用卡扣回。出处见 sh-q7 的 sources"
       },
       {
+        "speaker": "taxstaff",
+        "text": {
+          "en": "We've pre-authorised your card as a deposit. Here's your refund.",
+          "zh": "已经用信用卡做了预授权担保。这是您的退税款。"
+        },
+        "_出处": "C 12/14 定稿（玩家可以选现金或电子支付，所以没写 in cash）"
+      },
+      {
+        "speaker": "taxstaff",
+        "text": {
+          "en": "Leave China within 28 days, from any port.",
+          "zh": "28 天内离境，从任何口岸走都行。"
+        },
+        "_出处": "C 12/14 定稿"
+      },
+      {
         "speaker": "mimi",
         "text": {
-          "en": "¥31.68 back: 11% of ¥288, after the agent's fee. We must leave China within 28 days, or the money comes off the card.",
-          "zh": "退回 ¥31.68，是 ¥288 的 11%（已扣代理机构手续费）。要在 28 天内离境，不然会从信用卡扣回。"
+          "en": "¥31.68 back: 11% of ¥288, after the agent's fee.",
+          "zh": "退回 ¥31.68，是 ¥288 的 11%（已扣代理机构手续费）。"
         },
         "face": "wink"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Checked!",
-          "zh": "查过了！"
+          "en": "Checked! You can buy in Shanghai and leave from Beijing.",
+          "zh": "核查完毕！在上海买，从北京走也行。"
         },
-        "face": "wink"
+        "face": "wink",
+        "_出处": "C 12/14 定稿"
       },
       {
         "reveal": "sh-q7"
+      },
+      {
+        "card": "sh-c2"
       },
       {
         "set": "sh-refund"
@@ -905,13 +944,23 @@
         "badge": "shanghai"
       },
       {
-        "id": "sh-20",
         "speaker": "mimi",
         "text": {
-          "en": "Next, the high-speed train to Beijing. Baa.",
-          "zh": "下一站，坐高铁去北京。咩。"
+          "en": "Next, the high-speed train to Beijing.",
+          "zh": "下一站：坐高铁去北京。"
         },
-        "face": "happy"
+        "face": "smile",
+        "id": "sh-20"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "I booked this one for you. In Beijing, I'll show you how!",
+          "zh": "这张我替你买好了。到了北京，我教你怎么买！"
+        },
+        "face": "wink",
+        "id": "sh-20a",
+        "_出处": "C 12/14 定稿"
       },
       {
         "goal": ""
@@ -1195,6 +1244,18 @@
         "3": "Account > Bank Cards > Add.",
         "4": "Scan the shop's QR code to pay."
       }
+    },
+    "sh-c2": {
+      "status": "final",
+      "title": {
+        "en": "Instant tax refund at Yuyuan Station",
+        "zh": "豫园站即买即退"
+      },
+      "source": {
+        "name": "State Taxation Administration, 2026",
+        "checked": "2026-12-14"
+      },
+      "_说明": "卡面是 B 的 service_sh_c2（shanghai_v1.2），文字 C 12/14 定稿"
     }
   }
 }

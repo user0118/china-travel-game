@@ -19,6 +19,7 @@ export const EndingMixin = {
   // ---------- 对比卡 ----------
   showCompare() {
     if (this.profile.nationality !== 'Malaysia') return this.next();
+    this.S.flags['compare-shown'] = true;   // 后面咩咩补充红包、桔子那两句只给看过对比卡的人
     this.clearUI();
     this.mode = 'screen';
     const spec = this.W.ui2.compare_traditions;

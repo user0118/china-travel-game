@@ -93,11 +93,47 @@ export const CabinMixin = {
     let i = 0;
     this.zzzEv = this.time.addEvent({ delay: 550, loop: true, callback: () => spawn(i++) });
     this.sleepDim = this.w(this.add.rectangle(0, 0, 640, 360, 0x0E142C, 0.5).setOrigin(0).setDepth(7));
+    this.closeEyes();
     if (this.mimi) this.mimi.setVisible(true);
     this.next();
   },
 
+  // 睡着时闭眼：坐姿图每种发型宽度不同，眼睛位置也跟着变，所以在图上现场找——
+  // 头部那几行里，浅色高光点下面接着深色瞳孔的就是眼睛。用旁边的肤色盖住，再画一条下弯的短线
+  closeEyes() {
+    if (!this.player || !this.textures.exists('player_sit')) return;
+    const T = this.textures, key = 'player_sit';
+    const src = T.get(key).getSourceImage();
+    const px = (x, y) => T.getPixel(x, y, key);
+    const isHi = c => c && c.alpha > 200 && c.red > 240 && c.green > 215 && c.blue > 190;
+    const isDark = c => c && c.alpha > 200 && c.red < 110 && c.green < 60 && c.blue < 60;
+    const eyes = [];
+    for (let y = 28; y < 64 && eyes.length < 2; y++) {
+      for (let x = 2; x < src.width - 2; x++) {
+        if (isHi(px(x, y)) && isDark(px(x, y + 2)) && !eyes.some(e => Math.abs(e.x - x) < 6)) eyes.push({ x, y });
+      }
+    }
+    if (eyes.length !== 2) return;
+    const g = this.add.graphics().setDepth(this.player.depth + 0.5);
+    const ox = this.player.x, oy = this.player.y;
+    eyes.forEach(e => {
+      // 眼睛范围：高光往左右各扩一格，往下到瞳孔结束
+      let x0 = e.x - 1, x1 = e.x + 1;
+      while (x0 > 0 && isDark(px(x0, e.y + 2))) x0--;
+      while (x1 < src.width - 1 && isDark(px(x1, e.y + 2))) x1++;
+      let y1 = e.y + 2;
+      while (isDark(px(e.x, y1 + 1))) y1++;
+      const skin = px(x0, e.y + 1);
+      g.fillStyle(Phaser.Display.Color.GetColor(skin.red, skin.green, skin.blue), 1).fillRect(ox + x0 + 1, oy + e.y, x1 - x0 - 1, y1 - e.y + 1);
+      const mid = e.y + Math.floor((y1 - e.y) / 2) + 1;
+      g.fillStyle(0x58251F, 1).fillRect(ox + x0 + 1, mid, x1 - x0 - 1, 1);   // 闭着的眼
+      g.fillRect(ox + x0, mid - 1, 1, 1).fillRect(ox + x1, mid - 1, 1, 1);  // 两头往上翘一点
+    });
+    this.eyesClosed = this.w(g);
+  },
+
   cabinWake() {
+    if (this.eyesClosed) { this.eyesClosed.destroy(); this.eyesClosed = null; }
     if (this.zzzEv) this.zzzEv.remove();
     (this.zzz || []).forEach(t => t.destroy());
     this.zzz = null;

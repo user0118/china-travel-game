@@ -138,7 +138,8 @@ export function mergeUi2(world, json, dir) {
   // 没写 layer 的照 same_layout_as 那张（北京包）的底图和咩咩
   Object.entries(json).forEach(([k, v]) => {
     if (k === 'ui' || !v || typeof v !== 'object' || !Array.isArray(v.texts)) return;
-    const b = (/ui\.(\w+)/.exec(v.same_layout_as || '') || [])[1];
+    // 没写 same_layout_as 的服务卡（比如 service_sh_c2）照北京 service_bj_c1 的版式
+    const b = (/ui\.(\w+)/.exec(v.same_layout_as || '') || [])[1] || (/^service_/.test(k) && world.ui2.service_bj_c1 ? 'service_bj_c1' : undefined);
     const base = b && world.ui2[b];
     const spec = { ...(base || {}), ...v, text: v.texts, _dir: v.layer ? dir : (base ? base._dir : dir) };
     spec.mimi = base && base.mimi && typeof base.mimi === 'object' ? base.mimi : undefined;
@@ -1120,7 +1121,11 @@ export const Ui2Mixin = {
       // 底图上原来那两行的字不画，Total 换成实际金额
       const text = { '牛肉丸粿条': null, '¥18': null, '卤鹅片': null, '¥48': null, '×1': null, '¥66': '¥' + total(), 'Order placed': placed ? undefined : null };
       if (placed) {
-        this.phone3('order_cart', { text, extra, mimi: { face: 'happy', text: { en: 'Order placed! Food is on the way. Baa.', zh: '下单啦！菜马上就来。咩。' } }, space: () => this.next() });
+        // C 12/14：金额在 200 元以下，外卡不收手续费（跟 sh-q5 对上）
+        const t = total();
+        const say = t < 200 ? { en: `¥${t}? Under ¥200, so no card fee. Baa.`, zh: `${t} 块？不到 200，外卡没有手续费。咩。` }
+          : { en: `¥${t}. Over ¥200, so the foreign card fee applies.`, zh: `${t} 块，超过 200，外卡要收手续费。` };
+        this.phone3('order_cart', { text, extra, mimi: { face: 'happy', text: say }, space: () => this.next() });
         this.hot([0, 0, 640, 360], () => this.next(), 0);
         return;
       }

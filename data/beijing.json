@@ -498,6 +498,15 @@
         "_占位": true
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "No ticket needed: just tap your Visa or Mastercard at the gate.",
+          "zh": "不用买票，直接在闸机上拍 Visa 或万事达卡就能进站。"
+        },
+        "face": "wink",
+        "_出处": "C 12/14 定稿：北京没有「扫码坐地铁」的官方发布，有的是拍外卡"
+      },
+      {
         "goal": ""
       },
       {
@@ -561,15 +570,25 @@
         "face": "smile"
       },
       {
-        "id": "bj-12",
         "speaker": "vendor",
         "text": {
-          "en": "Some people hang the fu upside down. \"Upside-down fu\" sounds just like \"good luck has arrived\"!",
-          "zh": "有人把福字倒着贴，“福倒了”听起来就像“福到了”！"
-        }
+          "en": "Some people hang the fu upside down. 倒 dào, \"upside down\", sounds like 到 dào, \"arrive\". So luck has arrived!",
+          "zh": "有人把福倒着贴。「倒」和「到」同音，福倒了就是福到了！"
+        },
+        "id": "bj-12",
+        "_出处": "C 12/14 定稿"
       },
       {
         "lucky": "fu"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "On the front door, though, 福 usually goes the right way up.",
+          "zh": "不过大门上的福字一般是正着贴的。"
+        },
+        "face": "wink",
+        "_出处": "C 12/14 定稿"
       },
       {
         "id": "bj-12a",
@@ -1035,7 +1054,7 @@
         "checked": "2026-11-29"
       },
       "tip": {
-        "en": "Verify your passport before your trip, as it may take a few days.",
+        "en": "Verify your passport early. In our test it took about a day, so do it at least 3 days before you travel.",
         "zh": "出发前就做好护照核验，可能要几天。"
       },
       "card": {

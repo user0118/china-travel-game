@@ -212,10 +212,11 @@
       {
         "speaker": "cs-cook",
         "text": {
-          "en": "Welcome! Scan the code on the table to order.",
-          "zh": "欢迎！扫桌上的码点餐。"
+          "en": "Scan the code on the table to order. Our beef balls are the best!",
+          "zh": "扫桌上的码点菜。我们的牛肉丸最好吃！"
         },
-        "_占位": true
+        "id": "cs-03",
+        "_出处": "C 12/14 定稿"
       },
       {
         "speaker": "mimi",
@@ -359,6 +360,15 @@
         }
       },
       {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Tonight we \"gather round the stove\": New Year's Eve dinner. Try the blood clams!",
+          "zh": "今晚围炉，吃年夜饭。尝尝血蚶！"
+        },
+        "id": "cs-06",
+        "_出处": "C 12/14 定稿"
+      },
+      {
         "speaker": "cs-grandma",
         "text": {
           "en": "Eat, eat! There's plenty!",
@@ -440,12 +450,33 @@
         "_说明": "对比卡：只给入境卡上选马来西亚的玩家看（卡上写的是 In Malaysia）。四行内容等 C"
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Red envelopes: in Malaysia, elders give to the unmarried young, and bosses give staff too. Here, elders give to kids.",
+          "zh": "红包：在马来西亚，长辈给未婚的年轻人，老板也给员工。这里是长辈给小孩。"
+        },
+        "face": "smile",
+        "if": "compare-shown",
+        "_出处": "C 12/14 定稿（对比卡翻完后，可选）"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Mandarins: bring big ones in pairs. The host swaps two back to you!",
+          "zh": "桔子：带大的，要成双。主人会换两个给你带回去！"
+        },
+        "face": "wink",
+        "if": "compare-shown",
+        "_出处": "C 12/14 定稿"
+      },
+      {
         "speaker": "cs-grandma",
         "text": {
-          "en": "The new year has no Lichun. A \"widow year\". Bad for weddings!",
-          "zh": "新的一年没有立春，是寡年，不宜结婚！"
+          "en": "No Lichun this year. A \"widow year\". Bad for weddings!",
+          "zh": "今年没有立春，是寡年，不宜结婚！"
         },
-        "id": "cs-09"
+        "id": "cs-09",
+        "_出处": "C 12/14 定稿（C 写阿华的姑妈；场景里是阿嬷，卡上也写 Grandma says）"
       },
       {
         "quiz": "cs-q4"
@@ -453,20 +484,32 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "That's a folk saying. The calendar part is true: no Lichun from Feb 6 to Jan 25.",
-          "zh": "这是民间说法。历法那部分是真的：从 2 月 6 日到明年 1 月 25 日确实没有立春。"
+          "en": "That's a folk saying. A year without Lichun, the Beginning of Spring, is called a no-spring year, or a widow year.",
+          "zh": "这是民间说法。没有立春这个节气的年份，叫无春年，俗称寡年。"
         },
         "face": "smile",
-        "id": "cs-09a"
+        "id": "cs-09a",
+        "_出处": "组员 12/14 补充的定义（去掉了 lunar）"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Let's wish everyone a happy New Year!",
-          "zh": "我们给大家拜个年吧！"
+          "en": "The calendar part is true: no Lichun from Feb 6 to Jan 25.",
+          "zh": "历法那部分是真的：从 2 月 6 日到明年 1 月 25 日确实没有立春。"
         },
-        "face": "smile",
-        "_占位": true
+        "face": "wink",
+        "id": "cs-09b",
+        "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "新年好, xīn nián hǎo: Happy New Year! Stay up past midnight, then say it to everyone.",
+          "zh": "新年好！守岁过了午夜，就对大家说这句。"
+        },
+        "face": "happy",
+        "id": "cs-10",
+        "_出处": "C 12/14 定稿"
       },
       {
         "screen": "phrase_xinnianhao"
@@ -528,6 +571,15 @@
         },
         "face": "happy",
         "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Yingge teams parade through the streets over New Year.",
+          "zh": "过年期间，英歌队会在街上巡游。"
+        },
+        "face": "smile",
+        "_出处": "C 12/14 定稿：2027 场次还没出，不写具体时间"
       },
       {
         "badge": "chaoshan"
@@ -631,14 +683,14 @@
     },
     "cs-q4": {
       "question": {
-        "en": "The new year is a \"widow year\" with no Lichun, so it's bad for weddings.",
-        "zh": "新的一年没有立春，是寡年，不宜结婚。"
+        "en": "No Lichun this year, so it's a \"widow year\", bad for weddings.",
+        "zh": "今年没有立春，是寡年，不宜结婚。"
       },
       "answer": false,
       "verdict": "folk",
       "explanation": {
-        "en": "That's a folk saying. The calendar part is true: no Lichun from Feb 6, 2027 to Jan 25, 2028.",
-        "zh": "这是民间说法。历法那部分是真的：2027 年 2 月 6 日到 2028 年 1 月 25 日之间确实没有立春。"
+        "en": "That's a folk saying. A year without Lichun, the Beginning of Spring, is called a no-spring year, or a widow year. The calendar part is true: no Lichun from Feb 6, 2027 to Jan 25, 2028.",
+        "zh": "这是民间说法。没有立春节气的年份叫无春年，俗称寡年。历法那部分是真的：2027 年 2 月 6 日到 2028 年 1 月 25 日之间确实没有立春。"
       },
       "tip": {
         "en": "Just listen politely. It's a saying, not a rule.",
