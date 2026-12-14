@@ -1,0 +1,135 @@
+// 小游戏大厅「New Year Fair」（B 的 hub/）：庙会街景、四块摊位木牌、横批、玩家和咩咩背对镜头
+//   ← → 选摊位，Space / 点木牌进去；木牌上写游戏名、最高分 ★，拿到印章就盖在圆槽里
+//   集齐 4 枚印章：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
+
+import { MG, GAMES, MiniScene, loadRec, saveRec, fmtTime } from './common.js';
+
+export class FairScene extends MiniScene {
+  constructor() { super('Fair'); }
+
+  preload() {
+    MiniScene.loadCommon(this);
+    ['scene_fair_bg', 'stall_sign', 'stall_sign_lit', 'icon_star', 'banner_red_150x34', 'mimi_bubble_176x42', 'mimi_excl'].forEach(n => this.img('fair_' + n, 'hub/' + n + '.png'));
+    ['nian', 'lantern', 'yingge', 'mahjong'].forEach(k => this.img('fair_st24_' + k, `hub/stamps/stamp_${k}_24.png`));
+    if (!this.textures.exists('fair_burst')) this.load.spritesheet('fair_burst', MG + 'hub/burst_sheet_9x128.png', { frameWidth: 128, frameHeight: 128 });
+    if (!this.textures.exists('mimi')) this.load.spritesheet('mimi', 'assets/mimi/mimi_sheet.png', { frameWidth: 32, frameHeight: 48 });
+    if (!this.textures.exists('mimi_newyear')) this.load.spritesheet('mimi_newyear', MG + 'mimi/mimi_newyear_sheet.png', { frameWidth: 32, frameHeight: 48 });
+  }
+
+  create(data) {
+    this.setup();
+    const H = this.L.hub;
+    const rec = loadRec();
+    this.add.image(0, 0, 'fair_scene_fair_bg').setOrigin(0);
+
+    // 横批：两根绳 + 金字
+    const g = this.add.graphics();
+    g.fillStyle(0xB0783C, 1).fillRect(259, 0, 2, H.banner.xy[1]).fillRect(381, 0, 2, H.banner.xy[1]);
+    this.add.image(H.banner.xy[0], H.banner.xy[1], 'fair_banner_red_150x34').setOrigin(0);
+    this.bannerT = this.T({ ...H.banner.text, anchor: 'mm', color: H.banner.text.color });
+
+    // 四块木牌
+    this.signs = H.stalls.map((s, i) => {
+      const w = 127, left = s.cx - w / 2, top = H.sign_y;
+      const ropes = this.add.graphics();
+      [17, 108].forEach(dx => { ropes.fillStyle(0x784A28, 1).fillRect(left + dx, 0, 2, top + 4); ropes.fillStyle(0xA06838, 1).fillRect(left + dx, 0, 1, top + 4); });
+      const img = this.add.image(left, top, 'fair_stall_sign').setOrigin(0);
+      const st = H.sign_text;
+      this.T({ ...st.name, x: left + st.name.dx, y: top + st.name.dy, text: s.name });
+      this.add.image(left + st.star.dx, top + st.star.dy, 'fair_icon_star').setOrigin(0);
+      const r = rec.games[s.key];
+      const best = r && r.best != null ? (s.key === 'mahjong' ? fmtTime(r.best) : String(r.best)) : '—';
+      this.T({ ...st.best, x: left + st.best.dx, y: top + st.best.dy, text: best });
+      if (rec.stamps[s.key]) this.add.image(left + H.stamp.slot_center[0], top + H.stamp.slot_center[1], 'fair_st24_' + s.key);
+      this.hit([left, top, w, 92], () => this.enter(i)).on('pointerover', () => this.select(i));
+      return { ...s, img, left };
+    });
+
+    // 玩家、咩咩背对镜头（3 倍）
+    const P = H.player, M = H.mimi;
+    if (this.textures.exists('player')) this.add.sprite(P.top_left[0], P.top_left[1], 'player', 12).setOrigin(0).setScale(P.scale);
+    this.mimi = this.add.sprite(M.top_left[0], M.top_left[1], rec.outfit ? 'mimi_newyear' : 'mimi', 16).setOrigin(0).setScale(M.scale);
+
+    this.T({ text: '← →  choose     Space  play', x: 320, y: 350, size: 10, color: '#FCEBC8', anchor: 'mm' });
+    this.sel = H.stalls.findIndex(s => GAMES[s.key].scene === (data && data.from));
+    if (this.sel < 0) this.sel = 1;   // 默认选猜灯谜
+    this.select(this.sel);
+    this.key('LEFT', () => this.select((this.sel + 3) % 4));
+    this.key('RIGHT', () => this.select((this.sel + 1) % 4));
+    this.key('SPACE', () => this.enter(this.sel));
+    this.key('ENTER', () => this.enter(this.sel));
+
+    const n = Object.keys(rec.stamps).filter(k => rec.stamps[k]).length;
+    if (n >= 4 && !rec.outfit) this.later(400, () => this.allFour());
+    else this.say(n >= 4 ? ['Happy New Year!', 'Play again any time. Baa.'] : ['Pick a stall!', 'Win a stamp at each. Baa.']);
+  }
+
+  select(i) {
+    this.sel = i;
+    const off = this.L.hub.sign.lit_offset;
+    this.signs.forEach((s, k) => {
+      s.img.setTexture(k === i ? 'fair_stall_sign_lit' : 'fair_stall_sign');
+      s.img.x = s.left + (k === i ? off[0] : 0);
+    });
+  }
+
+  enter(i) {
+    const s = this.signs[i];
+    const scene = GAMES[s.key].scene;
+    if (!scene) return this.say([`${s.name}:`, 'coming soon! Baa.']);
+    this.cleanup();
+    this.scene.start(scene);
+  }
+
+  // 咩咩的泡泡（两行小字），过一会儿自己消失
+  say(lines, ms = 2600) {
+    if (this.bubble) this.bubble.destroy();
+    const B = this.L.hub.all4.bubble;
+    const c = this.add.container(0, 0).setDepth(3000);
+    c.add(this.add.image(B.xy[0], B.xy[1], 'fair_mimi_bubble_176x42').setOrigin(0));
+    lines.forEach((l, k) => this.T({ text: l, x: B.text.x_center, y: B.text.y[k], size: B.text.size, color: B.text.color, anchor: 'mm' }).forEach(o => c.add(o)));
+    this.bubble = c;
+    if (ms) this.later(ms, () => { if (this.bubble === c) { c.destroy(); this.bubble = null; } });
+  }
+
+  // 集齐 4 枚：咩咩转身、冒「!」、转圈、换新年装、烟花、横批换字（照 hub.all4 的顺序）
+  allFour() {
+    const m = this.mimi;
+    const A = this.L.hub.all4;
+    const burst = this.add.sprite(A.burst.top_left[0], A.burst.top_left[1], 'fair_burst', 0).setOrigin(0).setVisible(false).setDepth(2000);
+    const seq = [];
+    seq.push([250, () => m.setFrame(0)]);
+    seq.push([600, () => { this.excl = this.add.image(399, 197, 'fair_mimi_excl').setOrigin(0); }]);
+    let d = 140, f = 0;
+    [8, 16, 12, 0, 8, 16, 12].forEach(fr => { const k = f++; seq.push([d, () => { if (this.excl) { this.excl.destroy(); this.excl = null; } m.setFrame(fr); burst.setVisible(true).setFrame(Math.min(k, 6)); }]); d = Math.max(60, d - 14); });
+    seq.push([90, () => { m.setTexture('mimi_newyear', 0); burst.setFrame(7); }]);
+    seq.push([90, () => burst.setFrame(8)]);
+    seq.push([1500, () => { burst.destroy(); this.say(['New Year outfit', 'unlocked! Baa.'], 1500); }]);
+    seq.push([10, () => {
+      const r = loadRec(); r.outfit = true; saveRec(r);
+      this.bannerT.forEach(o => o.setText('新 年 好'));
+      this.fireworks();
+      this.say(["Fireworks only where", "it's allowed! Baa."], 3000);
+    }]);
+    let t = 0;
+    seq.forEach(([wait, fn]) => { this.later(t, fn); t += wait; });
+  }
+
+  fireworks() {
+    const cols = [0xFFD86A, 0xF06A4A, 0xFCEBC8, 0x9ED8FF];
+    for (let i = 0; i < 7; i++) {
+      this.later(i * 220, () => {
+        const x = 80 + Math.random() * 480, y = 40 + Math.random() * 80, c = cols[i % 4];
+        const line = this.add.rectangle(x, 200, 1, 8, c).setOrigin(0.5).setDepth(1500);
+        this.tweens.add({ targets: line, y, duration: 420, onComplete: () => {
+          line.destroy();
+          for (let k = 0; k < 14; k++) {
+            const a = k / 14 * Math.PI * 2;
+            const dot = this.add.rectangle(x, y, 2, 2, c).setDepth(1500);
+            this.tweens.add({ targets: dot, x: x + Math.cos(a) * 26, y: y + Math.sin(a) * 26 + 6, alpha: 0, duration: 980, onComplete: () => dot.destroy() });
+          }
+        } });
+      });
+    }
+  }
+}

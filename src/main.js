@@ -15,6 +15,8 @@ import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
 import { ReelsScene } from './reels.js';
 import { CabinMixin, loadCabin, sitFile } from './cabin.js';
 import { TransitMixin, loadTransit, sitNeutralFile } from './transit.js';
+import { FairScene } from './minigames/fair.js';
+import { RiddleScene } from './minigames/riddle.js';
 import { EndingMixin } from './ending.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
@@ -230,6 +232,7 @@ class BootScene extends Phaser.Scene {
       // 序章先开：刷视频只要它自己的几张图，先让玩家看到画面。
       // 其他章节的图（机舱、上海、北京……）等刷视频的图下完，再在后台慢慢下；进机舱前还没下完就显示 Loading
       this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
+      if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 没存档也能直接进庙会（测试用）
       this.registry.set('assetsReady', false);
       this.load.once('complete', () => {
         if (this.failed.length) console.error('[年好] 读不到：\n' + [...new Set(this.failed)].join('\n'));
@@ -246,6 +249,7 @@ class BootScene extends Phaser.Scene {
       this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
       if (!profile.look) return this.scene.start('Reels');   // 序章：刷手机 → 吸入 → 捏人 → 前测 → 机舱
       this.makeAnims(world);
+      if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 网址加 ?fair 直接进庙会
       this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
     });
     this.load.start();
@@ -1458,7 +1462,7 @@ function startGame(profile) {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
-    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene]
+    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, FairScene, RiddleScene]
   });
   window.__game = game; // 方便在 Console 里调试
 }

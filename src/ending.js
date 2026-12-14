@@ -145,8 +145,18 @@ export const EndingMixin = {
     const items = this.screen2('share_card', { extra, mimi: false });
     this.endButton(items, 'Download', () => this.downloadCard());
     this.endButton(items, 'Play again', () => { location.href = location.pathname; });
-    this.primary2(null, () => this.showEnding());
+    // 看完分享卡：咩咩说庙会开了，进小游戏大厅（玩法说明 v2 第 0 节）
+    this.primary2(null, () => this.toFair());
     this.ui.add(this.continueHint(624, 352));
+  },
+
+  toFair() {
+    this.clearUI();
+    this.mode = 'screen';
+    this.say2({ speaker: 'mimi', face: 'happy', text: { en: 'The New Year Fair is open! Want to play?', zh: '年货庙会开张啦！要去玩吗？' } }, () => {
+      this.cameras.main.fadeOut(300, 0, 0, 0);
+      this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Fair'));
+    });
   },
 
   // 存成图片：截下整个画面
