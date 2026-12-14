@@ -15,6 +15,8 @@ import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
 import { ReelsScene } from './reels.js';
 import { CabinMixin, loadCabin, sitFile } from './cabin.js';
 import { TransitMixin, loadTransit, sitNeutralFile } from './transit.js';
+import { FairScene } from './minigames/fair.js';
+import { RiddleScene } from './minigames/riddle.js';
 import { EndingMixin } from './ending.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
@@ -22,7 +24,13 @@ import { TitlesMixin, loadTitles } from './titles.js';
 // 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
 // 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
 const DOTS = /( *)[\u00B7\u2219\u22C5\u30FB]( *)/g;
-export const undot = v => (typeof v === 'string' ? v.replace(DOTS, (m, a, b) => ' '.repeat(a.length + b.length >= 4 ? 3 : a.length + b.length >= 2 ? 2 : 1)) : v);
+// 也不要出现 lunar（老师 12 月提醒过）：B 包里的日期、卡片文字在画的时候替换
+const LUNAR = [[/\bLunar New Year\b/gi, 'New Year'], [/\blunar month\b/gi, 'month'], [/\blunar\b/gi, 'Chinese'],
+  // 羊年统一叫 Year of the Goat（12/14 定）
+  [/Year of the Sheep/g, 'Year of the Goat'], [/YearOfTheSheep/g, 'YearOfTheGoat']];
+export const undot = v => (typeof v === 'string'
+  ? LUNAR.reduce((t, [re, to]) => t.replace(re, to), v.replace(DOTS, (m, a, b) => ' '.repeat(a.length + b.length >= 4 ? 3 : a.length + b.length >= 2 ? 2 : 1)))
+  : v);
 (() => {
   const T = Phaser.GameObjects.Text.prototype;
   const setText = T.setText;
@@ -230,6 +238,7 @@ class BootScene extends Phaser.Scene {
       // 序章先开：刷视频只要它自己的几张图，先让玩家看到画面。
       // 其他章节的图（机舱、上海、北京……）等刷视频的图下完，再在后台慢慢下；进机舱前还没下完就显示 Loading
       this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
+      if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 没存档也能直接进庙会（测试用）
       this.registry.set('assetsReady', false);
       this.load.once('complete', () => {
         if (this.failed.length) console.error('[年好] 读不到：\n' + [...new Set(this.failed)].join('\n'));
@@ -246,6 +255,7 @@ class BootScene extends Phaser.Scene {
       this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
       if (!profile.look) return this.scene.start('Reels');   // 序章：刷手机 → 吸入 → 捏人 → 前测 → 机舱
       this.makeAnims(world);
+      if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 网址加 ?fair 直接进庙会
       this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
     });
     this.load.start();
@@ -335,6 +345,7 @@ class ZoneScene extends Phaser.Scene {
     if (zone.cabin) {
       // 序章：机舱（src/cabin.js）
       this.cabinBuild();
+      this.cabinSkipButton();
       cam.centerOn(GAME_W / 2, GAME_H / 2);
       this.bubble = this.w(this.add.sprite(0, 0, 'emotes', EMOTE.dots).setOrigin(0.5, 1).setVisible(false));
     } else if (zone.metro) {
@@ -397,7 +408,8 @@ class ZoneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-ENTER', () => this.advance());
     this.input.keyboard.on('keydown-T', () => this.keyChoice && this.keyChoice(true));
     this.input.keyboard.on('keydown-F', () => this.keyChoice && this.keyChoice(false));
-    this.input.keyboard.on('keydown-G', () => this.toggleDebug());
+    // 调试（碰撞框、坐标）只给开发用：网址后面加 ?debug 才能按 G 打开，玩家误按不会出现
+    if (/[?&]debug\b/.test(location.search)) this.input.keyboard.on('keydown-G', () => this.toggleDebug());
     this.input.keyboard.on('keydown', ev => { if (this.onKey) this.onKey(ev); });   // 付款键盘等
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => this.choiceGo && this.choiceGo[i] && this.choiceGo[i]()));
     this.input.keyboard.on('keydown-C', () => this.toggleLang());
@@ -406,6 +418,15 @@ class ZoneScene extends Phaser.Scene {
     const enterFlag = 'enter:' + this.zoneId;
     if (zone.enter && !this.S.flags[enterFlag]) {
       this.S.flags[enterFlag] = true;
+      // 进场第一步是整屏的（交通过场、章节动画、快报）：先盖一块底色，等它画出来，
+      // 不然淡入后会先闪一下玩家和咩咩站在地上（组员 12/14 反馈）
+      const first = ((this.W.dialogues || {})[zone.enter] || [])[0] || {};
+      const fullScreen = first.transit || first.screen || (first.subtitle && /\d{4}/.test(en(first.subtitle)));
+      if (fullScreen) {
+        this.ui.add(this.add.rectangle(0, 0, 640, 360, 0x40332E).setOrigin(0));
+        if (this.hud) this.hud.setVisible(false);
+        if (this.mimi) this.mimi.setVisible(false);
+      }
       this.time.delayedCall(350, () => this.play(zone.enter));
     } else {
       this.showIdleHint();
@@ -815,6 +836,8 @@ class ZoneScene extends Phaser.Scene {
       if (s.station) return this.showStation2();
       if (s.phone === 'signup') return this.phoneSignup(s);
       if (s.border) return this.showBorder2();
+      if (s.sleep) return this.cabinSleep();
+      if (s.wake) return this.cabinWake();
       if (s.announce) return this.showAnnounce(s);
       if (s.attendant) return this.attendantWalk();
       if (s.arrival) return this.showArrival();
@@ -1396,7 +1419,10 @@ function convertScenes(scenes, dir, world) {
       st.fixed = true;
       const side = w => (c.seated_sides || []).find(x => x.who === w);
       const pl = side('player') || c.player, mi = side('mimi') || c.mimi;
-      st.start = { player: { x: pl.x, feet: pl.feet }, mimi: { x: mi.x, feet: mi.feet } };
+      // 坐着只露上半身（B 的设定）：B 写的 feet 是露出来那截的下缘（裁口落在椅面上），
+      // 不是整个人的脚底，所以脚底要再往下 (48 − 裁到第几行) × 2
+      const feetOf = o => o.feet + (o.crop_rows ? (48 - o.crop_rows) * 2 : 0);
+      st.start = { player: { x: pl.x, feet: feetOf(pl) }, mimi: { x: mi.x, feet: feetOf(mi) } };
       st.fixedPose = { player: { frame: pl.frame, crop: pl.crop_rows, scale: 2 }, mimi: { frame: mi.frame, crop: mi.crop_rows, scale: 2 } };
     }
     if (c.dialog && c.dialog.delay_ms) st.dialogDelay = c.dialog.delay_ms;
@@ -1447,7 +1473,7 @@ function startGame(profile) {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
-    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene]
+    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, FairScene, RiddleScene]
   });
   window.__game = game; // 方便在 Console 里调试
 }

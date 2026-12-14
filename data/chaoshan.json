@@ -1,6 +1,9 @@
 {
   "city": "chaoshan",
-  "name": { "en": "Chaoshan", "zh": "潮汕" },
+  "name": {
+    "en": "Chaoshan",
+    "zh": "潮汕"
+  },
   "_说明": "第 4 章潮汕（2027-02-05 除夕）+ 尾声（初一）。画面和顺序照 B 的 assets/chaoshan_v1（README 第一节）。B 的顺序里网约车在民宿聊天前面，但叫车界面上咩咩说「房东发来了地址」，所以这里先聊天、再叫车。台词、题目解释都是 A 按 B 的占位字写的草稿（标 _占位 / _待C），等 C 定稿再换。",
   "ui": {
     "chapter_title": "chaoshan_v1/chapter_title",
@@ -9,12 +12,66 @@
     "badge_collected": "chaoshan_v1/badge_collected"
   },
   "npcs": [
-    { "id": "cs-cook", "name": { "en": "Noodle Shop Owner", "zh": "粿条店老板" }, "sprite": "npc_cs_restaurant_owner", "portrait": "cs_restaurant_owner", "portraitDir": "assets/chaoshan_v1.1/" },
-    { "id": "cs-driver", "name": { "en": "Driver", "zh": "司机" }, "sprite": "npc_cs_driver", "portrait": "cs_driver", "portraitDir": "assets/chaoshan_v1.1/" },
-    { "id": "cs-host", "name": { "en": "Guesthouse Owner", "zh": "民宿老板" }, "sprite": "npc_cs_owner", "portrait": "cs_owner", "portraitDir": "assets/chaoshan_v1.1/" },
-    { "id": "cs-hostwife", "name": { "en": "Owner's Wife", "zh": "老板娘" }, "sprite": "npc_cs_owner_wife", "portrait": "cs_owner_wife", "portraitDir": "assets/chaoshan_v1.1/" },
-    { "id": "cs-grandma", "name": { "en": "Grandma", "zh": "阿嬷" }, "sprite": "npc_cs_grandma", "portrait": "cs_grandma", "portraitDir": "assets/chaoshan_v1.1/" },
-    { "id": "cs-daughter", "name": { "en": "Daughter", "zh": "女儿" }, "sprite": "npc_cs_daughter", "portrait": "cs_daughter", "portraitDir": "assets/chaoshan_v1.1/" }
+    {
+      "id": "cs-cook",
+      "name": {
+        "en": "Noodle Shop Owner",
+        "zh": "粿条店老板"
+      },
+      "sprite": "npc_cs_restaurant_owner",
+      "portrait": "cs_restaurant_owner",
+      "portraitDir": "assets/chaoshan_v1.1/"
+    },
+    {
+      "id": "cs-driver",
+      "name": {
+        "en": "Driver",
+        "zh": "司机"
+      },
+      "sprite": "npc_cs_driver",
+      "portrait": "cs_driver",
+      "portraitDir": "assets/chaoshan_v1.1/"
+    },
+    {
+      "id": "cs-host",
+      "name": {
+        "en": "Guesthouse Owner",
+        "zh": "民宿老板"
+      },
+      "sprite": "npc_cs_owner",
+      "portrait": "cs_owner",
+      "portraitDir": "assets/chaoshan_v1.1/"
+    },
+    {
+      "id": "cs-hostwife",
+      "name": {
+        "en": "Owner's Wife",
+        "zh": "老板娘"
+      },
+      "sprite": "npc_cs_owner_wife",
+      "portrait": "cs_owner_wife",
+      "portraitDir": "assets/chaoshan_v1.1/"
+    },
+    {
+      "id": "cs-grandma",
+      "name": {
+        "en": "Grandma",
+        "zh": "阿嬷"
+      },
+      "sprite": "npc_cs_grandma",
+      "portrait": "cs_grandma",
+      "portraitDir": "assets/chaoshan_v1.1/"
+    },
+    {
+      "id": "cs-daughter",
+      "name": {
+        "en": "Daughter",
+        "zh": "女儿"
+      },
+      "sprite": "npc_cs_daughter",
+      "portrait": "cs_daughter",
+      "portraitDir": "assets/chaoshan_v1.1/"
+    }
   ],
   "zones": {
     "cs-street": {
@@ -22,15 +79,46 @@
       "stage": "CS1_street",
       "enter": "cs-arrive",
       "npcs": [
-        { "id": "cs-cook", "talk": [{ "unless": "cs-ordered", "dialogue": "cs-cook" }, { "dialogue": "cs-cook-again" }] },
-        { "id": "cs-driver", "talk": [{ "dialogue": "cs-driver" }] }
+        {
+          "id": "cs-cook",
+          "talk": [
+            {
+              "unless": "cs-ordered",
+              "dialogue": "cs-cook"
+            },
+            {
+              "dialogue": "cs-cook-again"
+            }
+          ]
+        },
+        {
+          "id": "cs-driver",
+          "talk": [
+            {
+              "dialogue": "cs-driver"
+            }
+          ]
+        }
       ]
     },
     "cs-guesthouse": {
       "_说明": "CS-2 民宿门口（傍晚）：老板办入住",
       "stage": "CS2_guesthouse",
       "enter": "cs-guesthouse-arrive",
-      "npcs": [{ "id": "cs-host", "talk": [{ "unless": "cs-checkin", "dialogue": "cs-checkin" }, { "dialogue": "cs-host-again" }] }]
+      "npcs": [
+        {
+          "id": "cs-host",
+          "talk": [
+            {
+              "unless": "cs-checkin",
+              "dialogue": "cs-checkin"
+            },
+            {
+              "dialogue": "cs-host-again"
+            }
+          ]
+        }
+      ]
     },
     "cs-dinner": {
       "_说明": "CS-3 年夜饭：固定镜头。烟花爆竹题在饭桌上揭晓 → 红包、对比卡（马来西亚玩家）→ 新年好",
@@ -41,7 +129,20 @@
       "_说明": "EP-1 初一街头：一家人拜年",
       "stage": "EP1_new_year_morning",
       "enter": "ep-morning-arrive",
-      "npcs": [{ "id": "cs-host", "talk": [{ "unless": "ep-greeted", "dialogue": "ep-greet" }, { "dialogue": "ep-host-again" }] }]
+      "npcs": [
+        {
+          "id": "cs-host",
+          "talk": [
+            {
+              "unless": "ep-greeted",
+              "dialogue": "ep-greet"
+            },
+            {
+              "dialogue": "ep-host-again"
+            }
+          ]
+        }
+      ]
     },
     "ep-yingge": {
       "_说明": "EP-2 英歌表演：固定镜头，表演 2 秒后咩咩说话 → 潮汕徽章 → 核查报告 → 数据新闻页 / 分享卡",
@@ -51,96 +152,542 @@
   },
   "dialogues": {
     "cs-arrive": [
-      { "transit": { "from": "chengdu", "to": "chaoshan", "by": "plane", "card": "city_card_chaoshan" } },
-      { "subtitle": { "en": "February 5, 2027  New Year's Eve  Chaoshan", "zh": "2027年2月5日  除夕  潮汕" }, "screen": "chapter_title" },
-      { "screen": "news_flash", "_说明": "汕头、揭阳、潮州 2026 春节增速前三（携程国内预订）" },
-      { "speaker": "mimi", "text": { "en": "Chaoshan! It's New Year's Eve! First, let's find a place to stay tonight.", "zh": "潮汕！今天就是除夕！先找个今晚住的地方。" }, "face": "happy", "_占位": true },
-      { "phone": "chat" },
-      { "phone": "ride" },
-      { "speaker": "cs-driver", "text": { "en": "Here we are! The guesthouse is just down the street.", "zh": "到啦！民宿就在这条街前面。" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "I'm starving. That noodle shop smells amazing!", "zh": "我饿扁了。那家粿条店好香！" }, "face": "happy", "_占位": true },
-      { "goal": "Eat at the noodle shop", "target": "npc:cs-cook" }
+      {
+        "transit": {
+          "from": "chengdu",
+          "to": "chaoshan",
+          "by": "plane",
+          "card": "city_card_chaoshan"
+        }
+      },
+      {
+        "subtitle": {
+          "en": "February 5, 2027  New Year's Eve  Chaoshan",
+          "zh": "2027年2月5日  除夕  潮汕"
+        },
+        "screen": "chapter_title"
+      },
+      {
+        "screen": "news_flash",
+        "_说明": "汕头、揭阳、潮州 2026 春节增速前三（携程国内预订）"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Chaoshan! It's New Year's Eve! First, let's find a place to stay tonight.",
+          "zh": "潮汕！今天就是除夕！先找个今晚住的地方。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "phone": "chat"
+      },
+      {
+        "phone": "ride"
+      },
+      {
+        "speaker": "cs-driver",
+        "text": {
+          "en": "Here we are! The guesthouse is just down the street.",
+          "zh": "到啦！民宿就在这条街前面。"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "I'm starving. That noodle shop smells amazing!",
+          "zh": "我饿扁了。那家粿条店好香！"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "goal": "Eat at the noodle shop",
+        "target": "npc:cs-cook"
+      }
     ],
     "cs-cook": [
-      { "speaker": "cs-cook", "text": { "en": "Welcome! Scan the code on the table to order.", "zh": "欢迎！扫桌上的码点餐。" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "Let's set the menu to \"No pork\" first.", "zh": "先把菜单设成「不含猪肉」。" }, "face": "smile", "_占位": true },
-      { "phone": "order" },
-      { "set": "cs-ordered" },
-      { "speaker": "cs-cook", "text": { "en": "Got your order. Coming right up!", "zh": "收到，马上就来！" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "Yum! Now let's check in at the guesthouse before dinner.", "zh": "好吃！年夜饭前先去民宿办入住。" }, "face": "happy", "_占位": true },
-      { "goal": "" },
-      { "goto": "cs-guesthouse" }
+      {
+        "speaker": "cs-cook",
+        "text": {
+          "en": "Welcome! Scan the code on the table to order.",
+          "zh": "欢迎！扫桌上的码点餐。"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Let's set the menu to \"No pork\" first.",
+          "zh": "先把菜单设成「不含猪肉」。"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "phone": "order"
+      },
+      {
+        "set": "cs-ordered"
+      },
+      {
+        "speaker": "cs-cook",
+        "text": {
+          "en": "Got your order. Coming right up!",
+          "zh": "收到，马上就来！"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Yum! Now let's check in at the guesthouse before dinner.",
+          "zh": "好吃！年夜饭前先去民宿办入住。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "cs-guesthouse"
+      }
     ],
     "cs-cook-again": [
-      { "speaker": "cs-cook", "text": { "en": "Happy New Year! Come again!", "zh": "新年快乐！下次再来！" }, "_占位": true }
+      {
+        "speaker": "cs-cook",
+        "text": {
+          "en": "Happy New Year! Come again!",
+          "zh": "新年快乐！下次再来！"
+        },
+        "_占位": true
+      }
     ],
     "cs-driver": [
-      { "speaker": "cs-driver", "text": { "en": "Always check the plate before you get in. Happy New Year!", "zh": "上车前记得核对车牌。新年快乐！" }, "_占位": true }
+      {
+        "speaker": "cs-driver",
+        "text": {
+          "en": "Always check the plate before you get in. Happy New Year!",
+          "zh": "上车前记得核对车牌。新年快乐！"
+        },
+        "_占位": true
+      }
     ],
     "cs-guesthouse-arrive": [
-      { "subtitle": { "en": "Cozy Homestay  Evening", "zh": "民宿  傍晚" } },
-      { "goal": "Check in with the owner", "target": "npc:cs-host" }
+      {
+        "subtitle": {
+          "en": "Cozy Homestay  Evening",
+          "zh": "民宿  傍晚"
+        }
+      },
+      {
+        "goal": "Check in with the owner",
+        "target": "npc:cs-host"
+      }
     ],
     "cs-checkin": [
-      { "speaker": "cs-host", "text": { "en": "Welcome! Can I see your passport? I need to register you.", "zh": "欢迎！能看下护照吗？要给你登记。" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "Foreign guests need to be registered with the police within 24 hours. Guesthouses that take foreign guests do it for you.", "zh": "外国客人要在 24 小时内办住宿登记。接待外国客人的民宿会帮你办。" }, "face": "smile", "_待C": "核对住宿登记的说法" },
-      { "speaker": "cs-host", "text": { "en": "All done! Stay for dinner. It's New Year's Eve!", "zh": "好了！留下来吃年夜饭吧，今天除夕！" }, "_占位": true },
-      { "set": "cs-checkin" },
-      { "goal": "" },
-      { "goto": "cs-dinner" }
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "A post said small guesthouses won't take foreigners. Let's check.",
+          "zh": "有帖子说小民宿不接待外国人。我们查查看。"
+        },
+        "face": "curious",
+        "id": "cs-04"
+      },
+      {
+        "raise": "cs-q3"
+      },
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Welcome! Passport, please. I need to register your stay.",
+          "zh": "欢迎！请出示护照，我要帮你登记住宿。"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked! They can't turn you away just for being foreign. Message first, though.",
+          "zh": "核查完毕！不能因为你是外国人就拒绝你。不过最好先发消息问。"
+        },
+        "face": "wink",
+        "id": "cs-05"
+      },
+      {
+        "reveal": "cs-q3"
+      },
+      {
+        "card": "cs-c1"
+      },
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "All done! Stay for dinner. It's New Year's Eve!",
+          "zh": "好了！留下来吃年夜饭吧，今天除夕！"
+        },
+        "_占位": true
+      },
+      {
+        "set": "cs-checkin"
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "cs-dinner"
+      }
     ],
     "cs-host-again": [
-      { "speaker": "cs-host", "text": { "en": "Dinner's almost ready!", "zh": "年夜饭快好了！" }, "_占位": true }
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Dinner's almost ready!",
+          "zh": "年夜饭快好了！"
+        },
+        "_占位": true
+      }
     ],
     "cs-dinner": [
-      { "subtitle": { "en": "New Year's Eve dinner", "zh": "年夜饭" } },
-      { "speaker": "cs-grandma", "text": { "en": "Eat, eat! There's plenty!", "zh": "吃，吃！多得是！" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "At midnight, will there be firecrackers everywhere? A post said you can set them off anywhere…", "zh": "到了半夜，是不是到处放鞭炮？有帖子说哪里都能放……" }, "face": "curious", "_占位": true },
-      { "raise": "cs-q1" },
-      { "speaker": "cs-host", "text": { "en": "No firecrackers here, though. This district doesn't allow them.", "zh": "不过我们这里不能放鞭炮，这个区禁放。" }, "_占位": true },
-      { "reveal": "cs-q1" },
-      { "speaker": "cs-daughter", "text": { "en": "Here, a red envelope for you! Happy New Year!", "zh": "给你一个红包！新年快乐！" }, "_占位": true },
-      { "speaker": "mimi", "text": { "en": "A red envelope! Take it with both hands, and say thank you.", "zh": "红包！双手接，再说声谢谢。" }, "face": "happy", "_占位": true },
-      { "compare": true, "_说明": "对比卡：只给入境卡上选马来西亚的玩家看（卡上写的是 In Malaysia）。四行内容等 C" },
-      { "speaker": "mimi", "text": { "en": "Let's wish everyone a happy New Year!", "zh": "我们给大家拜个年吧！" }, "face": "smile", "_占位": true },
-      { "screen": "phrase_xinnianhao" },
-      { "goto": "ep-morning" }
+      {
+        "subtitle": {
+          "en": "New Year's Eve dinner",
+          "zh": "年夜饭"
+        }
+      },
+      {
+        "speaker": "cs-grandma",
+        "text": {
+          "en": "Eat, eat! There's plenty!",
+          "zh": "吃，吃！多得是！"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "At midnight, will there be firecrackers everywhere? A post said you can set them off anywhere…",
+          "zh": "到了半夜，是不是到处放鞭炮？有帖子说哪里都能放……"
+        },
+        "face": "curious",
+        "_占位": true
+      },
+      {
+        "raise": "cs-q1"
+      },
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "No firecrackers here, though. This district doesn't allow them.",
+          "zh": "不过我们这里不能放鞭炮，这个区禁放。"
+        },
+        "_占位": true
+      },
+      {
+        "reveal": "cs-q1"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked! Each city sets its own rules. Downtown Shantou bans firecrackers.",
+          "zh": "核查完毕！每座城市规定不一样，汕头市区禁放鞭炮。"
+        },
+        "face": "wink",
+        "id": "cs-07"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Wait, do guests have to give every kid a red envelope? A post said so!",
+          "zh": "等等，客人必须给每个小孩发红包吗？有帖子这么说！"
+        },
+        "face": "worried"
+      },
+      {
+        "quiz": "cs-q2"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Checked! Elders give red envelopes to kids. Guests bring mandarins, in pairs.",
+          "zh": "核查完毕！红包是长辈给小孩的。客人带桔子，要成双。"
+        },
+        "face": "happy",
+        "id": "cs-08"
+      },
+      {
+        "speaker": "cs-daughter",
+        "text": {
+          "en": "Here, a red envelope for you! Happy New Year!",
+          "zh": "给你一个红包！新年快乐！"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "A red envelope! Take it with both hands, and say thank you.",
+          "zh": "红包！双手接，再说声谢谢。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "compare": true,
+        "_说明": "对比卡：只给入境卡上选马来西亚的玩家看（卡上写的是 In Malaysia）。四行内容等 C"
+      },
+      {
+        "speaker": "cs-grandma",
+        "text": {
+          "en": "The new year has no Lichun. A \"widow year\". Bad for weddings!",
+          "zh": "新的一年没有立春，是寡年，不宜结婚！"
+        },
+        "id": "cs-09"
+      },
+      {
+        "quiz": "cs-q4"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "That's a folk saying. The calendar part is true: no Lichun from Feb 6 to Jan 25.",
+          "zh": "这是民间说法。历法那部分是真的：从 2 月 6 日到明年 1 月 25 日确实没有立春。"
+        },
+        "face": "smile",
+        "id": "cs-09a"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Let's wish everyone a happy New Year!",
+          "zh": "我们给大家拜个年吧！"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "screen": "phrase_xinnianhao"
+      },
+      {
+        "goto": "ep-morning"
+      }
     ],
     "ep-morning-arrive": [
-      { "subtitle": { "en": "February 6, 2027  New Year's Day  Chaoshan", "zh": "2027年2月6日  大年初一  潮汕" } },
-      { "goal": "Wish the family a happy New Year", "target": "npc:cs-host" }
+      {
+        "subtitle": {
+          "en": "February 6, 2027  New Year's Day  Chaoshan",
+          "zh": "2027年2月6日  大年初一  潮汕"
+        }
+      },
+      {
+        "goal": "Wish the family a happy New Year",
+        "target": "npc:cs-host"
+      }
     ],
     "ep-greet": [
-      { "speaker": "cs-host", "text": { "en": "Xīnnián hǎo! Happy New Year! The yingge troupe is coming!", "zh": "新年好！英歌队要来了！" }, "_占位": true },
-      { "set": "ep-greeted" },
-      { "goal": "" },
-      { "goto": "ep-yingge" }
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Xīnnián hǎo! Happy New Year! The yingge troupe is coming!",
+          "zh": "新年好！英歌队要来了！"
+        },
+        "_占位": true
+      },
+      {
+        "set": "ep-greeted"
+      },
+      {
+        "goal": ""
+      },
+      {
+        "goto": "ep-yingge"
+      }
     ],
     "ep-host-again": [
-      { "speaker": "cs-host", "text": { "en": "Xīnnián hǎo!", "zh": "新年好！" }, "_占位": true }
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Xīnnián hǎo!",
+          "zh": "新年好！"
+        },
+        "_占位": true
+      }
     ],
     "ep-yingge": [
-      { "wait": 2000 },
-      { "speaker": "mimi", "text": { "en": "The yingge dancers! Each painted face is a hero from an old story.", "zh": "英歌舞！每张脸谱都是老故事里的一位英雄。" }, "face": "happy", "_占位": true },
-      { "badge": "chaoshan" },
-      { "speaker": "mimi", "text": { "en": "All four badges! You checked so many claims on this trip. Let's see your report!", "zh": "四枚徽章集齐！这一路你核查了好多说法。来看看你的报告！" }, "face": "happy", "_占位": true },
-      { "ending": true }
+      {
+        "wait": 2000
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "The yingge dancers! Each painted face is a hero from an old story.",
+          "zh": "英歌舞！每张脸谱都是老故事里的一位英雄。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "badge": "chaoshan"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "All four badges! You checked so many claims on this trip. Let's see your report!",
+          "zh": "四枚徽章集齐！这一路你核查了好多说法。来看看你的报告！"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "ending": true
+      }
     ]
   },
   "quizzes": {
     "cs-q1": {
-      "question": { "en": "You can set off firecrackers anywhere in China at New Year.", "zh": "过年在中国哪里都能放鞭炮。" },
+      "question": {
+        "en": "You can set off firecrackers anywhere in China at New Year.",
+        "zh": "过年在中国哪里都能放鞭炮。"
+      },
       "answer": false,
-      "explanation": { "en": "Many cities ban or limit firecrackers in central districts, while some allow them at set times and places. Check the local rules where you stay.", "zh": "很多城市的中心城区禁放或限放烟花爆竹，有的地方只在规定时间、地点可以放。去哪里就看当地的规定。" },
-      "tip": { "en": "Ask your host where and when fireworks are allowed.", "zh": "问问房东哪里、什么时候可以放。" },
+      "explanation": {
+        "en": "Many cities ban or limit firecrackers in central districts, while some allow them at set times and places. Check the local rules where you stay.",
+        "zh": "很多城市的中心城区禁放或限放烟花爆竹，有的地方只在规定时间、地点可以放。去哪里就看当地的规定。"
+      },
+      "tip": {
+        "en": "Ask your host where and when fireworks are allowed.",
+        "zh": "问问房东哪里、什么时候可以放。"
+      },
       "_待C": "依据待 C 补（各地禁放、限放规定）",
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false",
-        "claimText": { "\"Beijing's temple fairs": "\"Firecrackers are allowed", "open before New Year.\"": "everywhere at New Year.\"" },
-        "revealText": { "A post says: Beijing's temple fairs": "Mimi asked: are firecrackers allowed", "open before New Year.": "everywhere at New Year?" }
+        "claimText": {
+          "\"Beijing's temple fairs": "\"Firecrackers are allowed",
+          "open before New Year.\"": "everywhere at New Year.\""
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Mimi asked: are firecrackers allowed",
+          "open before New Year.": "everywhere at New Year?"
+        }
+      },
+      "cardText": {
+        "Source: to be added by C": "Source: Shantou People's Congress, 2022"
+      },
+      "source": {
+        "name": "Shantou People's Congress, 2022",
+        "url": "https://rd.shantou.gov.cn/rd/cwhhy/202206/e13a3103913d4dac9909f638a1685c9c.shtml",
+        "checked": "2026-12-14"
+      }
+    },
+    "cs-q2": {
+      "question": {
+        "en": "Guests have to give every kid a red envelope.",
+        "zh": "客人必须给每个小孩发红包。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "In Chaoshan, elders give red envelopes to kids. Guests bring big mandarins, in pairs.",
+        "zh": "潮汕拜年是长辈给小孩发红包。客人带大桔，要成双。"
+      },
+      "tip": {
+        "en": "Warm wishes or a small gift are welcome.",
+        "zh": "说句吉祥话、带点小礼物就很好。"
+      },
+      "source": {
+        "name": "CSSN, 2022",
+        "url": "https://www.cssn.cn/ztzl/jzz/rwln/wh/tswh/202209/t20220923_5541306.shtml",
+        "checked": "2026-12-14"
+      },
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false"
+      },
+      "cardText": {
+        "Source: to be added by C": "Source: CSSN, 2022"
+      }
+    },
+    "cs-q3": {
+      "question": {
+        "en": "Any guesthouse in China can take foreign guests.",
+        "zh": "中国的民宿都能接待外国客人。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "Hotels can't turn you away just because you're foreign, but some small ones still worry about the paperwork.",
+        "zh": "旅馆不能因为你是外国人就拒绝你，不过有些小民宿还是怕麻烦。"
+      },
+      "tip": {
+        "en": "Message the host first and bring your passport.",
+        "zh": "先发消息问房东，带好护照。"
+      },
+      "source": {
+        "name": "MPS, MOFCOM & NIA, 2024 (Beijing Daily)",
+        "url": "https://xinwen.bjd.com.cn/content/s666cdba1e4b035c6ca5ec4b7.html",
+        "checked": "2026-12-14"
+      },
+      "_待C": "电话实测还没做（C 的测法：汕头、潮州各 3 家）",
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_but"
+      },
+      "cardText": {
+        "Tip: message the host before": "Tip: message the host first",
+        "you book.": "and bring your passport.",
+        "Source: to be added by C": "Source: MPS & NIA, 2024"
+      }
+    },
+    "cs-q4": {
+      "question": {
+        "en": "The new year is a \"widow year\" with no Lichun, so it's bad for weddings.",
+        "zh": "新的一年没有立春，是寡年，不宜结婚。"
+      },
+      "answer": false,
+      "verdict": "folk",
+      "explanation": {
+        "en": "That's a folk saying. The calendar part is true: no Lichun from Feb 6, 2027 to Jan 25, 2028.",
+        "zh": "这是民间说法。历法那部分是真的：2027 年 2 月 6 日到 2028 年 1 月 25 日之间确实没有立春。"
+      },
+      "tip": {
+        "en": "Just listen politely. It's a saying, not a rule.",
+        "zh": "听听就好，这是说法，不是规定。"
+      },
+      "source": {
+        "name": "Taipei City Gov. almanac 2027",
+        "url": "https://www-ws.gov.taipei/001/Upload/439/relfile/21703/3425086/26a88cec-7828-4623-995c-ea7b402723cc.pdf",
+        "checked": "2026-12-14"
+      },
+      "card": {
+        "claim": "claim_temple_fair",
+        "reveal": "reveal_false"
+      },
+      "cardText": {
+        "\"Next year is a blind": "\"The new year is a widow",
+        "year: no Lichun day.\"": "year: no Lichun day.\"",
+        "Grandma says: next year is a \"blind": "Grandma says: the new year is a \"widow",
+        "Source: calendar check by C": "Source: Taipei City Gov. almanac"
       }
     }
   },
-  "cards": {}
+  "cards": {
+    "cs-c1": {
+      "status": "draft",
+      "title": {
+        "en": "Book a small guesthouse? Message first",
+        "zh": "订小民宿：先发消息"
+      },
+      "source": {
+        "name": "MPS, MOFCOM & NIA, 2024 (Beijing Daily)",
+        "url": "https://xinwen.bjd.com.cn/content/s666cdba1e4b035c6ca5ec4b7.html",
+        "checked": "2026-12-14"
+      },
+      "_说明": "卡面是 B 的 service_cs_c1；C 12/14：标题、三步、Watch out 都可以用",
+      "cardText": {
+        "Source: to be added by C": "Source: MPS, MOFCOM & NIA, 2024"
+      }
+    }
+  }
 }
