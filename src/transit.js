@@ -3,7 +3,9 @@
 // 对话里写 { "transit": { "from": "beijing", "to": "chengdu", "by": "hsr_pm", "card": "city_card_chengdu" } }
 //   1. 中国地图：路线从 A 城画到 B 城（高铁红色、飞机蓝色虚线），小火车 / 小飞机沿路线走；
 //      到了就在城市圆点上方弹出城市数据卡（card 是 ui 里的界面名，没有就不弹）。点一下或按空格继续
-//   2. 交通过场：hsr_am / hsr_pm = 高铁车外 → 车厢内（玩家和咩咩坐着）；plane = 飞机在云海上
+//   2. 交通过场：hsr_am / hsr_pm = 高铁车外 → 车厢内（玩家和咩咩坐着，shanghai_v1.1 的 hsr_in_v2）；
+//      plane = 飞机在云海上 → 白天机舱（chaoshan_v1.1 的 cabin_day_v2）；
+//      sleeper = 动卧 B32 v2（beijing_v2.1）：丰台站站台走上车 → 夜里的包厢 → 成都东站站台走下车
 //   3. 淡出，接着往下走对话
 // 地图依据自然资源部标准地图 GS(2016)2923 号，左下角必须写审图号（城市卡的字里已经有，没有卡时这里补上）。
 
@@ -22,13 +24,23 @@ export function loadTransit(scene) {
   scene.load.json('tr_mapjson', T + 'map/china_map.json');
   ['', '_pm'].forEach(pm => LAYERS.hsr.forEach(([k]) => img(k + pm, `hsr_out/${k}${pm}.png`)));
   LAYERS.plane.forEach(([k]) => img(k, `plane/${k}.png`));
-  img('hsr_in_outside', 'hsr_in/hsr_in_outside.png');
-  img('hsr_in_outside_pm', 'hsr_in/hsr_in_outside_pm.png');
-  ['am', 'pm'].forEach(t => { img(`hsr_in_bg_${t}`, `hsr_in/hsr_in_bg_${t}.png`); img(`hsr_in_fg_${t}`, `hsr_in/hsr_in_fg_${t}.png`); });
+  // 12/13：车厢里、机舱里改成正面透视（跟序章机舱一样坐着），动卧换 B32 v2
+  const abs = (k, f) => { if (!scene.textures.exists(k)) scene.load.image(k, f); };
+  abs('hsr2_bg', SH + 'transit/hsr_in_v2/hsr_in_bg.png');
+  abs('hsr2_fg', SH + 'transit/hsr_in_v2/hsr_in_fg_armrests.png');
+  abs('mimi_sit_n', SH + 'sprites/mimi_sit_neutral.png');
+  ['cabin_day_bg', 'cabin_day_fg_armrests', 'belt_player', 'belt_mimi'].forEach(n => abs('cd2_' + n, CS + 'transit/cabin_day_v2/' + n + '.png'));
+  ['platform_beijing', 'platform_chengdu', 'room_night_glassless'].forEach(n => abs('b32_' + n, BJ + 'transit/b32_v2/b32v2_' + n + '.png'));
   if (!scene.textures.exists('tr_pin')) scene.load.image('tr_pin', 'assets/ui/cards/pin_pointer.png');
 }
 
-const SEATS = { am: { player: [194, 198], mimi: [232, 198] }, pm: { player: [414, 262], mimi: [376, 262] } };
+const SH = 'assets/shanghai_v1.1/', CS = 'assets/chaoshan_v1.1/', BJ = 'assets/beijing_v2.1/';
+// 坐着的玩家（不带暖色那套）：按底边中点 (428, 342) 放；咩咩左上角 (476, 216)；扶手前面只再画上半身
+const SIT = { px: 428, pb: 342, pKeep: 109, m: [476, 216], mKeep: 95 };
+export function sitNeutralFile(look) {
+  const color = look.hair === 'hijab' ? 'none' : look.hairColor;
+  return `${SH}sprites/player_sit_neutral/player_sit_${look.hair}_${color}_${look.skin}_${look.coat}.png`;
+}
 const ORDER = ['shanghai', 'beijing', 'chengdu', 'chaoshan'];
 
 export const TransitMixin = {
@@ -129,27 +141,86 @@ export const TransitMixin = {
     };
 
     // ---------- 2. 交通过场 ----------
+    // 坐着：底图 → 玩家整张 → 咩咩整张 → 扶手 → 玩家、咩咩只画上半身 →（飞机）安全带
+    const seated = (bg, fg, belts, tint) => {
+      layer.add(this.add.image(0, 0, bg).setOrigin(0));
+      const ps = this.textures.exists('player_sit_n') ? this.textures.get('player_sit_n').getSourceImage() : null;
+      const px = ps ? Math.floor(SIT.px - ps.width / 2) : 0, py = ps ? SIT.pb - ps.height : 0;
+      const parts2 = [];
+      if (ps) parts2.push(this.add.image(px, py, 'player_sit_n').setOrigin(0));
+      parts2.push(this.add.image(SIT.m[0], SIT.m[1], 'mimi_sit_n').setOrigin(0));
+      parts2.forEach(o => layer.add(o));
+      layer.add(this.add.image(0, 0, fg).setOrigin(0));
+      if (ps) parts2.push(layer.add(this.add.image(px, py, 'player_sit_n').setOrigin(0).setCrop(0, 0, ps.width, SIT.pKeep)) && layer.last);
+      parts2.push(layer.add(this.add.image(SIT.m[0], SIT.m[1], 'mimi_sit_n').setOrigin(0).setCrop(0, 0, 200, SIT.mKeep)) && layer.last);
+      if (tint) parts2.forEach(o => o.setTint(tint));
+      (belts || []).forEach(b => layer.add(this.add.image(0, 0, b).setOrigin(0)));
+    };
+    // 站台上往右走：每 160 ms 换一帧、往右 8 px，3 倍大
+    const walkers = (bg, P2, M2) => {
+      layer.add(this.add.image(0, 0, bg).setOrigin(0));
+      const who = [];
+      who.push([this.add.sprite(M2.x_start, M2.top_y, 'mimi', 12).setOrigin(0).setScale(M2.scale || 3), 12]);
+      if (this.textures.exists('player')) who.push([this.add.sprite(P2.x_start, P2.top_y, 'player', 8).setOrigin(0).setScale(P2.scale || 3), 8]);
+      who.forEach(([o]) => layer.add(o));
+      let f = 0;
+      return () => { f += 1; who.forEach(([o, base]) => { o.setFrame(base + (f % 4)); o.x += 8; }); };
+    };
+    // 动卧包厢：窗玻璃挖空了，后面铺深蓝，再画往左跑的灯点、电线杆影子；每秒车厢往下晃 1 px
+    const room = () => {
+      const W0 = { x: 460, y: 55, w: 144, h: 92 };
+      const back = this.add.container(0, 0);
+      back.add(this.add.rectangle(W0.x, W0.y, W0.w, W0.h, 0x0E142C).setOrigin(0));
+      const lights = [];
+      for (let i = 0; i < 14; i++) {
+        const near = i % 3 === 0;
+        const r = this.add.rectangle(W0.x + Math.random() * W0.w, W0.y + 8 + Math.random() * (W0.h - 16), near ? 7 : 1, 1, i % 2 ? 0xFFD68C : 0xFFAA6E).setOrigin(0);
+        lights.push([r, near ? 160 : 40]);
+        back.add(r);
+      }
+      const pole = this.add.rectangle(W0.x + W0.w, W0.y, 4, W0.h, 0x080C1A).setOrigin(0);
+      back.add(pole);
+      layer.add(back);
+      const fg = this.add.image(0, 0, 'b32_room_night_glassless').setOrigin(0);
+      layer.add(fg);
+      let t = 0;
+      return dt => {
+        t += dt;
+        lights.forEach(([r, v]) => { r.x -= v * dt / 1000; if (r.x < W0.x - 8) { r.x = W0.x + W0.w; r.y = W0.y + 8 + Math.random() * (W0.h - 16); } });
+        pole.x -= 260 * dt / 1000;
+        if (pole.x < W0.x - 400) pole.x = W0.x + W0.w;
+        const dy = (t % 1000) < 120 ? 1 : 0;
+        fg.y = dy; back.y = dy;
+      };
+    };
     const travel = () => {
       const plane = cfg.by === 'plane';
       const pm = cfg.by === 'hsr_pm' ? '_pm' : '';
-      const parts = plane ? [['plane', '']] : [['hsr', pm], ['inside', pm]];
+      const B32 = (this.W.b32 || {});
+      const parts = cfg.by === 'sleeper' ? [['b32_bj', ''], ['b32_room', ''], ['b32_cd', '']]
+        : plane ? [['plane', ''], ['cabin', '']] : [['hsr', pm], ['inside', pm]];
       let k = 0;
       const show = () => {
         stopTicker();
         layer.removeAll(true);
         const [kind, suf] = parts[k];
         const tiles = [];
+        let tick = null, hold = 2600;
         if (kind === 'inside') {
-          const t = suf ? 'pm' : 'am';
-          const out = this.add.tileSprite(0, -12, 640, 384, 'hsr_in_outside' + suf).setOrigin(0);
-          layer.add(out);
-          tiles.push([out, 'y', 1.5]);
-          layer.add(this.add.image(0, -12, `hsr_in_bg_${t}`).setOrigin(0));
-          const seat = SEATS[t];
-          const sit = (key, frame, [x, y]) => layer.add(this.add.sprite(x, y - 12, key, frame).setOrigin(0).setCrop(0, 0, 32, 34));
-          if (this.textures.exists('player')) sit('player', 1, seat.player);
-          sit('mimi', 0, seat.mimi);
-          layer.add(this.add.image(0, -12, `hsr_in_fg_${t}`).setOrigin(0));
+          seated('hsr2_bg', 'hsr2_fg', null, 0xFFF6EC);
+        } else if (kind === 'cabin') {
+          seated('cd2_cabin_day_bg', 'cd2_cabin_day_fg_armrests', ['cd2_belt_player', 'cd2_belt_mimi'], null);
+        } else if (kind === 'b32_bj' || kind === 'b32_cd') {
+          const P0 = kind === 'b32_bj' ? (B32.platform_beijing || {}) : (B32.platform_chengdu || {});
+          const step = walkers(kind === 'b32_bj' ? 'b32_platform_beijing' : 'b32_platform_chengdu',
+            P0.player || { x_start: kind === 'b32_bj' ? 196 : 380, top_y: 208, scale: 3 },
+            P0.mimi || { x_start: kind === 'b32_bj' ? 120 : 300, top_y: 210, scale: 3 });
+          let acc = 0;
+          tick = dt => { acc += dt; while (acc >= 160) { acc -= 160; step(); } };
+          hold = 3200;
+        } else if (kind === 'b32_room') {
+          tick = room();
+          hold = 3000;
         } else {
           LAYERS[kind].forEach(([key, speed]) => {
             const tex = key + suf;
@@ -165,9 +236,10 @@ export const TransitMixin = {
           });
         }
         ticker = this.time.addEvent({
-          delay: 16, loop: true, callback: () => tiles.forEach(([ts, ax, v]) => {
-            if (ax === 'x') ts.tilePositionX -= v; else ts.tilePositionY += v;
-          })
+          delay: 16, loop: true, callback: () => {
+            tiles.forEach(([ts, ax, v]) => { if (ax === 'x') ts.tilePositionX -= v; else ts.tilePositionY += v; });
+            if (tick) tick(16);
+          }
         });
         layer.add(this.continueHint(624, 352));
         const go = () => { k += 1; if (k < parts.length) show(); else next(); };
@@ -175,7 +247,8 @@ export const TransitMixin = {
         const z = this.add.rectangle(0, 0, 640, 360, 0, 0).setOrigin(0).setInteractive();
         z.on('pointerdown', go);
         layer.add(z);
-        this.time.delayedCall(2600, () => { if (parts[k] && parts[k][0] === kind && layer.active && step === 1) go(); });
+        const mine = k;
+        this.time.delayedCall(hold, () => { if (k === mine && layer.active && step === 1) go(); });
       };
       show();
     };

@@ -7,7 +7,7 @@
 // 文字的 y 是字的顶边（这个包的写法，和后来的包不同）。
 
 const DIR = 'assets/ui/prologue_reels_v1/';
-const PRO = 'assets/prologue_v1/';
+const PRO = 'assets/prologue_v1.1/';
 const S = { x: 220, y: 12, w: 200, h: 336 };   // 手机屏幕
 const VIDEO_H = 268;
 const TONE = 'medium';                          // 还没捏人，手先用中等肤色（B 的说明）

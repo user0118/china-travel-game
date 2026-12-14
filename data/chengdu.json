@@ -36,7 +36,7 @@
   },
   "dialogues": {
     "cd-arrive": [
-      { "transit": { "from": "beijing", "to": "chengdu", "by": "hsr_pm", "card": "city_card_chengdu" } },
+      { "transit": { "from": "beijing", "to": "chengdu", "by": "sleeper", "card": "city_card_chengdu" } },
       { "id": "cd-01", "subtitle": { "en": "February 4, 2027  1 day to New Year's Eve  Chengdu", "zh": "2027年2月4日  距除夕1天  成都" }, "screen": "chapter_title" },
       { "screen": "news_flash", "_说明": "成都 2026 春节入境游客 7.7 万人次，增长 47.2%（资料库 N16）" },
       { "speaker": "mimi", "text": { "en": "Chengdu! Pandas, hotpot, and a temple fair at Wuhou Shrine!", "zh": "成都！熊猫、火锅，还有武侯祠的庙会！" }, "face": "happy", "_占位": true },
