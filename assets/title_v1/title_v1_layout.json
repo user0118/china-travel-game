@@ -1,0 +1,167 @@
+{
+ "version": "title_v1",
+ "canvas": [
+  640,
+  360
+ ],
+ "where": "序章第 5 步：空姐叫醒之后、进入第 1 章上海之前（B 12/14 定的顺序）",
+ "layers": {
+  "bg": {
+   "file": "ui/title_bg.png",
+   "xy": [
+    0,
+    0
+   ]
+  },
+  "logo": {
+   "file": "ui/logo_200.png",
+   "xy": [
+    226,
+    10
+   ]
+  },
+  "main": {
+   "file": "ui/btn_main_normal.png",
+   "xy": [
+    196,
+    220
+   ]
+  },
+  "cont": {
+   "file": "ui/btn_small_normal.png",
+   "xy": [
+    196,
+    274
+   ]
+  },
+  "sett": {
+   "file": "ui/btn_small_normal.png",
+   "xy": [
+    331,
+    274
+   ]
+  },
+  "chip": {
+   "file": "ui/chip_lang.png",
+   "xy": [
+    536,
+    8
+   ]
+  },
+  "orn": {
+   "file": "ui/bottom_ornament_ends.png",
+   "xy": [
+    192,
+    323
+   ]
+  }
+ },
+ "draw_order": [
+  "bg",
+  "logo",
+  "main",
+  "cont",
+  "sett",
+  "chip",
+  "orn"
+ ],
+ "states": {
+  "main": {
+   "normal": "ui/btn_main_normal.png",
+   "hover": "ui/btn_main_hover.png",
+   "pressed": "ui/btn_main_pressed.png"
+  },
+  "cont": {
+   "normal": "ui/btn_small_normal.png",
+   "hover": "ui/btn_small_hover.png",
+   "pressed": "ui/btn_small_pressed.png"
+  },
+  "sett": {
+   "normal": "ui/btn_small_normal.png",
+   "hover": "ui/btn_small_hover.png",
+   "pressed": "ui/btn_small_pressed.png"
+  },
+  "note": "换状态时 xy 不变，直接换图"
+ },
+ "hitboxes": {
+  "main": [
+   196,
+   220,
+   249,
+   49
+  ],
+  "cont": [
+   196,
+   274,
+   113,
+   34
+  ],
+  "sett": [
+   331,
+   274,
+   113,
+   34
+  ],
+  "chip": [
+   536,
+   8,
+   95,
+   33
+  ]
+ },
+ "text": [
+  {
+   "text": "Start Journey",
+   "x": 320.5,
+   "y": 244,
+   "size": 20,
+   "color": "#FCEBC8",
+   "anchor": "mm",
+   "bold": true,
+   "outline": "#5A1A12"
+  },
+  {
+   "text": "Continue",
+   "x": 252.5,
+   "y": 291,
+   "size": 16,
+   "color": "#FCEBC8",
+   "anchor": "mm"
+  },
+  {
+   "text": "Settings",
+   "x": 387.5,
+   "y": 291,
+   "size": 16,
+   "color": "#FCEBC8",
+   "anchor": "mm"
+  },
+  {
+   "text": "EN / 中文",
+   "x": 583.5,
+   "y": 24.5,
+   "size": 12,
+   "color": "#4A2414",
+   "anchor": "mm",
+   "bold": true
+  },
+  {
+   "text": "Four cities · One journey",
+   "x": 320,
+   "y": 335,
+   "size": 12,
+   "color": "#F6C85A",
+   "anchor": "mm",
+   "bold": false,
+   "outline": "#3B1E14"
+  }
+ ],
+ "text_note": "字由代码用 Fusion Pixel 画；x、y 是字的中心（anchor mm）；有 outline 的先在 8 个方向各偏 1 px 画描边色，再画本色；bold = 画两次，第二次 x + 1 px",
+ "buttons": {
+  "main": "Start Journey：开始新游戏（有存档时可以问要不要覆盖）",
+  "cont": "Continue：读浏览器里的存档；没有存档时变灰",
+  "sett": "Settings：音量、字幕开关",
+  "chip": "EN / 中文：切换字幕语言"
+ },
+ "logo_full": "logo/logo_full_1012x1074.png：透明底的大徽章，给海报、答辩 PPT、网页 favicon 用；游戏里用 ui/logo_200.png"
+}
