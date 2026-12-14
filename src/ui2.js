@@ -432,7 +432,8 @@ export const Ui2Mixin = {
     if (qc && qc.claim && qc.claim.texts) {   // B 12/13 的每题一套：照北京题目卡，字整套换掉
       const b = (/ui\.(\w+)/.exec(qc.claim.same_layout_as || '') || [])[1] || scr || 'claim_train';
       scr = 'qc:' + id;
-      this.W.ui2[scr] = { ...this.W.ui2[b], text: qc.claim.texts };
+      const sub = (q.cardText || {});   // 题目数据里可以改卡上某几行（C 定稿的措辞、出处）
+      this.W.ui2[scr] = { ...this.W.ui2[b], text: qc.claim.texts.map(t => (sub[t.text] != null ? { ...t, text: sub[t.text] } : t)) };
     }
     this.screen2(scr, { text: qc ? {} : q.card.claimText });
     const pick = guess => {
@@ -507,7 +508,9 @@ export const Ui2Mixin = {
     items.push(this.add.image(0, 0, P + qc._dir + R.layer).setOrigin(0));
     if (peek && this.has2(md + peek.hooves)) items.push(this.add.image(peek.x, peek.y, P + md + peek.hooves).setOrigin(0));
     let verdictY = null, cont = null;
-    (R.texts || []).forEach(t => {
+    const sub = q.cardText || {};
+    (R.texts || []).forEach(t0 => {
+      const t = sub[t0.text] != null ? { ...t0, text: sub[t0.text] } : t0;
       let v = {};
       if (!folk && (t.text === 'You guessed right!' || t.text === 'Not quite!')) {
         verdictY = t.y;
@@ -555,7 +558,8 @@ export const Ui2Mixin = {
     if (!this.S.cards.includes(id)) this.S.cards.push(id);
     this.clearUI();
     this.mode = 'screen';
-    this.screen2('service_' + id.replace(/-/g, '_'));
+    const cd = (this.W.cards || {})[id] || {};
+    this.screen2('service_' + id.replace(/-/g, '_'), { text: cd.cardText });   // cardText：C 定稿的出处等
     this.primary2(BTN.service.save, () => this.next());
   },
 

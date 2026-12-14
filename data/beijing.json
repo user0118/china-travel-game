@@ -330,7 +330,7 @@
         "id": "bj-03",
         "notice": {
           "zh": "春节文化庙会，拟于正月初一至初七举办，布展期间闭园。",
-          "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the Lunar New Year. The park is closed during setup."
+          "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the New Year. The park is closed during setup."
         },
         "screen": "notice_temple_fair"
       },
@@ -640,6 +640,34 @@
         "_说明": "¥30 是 B 的占位，等 B 实测春联价格"
       },
       {
+        "speaker": "vendor",
+        "text": {
+          "en": "Here are your couplets. Happy New Year!",
+          "zh": "春联给你，新年好！"
+        },
+        "id": "bj-13a"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "He handed them to you. Say thank you: 谢谢!",
+          "zh": "他把春联递给你了，说声谢谢！"
+        },
+        "face": "happy",
+        "id": "bj-13b"
+      },
+      {
+        "screen": "phrase_xiexie",
+        "_说明": "12/14：照 B 的主线脉络，「谢谢」在北京春联摊教"
+      },
+      {
+        "speaker": "player",
+        "text": {
+          "en": "Xièxie!",
+          "zh": "谢谢！"
+        }
+      },
+      {
         "id": "bj-14",
         "speaker": "mimi",
         "text": {
@@ -701,7 +729,7 @@
         },
         "screen": "chapter_title",
         "screenText": {
-          "Feb 2  26th of the 12th lunar month": "Feb 3  27th of the 12th lunar month",
+          "Feb 2  26th of the 12th lunar month": "Feb 3  27th of the 12th month",
           "3": "2"
         }
       },

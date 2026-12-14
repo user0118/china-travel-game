@@ -34,7 +34,7 @@ export const TitlesMixin = {
     const m = /^(\w+) (\d+), \d{4}\W+(\d+) days? to/.exec(en(s.subtitle) || '');
     if (m && MONTHS[m[1]] && !base.date.startsWith(`${MONTHS[m[1]]} ${m[2]} `)) {
       const day = Number(m[2]);
-      t.date = `${MONTHS[m[1]]} ${day}  ${ord(24 + day)} of the 12th lunar month`;
+      t.date = `${MONTHS[m[1]]} ${day}  ${ord(24 + day)} of the 12th month`;
       t.number = m[3];
       t.countdown = m[3] === '1' ? "day to New Year's Eve" : "days to New Year's Eve";
     }
