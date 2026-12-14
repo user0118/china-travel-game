@@ -397,7 +397,8 @@ class ZoneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-ENTER', () => this.advance());
     this.input.keyboard.on('keydown-T', () => this.keyChoice && this.keyChoice(true));
     this.input.keyboard.on('keydown-F', () => this.keyChoice && this.keyChoice(false));
-    this.input.keyboard.on('keydown-G', () => this.toggleDebug());
+    // 调试（碰撞框、坐标）只给开发用：网址后面加 ?debug 才能按 G 打开，玩家误按不会出现
+    if (/[?&]debug\b/.test(location.search)) this.input.keyboard.on('keydown-G', () => this.toggleDebug());
     this.input.keyboard.on('keydown', ev => { if (this.onKey) this.onKey(ev); });   // 付款键盘等
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => this.choiceGo && this.choiceGo[i] && this.choiceGo[i]()));
     this.input.keyboard.on('keydown-C', () => this.toggleLang());
@@ -406,6 +407,15 @@ class ZoneScene extends Phaser.Scene {
     const enterFlag = 'enter:' + this.zoneId;
     if (zone.enter && !this.S.flags[enterFlag]) {
       this.S.flags[enterFlag] = true;
+      // 进场第一步是整屏的（交通过场、章节动画、快报）：先盖一块底色，等它画出来，
+      // 不然淡入后会先闪一下玩家和咩咩站在地上（组员 12/14 反馈）
+      const first = ((this.W.dialogues || {})[zone.enter] || [])[0] || {};
+      const fullScreen = first.transit || first.screen || (first.subtitle && /\d{4}/.test(en(first.subtitle)));
+      if (fullScreen) {
+        this.ui.add(this.add.rectangle(0, 0, 640, 360, 0x40332E).setOrigin(0));
+        if (this.hud) this.hud.setVisible(false);
+        if (this.mimi) this.mimi.setVisible(false);
+      }
       this.time.delayedCall(350, () => this.play(zone.enter));
     } else {
       this.showIdleHint();
@@ -1397,7 +1407,8 @@ function convertScenes(scenes, dir, world) {
       const side = w => (c.seated_sides || []).find(x => x.who === w);
       const pl = side('player') || c.player, mi = side('mimi') || c.mimi;
       st.start = { player: { x: pl.x, feet: pl.feet }, mimi: { x: mi.x, feet: mi.feet } };
-      st.fixedPose = { player: { frame: pl.frame, crop: pl.crop_rows, scale: 2 }, mimi: { frame: mi.frame, crop: mi.crop_rows, scale: 2 } };
+      // 不再裁成上半身：裁口浮在椅面上面，看起来像腿没了（组员 12/14 反馈）。画全身，站在各自的椅子旁边
+      st.fixedPose = { player: { frame: pl.frame, scale: 2 }, mimi: { frame: mi.frame, scale: 2 } };
     }
     if (c.dialog && c.dialog.delay_ms) st.dialogDelay = c.dialog.delay_ms;
     out.push(st);

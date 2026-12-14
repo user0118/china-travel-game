@@ -8,6 +8,15 @@
 
 const CITIES = ['Shanghai', 'Beijing', 'Chengdu', 'Chaoshan'];
 
+// C 12/12 的采访引语（五位受访者都同意引用；只写编号和国籍，不写名字）。R5 原话是中文，这里是英文翻译
+const INTERVIEWS = [
+  { topic: 'How people first see it', en: 'My only image about it comes from Instagram reels.', who: 'R4, Tanzania' },
+  { topic: 'Where info comes from', en: 'It looks like DeepSeek information is always updated.', who: 'R3, Zambia' },
+  { topic: 'How it feels', en: "It's much more lively here. And people here cherish it so much, I can feel their joy and happiness.", who: 'R1, Indonesia' },
+  { topic: 'A myth', en: "All the streets that are usually busy, it's going to be dead empty.", who: 'R2, Indonesia' },
+  { topic: 'Language is not everything', en: 'Knowing the language and getting used to studying and living here are two different things.', who: 'R5, Malaysia (translated)' }
+];
+
 export const EndingMixin = {
   // 停一会儿，再往下走
   waitStep(ms) {
@@ -71,21 +80,51 @@ export const EndingMixin = {
     this.endButton(items, 'Make my card', () => this.showShareCard());
   },
 
-  // ---------- 数据新闻页（B 12/13：4 页，数据是 A、C 的 YouTube 评论编码；C 的采访到了再加第 5 页） ----------
-  showDataStory(page) {
+  // ---------- 数据新闻页（B 12/13：4 页，数据是 A、C 的 YouTube 评论编码）+ 第 5 页 C 的采访 ----------
+  // 第 5 页 B 还没画底图：先用第 4 页的底图，图表区盖掉写引语（一次一句，Next 换下一句），
+  // 页码点从底图上剪下来重新排成 5 个
+  showDataStory(page, quote = 0) {
     this.clearUI();
     this.mode = 'screen';
     const D = this.W.dataStory;
     const keys = D ? Object.keys(D.pages) : [];
     if (!keys.length) return this.showEnding();
-    const pg = D.pages[keys[page]];
-    const id = 'data_story_' + keys[page];
-    this.W.ui2[id] = { layer: pg.layer, text: pg.text, _dir: D._dir };
-    const extra = [this.add.image(498, 100, 'u2:' + D._dir + 'mimi/mimi_point.png').setOrigin(0)];
-    const items = this.screen2(id, { extra, mimi: false });
-    const last = page >= keys.length - 1;
-    this.endButton(items, last ? 'Done' : 'Next', () => (last ? this.showEnding() : this.showDataStory(page + 1)), true);
-    if (!last) this.endButton(items, 'Skip', () => this.showEnding());
+    const total = keys.length + 1;
+    const isTalk = page >= keys.length;
+    const pg = D.pages[keys[Math.min(page, keys.length - 1)]];
+    // 点统一从第 4 页的底图剪（那页实心点在最右边，空心点位置固定）
+    const dotTex = 'u2:' + D._dir + D.pages[keys[keys.length - 1]].layer;
+    const id = 'data_story_' + (isTalk ? 'p5' : keys[page]);
+    let text = pg.text;
+    const extra = [];
+    // 页码点：盖掉原来 4 个，排 5 个（空心 12×12，当前页实心 16×16，间距 22）
+    extra.push(this.add.rectangle(270, 61, 110, 22, 0xFFEED0).setOrigin(0));
+    for (let i = 0; i < total; i++) {
+      const cx = 321 + (i - (total - 1) / 2) * 22;
+      const [sx, sy, w] = i === page ? [346, 64, 16] : [282, 66, 12];
+      extra.push(this.add.image(cx - w / 2 - sx, 72 - w / 2 - sy, dotTex).setOrigin(0).setCrop(sx, sy, w, w));
+    }
+    if (isTalk) {
+      const Q = INTERVIEWS[quote];
+      const swap = { 'Visa talk': 'Travelers say', 'Visa talk peaked in 2025.': 'Reels and AI shape first', 'Even so, practical': 'ideas. Being there feels', 'questions stay rare.': 'different, and harder.', 'Per 1,000 comments, keyword match': '5 interviews by our team, 2026' };
+      text = pg.text.filter(t => !/^\d+$/.test(t.text) || t.y < 60).map(t => (swap[t.text] ? { ...t, text: swap[t.text] } : t)).filter(t => !/^20\d\d$/.test(t.text));
+      extra.push(this.add.rectangle(50, 117, 258, 156, 0xFCEBCC).setOrigin(0));
+      extra.push(...this.t2({ text: Q.topic, x: 66, y: 130, size: 10, color: '#A0461F', anchor: 'lm', bold: true }));
+      extra.push(this.add.text(66, 142, `\u201C${Q.en}\u201D`, { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', lineSpacing: 5, wordWrap: { width: 228, useAdvancedWrap: true }, resolution: this.res() }).setOrigin(0));
+      extra.push(...this.t2({ text: Q.who, x: 294, y: 246, size: 10, color: '#4A2414', anchor: 'rm' }));
+      extra.push(...this.t2({ text: `${quote + 1} / ${INTERVIEWS.length}`, x: 66, y: 262, size: 10, color: '#8A6A50', anchor: 'lm' }));
+    }
+    this.W.ui2[id] = { layer: pg.layer, text, _dir: D._dir };
+    extra.push(this.add.image(498, 100, 'u2:' + D._dir + 'mimi/mimi_point.png').setOrigin(0));
+    const lastQuote = isTalk && quote >= INTERVIEWS.length - 1;
+    const items = this.screen2(id, { extra, mimi: false, text: lastQuote ? {} : { Done: 'Next' } });
+    const go = () => {
+      if (!isTalk) return this.showDataStory(page + 1);
+      if (lastQuote) return this.showEnding();
+      this.showDataStory(page, quote + 1);
+    };
+    this.endButton(items, lastQuote ? 'Done' : 'Next', go, true);
+    if (!lastQuote) this.endButton(items, 'Skip', () => this.showEnding());
   },
 
   // ---------- 分享卡：玩家自己建的外观 + 咩咩，四座城 ----------
