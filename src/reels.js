@@ -219,7 +219,7 @@ export class ReelsScene extends Phaser.Scene {
     list.forEach((cm, ci) => {
       sh.add(this.add.image(8, y, 'rl_av16', cm.avatar % 6).setOrigin(0));
       sh.add(this.txt(30, y, cm.author, 8, '#7A6A5C'));
-      const t = this.add.text(30, y + 10, cm.en, { fontFamily: this.cfg().font, fontSize: '10px', color: this.col.bar, resolution: this.cfg().R, wordWrap: { width: 140, useAdvancedWrap: true }, lineSpacing: 1 }).setOrigin(0);
+      const t = this.add.text(30, y + 10, (window.__NH_ZH && cm.zh) || cm.en, { fontFamily: this.cfg().font, fontSize: '10px', color: this.col.bar, resolution: this.cfg().R, wordWrap: { width: 140, useAdvancedWrap: true }, lineSpacing: 1 }).setOrigin(0);
       sh.add(t);
       // 小心心：玩家自己点，点了变实心、数字 +1，再点取消
       const key = r.id + ':' + ci;

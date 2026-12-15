@@ -252,6 +252,7 @@ class BootScene extends Phaser.Scene {
       // 其他章节的图（机舱、上海、北京……）等刷视频的图下完，再在后台慢慢下；进机舱前还没下完就显示 Loading
       this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
       if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 没存档也能直接进庙会（测试用）
+      if (DIRECT_GAME) return this.scene.start(DIRECT_GAME);   // 网址加 ?game=nian / lantern / yingge / mahjong 直接玩那个小游戏
       this.registry.set('assetsReady', false);
       this.load.once('complete', () => {
         if (this.failed.length) console.error('[年好] 读不到：\n' + [...new Set(this.failed)].join('\n'));
@@ -259,7 +260,8 @@ class BootScene extends Phaser.Scene {
       });
       let started = false;
       this.registry.set('startBackgroundLoad', () => { if (!started) { started = true; this.load.start(); } });
-      this.scene.launch('Reels');
+      // 12/15：一打开网页先到开始界面（可以先切中文、调声音），按 Start Journey 才开始刷视频
+      this.scene.launch('Title', { mode: 'new' });
       return;
     }
     this.load.once('complete', () => {
@@ -269,6 +271,7 @@ class BootScene extends Phaser.Scene {
       if (!profile.look) return this.scene.start('Reels');   // 序章：刷手机 → 吸入 → 捏人 → 前测 → 机舱
       this.makeAnims(world);
       if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 网址加 ?fair 直接进庙会
+      if (DIRECT_GAME) return this.scene.start(DIRECT_GAME);   // 网址加 ?game=nian / lantern / yingge / mahjong 直接玩那个小游戏
       // 有存档：先到开始界面（Continue 读存档）
       if (!test && window.__NH_SAVE) return this.scene.start('Title', { mode: 'boot' });
       this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
@@ -769,7 +772,7 @@ class ZoneScene extends Phaser.Scene {
     this.busy = true;
     this.cameras.main.fadeOut(300, 64, 51, 46);
     // 序章（机舱）结束 → 开始界面 → 第 1 章（B 12/14 定的顺序）
-    const toTitle = /^pr-/.test(this.zoneId) && !/^pr-/.test(zoneId);
+    const toTitle = false;   // 12/15：开始界面改到一打开网页时，序章结束直接进上海
     this.cameras.main.once('camerafadeoutcomplete', () => toTitle
       ? this.scene.start('Title', { mode: 'prologue', next: zoneId })
       : this.scene.restart({ zone: zoneId }));
@@ -1545,6 +1548,8 @@ async function startWithFont(profile) {
 
 // 名字和生日改到机舱里的入境卡上填（B 12-10 的序章顺序），开头不再弹网页表单
 // 有存档就带着存档里的名字和外观开（开始界面可以选 Continue 或重新开始）
-window.__NH_SAVE = /[?&](zone|fair)\b/.test(location.search) ? null : loadSave();
+// 测试用网址：?zone=区域名 直接进那一段；?fair 进庙会大厅；?game=nian / lantern / yingge / mahjong 直接玩小游戏
+const DIRECT_GAME = { nian: 'Nian', lantern: 'Riddle', riddle: 'Riddle', yingge: 'Yingge', mahjong: 'Mahjong' }[(/[?&]game=(\w+)/.exec(location.search) || [])[1]] || null;
+window.__NH_SAVE = /[?&](zone|fair|game)\b/.test(location.search) ? null : loadSave();
 window.__NH_ZH = loadSettings().zh;   // 中文模式：一打开就生效（庙会、开始界面也是）
 startWithFont(window.__NH_SAVE ? { ...window.__NH_SAVE.profile } : { name: '', zodiac: null, look: null });
