@@ -121,10 +121,13 @@ export const CabinMixin = {
       let x0 = e.x - 1, x1 = e.x + 1;
       while (x0 > 0 && isDark(px(x0, e.y + 2))) x0--;
       while (x1 < src.width - 1 && isDark(px(x1, e.y + 2))) x1++;
+      // 眼睛顶上那一排（高光最上面一行）也要盖住：往上找到不是眼睛的颜色为止（12/15：之前漏了一排，看起来像两只眼）
+      let y0 = e.y;
+      while (y0 > e.y - 3 && (isHi(px(e.x, y0 - 1)) || isDark(px(e.x + 2, y0 - 1)))) y0--;
       let y1 = e.y + 2;
       while (isDark(px(e.x, y1 + 1))) y1++;
       const skin = px(x0, e.y + 1);
-      g.fillStyle(Phaser.Display.Color.GetColor(skin.red, skin.green, skin.blue), 1).fillRect(ox + x0 + 1, oy + e.y, x1 - x0 - 1, y1 - e.y + 1);
+      g.fillStyle(Phaser.Display.Color.GetColor(skin.red, skin.green, skin.blue), 1).fillRect(ox + x0 + 1, oy + y0, x1 - x0 - 1, y1 - y0 + 1);
       const mid = oy + e.y + Math.floor((y1 - e.y) / 2) + 1;   // 12/15 修：之前漏了 oy，闭眼的线画到画面外面去了
       // 闭着的眼：深色皮肤用更深的线，不然在暗的机舱里看不见
       const lum = 0.3 * skin.red + 0.59 * skin.green + 0.11 * skin.blue;

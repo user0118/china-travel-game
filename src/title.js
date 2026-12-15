@@ -11,7 +11,7 @@ export class TitleScene extends Phaser.Scene {
   constructor() { super('Title'); }
 
   init(data) {
-    this.mode = (data && data.mode) || 'boot';      // boot：打开网页；prologue：序章刚结束
+    this.mode = (data && data.mode) || 'boot';      // new：第一次打开；boot：有存档时打开；prologue：（旧）序章刚结束
     this.next = (data && data.next) || 'sh-border';
     this.busy = false;
     this.panel = null;
@@ -92,6 +92,8 @@ export class TitleScene extends Phaser.Scene {
 
   start() {
     if (this.mode === 'prologue') return this.leave(() => this.scene.start('Zone', { zone: this.next }));
+    // 第一次打开（没有存档）：直接开始序章
+    if (this.mode === 'new') return this.leave(() => this.scene.start('Reels'));
     // 打开网页时按 Start Journey：从头开始（序章刷视频 → 捏人 → 机舱）
     if (this.save && !window.confirm('Start a new journey? Your saved trip will be replaced.')) return;
     clearSave();
