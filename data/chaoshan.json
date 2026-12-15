@@ -221,11 +221,11 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Let's set the menu to \"No pork\" first.",
-          "zh": "先把菜单设成「不含猪肉」。"
+          "en": "Use the filters at the top to match what you eat. Tap one to switch.",
+          "zh": "用菜单上面的筛选，选适合你吃的。点一下就能换。"
         },
         "face": "smile",
-        "_占位": true
+        "_占位": "A 12/15：菜单筛选能切换 Halal / Vegetarian / No pork 了，台词改成通用的"
       },
       {
         "phone": "order"

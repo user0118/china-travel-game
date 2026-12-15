@@ -43,4 +43,5 @@ export function applySettings(game, set) {
   if (game && game.sound) game.sound.mute = !set.sound;
   const st = game && game.registry && game.registry.get('state');
   if (st) { st.lang = set.zh ? 'zh' : 'en'; st.showZh = set.zh; }
+  window.__NH_ZH = !!set.zh;   // 画字时把卡片上的英文换成中文（main.js）
 }

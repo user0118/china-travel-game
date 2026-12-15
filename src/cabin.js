@@ -125,8 +125,10 @@ export const CabinMixin = {
       while (isDark(px(e.x, y1 + 1))) y1++;
       const skin = px(x0, e.y + 1);
       g.fillStyle(Phaser.Display.Color.GetColor(skin.red, skin.green, skin.blue), 1).fillRect(ox + x0 + 1, oy + e.y, x1 - x0 - 1, y1 - e.y + 1);
-      const mid = e.y + Math.floor((y1 - e.y) / 2) + 1;
-      g.fillStyle(0x58251F, 1).fillRect(ox + x0 + 1, mid, x1 - x0 - 1, 1);   // 闭着的眼
+      const mid = oy + e.y + Math.floor((y1 - e.y) / 2) + 1;   // 12/15 修：之前漏了 oy，闭眼的线画到画面外面去了
+      // 闭着的眼：深色皮肤用更深的线，不然在暗的机舱里看不见
+      const lum = 0.3 * skin.red + 0.59 * skin.green + 0.11 * skin.blue;
+      g.fillStyle(lum < 170 ? 0x1A0806 : 0x58251F, 1).fillRect(ox + x0 + 1, mid, x1 - x0 - 1, 1);
       g.fillRect(ox + x0, mid - 1, 1, 1).fillRect(ox + x1, mid - 1, 1, 1);  // 两头往上翘一点
     });
     this.eyesClosed = this.w(g);
@@ -269,16 +271,27 @@ export const CabinMixin = {
       const f = this.focusField;
       if (f !== 'family' && f !== 'given') return cur.setVisible(false);
       const r = FIELD[f];
-      cur.setPosition(r[0] + 7 + vt[f].width + 1, r[1] + r[3] / 2).setVisible(!cur.visible);
+      cur.setPosition(r[0] + 7 + caretX(f) + 1, r[1] + r[3] / 2).setVisible(!cur.visible);
     } });
+    // 光标跟着输入框真正的插入点走（← → 可以回到前面改字）
+    const probe = this.add.text(-999, -999, '', { fontFamily: this.FONT, fontSize: '12px', resolution: this.res() }).setVisible(false);
+    this.ui.add(probe);
+    const caretX = f => {
+      const d = (this.domEls || []).find(o => o.el.dataset.f === f);
+      const pos = d && d.el.selectionStart != null ? d.el.selectionStart : val[f].length;
+      return probe.setText(val[f].slice(0, pos)).width;
+    };
+    const showCaret = f => { const r = FIELD[f]; cur.setPosition(r[0] + 7 + caretX(f) + 1, r[1] + r[3] / 2).setVisible(true); };
     // 姓、名：文字输入框
     ['family', 'given'].forEach((k, i) => {
       const el = document.createElement('input');
       el.type = 'text'; el.maxLength = 16; el.autocomplete = 'off'; el.dataset.f = k;
       el.setAttribute('aria-label', k === 'family' ? 'Family name' : 'Given name');
       this.domOver(FIELD[k], el);
-      el.addEventListener('input', () => { val[k] = el.value.replace(/[\r\n]/g, ''); vt[k].setText(val[k]); });
+      el.addEventListener('input', () => { val[k] = el.value.replace(/[\r\n]/g, ''); vt[k].setText(val[k]); showCaret(k); });
+      ['keyup', 'click', 'select'].forEach(ev => el.addEventListener(ev, () => showCaret(k)));
       el.addEventListener('keydown', ev => {
+        ev.stopPropagation();   // 方向键、空格只给输入框，不传给游戏
         if (ev.key === 'Enter' || ev.key === 'Tab') { ev.preventDefault(); (i === 0 ? this.domEls[1].el : this.domEls[2].el).focus(); }
       });
       if (i === 0) this.time.delayedCall(100, () => el.focus());
@@ -331,6 +344,10 @@ export const CabinMixin = {
       this.profile.nationality = val.nationality;
       this.registry.set('profile', this.profile);
       if (z.en === 'Goat' || z.en === 'Sheep') this.S.flags.benming = true;   // 2027 是羊年：本命年
+      // 入境那天（2027-02-01）满 14 岁、不到 70 岁的才要按指纹（只记要不要按，不存生日）
+      const age = 2027 - +val.yyyy - ((+val.mm > 2 || (+val.mm === 2 && +val.dd > 1)) ? 1 : 0);
+      this.S.flags.fingerprint = age >= 14 && age < 70;
+      this.S.flags.nofingerprint = !this.S.flags.fingerprint;
       this.clearDom();
       this.next();
     };

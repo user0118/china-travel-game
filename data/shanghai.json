@@ -364,7 +364,8 @@
           "en": "Four fingers of your left hand on the scanner, then the right, then both thumbs. Now look at the camera.",
           "zh": "左手四指放上去，再右手，再两个拇指。看一下镜头。"
         },
-        "_出处": "C 12/14 定稿"
+        "_出处": "C 12/14 定稿",
+        "unless": "nofingerprint"
       },
       {
         "speaker": "mimi",
@@ -373,7 +374,27 @@
           "zh": "只有 14 到 70 岁的人要按指纹。"
         },
         "face": "wink",
-        "_出处": "C 12/14 定稿"
+        "_出处": "C 12/14 定稿",
+        "unless": "nofingerprint"
+      },
+      {
+        "speaker": "officer",
+        "text": {
+          "en": "No fingerprints needed for you. Just look at the camera, please.",
+          "zh": "你不用按指纹。看一下镜头就好。"
+        },
+        "if": "nofingerprint",
+        "_占位": "A 12/15：不到 14 岁或 70 岁以上免按指纹，待 C 看措辞"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Fingerprints are only for ages 14 to 70, so you can skip that part!",
+          "zh": "只有 14 到 70 岁的人要按指纹，所以你可以跳过！"
+        },
+        "face": "wink",
+        "if": "nofingerprint",
+        "_占位": "A 12/15"
       },
       {
         "border": true,
@@ -413,7 +434,11 @@
     "sh-airport-arrive": [
       {
         "screen": "news_flash_sh",
-        "_说明": "新闻快报：上海春节入境游预订第 1（去哪儿数据）"
+        "_说明": "新闻快报：上海春节入境游预订第 1（去哪儿数据）",
+        "screenText": {
+          "Source:*": "Source: Qunar via Ziniu News, Dec 2025"
+        },
+        "_出处": "C 12/15：紫牛新闻 2025-12-16 发的，讲 2026 春节预订；出处写 Dec 2025"
       },
       {
         "goal": "Visit the service desk",
@@ -848,7 +873,7 @@
         "screenText": {
           "Shanghai: #1 in inbound": "Yuyuan Station: Shanghai's first metro",
           "travel bookings, Spring Festival 2026.": "instant tax refund point, Oct 2026.",
-          "Source: Qunar booking data  as of 2026": "Source: Xinhua, Oct 7, 2026; Shanghai Observer"
+          "Source:*": "Source: Xinhua, Oct 7, 2026; Shanghai Observer"
         },
         "screenCover": [
           [

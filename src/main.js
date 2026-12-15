@@ -23,6 +23,7 @@ import { YinggeScene } from './minigames/yingge.js';
 import { MahjongScene } from './minigames/mahjong.js';
 import { EndingMixin } from './ending.js';
 import { TitleScene } from './title.js';
+import { toZh } from './zh_ui.js';
 import { JournalScene, notePhrase, phraseFromStep, bookButton } from './journal.js';
 import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
@@ -41,7 +42,10 @@ export const undot = v => (typeof v === 'string'
 (() => {
   const T = Phaser.GameObjects.Text.prototype;
   const setText = T.setText;
-  T.setText = function (v) { return setText.call(this, Array.isArray(v) ? v.map(undot) : undot(v)); };
+  // 中文模式：卡片、界面上的英文按 zh_ui.js 换成中文（已经是中文的不动）
+  const zhify = v => (window.__NH_ZH && typeof v === 'string' ? toZh(v) : v);
+  const one = v => zhify(undot(v));
+  T.setText = function (v) { return setText.call(this, Array.isArray(v) ? v.map(one) : one(v)); };
 })();
 
 const GAME_W = 640;
@@ -333,6 +337,7 @@ class ZoneScene extends Phaser.Scene {
     }
     this.S = this.registry.get('state');
     this.sound.mute = !loadSettings().sound;
+    window.__NH_ZH = this.S.lang === 'zh';
   }
 
   create() {
@@ -461,6 +466,7 @@ class ZoneScene extends Phaser.Scene {
     this.S.lang = this.S.lang === 'zh' ? 'en' : 'zh';
     this.S.showZh = this.S.lang === 'zh';
     saveSettings({ ...loadSettings(), zh: this.S.showZh });
+    window.__NH_ZH = this.S.showZh;
     this.drawHud();
     if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
     else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose);
@@ -1540,4 +1546,5 @@ async function startWithFont(profile) {
 // 名字和生日改到机舱里的入境卡上填（B 12-10 的序章顺序），开头不再弹网页表单
 // 有存档就带着存档里的名字和外观开（开始界面可以选 Continue 或重新开始）
 window.__NH_SAVE = /[?&](zone|fair)\b/.test(location.search) ? null : loadSave();
+window.__NH_ZH = loadSettings().zh;   // 中文模式：一打开就生效（庙会、开始界面也是）
 startWithFont(window.__NH_SAVE ? { ...window.__NH_SAVE.profile } : { name: '', zodiac: null, look: null });
