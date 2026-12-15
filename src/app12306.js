@@ -32,7 +32,7 @@ export const App12306Mixin = {
     const col = c => P[c] || c;
     const zhOn = () => this.S.lang === 'zh';
     const st = n => (zhOn() && STATION_ZH[n]) || n;
-    const cls = n => (zhOn() && CLASS_ZH[n]) ? `${CLASS_ZH[n]} ${n}` : n;
+    const cls = n => (zhOn() && CLASS_ZH[n]) ? CLASS_ZH[n] : n;
     this.clearUI();
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);
@@ -326,7 +326,7 @@ export const App12306Mixin = {
       const ct = tx(card, 32, 66, cls(seat[0]), 12, 'text_main');
       img(card, 32 + ct.width + 4, 71, 'icon_chevron_down');
       tx(card, 238, 66, '¥' + seat[1], 12, 'text_price', 1);
-      tx(page, 16, 178, zhOn() ? '乘客 Passengers' : 'Passengers', 12, 'text_main');
+      tx(page, 16, 178, zhOn() ? '乘客' : 'Passengers', 12, 'text_main');
       const pc = this.add.container(12, 194); page.add(pc);
       nine(pc, 0, 0, 'card_9slice', 256, 44, 8);
       img(pc, 8, 8, 'avatar_frame');
@@ -350,10 +350,10 @@ export const App12306Mixin = {
       const aw = 11 + 4 + ae.width;
       img(page, 140 - aw / 2, 249 + 1, 'icon_plus');
       ae.x = 140 - aw / 2 + 15;
-      const pol = tx(page, 16, 274, zhOn() ? '购票须知 Ticketing policy' : 'Ticketing policy', 10, 'text_secondary');
+      const pol = tx(page, 16, 274, zhOn() ? '购票须知' : 'Ticketing policy', 10, 'text_secondary');
       img(page, pol.x + pol.width + 3, 275, 'icon_info');
       nine(page, 12, 288, 'btn_red_9slice', 256, 24, 6);
-      tx(page, 140, 294, zhOn() ? '提交订单 Purchase' : 'Purchase', 12, 'text_on_red', 0.5);
+      tx(page, 140, 294, zhOn() ? '提交订单' : 'Purchase', 12, 'text_on_red', 0.5);
       const pay = () => paying(t, seat, berth);
       hit(12, 288, 256, 24, pay);
       this.primary2(null, pay);
@@ -390,7 +390,7 @@ export const App12306Mixin = {
       nine(page, 12, 292, 'btn_outline_9slice', 124, 24, 6);
       tx(page, 74, 298, zhOn() ? '订单详情' : 'Order details', 12, '#B4402A', 0.5);
       nine(page, 144, 292, 'btn_red_9slice', 124, 24, 6);
-      tx(page, 206, 298, zhOn() ? '完成 Done' : 'Done', 12, 'text_on_red', 0.5);
+      tx(page, 206, 298, zhOn() ? '完成' : 'Done', 12, 'text_on_red', 0.5);
       const done = () => finish({ 'bj-ticket': true, 'bj-berth': berth, 'bj-deluxe': t.no === 'D965' });
       hit(144, 292, 124, 24, done);
       this.primary2(null, done);

@@ -17,7 +17,7 @@ const SEASONS = ['flower_spring', 'flower_summer', 'flower_autumn', 'flower_wint
 const LEVELS = [
   { key: 'lantern', name: 'Lantern', secs: 300 },
   { key: 'pyramid', name: 'Pyramid', secs: 480 },
-  { key: 'goat', name: 'Goat', secs: 480 }
+  { key: 'goat', name: 'Goat Head', secs: 480 }
 ];
 const TOOLS = ['hint', 'undo', 'shuffle'];
 

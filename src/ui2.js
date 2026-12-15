@@ -14,6 +14,7 @@
 //   { "phone": "pay", "item": {…}, "amount": 30, "hint": {…} }   扫码付款
 // 题目卡、揭晓卡由 quizzes 里的 "card" 决定：{ "claim": "claim_temple_fair", "reveal": "reveal_false" }
 // 服务卡：ui 里有 service_<卡片 id> 就用 B 的图。
+import { toZh } from './zh_ui.js';
 
 const P = 'u2:';   // 纹理名前缀
 
@@ -207,6 +208,8 @@ export const Ui2Mixin = {
     const over = opts.text || {};
     spec.text.forEach((t, i) => {
       let v = i in over ? over[i] : (t.text in over ? over[t.text] : undefined);
+      // 「Source:*」这种以 * 结尾的键：只要原文以前面那段开头就换（B 改了出处措辞也对得上）
+      if (v === undefined) { const k = Object.keys(over).find(k => k.endsWith('*') && String(t.text).startsWith(k.slice(0, -1))); if (k) v = over[k]; }
       if (v === null) return;
       if (typeof v === 'string') v = { text: v };
       // 揭晓卡、快讯卡的正文两行不加粗（组员反馈粗体糊成一团）
@@ -445,9 +448,7 @@ export const Ui2Mixin = {
     this.keyChoice = pick;
     this.hot(BTN.claim.True, () => pick(true));
     this.hot(BTN.claim.False, () => pick(false));
-    if (zh(q.question) && this.S.lang === 'zh') {
-      this.ui.add(this.add.text(320, 226, zh(q.question), { fontFamily: this.FONT, fontSize: '12px', color: '#7A4224', resolution: this.res() }).setOrigin(0.5));
-    }
+    // 12/15：中文模式卡上的字已经整张换成中文（zh_ui.js），下面不再加一行翻译
   },
 
   // 揭晓卡：TRUE / FALSE / 有坑（officially true, but…）；✓ / ✗ 按玩家猜的对错换
@@ -541,9 +542,8 @@ export const Ui2Mixin = {
     if (this.mimi) this.mimi.setVisible(false);
     this.ui.add(items);
     const rect = cont ? [cont.x - 54, cont.y - 9, 116, 18] : [337, 293, 108, 16];
-    // 卡上已经有解释和小贴士；中文模式再让咩咩用中文讲一遍
     this.primary2(rect, () => {
-      const lines = this.S.lang === 'zh' ? [q.explanation, q.tip].filter(t => t && zh(t)).map(t => ({ speaker: 'mimi', face: 'happy', text: t })) : [];
+      const lines = [];   // 12/15：卡已经是中文了，不再让咩咩重复讲一遍
       const say = () => {
         if (!lines.length) return this.next();
         this.clearUI();
@@ -979,7 +979,7 @@ export const Ui2Mixin = {
       if (this.has2(pf)) ui.add(this.add.image(290, md.portrait_bottom || 350, P + pf).setOrigin(0, 1));
       ui.add(this.add.rectangle(386, 274, 92, 18, 0x55645A).setOrigin(0).setStrokeStyle(2, 0xD9A441));
       ui.add(this.add.text(432, 283, this.Lx({ en: 'Mimi', zh: '咩咩' }), { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', resolution: this.res() }).setOrigin(0.5));
-      const lines = opts.mimi && opts.mimi.text ? [this.Lx(opts.mimi.text)] : md.lines.map(l => l.text);
+      const lines = opts.mimi && opts.mimi.text ? [this.Lx(opts.mimi.text)] : md.lines.map(l => (window.__NH_ZH ? toZh(l.text) : l.text));
       ui.add(this.add.text(390, 302, lines.join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.res(), lineSpacing: 4, wordWrap: { width: 205, useAdvancedWrap: true } }).setOrigin(0));
     }
     // 按钮：在画好的字周围放点击区
@@ -1050,10 +1050,22 @@ export const Ui2Mixin = {
   phoneOrder(s) {
     // [菜单上的中文名, 价格, 英文/中文名, 菜单上这一行图的中心 y（手机里的坐标）]
     const DISHES = [
-      ['牛肉丸粿条', 18, { en: 'Beef ball noodles', zh: '牛肉丸粿条', short: 'noodles' }, 124],
-      ['卤鹅片', 48, { en: 'Braised goose', zh: '卤鹅片', short: 'goose' }, 178],
+      ['牛肉丸粿条', 18, { en: 'Beef ball noodles', zh: '牛肉丸粿条', short: 'noodles', meat: true }, 124],
+      ['卤鹅片', 48, { en: 'Braised goose', zh: '卤鹅片', short: 'goose', meat: true }, 178],
       ['发粿', 6, { en: 'Fa kueh', zh: '发粿', short: 'fa kueh' }, 231],
-      ['卤猪脚', 38, null, 284]
+      ['卤猪脚', 38, { en: 'Braised pork trotters', zh: '卤猪脚', short: 'trotters', meat: true, pork: true }, 284]
+    ];
+    // 菜单上方三个筛选：0 Halal、1 Vegetarian、2 No pork（默认按序章里填的饮食需要）
+    //   Halal：这家店没有清真认证，有肉的都不建议；Vegetarian：有肉的都不行；No pork：猪肉不行
+    const CHIPS = [[17, 50], [75, 57], [138, 49]];
+    const diet = ((this.profile && this.profile.situation) || {}).diet;
+    let chip = diet === 'Vegetarian' ? 1 : diet === 'Halal' ? 0 : 2;
+    const blocked = d => (chip === 2 ? d[2].pork : d[2].meat);
+    const why = d => (chip === 2 ? { en: 'Contains pork', zh: '含猪肉' } : chip === 1 ? { en: 'Contains meat', zh: '有肉' } : { en: 'Not halal-certified', zh: '非清真认证' });
+    const CHIP_SAY = [
+      { en: 'No halal label here, so go meat-free. Baa.', zh: '这家没有清真认证，选不含肉的吧。咩。' },
+      { en: 'Vegetarian: no meat. Fa kueh is a good pick!', zh: '素食：不含肉的才行。发粿可以点！' },
+      { en: 'No pork: skip the braised trotters.', zh: '不含猪肉：卤猪脚就跳过吧。' }
     ];
     const MAX_EACH = 3;
     const qty = {};
@@ -1072,6 +1084,20 @@ export const Ui2Mixin = {
         if (!qty[name]) return;
         extra.push(...this.t2({ text: '×' + qty[name], x: S0.x + 150, y: S0.y + cy + 7, size: 12, color: '#3E7A4A', anchor: 'rm', bold: true }));
       });
+      // 三个筛选按钮：底图上 No pork 是黄色的，这里按现在选的重画
+      const CH = this.W.ui2[this.uiId('order_menu')].text.slice(0, 3);
+      CHIPS.forEach(([cx, w], i) => {
+        const g = this.add.graphics();
+        g.fillStyle(i === chip ? 0xF6BE5B : 0xFEE8C7, 1).fillRect(S0.x + cx + 2, S0.y + 65, w - 3, 20);
+        extra.push(g, ...this.t2({ ...CH[i], x: S0.x + CH[i].x, y: S0.y + CH[i].y, bold: i === chip }));
+      });
+      // 不能点的菜：盖一层半透明，右边写原因
+      DISHES.forEach(d => {
+        if (!blocked(d)) return;
+        const cy = d[3];
+        extra.push(this.add.rectangle(S0.x + 14, S0.y + cy - 26, 178, 52, 0xFEE8C7, 0.62).setOrigin(0));
+        extra.push(...this.t2({ text: this.Lx(why(d)), x: S0.x + 186, y: S0.y + cy + 17, size: 10, color: '#A0461F', anchor: 'rm', bold: true }));
+      });
       // 底部「View cart」条：点过菜才出现
       if (count()) {
         const g = this.add.graphics();
@@ -1084,8 +1110,23 @@ export const Ui2Mixin = {
         const d = drawn.find(x => x.label === name);
         if (!d) return;
         const b = d.obj.getBounds();
-        this.hot([S0.x + 14, b.y - 8, 178, 42], () => (label ? add(name) : detail()), 0);
+        const dish = DISHES.find(x => x[0] === name);
+        this.hot([S0.x + 14, b.y - 8, 178, 42], () => {
+          if (!blocked(dish)) return add(name);
+          if (chip === 2 && dish[2].pork) return detail();
+          mimiLine = chip === 1 ? { en: `${dish[2].en} has meat. You're eating vegetarian, so let's skip it.`, zh: `${dish[2].zh}有肉，你吃素，跳过吧。` }
+            : { en: `${dish[2].en} has meat, and it's not halal-certified. Skip it.`, zh: `${dish[2].zh}有肉，又没有清真认证，跳过吧。` };
+          menu();
+        }, 0);
       });
+      // 点筛选按钮：换筛选；购物车里不符合的菜自动拿掉
+      CHIPS.forEach(([cx, w], i) => this.hot([S0.x + cx, S0.y + 63, w, 24], () => {
+        chip = i;
+        const gone = DISHES.filter(d => qty[d[0]] && blocked(d));
+        gone.forEach(d => { delete qty[d[0]]; });
+        mimiLine = gone.length ? { en: CHIP_SAY[i].en + ` I took ${gone.map(d => d[2].short).join(' and ')} out of the cart.`, zh: CHIP_SAY[i].zh + `已经把${gone.map(d => d[2].zh).join('、')}从购物车拿掉了。` } : CHIP_SAY[i];
+        menu();
+      }, 0));
       if (count()) this.hot([S0.x + 24, S0.y + 312, 156, 20], cart, 0);
     };
     const add = name => {
@@ -1117,6 +1158,8 @@ export const Ui2Mixin = {
         extra.push(...this.t2({ text: '¥' + price, x: C0.x + 72, y: C0.y + cy + 9, size: 16, color: '#3B1E14', anchor: 'lm' }));
         extra.push(...this.t2({ text: '×' + qty[name], x: C0.x + 180, y: C0.y + cy, size: 12, color: '#3B1E14', anchor: 'rm' }));
         extra.push(dash(cy + 20));
+        // 没下单前：点这一行减一份
+        if (!placed) extra.push(...this.t2({ text: '−', x: C0.x + 160, y: C0.y + cy, size: 16, color: '#A0461F', anchor: 'mm', bold: true }));
       });
       // 底图上原来那两行的字不画，Total 换成实际金额
       const text = { '牛肉丸粿条': null, '¥18': null, '卤鹅片': null, '¥48': null, '×1': null, '¥66': '¥' + total(), 'Order placed': placed ? undefined : null };
@@ -1131,19 +1174,29 @@ export const Ui2Mixin = {
       }
       const names = rows.map(d => d[2].short || d[2].en.toLowerCase());
       const what = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-      const line = { en: `${what[0].toUpperCase() + what.slice(1)}. Now place the order!`, zh: `${rows.map(d => d[2].zh).join('、')}，下单吧！` };
+      const line = rows.length
+        ? { en: `${what[0].toUpperCase() + what.slice(1)}. Tap − to remove one.`, zh: `${rows.map(d => d[2].zh).join('、')}。点 − 减一份。` }
+        : { en: 'Your cart is empty. Tap ◀ Menu to add something.', zh: '购物车是空的。点「◀ 菜单」去点菜。' };
+      // 左上角返回：底图的小箭头旁边加字，比较看得出来
+      extra.push(...this.t2({ text: this.Lx({ en: '◀ Menu', zh: '◀ 菜单' }), x: C0.x + 20, y: C0.y + 60, size: 10, color: '#A0461F', anchor: 'lm', bold: true }));
       this.phone3('order_cart', {
-        text, extra, mimi: { face: 'wink', text: line },
-        buttons: {
+        extra, mimi: { face: 'wink', text: line },
+        buttons: rows.length ? {
           'Place order': () => {
             this.S.flags['cs-ordered'] = true;
             this.S.order = rows.map(d => ({ dish: d[0], qty: qty[d[0]] }));
             cart(true);
           }
-        }
+        } : {},
+        text: rows.length ? text : { ...text, 'Place order': { alpha: 0.4 } }
       });
-      // 左上角的小箭头：回菜单再加
-      this.hot([C0.x + 16, C0.y + 26, 30, 26], () => { mimiLine = null; menu(); }, 0);
+      // 左上角的小箭头 / ◀ Menu：回菜单再加
+      this.hot([C0.x + 12, C0.y + 22, 50, 46], () => { mimiLine = null; menu(); }, 0);
+      rows.forEach(([name], i) => this.hot([C0.x + 24, C0.y + 64 + i * 40, 163, 40], () => {
+        qty[name] -= 1;
+        if (qty[name] <= 0) delete qty[name];
+        cart();
+      }, 0));
     };
     menu();
   },

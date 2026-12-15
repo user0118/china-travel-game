@@ -311,6 +311,100 @@
       {
         "speaker": "cd-waiter",
         "text": {
+          "en": "Welcome! Table for one, and… huh?",
+          "zh": "欢迎光临！一位吗……咦？"
+        },
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "speaker": "cd-waiter",
+        "text": {
+          "en": "(on the phone) Kitchen! The lamb for the hotpot got out. Come and take it back!",
+          "zh": "（打电话）后厨！火锅的羊肉跑出来了，快来领回去！"
+        },
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Baa?!",
+          "zh": "咩？！"
+        },
+        "face": "surprised",
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "choose": [
+          {
+            "label": {
+              "en": "She's my guide!",
+              "zh": "她是我的向导！"
+            },
+            "set": "cd-mimi-guide"
+          },
+          {
+            "label": {
+              "en": "Quick, take her away!",
+              "zh": "快把它抓走！"
+            },
+            "set": "cd-mimi-joke"
+          }
+        ]
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Hey! Whose side are you on?!",
+          "zh": "喂！你到底站哪边的？！"
+        },
+        "face": "worried",
+        "if": "cd-mimi-joke",
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "bonk": true,
+        "if": "cd-mimi-joke"
+      },
+      {
+        "speaker": "player",
+        "text": {
+          "en": "Ow! Okay, okay, she's my guide!",
+          "zh": "哎哟！好好好，她是我的向导！"
+        },
+        "if": "cd-mimi-joke",
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "speaker": "cd-waiter",
+        "text": {
+          "en": "Ha! Sorry, sorry. Kitchen, never mind!",
+          "zh": "哈哈，不好意思！后厨，不用来了！"
+        },
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Thank you, {name}. Baa.",
+          "zh": "谢谢你，{name}。咩。"
+        },
+        "face": "happy",
+        "if": "cd-mimi-guide",
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Hmph. I'm a goat, not a hotpot. Baa.",
+          "zh": "哼，我是羊，不是火锅。咩。"
+        },
+        "face": "deadpan",
+        "if": "cd-mimi-joke",
+        "_出处": "A 12/15：vv 要的川菜馆小剧情（服务员以为咩咩是跑出来的食材），中文待 C 看"
+      },
+      {
+        "speaker": "cd-waiter",
+        "text": {
           "en": "Sorry, New Year's Eve is fully booked. Most people reserved weeks ago!",
           "zh": "不好意思，除夕晚上都订满了。大部分人几个星期前就订好了！"
         },

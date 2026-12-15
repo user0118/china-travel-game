@@ -22,6 +22,7 @@ export class RiddleScene extends MiniScene {
     this.img('rd_mimi', 'riddle/mimi_think_riddle.png');
     [1, 2, 3].forEach(i => this.img('mg_howto_lantern' + (i - 1), `riddle/howto_riddle_step${i}.png`));
     if (!this.cache.json.exists('rd_bank')) this.load.json('rd_bank', MG + 'riddle/riddles.json');
+    if (!this.cache.json.exists('rd_zh')) this.load.json('rd_zh', 'data/riddles_zh.json');   // 中文模式的题目和选项
     // 字谜的部件（日 + 月）在我们自己那份题库里
     if (!this.cache.json.exists('rd_parts')) this.load.json('rd_parts', 'data/riddles.json');
   }
@@ -93,10 +94,22 @@ export class RiddleScene extends MiniScene {
     this.T(C.title).forEach(o => c.add(o));
     // 题目：一行放得下用 16 px，放不下改 12 px 两行
     const q = C.question;
-    let qt = this.T({ text: r.question, x: q.x, y: q.one_line.y, size: q.one_line.size, anchor: 'mm' });
+    // 中文模式：题目、选项、解释都用中文（data/riddles_zh.json）
+    const Z = window.__NH_ZH ? (this.cache.json.get('rd_zh') || {})[r.id] : null;
+    // 中文按字数分行（20 字一行，尽量在标点后断开），不然最后一个标点会单独掉到第二行
+    const wrapZh = t => {
+      if (t.length <= 20) return t;
+      let cut = -1;
+      for (let i = Math.min(20, t.length - 2); i >= 8; i--) if ('，。？！：；、'.includes(t[i - 1])) { cut = i; break; }
+      if (cut < 0) cut = Math.ceil(t.length / 2);
+      return t.slice(0, cut) + '\n' + t.slice(cut);
+    };
+    const qText = Z ? wrapZh(Z.q) : r.question;
+    const optText = o => (Z && Z.o ? Z.o[r.options.indexOf(o)] || o : o);
+    let qt = this.T({ text: qText, x: q.x, y: q.one_line.y, size: q.one_line.size, anchor: 'mm' });
     if (qt[0].width > 300) {
       qt.forEach(o => o.destroy());
-      qt = this.T({ text: r.question, x: q.x, y: 135, size: 12, anchor: 'mm', wrap: 296, lineSpacing: 3 });
+      qt = this.T({ text: qText, x: q.x, y: 135, size: 12, anchor: 'mm', wrap: 296, lineSpacing: 3 });
       if (qt[0].height > 40) qt[0].setFontSize(10);
     }
     qt.forEach(o => c.add(o));
@@ -121,7 +134,7 @@ export class RiddleScene extends MiniScene {
     const btns = opts.map((o, k) => {
       const [x0, y0, x1, y1] = B.boxes[k];
       const bg = this.add.image(x0, y0, 'rd_btn_answer').setOrigin(0);
-      const t = this.T({ text: o, x: (x0 + x1) / 2, y: (y0 + y1) / 2, size: B.text.size, color: B.text.color, anchor: 'mm' })[0];
+      const t = this.T({ text: optText(o), x: (x0 + x1) / 2, y: (y0 + y1) / 2, size: B.text.size, color: B.text.color, anchor: 'mm' })[0];
       if (t.width > 160) t.setFontSize(12);
       c.add([bg, t]);
       const z = this.hit([x0, y0, x1 - x0, y1 - y0], () => answer(k), c);
@@ -174,8 +187,8 @@ export class RiddleScene extends MiniScene {
       } else this.combo = 0;
       this.setScore(this.score, this.combo);
       panel.removeAll(true);
-      let ex = r.explain || '';
-      if (k < 0) ex = "Time's up! " + ex;
+      let ex = (Z && r.explain_zh) || r.explain || '';
+      if (k < 0) ex = (Z ? '时间到！' : "Time's up! ") + ex;
       const et = this.T({ text: ex, x: P.explain.x, y: P.explain.y_center, size: 12, anchor: 'mm', wrap: 300, lineSpacing: 3 })[0];
       if (et.height > 46) et.setFontSize(10);
       panel.add(et);

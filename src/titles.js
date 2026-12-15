@@ -47,7 +47,13 @@ export const TitlesMixin = {
     const word = [t.chapter, t.city, t.date, null, t.countdown];
     TL.forEach((o, i) => { if (word[i]) this.t2({ ...o, text: word[i] }).forEach(x => ui.add(x)); });
     // 中文字幕开着时，城市名下面加一行小字
-    if (this.S.lang === 'zh' && zh(s.subtitle)) ui.add(this.t2({ text: zh(s.subtitle), x: 320, y: 124, size: 12, color: '#7A4224', anchor: 'mm' })[0]);
+    //   12/15：只写地点（日期下面的牌子已经有了），往上挪进框里
+    if (this.S.lang === 'zh' && zh(s.subtitle)) {
+      const zp = zh(s.subtitle).split(/\s{2,}/);
+      const place = /\d{4}/.test(zp[0]) ? zp.slice(2).join('  ') : zp.join('  ');
+      const cityZh = { shanghai: '上海', beijing: '北京', chengdu: '成都', chaoshan: '潮汕' }[city];
+      if (place && place !== cityZh) ui.add(this.t2({ text: place, x: 320, y: 119, size: 12, color: '#7A4224', anchor: 'mm' })[0]);
+    }
     const spr = this.add.sprite(L.anim.pos[0], L.anim.pos[1], 'tt_lantern', 0).setOrigin(0);
     ui.add(spr);
     const numO = TL[3];
@@ -88,9 +94,11 @@ export const TitlesMixin = {
     const parts = en(sub).split(/\s{2,}/);
     const hasDate = /\d{4}/.test(parts[0]);
     if (hasDate) { this.S.hud.date = parts.slice(0, 2).join('  '); this.drawHud(); }
-    const enText = (hasDate ? parts.slice(1) : parts).join('  ');
+    let enText = (hasDate ? parts.slice(1) : parts).join('  ');
     const zparts = (zh(sub) || '').split(/\s{2,}/);
-    const zhText = zh(sub) ? (hasDate ? zparts.slice(1) : zparts).join('  ') : '';
+    let zhText = zh(sub) ? (hasDate ? zparts.slice(1) : zparts).join('  ') : '';
+    // 中文模式：牌子上只写中文一行
+    if (this.S.lang === 'zh' && zhText) { enText = zhText; zhText = ''; }
     this.clearUI();
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);

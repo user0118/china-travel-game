@@ -127,7 +127,11 @@ export const TransitMixin = {
             box.add(this.add.image(cx, cy, this.tk(card, card.layer)).setOrigin(0));
             // 卡下面的小尖角指着城市（城市x − 8, 卡片y + 110）
             if (card.pin_pointer && this.textures.exists('tr_pin')) box.add(this.add.image(card.pin_pointer[0], card.pin_pointer[1], 'tr_pin').setOrigin(0));
-            (card.text || []).forEach(t => this.t2(t).forEach(o => box.add(o)));
+            // B 北京卡上的日期写成了 1/4（北京那天是 2 月 2 日），先在这里改，B 改图层文字后删掉
+            //   出处按 C 12/15：去哪儿的春节预订排名是紫牛新闻 2025 年 12 月发的
+            const FIX = { "1/4  3 days to New Year's Eve": "2/2  3 days to New Year's Eve", "1/4 · 3 days to New Year's Eve": "2/2  3 days to New Year's Eve",
+              'Source: Qunar booking data': 'Source: Qunar via Ziniu News, Dec 2025', 'Source: Qunar via Ziniu News': 'Source: Qunar via Ziniu News, Dec 2025' };
+            (card.text || []).forEach(t => this.t2(FIX[t.text] ? { ...t, text: FIX[t.text] } : t).forEach(o => box.add(o)));
             layer.add(box);
             this.tweens.add({ targets: box, alpha: 1, duration: 300 });
           }
