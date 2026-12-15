@@ -6,6 +6,8 @@
 // 报告上的数字按玩家这一路的结果填：核查了几条说法、猜对几条、「对，但是……」几条、存了几张服务卡。
 // 数据新闻页五页的图表和引语还是 B 的占位（等 A 的 Reddit 数据、C 的采访）。
 
+import { writeSave } from './save.js';
+
 const CITIES = ['Shanghai', 'Beijing', 'Chengdu', 'Chaoshan'];
 
 export const EndingMixin = {
@@ -117,7 +119,7 @@ export const EndingMixin = {
     this.mode = 'screen';
     this.say2({ speaker: 'mimi', face: 'happy', text: { en: 'The New Year Fair is open! Want to play?', zh: '年货庙会开张啦！要去玩吗？' } }, () => {
       this.cameras.main.fadeOut(300, 0, 0, 0);
-      this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Fair'));
+      this.cameras.main.once('camerafadeoutcomplete', () => { writeSave({ fair: true, state: this.S, profile: this.profile }); this.scene.start('Fair'); });
     });
   },
 

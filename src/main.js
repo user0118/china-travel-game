@@ -17,7 +17,14 @@ import { CabinMixin, loadCabin, sitFile } from './cabin.js';
 import { TransitMixin, loadTransit, sitNeutralFile } from './transit.js';
 import { FairScene } from './minigames/fair.js';
 import { RiddleScene } from './minigames/riddle.js';
+import { loadRec } from './minigames/common.js';
+import { NianScene } from './minigames/nian.js';
+import { YinggeScene } from './minigames/yingge.js';
+import { MahjongScene } from './minigames/mahjong.js';
 import { EndingMixin } from './ending.js';
+import { TitleScene } from './title.js';
+import { JournalScene, notePhrase, phraseFromStep, bookButton } from './journal.js';
+import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
 
@@ -186,7 +193,8 @@ class BootScene extends Phaser.Scene {
       });
     }
     if (world.prologue) loadCabin(this, world.prologue, world);
-    sheet('mimi', 'assets/mimi/mimi_sheet.png');
+    // 庙会集齐 4 枚印章后，主世界的咩咩也换上新年装（B 的 mimi_newyear_sheet，帧序一样）
+    sheet('mimi', loadRec().outfit ? 'assets/minigames_v2.2/mimi/mimi_newyear_sheet.png' : 'assets/mimi/mimi_sheet.png');
     sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
     sheet('emotes', 'assets/sprites/emote_bubbles_v2.png', 16, 16);
     sheet('mimi_bonk_l', 'assets/mimi/bonk/mimi_bonk_left_sheet.png');
@@ -257,6 +265,8 @@ class BootScene extends Phaser.Scene {
       if (!profile.look) return this.scene.start('Reels');   // 序章：刷手机 → 吸入 → 捏人 → 前测 → 机舱
       this.makeAnims(world);
       if (/[?&]fair\b/.test(location.search)) return this.scene.start('Fair');   // 网址加 ?fair 直接进庙会
+      // 有存档：先到开始界面（Continue 读存档）
+      if (!test && window.__NH_SAVE) return this.scene.start('Title', { mode: 'boot' });
       this.scene.start('Zone', { zone: test && world.zones[test] ? test : world.start });
     });
     this.load.start();
@@ -318,15 +328,19 @@ class ZoneScene extends Phaser.Scene {
     this.W = this.registry.get('world');
     this.profile = this.registry.get('profile');
     if (!this.registry.get('state')) {
-      this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' }, lang: 'en', showZh: false });
+      const zhSet = loadSettings().zh;
+      this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' }, lang: zhSet ? 'zh' : 'en', showZh: zhSet });
     }
     this.S = this.registry.get('state');
+    this.sound.mute = !loadSettings().sound;
   }
 
   create() {
     const zone = this.W.zones[this.zoneId];
     if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
     this.zone = zone;
+    // 存档：序章（pr-）之后，每进一张地图存一次（只存在这台电脑的浏览器里）
+    if (!/^pr-/.test(this.zoneId)) writeSave({ zone: this.zoneId, profile: this.profile, state: this.S, fair: false });
     this.stage = zone.stage ? this.W.stages[zone.stage] : null;
     this.layout = this.cache.json.get(this.zoneId + '_layout') || {};
     const size = this.layout.size || [GAME_W, GAME_H];
@@ -414,6 +428,7 @@ class ZoneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown', ev => { if (this.onKey) this.onKey(ev); });   // 付款键盘等
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => this.choiceGo && this.choiceGo[i] && this.choiceGo[i]()));
     this.input.keyboard.on('keydown-C', () => this.toggleLang());
+    this.input.keyboard.on('keydown-J', () => this.openJournal());
 
     // 第一次进入这个区域时播放的对话
     const enterFlag = 'enter:' + this.zoneId;
@@ -434,10 +449,18 @@ class ZoneScene extends Phaser.Scene {
     }
   }
 
+  openJournal() {
+    if (this.leaving || this.phoneOpen || this.mode === 'arrival' || this.scene.isActive('Journal')) return;
+    if (Date.now() - (this.registry.get('journalClosedAt') || 0) < 300) return;
+    this.scene.pause();
+    this.scene.launch('Journal', { from: 'Zone' });
+  }
+
   // 中英切换：英文模式整个界面只有英文；中文模式对话框里换成中文（按 C 或点左上角的按钮）
   toggleLang() {
     this.S.lang = this.S.lang === 'zh' ? 'en' : 'zh';
     this.S.showZh = this.S.lang === 'zh';
+    saveSettings({ ...loadSettings(), zh: this.S.showZh });
     this.drawHud();
     if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
     else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose);
@@ -739,7 +762,11 @@ class ZoneScene extends Phaser.Scene {
     this.leaving = true;
     this.busy = true;
     this.cameras.main.fadeOut(300, 64, 51, 46);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ zone: zoneId }));
+    // 序章（机舱）结束 → 开始界面 → 第 1 章（B 12/14 定的顺序）
+    const toTitle = /^pr-/.test(this.zoneId) && !/^pr-/.test(zoneId);
+    this.cameras.main.once('camerafadeoutcomplete', () => toTitle
+      ? this.scene.start('Title', { mode: 'prologue', next: zoneId })
+      : this.scene.restart({ zone: zoneId }));
   }
 
   // 咩咩跟随：离玩家超过一格才走，沿着玩家的脚印走；追上了就停下，转身面向玩家
@@ -819,6 +846,7 @@ class ZoneScene extends Phaser.Scene {
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
     if ((s.if || s.unless) && !this.ok(s)) return this.next();   // 有条件的步骤：条件不满足就跳过
+    notePhrase(this.S, phraseFromStep(s));   // 学过的中文记进旅行手册
     if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
     if (s.goal != null) {
       this.S.hud.goal = en(s.goal);
@@ -841,8 +869,10 @@ class ZoneScene extends Phaser.Scene {
       if (s.wake) return this.cabinWake();
       if (s.announce) return this.showAnnounce(s);
       if (s.attendant) return this.attendantWalk();
+      // 读存档回来时，入境卡和生肖卡已经填过，不再重填
+      if ((s.arrival || s.zodiacCard) && this.S.flags.arrived) return this.next();
       if (s.arrival) return this.showArrival();
-      if (s.zodiacCard) return this.showZodiacCard();
+      if (s.zodiacCard) { this.S.flags.arrived = true; return this.showZodiacCard(); }
       if (s.walkTo && this.stage) return this.stageWalkTo(s.walkTo);
       if (s.wallet) return this.showWallet2(s);
       if (s.taxRefund) return this.showTaxRefund2(s);
@@ -1337,6 +1367,8 @@ class ZoneScene extends Phaser.Scene {
     const hit = this.add.rectangle(bx, by, 72, 22, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
     hit.on('pointerdown', () => this.toggleLang());
     this.hud.add(hit);
+    // 旅行手册（按 J 也行）
+    this.hud.add(bookButton(this, bx - 30, by, () => this.openJournal()));
   }
 
   showIdleHint() {
@@ -1474,7 +1506,7 @@ function startGame(profile) {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
-    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, FairScene, RiddleScene]
+    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, TitleScene, FairScene, RiddleScene, NianScene, YinggeScene, MahjongScene, JournalScene]
   });
   window.__game = game; // 方便在 Console 里调试
 }
@@ -1506,4 +1538,6 @@ async function startWithFont(profile) {
 }
 
 // 名字和生日改到机舱里的入境卡上填（B 12-10 的序章顺序），开头不再弹网页表单
-startWithFont({ name: '', zodiac: null, look: null });
+// 有存档就带着存档里的名字和外观开（开始界面可以选 Continue 或重新开始）
+window.__NH_SAVE = /[?&](zone|fair)\b/.test(location.search) ? null : loadSave();
+startWithFont(window.__NH_SAVE ? { ...window.__NH_SAVE.profile } : { name: '', zodiac: null, look: null });

@@ -249,6 +249,15 @@
         "reveal": "cd-q4"
       },
       {
+        "speaker": "mimi",
+        "text": {
+          "en": "Look, a whole wall of lantern riddles! Let's come back and guess them after our trip. Baa.",
+          "zh": "你看，一整面墙的灯谜！旅行结束后我们回来猜吧。咩～"
+        },
+        "face": "happy",
+        "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
+      },
+      {
         "set": "cd-lantern"
       },
       {
