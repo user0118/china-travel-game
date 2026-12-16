@@ -6,7 +6,7 @@ const A = 'assets/audio/';
 
 // 每个文件的播放音量：按响度测过，让同类声音差不多一样响（音效最响、背景音乐最轻）
 const VOL = {
-  bgm_gongxifacai: 0.3, bgm_miaohui: 0.3, bgm_nianyefan: 0.3, street_parade: 0.62,
+bgm_miaohui: 0.3, bgm_nianyefan: 0.3, street_parade: 0.62,
   reel_p01: 0.92, reel_p02: 0.68, reel_p03: 0.68, reel_p04: 0.83, reel_p05: 0.54, reel_p06: 0.76,
   reel_p07: 0.46, reel_p08: 0.51, reel_p09: 0.79, reel_p11: 0.72, reel_p12: 0.94,
   sfx_bonk: 1.46, sfx_cabin_chime: 0.5, sfx_cabin_engine: 0.3, sfx_card_flip: 1.58, sfx_correct: 1.62,
