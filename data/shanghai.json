@@ -1178,7 +1178,7 @@
         "en": "Pay ¥200 or less at a time to skip the 3% fee.",
         "zh": "每笔付 200 元以下，就不收 3% 手续费。"
       },
-      "source": {"name": "Yicai 2023-07-20; Sina Finance 2023-07-21 (A to retest Dec 2026)", "url": "https://www.yicai.com/news/101814100.html", "checked": "2026-12-16"},
+      "source": {"name": "Yicai 2023-07-20; Sina Finance 2023-07-21; team test, Dec 10, 2026", "url": "https://www.yicai.com/news/101814100.html", "checked": "2026-12-16"},
       "_出处": "C 12/14：外卡单笔 ≤200 元免手续费，>200 元收 3%；汇率等 A 的实测",
       "card": {
         "claim": "claim_temple_fair",
