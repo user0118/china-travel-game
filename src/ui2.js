@@ -16,6 +16,7 @@
 // 服务卡：ui 里有 service_<卡片 id> 就用 B 的图。
 import { toZh } from './zh_ui.js';
 import { tipTitle, claimTitle } from './journal.js';
+import { sfx, voFor } from './audio.js';
 
 const P = 'u2:';   // 纹理名前缀
 
@@ -220,6 +221,7 @@ export const Ui2Mixin = {
     if (spec.stamp && opts.stamp !== false) {
       const st = this.add.image(spec.stamp.x + 38, spec.stamp.y + 38, this.tk(spec, spec.stamp.file)).setScale(1.6).setAlpha(0);
       this.tweens.add({ targets: st, scale: 1, alpha: 1, duration: 220, ease: 'Back.out', delay: 150 });
+      sfx(this, 'sfx_stamp', { delay: 300 });
       items.push(st);
     }
     (opts.extra || []).forEach(o => items.push(o));
@@ -405,6 +407,7 @@ export const Ui2Mixin = {
     const extra = (s.screenCover || []).map(([x, y, w, h, c]) => this.add.rectangle(x, y, w, h, col(c || '#FCE3BC')).setOrigin(0));
     (s.screenAdd || []).forEach(t => extra.push(...this.t2(t)));
     this.screen2(id, { text: s.screenText, extra });
+    if (/phrase_/.test(id)) { const st = s.screenText || {}; this.phraseAudio(voFor(st['新年好'] || st['你好'] || st['谢谢'] || (/xinnianhao/.test(id) ? '新年好' : ''))); }
     const done = after || (() => this.next());
     const spec = this.W.ui2[id];
     const bid = BTN[id] ? id : id.split('/').pop();
@@ -507,6 +510,8 @@ export const Ui2Mixin = {
     const truth = q.answer === true || q.answer === 'true';
     const guessed = id in this.S.guesses;
     const right = guessed && this.S.guesses[id] === truth;
+    if (guessed && !folk) sfx(this, right ? 'sfx_correct' : 'sfx_wrong', { delay: 200 });
+    sfx(this, 'sfx_stamp', { delay: 450 });
     const items = [this.add.rectangle(0, 0, 640, 360, 0x000000, 0.28).setOrigin(0)];
     const peek = R.mimi && typeof R.mimi === 'object' ? R.mimi : null;
     const md = this.W.ui2base;   // 咩咩探头在北京包里
@@ -579,12 +584,22 @@ export const Ui2Mixin = {
       this.clearUI();
       this.mode = 'screen';
       this.screen2(`lucky_${base}_reveal`, { text: cfg.reveal });
+      // 葫芦 → 福禄：两个词都念一遍
+      const q0 = cfg.question && cfg.question['福'];
+      if (q0 && (q0.text || q0) === '葫芦') { sfx(this, 'vo_hulu', { delay: 300 }); sfx(this, 'vo_fulu', { delay: 1500 }); }
       this.primary2(BTN[`lucky_${base}_reveal`]['Got it'], () => this.next());
     };
     this.primary2(BTN.lucky_question['Why?'], reveal);
   },
 
   // 拜年话卡（B 的「谢谢」卡版式，字换成剧本里教的那句）
+  // 拜年话卡的 Play：有配音就打开卡时念一遍，点 Play 再念
+  phraseAudio(key) {
+    if (!key) return;
+    sfx(this, key, { delay: 350 });
+    this.hot(BTN.phrase_xiexie.Play, () => sfx(this, key));
+  },
+
   showTeach2(t) {
     this.clearUI();
     this.mode = 'screen';
@@ -592,16 +607,17 @@ export const Ui2Mixin = {
     this.screen2('phrase_xiexie', {
       text: {
         'Phrase Card': 'New Year Phrase', '谢谢': { text: t.zh, size: big }, 'xièxie': t.pinyin || '',
-        'Thank you': en(t.en || t.meaning), Play: { text: 'Play', alpha: 0.45 }
+        'Thank you': en(t.en || t.meaning), Play: voFor(t.zh) ? 'Play' : { text: 'Play', alpha: 0.45 }
       }
     });
-    this.ui.add(this.t2({ text: '(audio coming soon)', x: 253, y: 310, size: 8, color: '#FCEBC8', anchor: 'mm', alpha: 0.8 }));
+    this.phraseAudio(voFor(t.zh));
     this.primary2(BTN.phrase_xiexie['Got it'], () => this.next());
   },
 
   // 获得徽章
   showBadge2(city) {
     if (!this.S.badges.includes(city)) this.S.badges.push(city);
+    sfx(this, 'vo_dajidali', { delay: 400 });   // 拿到徽章：大吉大利
     this.drawHud();
     this.clearUI();
     this.mode = 'screen';
@@ -828,6 +844,7 @@ export const Ui2Mixin = {
     const paid = () => {
       this.ui.removeAll(true);
       this.openPhone(pk + 'pay_paid', { text: { ...names(item), '¥30.00': money } });
+      sfx(this, 'sfx_pay_success', { delay: 150 });
       this.primary2(BTN.pay_paid.Done, () => { this.closePhone(); this.next(); });
     };
     this.primary2(null, toPay);

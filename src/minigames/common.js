@@ -1,3 +1,4 @@
+import { isKeep } from '../audio.js';
 // 《年好！》年货庙会小游戏：四个游戏共用的东西
 //   素材：assets/minigames_v2.2/（B 12/13 整包），坐标都在 minigames_v2.2_layout.json
 //   规则：Project 里的 小游戏_玩法说明_v2.md；和 README 不一样的地方以 README 为准
@@ -115,7 +116,8 @@ export class MiniScene extends Phaser.Scene {
     this.tweens.killAll();
     this.keys.forEach(([e, h]) => this.input.keyboard.off(e, h));
     this.keys = [];
-    this.sound.stopAll();
+    // 停掉小游戏自己的声音；庙会背景音乐留着（大厅和小游戏之间不断）
+    this.sound.getAllPlaying().forEach(s => { if (!isKeep(this, s)) s.stop(); });
   }
 
   // 卡片层：先压暗再叠底图

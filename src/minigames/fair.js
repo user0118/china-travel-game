@@ -1,3 +1,4 @@
+import { music, FAIR_BGM } from '../audio.js';
 // 小游戏大厅「New Year Fair」（B 的 hub/）：庙会街景、四块摊位木牌、横批、玩家和咩咩背对镜头
 //   ← → 选摊位，Space / 点木牌进去；木牌上写游戏名、最高分 ★，拿到印章就盖在圆槽里
 //   集齐 4 枚印章：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
@@ -20,6 +21,7 @@ export class FairScene extends MiniScene {
 
   create(data) {
     this.setup();
+    music(this, FAIR_BGM);   // 庙会背景音乐
     const H = this.L.hub;
     const rec = loadRec();
     this.add.image(0, 0, 'fair_scene_fair_bg').setOrigin(0);

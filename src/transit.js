@@ -1,3 +1,4 @@
+import { ambience, zoneAmbience } from './audio.js';
 // 《年好！》  城市之间的交通过场（B 的 transit_v2，README_transit.md）
 //
 // 对话里写 { "transit": { "from": "beijing", "to": "chengdu", "by": "hsr_pm", "card": "city_card_chengdu" } }
@@ -47,6 +48,7 @@ export const TransitMixin = {
   showTransit(s) {
     const cfg = s.transit;
     this.clearUI();
+    ambience(this, cfg.by === 'plane' ? 'sfx_cabin_engine' : 'sfx_train_interior');   // 路上：火车 / 飞机的声音
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);
     const layer = this.add.container(0, 0);
@@ -62,6 +64,7 @@ export const TransitMixin = {
       this.cameras.main.fadeOut(250, 0, 0, 0);
       this.time.delayedCall(260, () => {
         layer.destroy();
+        ambience(this, zoneAmbience(this.zoneId));
         this.cameras.main.fadeIn(300, 0, 0, 0);
         this.next();
       });

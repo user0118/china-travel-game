@@ -152,10 +152,44 @@ export class TitleScene extends Phaser.Scene {
     };
     row(160, 'Sound', this.set.sound, () => { this.set.sound = !this.set.sound; saveSettings(this.set); applySettings(this.game, this.set); this.drawPanel(); });
     row(194, 'Chinese subtitles', this.set.zh, () => this.toggleLang());
+    const btn = (x, label, color, fn) => {
+      const b = this.add.graphics();
+      b.fillStyle(color, 1).fillRoundedRect(x, 222, 80, 24, 6);
+      c.add(b);
+      T(label, x + 40, 234, 12, '#FCEBC8', true);
+      c.add(this.add.rectangle(x, 222, 80, 24, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', fn));
+    };
+    btn(232, 'Credits', 0x6A4C9C, () => this.drawCredits());
+    btn(328, 'Close', 0xA0461F, () => this.closeSettings());
+  }
+
+  // 版权页：素材来源（CC BY 的鞭炮声必须署名）
+  drawCredits() {
+    if (this.panel) this.panel.destroy();
+    const c = this.add.container(0, 0).setDepth(100);
+    this.panel = c;
+    c.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.55).setOrigin(0).setInteractive());
+    const g = this.add.graphics();
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(130, 56, 380, 248, 8);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(133, 59, 374, 242, 6);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(139, 65, 362, 230, 4);
+    c.add(g);
+    const T = (text, x, y, size, color, bold) => { this.label({ text, x, y, size, color, bold }).forEach(t => c.add(t)); };
+    T('Credits', 320, 82, 16, '#5A1A12', true);
+    [
+      'Music and most sound effects: Pixabay',
+      'Firecracker sound by designerschoice (Freesound), CC BY 4.0',
+      '8-bit sounds: OpenGameArt, CC0',
+      'Voice lines: CapCut text-to-speech',
+      'Yingge drum songs: synthesized in code with AI help',
+      'Font: Fusion Pixel Font (SIL OFL 1.1)',
+      'Map: standard map GS(2016)2923',
+      'Art, story and code: our three-person team'
+    ].forEach((line, i) => T(line, 320, 110 + i * 19, 11, '#4A2414'));
     const b = this.add.graphics();
-    b.fillStyle(0xA0461F, 1).fillRoundedRect(280, 222, 80, 24, 6);
+    b.fillStyle(0xA0461F, 1).fillRoundedRect(280, 266, 80, 24, 6);
     c.add(b);
-    T('Close', 320, 234, 12, '#FCEBC8', true);
-    c.add(this.add.rectangle(280, 222, 80, 24, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.closeSettings()));
+    T('Back', 320, 278, 12, '#FCEBC8', true);
+    c.add(this.add.rectangle(280, 266, 80, 24, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.drawPanel()));
   }
 }

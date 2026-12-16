@@ -1,3 +1,4 @@
+import { sfx, music, ambience, REEL } from './audio.js';
 // 《年好！》  序章第一段：刷 #ChinaTravel 短视频（B 的 prologue_reels_v1）+ 被吸进手机（prologue_v1 的 transition）
 //
 // 第一人称：玩家拿着手机，一条一条往下刷。10 条带「说法」，刷到就自动收藏（书签自己变实心 + 提示条），
@@ -26,6 +27,9 @@ export class ReelsScene extends Phaser.Scene {
     const { R } = this.cfg();
     this.cameras.main.setZoom(R).centerOn(320, 180);
     this.L = this.cache.json.get('rl_layout');
+    music(this, null); ambience(this, null);   // 刷视频时只放视频自己的声音
+    this.reelSnd = null;
+    this.events.once('shutdown', () => { if (this.reelSnd) this.reelSnd.stop(); });
     const img = (k, f) => { if (!this.textures.exists(k)) this.load.image(k, DIR + f); };
     img('rl_room', 'room_bg.png');
     img('rl_hand_back', `hand_back_${TONE}.png`);
@@ -150,6 +154,8 @@ export class ReelsScene extends Phaser.Scene {
   }
 
   showReel(i) {
+    if (this.reelSnd) this.reelSnd.stop();
+    this.reelSnd = this.mode === 'leaving' ? null : sfx(this, REEL[i]);
     this.videoLayer.removeAll(true);
     this.overLayer.removeAll(true);
     this.page = this.buildReelPage(i, 0);
@@ -289,6 +295,7 @@ export class ReelsScene extends Phaser.Scene {
     this.overLayer.add(nxt.o);
     this.sliding = true;
     if (this.toastC) { this.toastC.destroy(); this.toastC = null; }
+    sfx(this, 'sfx_swipe');
     this.tweens.add({
       targets: [cur.v, cur.o, nxt.v, nxt.o], y: `-=${VIDEO_H}`, duration: 200, ease: 'Sine.inOut',
       onComplete: () => {
@@ -310,6 +317,7 @@ export class ReelsScene extends Phaser.Scene {
     this.overLayer.add(prv.o);
     this.sliding = true;
     if (this.toastC) { this.toastC.destroy(); this.toastC = null; }
+    sfx(this, 'sfx_swipe');
     this.tweens.add({
       targets: [cur.v, cur.o, prv.v, prv.o], y: `+=${VIDEO_H}`, duration: 200, ease: 'Sine.inOut',
       onComplete: () => {
@@ -324,6 +332,7 @@ export class ReelsScene extends Phaser.Scene {
   leave() {
     if (this.mode === 'leaving') return;
     this.mode = 'leaving';
+    if (this.reelSnd) { this.reelSnd.stop(); this.reelSnd = null; }
     if (this.autoSave) this.autoSave.remove();
     (this.hits || []).forEach(h => h.destroy());
     this.hint1.setText('Whoa… the screen\nis glowing!');
