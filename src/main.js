@@ -213,6 +213,9 @@ class BootScene extends Phaser.Scene {
     this.load.image('bonk_text', 'assets/mimi/bonk/bonk_text.png');
     if (profile.look) this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
     if (profile.look) this.load.image('u2:' + playerPortraitFile(profile.look), playerPortraitFile(profile.look));   // 玩家说话时的头像
+    // 潮汕点餐第 2、3 页的菜（vv 12/17 用 AI 生成，tools/dish_icon.py 缩成 48×38）
+    ['haolao', 'niurouwan', 'yuwan', 'zhou', 'guozhi', 'caitouguo', 'yamunian', 'caoguo']
+      .forEach(n => this.load.image('dish_' + n, `assets/dishes_v1/${n}.png`));
     BADGES.forEach(c => {
       this.load.image('badge_' + c, `assets/ui/badge/badge_${c}.png`);
       this.load.image('badge_mini_' + c, `assets/ui/badge/badge_mini_${c}.png`);
