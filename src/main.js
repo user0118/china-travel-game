@@ -28,6 +28,7 @@ import { JournalScene, notePhrase, phraseFromStep, loadJournalHud, journalButton
 import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
+import { preloadSmall, zoneAudio, sfx } from './audio.js';
 
 // 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
 // 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
@@ -117,6 +118,7 @@ class BootScene extends Phaser.Scene {
   }
 
   create() {
+    this.sound.mute = !loadSettings().sound;   // 设置里关了声音：一开始就静音
     this.cameras.main.setZoom(R).centerOn(GAME_W / 2, GAME_H / 2);
     this.add.text(GAME_W / 2, GAME_H / 2, 'Loading…', { fontFamily: FONT, fontSize: '14px', color: CSS.cream, resolution: R }).setOrigin(0.5);
     const game = this.cache.json.get('game');
@@ -199,6 +201,7 @@ class BootScene extends Phaser.Scene {
     if (world.prologue) loadCabin(this, world.prologue, world);
     // 庙会集齐 4 枚印章后，主世界的咩咩也换上新年装（B 的 mimi_newyear_sheet，帧序一样）
     loadJournalHud(this);   // HUD 右上角的手册按钮和提示条（B main_patch_1213）
+    preloadSmall(this);     // 小音效和配音（C 12/16）；背景音乐等用到时再下载
     sheet('mimi', loadRec().outfit ? 'assets/minigames_v2.2/mimi/mimi_newyear_sheet.png' : 'assets/mimi/mimi_sheet.png');
     sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
     sheet('emotes', 'assets/sprites/emote_bubbles_v2.png', 16, 16);
@@ -348,6 +351,7 @@ class ZoneScene extends Phaser.Scene {
     const zone = this.W.zones[this.zoneId];
     if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
     this.zone = zone;
+    zoneAudio(this, this.zoneId);   // 这张地图的背景音乐和环境声
     // 存档：序章（pr-）之后，每进一张地图存一次（只存在这台电脑的浏览器里）
     if (!/^pr-/.test(this.zoneId)) writeSave({ zone: this.zoneId, profile: this.profile, state: this.S, fair: false });
     this.stage = zone.stage ? this.W.stages[zone.stage] : null;
@@ -888,6 +892,8 @@ class ZoneScene extends Phaser.Scene {
     if ((s.if || s.unless) && !this.ok(s)) return this.next();   // 有条件的步骤：条件不满足就跳过
     // 学过的中文记进旅行手册，新的就弹提示条
     const ph = phraseFromStep(s);
+    // 台词里教「不辣」时放配音
+    if (s.text && /不辣\s*[(（]/.test(en(s.text))) sfx(this, 'vo_bula', { delay: 300 });
     if (notePhrase(this.S, ph)) this.journalNote('Phrases', `${ph.zh} ${ph.pinyin}`);
     if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
     if (s.goal != null) {
@@ -1351,6 +1357,8 @@ class ZoneScene extends Phaser.Scene {
     const key = fromRight ? 'mimi_bonk_l' : 'mimi_bonk_r';
     const startX = p.x + (fromRight ? 40 : -40) * k;
     m.anims.stop();
+    sfx(this, 'sfx_mimi_baa');
+    sfx(this, 'sfx_bonk', { delay: 550 });
     m.setPosition(startX, p.y).setTexture(key, 0).setDepth(p.y + 1).setScale(k);
     p.anims.stop();
     p.setFrame(PLAYER.stand.down);

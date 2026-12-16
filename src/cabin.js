@@ -7,6 +7,7 @@
 //   { "zodiacCard": true }     生肖卡：按生日（以春节为界）算生肖
 // 坐标都在 assets/prologue_v1.2/prologue_v1.2_layout.json。
 import { zodiacOf, SPRING_FESTIVAL } from './cny.js';
+import { sfx } from './audio.js';
 
 const PRO = 'assets/prologue_v1.2/';
 const P = 'u2:';
@@ -162,6 +163,7 @@ export const CabinMixin = {
     this.clearUI();
     this.mode = 'anim2';
     const A = this.cabin.announce;
+    sfx(this, 'sfx_cabin_chime');
     const text = this.fill(this.Lx(s.announce));
     const probe = this.add.text(0, 0, text, { fontFamily: this.FONT, fontSize: A.text.size + 'px' });
     const w = Math.ceil(24 + probe.width + 12);
@@ -187,6 +189,7 @@ export const CabinMixin = {
     this.clearUI();
     this.mode = 'anim2';
     const A = this.cabin.attendant;
+    this.footSnd = sfx(this, 'sfx_footsteps');
     const scaleAt = f => 3.5 * (f - 135) / (354 - 135);
     const spr = this.w(this.add.sprite(A.from.x, A.from.feet, 'pr_att_walk', 0).setOrigin(0.5, 46 / 48).setDepth(5).play('pr-att-walk'));
     spr.setScale(scaleAt(A.from.feet));
@@ -200,6 +203,7 @@ export const CabinMixin = {
       },
       onComplete: () => {
         spr.destroy();
+        if (this.footSnd) this.footSnd.stop();
         const [sx, sy] = A.stop_frame.top_left;
         this.attendant = this.w(this.add.image(sx, sy, 'pr_att_stop').setOrigin(0).setDepth(5));
         this.mode = null;
@@ -368,6 +372,7 @@ export const CabinMixin = {
     if (z.en === 'Sheep') z = { ...z, en: 'Goat' };   // 12/14 以前存档里写的是 Sheep
     if (z.en === 'Goat') this.S.flags.benming = true;
     this.cabinDim();
+    sfx(this, 'sfx_card_flip', { delay: 100 });
     this.ui.add(this.add.image(0, 0, 'pr_zodiac').setOrigin(0));
     const zc = U.slots.zodiac_circle;
     if (this.textures.exists('pr_zodiac_' + z.en)) this.ui.add(this.add.image(zc.cx, zc.cy, 'pr_zodiac_' + z.en).setOrigin(0.5).setScale(4));

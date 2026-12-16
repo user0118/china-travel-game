@@ -1,3 +1,4 @@
+import { music } from '../audio.js';
 // 英歌节奏 Yingge Beats（玩法说明 v2 第 3 节 + B 的 yingge/：横轨道在上，音符从右往左跑）
 //   先选曲：出巡 90 BPM（易）/ 对棍 120 BPM（中，双押）/ 嘉年华 150 BPM（难，长按 + 连打）
 //   键盘 ← ↓ ↑ →（或 D F J K），触屏点下面四个鼓
@@ -164,6 +165,7 @@ export class YinggeScene extends MiniScene {
   }
 
   play(ak) {
+    music(this, null, 300);   // 跳舞时只听鼓乐
     this.music = this.sound.add(ak);
     this.music.once('complete', () => this.end(true));
     this.music.play();

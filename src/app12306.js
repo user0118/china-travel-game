@@ -1,3 +1,4 @@
+import { sfx } from './audio.js';
 // 《年好！》  北京一幕：12306 模拟购票 App（B 的 ui_12306_v2，README_ui_12306.md）
 //
 // 对话里写 { "phone": "12306" }。流程：
@@ -374,6 +375,7 @@ export const App12306Mixin = {
 
     // ---------- ③ 支付成功 ----------
     const success = (t, seat, berth) => {
+      sfx(this, 'sfx_pay_success');
       header(zhOn() ? '支付结果' : 'Payment');
       img(page, 108, 76, 'success_medallion');
       tx(page, 140, 140, zhOn() ? '支付成功' : 'Payment successful', zhOn() ? 12 : 24, 'text_main', 0.5);
