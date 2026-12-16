@@ -1,4 +1,4 @@
-import { playVideos, PROLOGUE_VIDEOS } from './videos.js';
+import { playVideos, preloadVideos, PROLOGUE_VIDEOS } from './videos.js';
 // 序章：创建旅行者（Create my traveler）→ 免签提示条 → 前测（Quick check）
 // 美术和坐标都来自 B：
 //   assets/ui/ui_create_traveler/ui_create_traveler_layout.json
@@ -321,6 +321,7 @@ export class QuickCheckScene extends PrologueBase {
   }
 
   create() {
+    preloadVideos();   // 答题时先在后台下载穿越视频，答完马上能播
     this.setupCamera();
     this.cameras.main.fadeIn(250, 0, 0, 0);
     this.img(0, 0, 'room_bg');

@@ -414,7 +414,6 @@ export const Ui2Mixin = {
     const extra = (s.screenCover || []).map(([x, y, w, h, c]) => this.add.rectangle(x, y, w, h, col(c || '#FCE3BC')).setOrigin(0));
     (s.screenAdd || []).forEach(t => extra.push(...this.t2(t)));
     this.screen2(id, { text: s.screenText, extra });
-    if (/phrase_/.test(id)) { const st = s.screenText || {}; this.phraseAudio(voFor(st['新年好'] || st['你好'] || st['谢谢'] || (/xinnianhao/.test(id) ? '新年好' : ''))); }
     const done = after || (() => this.next());
     const spec = this.W.ui2[id];
     const bid = BTN[id] ? id : id.split('/').pop();
@@ -426,6 +425,12 @@ export const Ui2Mixin = {
       z.on('pointerdown', done);
       this.ui.add(z);
       if (spec && !spec.phone) this.ui.add(this.continueHint(624, 352));
+    }
+    // 拜年话卡的 Play 放在最上层（不然点 Play 会被「点任意处继续」接走）
+    if (/phrase_/.test(id)) {
+      const st = s.screenText || {};
+      const zh = st['新年好'] || st['你好'] || st['谢谢'] || (/xinnianhao/.test(id) ? '新年好' : /nihao/.test(id) ? '你好' : /xiexie/.test(id) ? '谢谢' : '');
+      this.phraseAudio(voFor(zh), zh);
     }
   },
 
@@ -627,10 +632,16 @@ export const Ui2Mixin = {
 
   // 拜年话卡（B 的「谢谢」卡版式，字换成剧本里教的那句）
   // 拜年话卡的 Play：有配音就打开卡时念一遍，点 Play 再念
-  phraseAudio(key) {
-    if (!key) return;
-    sfx(this, key, { delay: 350 });
-    this.hot(BTN.phrase_xiexie.Play, () => { sfx(this, key); logEvent('phrase', { id: key }); });
+  // 没有配音文件的词（你好、谢谢……）用浏览器自带的中文朗读；Play 一定接住点击，不会误点关掉卡片
+  phraseAudio(key, zh) {
+    const tts = !key && zh && window.speechSynthesis && window.SpeechSynthesisUtterance;
+    const speak = () => {
+      if (key) return sfx(this, key);
+      if (!tts || this.sound.mute) return;
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(zh); u.lang = 'zh-CN'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) { /* 没有中文语音就算了 */ }
+    };
+    if (key || tts) setTimeout(speak, 350);
+    this.hot(BTN.phrase_xiexie.Play, () => { speak(); logEvent('phrase', { id: key || zh }); });
   },
 
   showTeach2(t) {
@@ -640,10 +651,10 @@ export const Ui2Mixin = {
     this.screen2('phrase_xiexie', {
       text: {
         'Phrase Card': 'New Year Phrase', '谢谢': { text: t.zh, size: big }, 'xièxie': t.pinyin || '',
-        'Thank you': en(t.en || t.meaning), Play: voFor(t.zh) ? 'Play' : { text: 'Play', alpha: 0.45 }
+        'Thank you': en(t.en || t.meaning), Play: 'Play'
       }
     });
-    this.phraseAudio(voFor(t.zh));
+    this.phraseAudio(voFor(t.zh), t.zh);
     this.primary2(BTN.phrase_xiexie['Got it'], () => this.next());
   },
 
