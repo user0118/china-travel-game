@@ -15,6 +15,7 @@
 // 题目卡、揭晓卡由 quizzes 里的 "card" 决定：{ "claim": "claim_temple_fair", "reveal": "reveal_false" }
 // 服务卡：ui 里有 service_<卡片 id> 就用 B 的图。
 import { toZh } from './zh_ui.js';
+import { tipTitle, claimTitle } from './journal.js';
 
 const P = 'u2:';   // 纹理名前缀
 
@@ -495,6 +496,9 @@ export const Ui2Mixin = {
 
   // B 12/13 的揭晓卡：每题一张图（印章、彩带、勾叉、小贴士框、Continue 都画在图里），解释和小贴士也写在卡上
   showRevealCard(id, q, qc) {
+    // 核查完的说法记进手册（Fact-check 页），第一次才弹提示条
+    this.S.checked = this.S.checked || [];
+    if (!this.S.checked.includes(id)) { this.S.checked.push(id); if (this.journalNote) this.journalNote('Fact-check', claimTitle(id, this.W)); }
     this.clearUI();
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);
@@ -556,7 +560,7 @@ export const Ui2Mixin = {
 
   // 服务卡
   showCard2(id) {
-    if (!this.S.cards.includes(id)) this.S.cards.push(id);
+    if (!this.S.cards.includes(id)) { this.S.cards.push(id); if (this.journalNote) this.journalNote('Tips', tipTitle(id, this.W)); }
     this.clearUI();
     this.mode = 'screen';
     const cd = (this.W.cards || {})[id] || {};

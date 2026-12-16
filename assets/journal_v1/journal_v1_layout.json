@@ -1,0 +1,253 @@
+{
+ "canvas": [
+  640,
+  360
+ ],
+ "font": "Fusion Pixel；y 是大写字母的中线；bold = 画两次，第二次 x+1",
+ "mimi": {
+  "body": "beijing_v2 mimi_peek/mimi_peekR_wink_body.png",
+  "hooves": "beijing_v2 mimi_peek/mimi_peekR_wink_hooves.png",
+  "x": 503,
+  "y": 145,
+  "order": "body 在卡片下面，hooves 在卡片上面，同一坐标"
+ },
+ "dim_scene": {
+  "color": "#180E0A",
+  "alpha": 0.45
+ },
+ "title": {
+  "text": "My Travel Journal",
+  "x": 311,
+  "y": 34,
+  "size": 20,
+  "color": "#FCEBC8",
+  "anchor": "mm",
+  "bold": true
+ },
+ "tabs": [
+  {
+   "name": "Badges",
+   "x": 122,
+   "y": 54,
+   "w": 93,
+   "selected_layer": "ui/layers/tab_selected_0.png",
+   "text": {
+    "text": "Badges",
+    "x": 168.5,
+    "y": 71,
+    "size": 12,
+    "anchor": "mm",
+    "color_off": "#4A2414",
+    "color_on": "#FCEBC8"
+   }
+  },
+  {
+   "name": "Tips",
+   "x": 216,
+   "y": 54,
+   "w": 88,
+   "selected_layer": "ui/layers/tab_selected_1.png",
+   "text": {
+    "text": "Tips",
+    "x": 260.0,
+    "y": 71,
+    "size": 12,
+    "anchor": "mm",
+    "color_off": "#4A2414",
+    "color_on": "#FCEBC8"
+   }
+  },
+  {
+   "name": "Phrases",
+   "x": 306,
+   "y": 54,
+   "w": 95,
+   "selected_layer": "ui/layers/tab_selected_2.png",
+   "text": {
+    "text": "Phrases",
+    "x": 353.5,
+    "y": 71,
+    "size": 12,
+    "anchor": "mm",
+    "color_off": "#4A2414",
+    "color_on": "#FCEBC8"
+   }
+  },
+  {
+   "name": "Fact-check",
+   "x": 402,
+   "y": 54,
+   "w": 87,
+   "selected_layer": "ui/layers/tab_selected_3.png",
+   "text": {
+    "text": "Fact-check",
+    "x": 445.5,
+    "y": 71,
+    "size": 12,
+    "anchor": "mm",
+    "color_off": "#4A2414",
+    "color_on": "#FCEBC8"
+   }
+  }
+ ],
+ "close": {
+  "text": "Close",
+  "x": 447,
+  "y": 311,
+  "size": 16,
+  "color": "#FCEBC8",
+  "anchor": "mm",
+  "bold": true,
+  "click": [
+   422,
+   300,
+   52,
+   22
+  ]
+ },
+ "badges_page": {
+  "layer": "ui/journal_badges_page.png",
+  "badges": [
+   {
+    "city": "shanghai",
+    "cx": 172,
+    "cy": 138,
+    "file": "beijing_v2 badges/badge_shanghai.png（没拿到用 _locked）",
+    "scale": 2
+   },
+   {
+    "city": "beijing",
+    "cx": 262,
+    "cy": 138,
+    "file": "beijing_v2 badges/badge_beijing.png（没拿到用 _locked）",
+    "scale": 2
+   },
+   {
+    "city": "chengdu",
+    "cx": 350,
+    "cy": 138,
+    "file": "beijing_v2 badges/badge_chengdu.png（没拿到用 _locked）",
+    "scale": 2
+   },
+   {
+    "city": "chaoshan",
+    "cx": 439,
+    "cy": 138,
+    "file": "beijing_v2 badges/badge_chaoshan.png（没拿到用 _locked）",
+    "scale": 2
+   }
+  ],
+  "count": {
+   "text": "{got} / 4",
+   "x": 307,
+   "y": 187,
+   "size": 16,
+   "color": "#4A2414",
+   "anchor": "mm",
+   "bold": true
+  },
+  "latest_rows": [
+   {
+    "what": "最新存的服务卡标题",
+    "text_example": "Tip: Buy train tickets with your passport.",
+    "x": 322,
+    "y": 213,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm"
+   },
+   {
+    "what": "最新学的一句中文",
+    "text_example": "Phrase: 谢谢 xièxie · Thank you",
+    "x": 322,
+    "y": 246,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm"
+   },
+   {
+    "what": "最新核查的说法 + 结论",
+    "text_example": "Checked: Temple fairs open before New Year? FALSE",
+    "x": 322,
+    "y": 278,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm"
+   }
+  ],
+  "note": "三行的行框和图标已经画在底图里；还没有内容的行，字写 \"—\""
+ },
+ "list_page": {
+  "layer": "ui/journal_list_page.png",
+  "row_frame": "ui/layers/row_frame.png",
+  "row_x": 126,
+  "row_y0": 96,
+  "row_step": 33,
+  "rows_per_page": 5,
+  "rule": "有几条就画几行（最多 5 行），空的不画；超过 5 条才显示翻页",
+  "icon": {
+   "tips": "ui/layers/icon_tips.png",
+   "phrases": "ui/layers/icon_phrases.png",
+   "factcheck": "ui/layers/icon_fact.png",
+   "center_x": 152,
+   "center_y_in_row": 17
+  },
+  "text_centered": {
+   "x": 322,
+   "y_in_row": 18,
+   "size": 12,
+   "color": "#4A2414",
+   "anchor": "mm",
+   "pages": [
+    "tips",
+    "phrases"
+   ]
+  },
+  "factcheck_text": {
+   "claim": {
+    "x": 180,
+    "anchor": "lm"
+   },
+   "verdict": {
+    "x": 466,
+    "anchor": "rm",
+    "colors": {
+     "TRUE": "#3A5E38",
+     "FALSE": "#A0461F",
+     "TRUE, BUT": "#8A5A12"
+    }
+   },
+   "y_in_row": 18,
+   "size": 12
+  },
+  "pager": {
+   "prev": {
+    "file": "ui/layers/arrow_prev.png",
+    "x": 277,
+    "y": 274
+   },
+   "next": {
+    "file": "ui/layers/arrow_next.png",
+    "x": 330,
+    "y": 274
+   },
+   "text": {
+    "text": "{page} / {pages}",
+    "x": 307,
+    "y": 279,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm"
+   }
+  },
+  "click_row": {
+   "tips": "打开那张服务卡",
+   "phrases": "打开出示卡",
+   "factcheck": "打开那张揭晓卡"
+  }
+ },
+ "entry": {
+  "hud_icon": "待定：HUD 右上角的手册小图标（B 之后补）",
+  "save_button": "服务卡上的「Save to handbook」→ 存进 Tips"
+ }
+}

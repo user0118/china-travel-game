@@ -1,0 +1,233 @@
+{
+ "canvas": [
+  640,
+  360
+ ],
+ "font": "Fusion Pixel；y 是大写字母的中线；bold = 画两次，第二次 x+1",
+ "hud_journal": {
+  "button": {
+   "file": "hud/hud_journal_btn.png",
+   "hover": "hud/hud_journal_btn_hover.png",
+   "x": 602,
+   "y": 10,
+   "w": 30,
+   "h": 30,
+   "click": "打开旅行手册（journal_v1）",
+   "always_visible": true
+  },
+  "new_dot": {
+   "file": "hud/hud_journal_new_dot.png",
+   "x": 625,
+   "y": 8,
+   "show": "手册里有还没看过的新内容时显示；打开手册后消失"
+  },
+  "toast": {
+   "how": "提示条是按钮本身往左「长出来」：右边对齐不动（右缘 x = 632），小书留在右端，字写在左边",
+   "right_edge_x": 632,
+   "y": 10,
+   "open_frames": [
+    "hud/toast_open_0.png",
+    "hud/toast_open_1.png",
+    "hud/toast_open_2.png",
+    "hud/toast_open_3.png",
+    "hud/toast_open_4.png",
+    "hud/toast_open_5.png"
+   ],
+   "open_widths": [
+    30,
+    60,
+    100,
+    140,
+    166,
+    178
+   ],
+   "frame_ms": 40,
+   "hold_ms": 1600,
+   "close": "同一组帧倒着放（不含最后一帧），每帧 40 ms；关完显示红点",
+   "text": [
+    {
+     "text_example": "Added to Journal",
+     "x": 466,
+     "y": 20,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text_example": "Tips · Temple fair dates",
+     "x": 466,
+     "y": 31,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "rule": "第二行 = 分页名 · 存进去的那一条的标题"
+    }
+   ],
+   "text_show": "只在完全展开（最后一帧）时显示字"
+  },
+  "when": "服务卡按「Save to handbook」、学会一句中文、核查完一条说法时各弹一次"
+ },
+ "service_sh_c2": {
+  "id": "sh-c2",
+  "title": "Instant tax refund at Yuyuan Station",
+  "layer": "ui/service_sh_c2.png",
+  "base": "版式跟 beijing_v2 的 service_bj_c1 完全一样（4 步），只换了图标",
+  "mimi": "跟 service_bj_c1 一样（beijing_v2 layout 的 ui.service_bj_c1.mimi）",
+  "texts": [
+   {
+    "text": "Service card",
+    "x": 320,
+    "y": 25,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Instant tax refund",
+    "x": 278,
+    "y": 61,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "at Yuyuan Station",
+    "x": 278,
+    "y": 83,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "1",
+    "x": 168,
+    "y": 123,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Spend ¥200+ at one shop on one day.",
+    "x": 198,
+    "y": 123.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "2",
+    "x": 168,
+    "y": 161,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Show your passport, get the form.",
+    "x": 198,
+    "y": 161.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "3",
+    "x": 168,
+    "y": 199,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "At the refund point, get your money.",
+    "x": 198,
+    "y": 199.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "4",
+    "x": 168,
+    "y": 237,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Leave in 28 days; show it at customs.",
+    "x": 198,
+    "y": 237.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Watch out!",
+    "x": 184,
+    "y": 284.0,
+    "size": 12,
+    "color": "#2A140C",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "A credit card hold is the deposit.",
+    "x": 268,
+    "y": 277,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Skip customs? You pay it back.",
+    "x": 268,
+    "y": 292,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Source: MOFCOM 2025; Xinhua 2026;",
+    "x": 196,
+    "y": 316,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Shanghai Observer, Oct 2026",
+    "x": 196,
+    "y": 329,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Save to handbook",
+    "x": 444.0,
+    "y": 325.0,
+    "size": 12,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   }
+  ],
+  "note": "文案已按 12/12 交接文档更正：即买即退只是先预付税款，28 天内离境、在海关验核；跳过海关要退回"
+ }
+}
