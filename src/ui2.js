@@ -17,6 +17,7 @@
 import { toZh } from './zh_ui.js';
 import { tipTitle, claimTitle } from './journal.js';
 import { sfx, voFor } from './audio.js';
+import { playerPortraitFile } from './create.js';
 
 const P = 'u2:';   // 纹理名前缀
 
@@ -135,6 +136,8 @@ export function mergeUi2(world, json, dir) {
       BTN[k] = base[1] === 'phrase_xiexie' ? { 'Got it': BTN.phrase_xiexie['Got it'] } : BTN[base[1]];
     }
   });
+  // 成都包的服务卡叫 ui.service（B 12/16：cd-c1 就用这张）
+  if (/^chengdu/.test(pack) && ui.service && !world.ui2.service_cd_c1) world.ui2.service_cd_c1 = world.ui2[pack + '/service'];
   // 对话框、顶头特效、徽章、咩咩探头这些公用零件以第一个有它们的包（北京）为准
   if (json.dialog && typeof json.dialog === 'object' && !world.dialog2) { world.dialog2 = json.dialog; world.ui2base = dir; }
   // 12/13 的包：ui 外面还有几张卡（service_sh_c1、phrase_nihao、service_cs_c1…），字在 texts 里，
@@ -252,6 +255,7 @@ export const Ui2Mixin = {
   // 对话框 v2：宽矮框 + 大头像 + 名牌；中文字幕放在框的上面
   // =====================================================================
   portraitFile(speaker, face, text) {
+    if (speaker === 'player') return this.profile && this.profile.look ? playerPortraitFile(this.profile.look) : null;
     if (speaker === 'mimi') return `${this.W.ui2base}portraits/portrait_mimi_${MIMI_FACE[face] || 'smile'}.png`;
     const info = this.W.npcs[speaker] || {};
     if (!info.portrait) return null;
@@ -261,6 +265,8 @@ export const Ui2Mixin = {
 
   speakerName(speaker) {
     if (speaker === 'mimi') return { en: 'Mimi', zh: '咩咩' };
+    // 玩家：填入境卡之前叫 You，填了之后用卡上的名字（B player_portrait_v1 的规则）
+    if (speaker === 'player') return this.S.flags.arrived && this.profile.name ? { en: this.profile.name } : { en: 'You', zh: '你' };
     const info = this.W.npcs[speaker];
     if (!info) return null;
     if (speaker === 'player' || !info.name) return { en: this.profile.name };

@@ -1,0 +1,27 @@
+{
+ "pack": "player_portrait_v1",
+ "date": "2026-12-16",
+ "canvas": [
+  640,
+  360
+ ],
+ "portrait": {
+  "file": "portraits/portrait_player_{style}_{hair}_{skin}_{coat}.png",
+  "count": 435,
+  "size": [
+   82,
+   104
+  ],
+  "naming": "same as player_pack / player_sit_neutral; hijab: hair = none",
+  "source": "rows 0..103 of sprites/player_sit_neutral (shanghai_v1.2), centred on the head, no tint",
+  "expressions": "one only (no smile/laugh/surprised)",
+  "scale": 1,
+  "place": "same slot as NPC portraits in dialog v2 (beijing_v2.2); 82 px wide vs NPC 77 -> align by bottom-centre, x centre = NPC portrait centre"
+ },
+ "name_plate": {
+  "before_name": "You",
+  "after_name": "player's name from the arrival card (Shanghai customs)",
+  "note": "text drawn by code in Fusion Pixel; same name_plate_9slice as NPCs"
+ },
+ "when": "every line spoken by the player, in all chapters"
+}
