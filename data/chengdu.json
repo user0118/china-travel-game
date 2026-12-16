@@ -46,6 +46,7 @@
   ],
   "zones": {
     "cd-fair": {
+      "floor": [[0, 356], [0, 345], [148, 340], [150, 262], [175, 240], [198, 221], [285, 204], [330, 200], [360, 205], [420, 240], [440, 258], [488, 262], [490, 338], [640, 345], [640, 356]],
       "_说明": "CD-1 武侯祠大庙会（白天）。走到庙会工作人员面前 → 揭晓 cd-q1",
       "stage": "CD1_temple_fair",
       "enter": "cd-arrive",
@@ -65,6 +66,7 @@
       ]
     },
     "cd-lantern": {
+      "floor": [[0, 356], [0, 300], [100, 296], [150, 276], [205, 272], [215, 250], [240, 215], [300, 200], [330, 200], [360, 210], [395, 258], [505, 356]],
       "_说明": "CD-2 熊猫灯会（晚上）。三国扮演者讲哪里不能拍 → 揭晓 cd-q4",
       "stage": "CD2_lantern_festival",
       "enter": "cd-lantern-arrive",
@@ -84,6 +86,7 @@
       ]
     },
     "cd-restaurant": {
+      "floor": [[150, 356], [160, 330], [195, 300], [200, 260], [230, 215], [290, 200], [360, 200], [420, 215], [440, 260], [450, 300], [480, 330], [490, 356]],
       "_说明": "CD-3 川菜馆。服务员：订满了，递热水 → 揭晓 cd-q2 → 服务卡 → cd-q3 → 不辣 → 徽章",
       "stage": "CD3_restaurant",
       "enter": "cd-restaurant-arrive",
@@ -110,6 +113,8 @@
           "from": "beijing",
           "to": "chengdu",
           "by": "sleeper",
+          "by_seat": "hsr2",
+          "_说明": "买了卧铺（bj-berth）走动卧；没买卧铺（二等座等）走 B 12/16 的二等座过场 hsr2_bj_cd",
           "card": "city_card_chengdu"
         }
       },
@@ -488,7 +493,7 @@
         "speaker": "mimi",
         "text": {
           "en": "Checked! In December 2026, Chinese cuisine joined UNESCO's intangible heritage list. This is its first Spring Festival since!",
-          "zh": "核查完毕！2026 年 12 月，中餐列入联合国教科文组织非遗名录。这是之后的第一个春节！"
+          "zh": "核查完毕！2026 年 12 月，中餐列入人类非物质文化遗产代表作名录。这是中餐申遗后的第一个春节！"
         },
         "face": "happy",
         "id": "cd-07e",
@@ -551,6 +556,7 @@
   },
   "quizzes": {
     "cd-q1": {
+      "source": {"name": "GoChengdu, Feb 2026", "url": "https://www.gochengdu.cn/article/column_167083285087556/4591", "checked": "2026-12-16"},
       "question": {
         "en": "Every city's temple fair opens on New Year's Day.",
         "zh": "每座城市的庙会都是大年初一才开。"
@@ -571,6 +577,7 @@
       }
     },
     "cd-q2": {
+      "source": {"name": "Sichuan Daily (Chuanguan News), Nov 2026", "url": "https://cbgc.scol.com.cn/news/8178926", "checked": "2026-12-16"},
       "question": {
         "en": "No need to book New Year's Eve dinner. Just walk in.",
         "zh": "年夜饭不用订，直接去就行。"
@@ -587,6 +594,7 @@
       }
     },
     "cd-q3": {
+      "source": {"name": "Xinhua, 2026-12-01", "url": "https://www.news.cn/politics/20261201/c5462fe67ba04977b7459974fed2b07b/c.html", "checked": "2026-12-16"},
       "question": {
         "en": "Chinese food is just restaurant food, not heritage.",
         "zh": "中餐只是馆子里的菜，算不上非遗。"
@@ -603,6 +611,7 @@
       }
     },
     "cd-q4": {
+      "source": {"name": "Military Facilities Protection Law, Art. 17", "url": "https://gdb.xuancheng.gov.cn/OpennessContent/download/2701091.html", "checked": "2026-12-16"},
       "question": {
         "en": "You can film anything you like in public.",
         "zh": "在公共场所什么都能拍。"
@@ -621,7 +630,6 @@
   },
   "cards": {
     "cd-c1": {
-      "status": "draft",
       "title": {
         "en": "Book New Year's Eve dinner early",
         "zh": "年夜饭要早订"
@@ -646,7 +654,7 @@
           "zh": "有些餐馆当晚关门或只做套餐。"
         }
       ],
-      "source": "to be added by C"
+      "source": {"name": "Sichuan Daily (Chuanguan News), Nov 2026", "url": "https://cbgc.scol.com.cn/news/8178926", "checked": "2026-12-16"}
     }
   }
 }

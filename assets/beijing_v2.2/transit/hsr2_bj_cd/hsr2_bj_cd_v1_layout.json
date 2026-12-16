@@ -1,0 +1,36 @@
+{
+ "pack": "hsr2_bj_cd_v1",
+ "date": "2026-12-16",
+ "hsr2_bj_cd": {
+  "what": "北京 → 成都 二等座（玩家在北京选「二等座」时走这条；选「高级动卧」走 b32_v2）",
+  "order": [
+   "北京站站台（早上）：玩家、咩咩往右走上车",
+   "二等座车厢（下午）：坐着，中途进一次隧道",
+   "成都东站站台（傍晚）：两人往右走下车"
+  ],
+  "platform_beijing": {
+   "bg": "transit/hsr2_bj_cd/hsr2_platform_beijing_morning.png",
+   "walk": "跟 b32_v2.platform_beijing 完全一样（同一张图改的光线，构图没动）"
+  },
+  "carriage": {
+   "bg": "transit/hsr2_bj_cd/hsr2_carriage_bg.png",
+   "fg": "transit/hsr2_bj_cd/hsr2_carriage_fg_armrests.png",
+   "seat": "跟 shanghai_v1.2 的 hsr_in_v2.seat 完全一样：玩家 player_sit_neutral 底边中点 x=428、底 y=342，keep_rows 109；咩咩 mimi_sit_neutral 左上角 (476,216)，keep_rows 95",
+   "order": "bg → 玩家整张 → 咩咩整张 → fg_armrests → 玩家只画第 0～109 行 → 咩咩只画第 0～95 行",
+   "tint": "坐姿图 setTint(0xFFF8F0)（下午的光）",
+   "tunnel": {
+    "mask": "transit/hsr2_bj_cd/hsr2_carriage_window_mask.png（白 = 窗玻璃，已避开座椅和乘客的头）",
+    "how": "用 mask 在 bg 上面、玩家和咩咩下面盖一层 #0E142C",
+    "timing": "进车厢后 2.5 s 开始：0.3 s 淡入 → 全黑 1.5 s → 0.3 s 淡出；整段只进一次",
+    "extra": "变黑时整个车厢再暗一点点（全画面盖 #000000 10%），出来后拿掉"
+   },
+   "shake": "跟动卧一样，每 1 秒整个画面往下 1 px 再回来"
+  },
+  "platform_chengdu": {
+   "bg": "transit/hsr2_bj_cd/hsr2_platform_chengdu_evening.png",
+   "walk": "跟 b32_v2.platform_chengdu 完全一样"
+  },
+  "made_by": "三张都是 Gemini 改图（基于 b32v2_platform_beijing、hsr_in_bg、b32v2_platform_chengdu），只换光线和窗外，已叠图检查没有跑位",
+  "note": "补丁包：解压后把 transit/hsr2_bj_cd/ 放进现有的 assets/beijing_v2.2/transit/ 里；不用换整个北京包"
+ }
+}

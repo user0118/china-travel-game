@@ -75,6 +75,7 @@
   ],
   "zones": {
     "cs-street": {
+      "floor": [[0, 356], [0, 318], [95, 300], [140, 290], [150, 265], [230, 262], [250, 230], [300, 213], [340, 204], [370, 209], [430, 225], [470, 250], [520, 280], [560, 300], [640, 315], [640, 356]],
       "_说明": "CS-1 下车：街上，司机在路边；走到粿条店老板面前 → 扫码点餐",
       "stage": "CS1_street",
       "enter": "cs-arrive",
@@ -102,6 +103,7 @@
       ]
     },
     "cs-guesthouse": {
+      "floor": [[0, 356], [0, 272], [120, 268], [165, 262], [185, 235], [215, 226], [235, 262], [250, 281], [300, 281], [306, 276], [480, 276], [505, 292], [550, 299], [560, 296], [640, 300], [640, 356]],
       "_说明": "CS-2 民宿门口（傍晚）：老板办入住",
       "stage": "CS2_guesthouse",
       "enter": "cs-guesthouse-arrive",
@@ -126,6 +128,7 @@
       "enter": "cs-dinner"
     },
     "ep-morning": {
+      "floor": [[0, 356], [0, 330], [55, 325], [60, 305], [150, 302], [155, 250], [200, 222], [330, 212], [420, 222], [470, 262], [520, 275], [595, 300], [600, 325], [640, 330], [640, 356]],
       "_说明": "EP-1 初一街头：一家人拜年",
       "stage": "EP1_new_year_morning",
       "enter": "ep-morning-arrive",
@@ -222,7 +225,7 @@
         "speaker": "mimi",
         "text": {
           "en": "Use the filters at the top to match what you eat. Tap one to switch.",
-          "zh": "用菜单上面的筛选，选适合你吃的。点一下就能换。"
+          "zh": "用菜单上方的筛选，选出适合你的菜，点一下就能切换。"
         },
         "face": "smile",
         "_占位": "A 12/15：菜单筛选能切换 Halal / Vegetarian / No pork 了，台词改成通用的"
@@ -611,7 +614,7 @@
         "speaker": "mimi",
         "text": {
           "en": "I want to dance like that! The fair teaches the beats. Let's try it later!",
-          "zh": "我也想那样跳！庙会可以学鼓点，等会儿去试试！"
+          "zh": "我也想那样跳！庙会上能学打鼓点，等会儿去试试！"
         },
         "face": "happy",
         "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
@@ -731,11 +734,7 @@
         "en": "Just listen politely. It's a saying, not a rule.",
         "zh": "听听就好，这是说法，不是规定。"
       },
-      "source": {
-        "name": "Taipei City Gov. almanac 2027",
-        "url": "https://www-ws.gov.taipei/001/Upload/439/relfile/21703/3425086/26a88cec-7828-4623-995c-ea7b402723cc.pdf",
-        "checked": "2026-12-14"
-      },
+      "source": {"name": "Guangxi Daily via Chuanguan News, Feb 2026", "url": "https://cbgc.scol.com.cn/news/7293122", "checked": "2026-12-16"},
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false"

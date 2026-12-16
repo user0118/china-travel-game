@@ -353,7 +353,7 @@ export const CabinMixin = {
       if (z.en === 'Goat' || z.en === 'Sheep') this.S.flags.benming = true;   // 2027 是羊年：本命年
       // 入境那天（2027-02-01）满 14 岁、不到 70 岁的才要按指纹（只记要不要按，不存生日）
       const age = 2027 - +val.yyyy - ((+val.mm > 2 || (+val.mm === 2 && +val.dd > 1)) ? 1 : 0);
-      this.S.flags.fingerprint = age >= 14 && age < 70;
+      this.S.flags.fingerprint = age >= 14 && age <= 70;   // 公安部：14 周岁（含）至 70 周岁（含）都要录（C 12/16 核实）
       this.S.flags.nofingerprint = !this.S.flags.fingerprint;
       this.clearDom();
       this.next();

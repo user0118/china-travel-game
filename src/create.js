@@ -33,6 +33,12 @@ export function playerFile(look) {
   return `assets/player/player_${look.hair}_${color}_${look.skin}_${look.coat}.png`;
 }
 
+// 玩家对话头像（B player_portrait_v1，82×104，命名跟 player_pack 一样）
+export function playerPortraitFile(look) {
+  const color = look.hair === 'hijab' ? 'none' : look.hairColor;
+  return `assets/player_portrait_v1/portraits/portrait_player_${look.hair}_${color}_${look.skin}_${look.coat}.png`;
+}
+
 export function setupCreate(onDone) {
   const $ = id => document.getElementById(id);
 

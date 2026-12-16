@@ -380,21 +380,21 @@
       {
         "speaker": "officer",
         "text": {
-          "en": "No fingerprints needed for you. Just look at the camera, please.",
-          "zh": "你不用按指纹。看一下镜头就好。"
+          "en": "Fingerprints are only for ages 14 to 70, including 70. You don't need them. Just look at the camera, please.",
+          "zh": "按指纹的是 14 到 70 岁（含 70 岁）的人。你不用按，看一下镜头就好。"
         },
         "if": "nofingerprint",
-        "_占位": "A 12/15：不到 14 岁或 70 岁以上免按指纹，待 C 看措辞"
+        "_出处": "C 12/16 定稿（公安部：14 周岁（含）至 70 周岁（含）录指纹）"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "Fingerprints are only for ages 14 to 70, so you can skip that part!",
-          "zh": "只有 14 到 70 岁的人要按指纹，所以你可以跳过！"
+          "en": "Under 14, or 71 and over? No fingerprints for you. Easy! Baa.",
+          "zh": "不满 14 岁或满 71 岁，就不用按指纹。轻松！咩。"
         },
         "face": "wink",
         "if": "nofingerprint",
-        "_占位": "A 12/15"
+        "_出处": "C 12/16 定稿"
       },
       {
         "border": true,
@@ -933,8 +933,8 @@
       {
         "speaker": "taxstaff",
         "text": {
-          "en": "Leave China within 28 days, from any port.",
-          "zh": "28 天内离境，从任何口岸走都行。"
+          "en": "Leave China within 28 days, and get your refund confirmed when you leave.",
+          "zh": "28 天内离境，离境时在设了退税点的口岸确认退税。"
         },
         "_出处": "C 12/14 定稿"
       },
@@ -1067,11 +1067,7 @@
         "en": "Check whether your country is on the list. Malaysia uses a separate mutual visa exemption.",
         "zh": "先查你的国家在不在名单上。马来西亚适用的是另一项互免签证协定。"
       },
-      "source": {
-        "name": "Department of Consular Affairs, MFA (via The Paper)",
-        "url": "https://www.thepaper.cn/newsDetail_forward_34603002",
-        "checked": "2026-12-07"
-      },
+      "source": {"name": "Department of Consular Affairs, MFA, 2026-12-01", "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html", "checked": "2026-12-16"},
       "card": {
         "reveal": "reveal_false",
         "revealText": {
@@ -1182,11 +1178,7 @@
         "en": "Pay ¥200 or less at a time to skip the 3% fee.",
         "zh": "每笔付 200 元以下，就不收 3% 手续费。"
       },
-      "source": {
-        "name": "Sina Finance, 2023-07-21",
-        "url": "https://finance.sina.com.cn/jinrong/yh/2023-07-21/doc-imzcmwwm8219109.shtml",
-        "checked": "2026-12-14"
-      },
+      "source": {"name": "Yicai 2023-07-20; Sina Finance 2023-07-21; team test, Dec 10, 2026", "url": "https://www.yicai.com/news/101814100.html", "checked": "2026-12-16"},
       "_出处": "C 12/14：外卡单笔 ≤200 元免手续费，>200 元收 3%；汇率等 A 的实测",
       "card": {
         "claim": "claim_temple_fair",
@@ -1276,10 +1268,7 @@
         "en": "Instant tax refund at Yuyuan Station",
         "zh": "豫园站即买即退"
       },
-      "source": {
-        "name": "State Taxation Administration, 2026",
-        "checked": "2026-12-14"
-      },
+      "source": {"name": "State Taxation Administration, 2026; MOFCOM 2026 No. 74; Xinhua 2026-10-07", "url": "https://travel.cnr.cn/dj/20260717/t20260717_527714760.shtml", "checked": "2026-12-16"},
       "_说明": "卡面是 B 的 service_sh_c2（shanghai_v1.2），文字 C 12/14 定稿"
     }
   }

@@ -8,7 +8,7 @@
 //                       dialogues（对话步骤）、quizzes（误区题）、cards（服务卡）
 //   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
 
-import { playerFile } from './create.js';
+import { playerFile, playerPortraitFile } from './create.js';
 import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
 import { StageMixin, MetroMixin } from './stage.js';
 import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
@@ -29,6 +29,7 @@ import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
 import { preloadSmall, zoneAudio, sfx } from './audio.js';
+import { logEvent } from './playlog.js';
 
 // 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
 // 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
@@ -211,6 +212,7 @@ class BootScene extends Phaser.Scene {
     sheet('bonk_impact', 'assets/mimi/bonk/bonk_impact_sheet.png', 16, 16);
     this.load.image('bonk_text', 'assets/mimi/bonk/bonk_text.png');
     if (profile.look) this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
+    if (profile.look) this.load.image('u2:' + playerPortraitFile(profile.look), playerPortraitFile(profile.look));   // 玩家说话时的头像
     BADGES.forEach(c => {
       this.load.image('badge_' + c, `assets/ui/badge/badge_${c}.png`);
       this.load.image('badge_mini_' + c, `assets/ui/badge/badge_mini_${c}.png`);
@@ -352,6 +354,7 @@ class ZoneScene extends Phaser.Scene {
     if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
     this.zone = zone;
     zoneAudio(this, this.zoneId);   // 这张地图的背景音乐和环境声
+    logEvent('zone', { zone: this.zoneId });   // 试玩记录
     // 存档：序章（pr-）之后，每进一张地图存一次（只存在这台电脑的浏览器里）
     if (!/^pr-/.test(this.zoneId)) writeSave({ zone: this.zoneId, profile: this.profile, state: this.S, fair: false });
     this.stage = zone.stage ? this.W.stages[zone.stage] : null;
@@ -463,6 +466,7 @@ class ZoneScene extends Phaser.Scene {
   }
 
   openJournal(tab = 0, page = 0) {
+    logEvent('journal', { detail: 'tab ' + tab });
     if (this.leaving || this.phoneOpen || this.mode === 'arrival' || this.scene.isActive('Journal')) return;
     if (Date.now() - (this.registry.get('journalClosedAt') || 0) < 300) return;
     this.scene.pause();
@@ -506,6 +510,9 @@ class ZoneScene extends Phaser.Scene {
     saveSettings({ ...loadSettings(), zh: this.S.showZh });
     window.__NH_ZH = this.S.showZh;
     this.drawHud();
+    // 地上的「HERE / 这里」、底部的走路提示也跟着换语言
+    [this.markerLabel, this.edgeLabel].forEach(t => { if (t && t.active) t.setText('HERE'); });
+    if (!this.busy && this.idleHintOn) this.showIdleHint();
     if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
     else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose);
   }
@@ -565,6 +572,7 @@ class ZoneScene extends Phaser.Scene {
     const label = this.text(0, -40, 'HERE', 11, CSS.cream, { fontStyle: 'bold', backgroundColor: '#B23A2E', padding: { x: 4, y: 2 } }).setOrigin(0.5, 1);
     const arrow = this.add.triangle(0, -34, -4, 0, 4, 0, 0, 5, C.brick).setOrigin(0.5, 0);
     this.markerRing = ring;
+    this.markerLabel = label;
     this.marker = this.w(this.add.container(0, 0, [ring, label, arrow]).setDepth(DEPTH_FX - 1).setVisible(false));
     this.tweens.add({ targets: ring, scaleX: 1.25, scaleY: 1.25, alpha: 0.5, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.tweens.add({ targets: [label, arrow], y: '-=4', duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -573,6 +581,7 @@ class ZoneScene extends Phaser.Scene {
     const et = this.text(0, 14, 'HERE', 9, CSS.cream, { backgroundColor: '#B23A2E', padding: { x: 3, y: 1 } }).setOrigin(0.5, 0);
     this.edgeArrow = this.u(this.add.container(0, 0, [eg, et]).setVisible(false));
     this.edgeArrowHead = eg;
+    this.edgeLabel = et;
     this.tweens.add({ targets: eg, scaleX: 1.2, scaleY: 1.2, duration: 450, yoyo: true, repeat: -1 });
     this.placeMarker();
   }
@@ -1017,6 +1026,7 @@ class ZoneScene extends Phaser.Scene {
 
   clearUI() {
     this.ui.removeAll(true);
+    this.idleHintOn = false;
     this.primary = null;
     if (this.hud) this.hud.setVisible(!this.phoneOpen && !this.cabin);   // 机舱里还没有日期，先不显示
     if (this.mimi && !this.phoneOpen) this.mimi.setVisible(true);
@@ -1152,6 +1162,7 @@ class ZoneScene extends Phaser.Scene {
     ask.setPosition(x + 20, yy); this.ui.add(ask); yy += ask.height + 16;
     const pick = guess => {
       this.S.guesses[id] = guess;
+      logEvent('guess', { id, guess, right: guess === (q.answer === true || q.answer === 'true') });
       if (revealNow) return this.showReveal(id);
       this.next();
     };
@@ -1195,6 +1206,7 @@ class ZoneScene extends Phaser.Scene {
     const src = typeof s === 'string' ? s : [en(s.name), s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join('  ');
     if (src) this.ui.add(this.text(x + 20, y + h - 68, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
     this.ui.add(this.button(x + w - 150, y + h - 46, 130, 30, 'Continue ▶', () => this.next()));
+    if (this.linkSource) this.linkSource(q.source);   // 出处可以点开原文
   }
 
   // ---------- 服务卡 ----------
@@ -1424,6 +1436,7 @@ class ZoneScene extends Phaser.Scene {
 
   showIdleHint() {
     this.clearUI();
+    this.idleHintOn = true;
     const hint = this.stage ? 'Arrow keys or click: walk   Click someone: talk' : 'Arrow keys: walk   Space: talk';
     this.ui.add(this.add.rectangle(GAME_W / 2, 341, this.stage ? 380 : 300, 20, C.coffee, 0.85).setOrigin(0.5));
     this.ui.add(this.text(GAME_W / 2, 341, hint, 10, CSS.cream).setOrigin(0.5));
