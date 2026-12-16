@@ -1121,18 +1121,20 @@ export const Ui2Mixin = {
       ['发粿', 6, { en: 'Fa kueh', zh: '发粿', short: 'fa kueh' }, 231],
       ['卤猪脚', 38, { en: 'Braised pork trotters', zh: '卤猪脚', short: 'trotters', meat: true, pork: true }, 284]
     ];
-    // 菜单上方三个筛选：0 Halal、1 Vegetarian、2 No pork（默认按序章里填的饮食需要）
+    // 菜单上方三个筛选：0 Halal、1 Vegetarian、2 No pork；-1 = 不筛选（默认按序章里填的饮食需要；
+    //   12/17：「没有忌口」「其他」默认不筛选，猪肉也能点；再点一次选中的按钮就取消筛选）
     //   Halal：这家店没有清真认证，有肉的都不建议；Vegetarian：有肉的都不行；No pork：猪肉不行
     const CHIPS = [[17, 50], [75, 57], [138, 49]];
     const diet = ((this.profile && this.profile.situation) || {}).diet;
-    let chip = diet === 'Vegetarian' ? 1 : diet === 'Halal' ? 0 : 2;
-    const blocked = d => (chip === 2 ? d[2].pork : d[2].meat);
+    let chip = diet === 'Vegetarian' ? 1 : diet === 'Halal' ? 0 : -1;
+    const blocked = d => (chip < 0 ? false : chip === 2 ? d[2].pork : d[2].meat);
     const why = d => (chip === 2 ? { en: 'Contains pork', zh: '含猪肉' } : chip === 1 ? { en: 'Contains meat', zh: '有肉' } : { en: 'Not halal-certified', zh: '非清真认证' });
     const CHIP_SAY = [
       { en: 'No halal label here, so go meat-free. Baa.', zh: '这家没有清真认证，选不含肉的吧。咩。' },
       { en: 'Vegetarian: no meat. Fa kueh is a good pick!', zh: '素食：不含肉的才行。发粿可以点！' },
       { en: 'No pork: skip the braised trotters.', zh: '不含猪肉：卤猪脚就跳过吧。' }
     ];
+    const CHIP_OFF = { en: 'No filter: order anything you like. Baa.', zh: '不筛选：想吃什么都可以点。咩。' };
     const MAX_EACH = 3;
     const qty = {};
     const list = () => DISHES.filter(d => qty[d[0]]);
@@ -1187,7 +1189,8 @@ export const Ui2Mixin = {
       });
       // 点筛选按钮：换筛选；购物车里不符合的菜自动拿掉
       CHIPS.forEach(([cx, w], i) => this.hot([S0.x + cx, S0.y + 63, w, 24], () => {
-        chip = i;
+        chip = chip === i ? -1 : i;   // 再点一次 = 取消筛选
+        if (chip < 0) { mimiLine = CHIP_OFF; return menu(); }
         const gone = DISHES.filter(d => qty[d[0]] && blocked(d));
         gone.forEach(d => { delete qty[d[0]]; });
         mimiLine = gone.length ? { en: CHIP_SAY[i].en + ` I took ${gone.map(d => d[2].short).join(' and ')} out of the cart.`, zh: CHIP_SAY[i].zh + `已经把${gone.map(d => d[2].zh).join('、')}从购物车拿掉了。` } : CHIP_SAY[i];
