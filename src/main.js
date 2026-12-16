@@ -29,6 +29,7 @@ import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
 import { preloadSmall, zoneAudio, sfx } from './audio.js';
+import { logEvent } from './playlog.js';
 
 // 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
 // 「  ·  」→ 3 个空格，「 · 」→ 2 个，「·」→ 1 个。护照号那种遮挡用的「•••」不动。
@@ -353,6 +354,7 @@ class ZoneScene extends Phaser.Scene {
     if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
     this.zone = zone;
     zoneAudio(this, this.zoneId);   // 这张地图的背景音乐和环境声
+    logEvent('zone', { zone: this.zoneId });   // 试玩记录
     // 存档：序章（pr-）之后，每进一张地图存一次（只存在这台电脑的浏览器里）
     if (!/^pr-/.test(this.zoneId)) writeSave({ zone: this.zoneId, profile: this.profile, state: this.S, fair: false });
     this.stage = zone.stage ? this.W.stages[zone.stage] : null;
@@ -464,6 +466,7 @@ class ZoneScene extends Phaser.Scene {
   }
 
   openJournal(tab = 0, page = 0) {
+    logEvent('journal', { detail: 'tab ' + tab });
     if (this.leaving || this.phoneOpen || this.mode === 'arrival' || this.scene.isActive('Journal')) return;
     if (Date.now() - (this.registry.get('journalClosedAt') || 0) < 300) return;
     this.scene.pause();
@@ -1159,6 +1162,7 @@ class ZoneScene extends Phaser.Scene {
     ask.setPosition(x + 20, yy); this.ui.add(ask); yy += ask.height + 16;
     const pick = guess => {
       this.S.guesses[id] = guess;
+      logEvent('guess', { id, guess, right: guess === (q.answer === true || q.answer === 'true') });
       if (revealNow) return this.showReveal(id);
       this.next();
     };
@@ -1202,6 +1206,7 @@ class ZoneScene extends Phaser.Scene {
     const src = typeof s === 'string' ? s : [en(s.name), s.checked ? 'checked ' + s.checked : ''].filter(Boolean).join('  ');
     if (src) this.ui.add(this.text(x + 20, y + h - 68, 'Source: ' + src, 9, CSS.soft, { wordWrap: { width: w - 190, useAdvancedWrap: true } }));
     this.ui.add(this.button(x + w - 150, y + h - 46, 130, 30, 'Continue ▶', () => this.next()));
+    if (this.linkSource) this.linkSource(q.source);   // 出处可以点开原文
   }
 
   // ---------- 服务卡 ----------

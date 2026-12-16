@@ -1,3 +1,4 @@
+import { logEvent } from '../playlog.js';
 import { isKeep } from '../audio.js';
 // 《年好！》年货庙会小游戏：四个游戏共用的东西
 //   素材：assets/minigames_v2.2/（B 12/13 整包），坐标都在 minigames_v2.2_layout.json
@@ -56,6 +57,7 @@ export class MiniScene extends Phaser.Scene {
 
   // 镜头放大到整数倍；L = 小游戏的 layout.json
   setup() {
+    logEvent('minigame', { id: this.scene.key });
     this.cameras.main.setZoom(this.cfg().R).centerOn(320, 180);
     this.L = this.cache.json.get('mg_layout');
     this.FONT = this.cfg().font;

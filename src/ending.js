@@ -1,3 +1,4 @@
+import { logEvent } from './playlog.js';
 import { sfx } from './audio.js';
 // 《年好！》  潮汕章的结尾界面（B 的 chaoshan_v1：对比卡、核查报告、数据新闻页、分享卡）
 //
@@ -49,7 +50,28 @@ export const EndingMixin = {
     const ids = Object.keys(g).filter(id => qs[id]);
     const right = ids.filter(id => g[id] === qs[id].answer).length;
     const but = ids.filter(id => qs[id].card && qs[id].card.reveal === 'reveal_but').length;
-    return { checked: ids.length, right, but, cards: (this.S.cards || []).length, pct: ids.length ? Math.round(right / ids.length * 100) : 0 };
+    const f = this.S.flags || {};
+    const skills = [!!f['bj-ticket'], !!f['paid-phone'], !!f['sh-refund']];   // 12306 买票、手机付款、退税
+    const done = skills.filter(Boolean).length;
+    return { checked: ids.length, right, but, cards: (this.S.cards || []).length, pct: ids.length ? Math.round(right / ids.length * 100) : 0,
+      skills, skillPct: Math.round(done / 3 * 100), phrases: (this.S.phrases || []).length, badges: (this.S.badges || []).length };
+  },
+
+  // 进度条和三个 ✓ / ✗ 是画在底图里的（固定 2/3、退税打叉）：按玩家实际做了的重画
+  drawSkills(spec, n) {
+    const key = this.tk(spec, spec.layer);
+    const g = this.add.graphics();
+    g.fillStyle(0xFAE4BC, 1).fillRect(314, 151, 195, 13);
+    if (n.skillPct > 0) g.fillStyle(0x5A6553, 1).fillRect(314, 151, Math.round(195 * n.skillPct / 100), 13);
+    this.ui.add(g);
+    // 三个角标的位置（左上角）；✓ 从第一个角标抠，✗ 从第三个抠
+    const BADGE = [[345, 214], [417, 215], [490, 214]], W2 = 18, H2 = 17;
+    const OK = BADGE[0], NO = BADGE[2];
+    n.skills.forEach((ok, i) => {
+      const src = ok ? OK : NO, [x, y] = BADGE[i];
+      if (src === BADGE[i]) return;
+      this.ui.add(this.add.image(x - src[0], y - src[1], key).setOrigin(0).setCrop(src[0], src[1], W2, H2));
+    });
   },
 
   showEnding() {
@@ -59,6 +81,7 @@ export const EndingMixin = {
     if (this.hud) this.hud.setVisible(false);
     const spec = this.W.ui2.fact_check_report;
     const n = this.reportNumbers();
+    logEvent('ending', { detail: `${n.checked} checked, ${n.right} right, ${n.cards} cards` });
     const extra = [];
     if (spec.mimi) extra.push(this.add.image(spec.mimi.x, spec.mimi.y, this.tk(spec, spec.mimi.file)).setOrigin(0));
     // 「14」出现两次（核查条数、猜对的分母），按位置改
@@ -68,9 +91,12 @@ export const EndingMixin = {
       if (t.text === '9') text[i] = String(n.right);
       if (t.text === '3') text[i] = String(n.but);
       if (t.text === '6') text[i] = String(n.cards);
-      // 「2027 goal 67%」的进度条画在底图里，含义等 C 定，先不改
+      // 右上角原来是占位的「2027 goal 67%」：改成「实用技能」，三件事（12306 买票、手机付款、退税）做了几件
+      if (t.text === '2027 goal') text[i] = 'Travel skills';
+      if (t.text === '67%') text[i] = n.skillPct + '%';
     });
     const items = this.screen2('fact_check_report', { text, extra, mimi: false });
+    this.drawSkills(spec, n);
     this.endButton(items, 'Open data story', () => this.showDataStory(0), true);
     this.endButton(items, 'Make my card', () => this.showShareCard());
   },
@@ -108,6 +134,15 @@ export const EndingMixin = {
       const name = CITIES.includes(p.text) ? p.text : p.text;
       extra.push(this.t2({ text: name, x: p.x_center, y: p.y_center, size: p.size, color: p.color, anchor: 'mm' })[0]);
     });
+    // 玩家自己的成绩：照片底下一条，下载的卡上也有
+    const n = this.reportNumbers();
+    const strip = this.add.rectangle(56, 262, 214, 30, 0xFCEBC8, 0.92).setOrigin(0);
+    extra.push(strip);
+    const zh = !!window.__NH_ZH;
+    const l1 = zh ? `核查 ${n.checked} 条  猜对 ${n.right} 条` : `${n.checked} claims checked, ${n.right} right`;
+    const l2 = zh ? `服务卡 ${n.cards} 张  拜年话 ${n.phrases} 句  徽章 ${n.badges}/4` : `${n.cards} tips, ${n.phrases} phrases, ${n.badges}/4 badges`;
+    extra.push(this.t2({ text: l1, x: 163, y: 270, size: 10, color: '#4A2414', anchor: 'mm' })[0]);
+    extra.push(this.t2({ text: l2, x: 163, y: 284, size: 10, color: '#4A2414', anchor: 'mm' })[0]);
     const items = this.screen2('share_card', { extra, mimi: false });
     this.endButton(items, 'Download', () => this.downloadCard());
     this.endButton(items, 'Play again', () => { location.href = location.pathname; });

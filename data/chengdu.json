@@ -556,6 +556,7 @@
   },
   "quizzes": {
     "cd-q1": {
+      "source": {"name": "GoChengdu, Feb 2026", "url": "https://www.gochengdu.cn/article/column_167083285087556/4591", "checked": "2026-12-16"},
       "question": {
         "en": "Every city's temple fair opens on New Year's Day.",
         "zh": "每座城市的庙会都是大年初一才开。"
@@ -576,6 +577,7 @@
       }
     },
     "cd-q2": {
+      "source": {"name": "Sichuan Daily (Chuanguan News), Nov 2026", "url": "https://cbgc.scol.com.cn/news/8178926", "checked": "2026-12-16"},
       "question": {
         "en": "No need to book New Year's Eve dinner. Just walk in.",
         "zh": "年夜饭不用订，直接去就行。"
@@ -592,6 +594,7 @@
       }
     },
     "cd-q3": {
+      "source": {"name": "Xinhua, 2026-12-01", "url": "https://www.news.cn/politics/20261201/c5462fe67ba04977b7459974fed2b07b/c.html", "checked": "2026-12-16"},
       "question": {
         "en": "Chinese food is just restaurant food, not heritage.",
         "zh": "中餐只是馆子里的菜，算不上非遗。"
@@ -608,6 +611,7 @@
       }
     },
     "cd-q4": {
+      "source": {"name": "Military Facilities Protection Law, Art. 17", "url": "https://gdb.xuancheng.gov.cn/OpennessContent/download/2701091.html", "checked": "2026-12-16"},
       "question": {
         "en": "You can film anything you like in public.",
         "zh": "在公共场所什么都能拍。"

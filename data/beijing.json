@@ -1139,7 +1139,7 @@
           "zh": "夜车卧铺能省一晚酒店。"
         }
       ],
-      "source": "Beijing Daily 2026-11-20 (rail guide for foreign travellers); field test by team member B, 2026-12-07"
+      "source": {"name": "Beijing Daily 2026-11-20 (rail guide for foreign travellers); field test by team member B, 2026-12-07", "url": "https://news.bjd.com.cn/2026/11/20/12037335.shtml", "checked": "2026-12-16"}
     },
     "bj-c2": {
       "status": "draft",
@@ -1171,7 +1171,7 @@
           "zh": "来早了？逛年货市集是很好的备选。"
         }
       ],
-      "source": "Dongcheng District 2026 plan (via Sina); 2027 dates are planned, pending official confirmation"
+      "source": {"name": "Dongcheng District 2026 plan (via Sina); 2027 dates are planned, pending official confirmation", "url": "https://www.bjdch.gov.cn/zwgk/tzgg/202602/P020260205560205850978.pdf", "checked": "2026-12-16"}
     }
   }
 }

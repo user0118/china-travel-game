@@ -1,3 +1,4 @@
+import { logEvent, downloadLog, clearLog, logCount } from './playlog.js';
 // 开始界面（B 的 title_v1）
 //   放在哪：序章空姐叫醒之后、进第 1 章上海之前（B 12/14 定）；有存档时，打开网页也先到这里
 //   按钮：Start Journey（开始旅程）/ Continue（读存档，没有就变灰）/ Settings（声音、中文字幕）/ EN·中文
@@ -93,7 +94,7 @@ export class TitleScene extends Phaser.Scene {
   start() {
     if (this.mode === 'prologue') return this.leave(() => this.scene.start('Zone', { zone: this.next }));
     // 第一次打开（没有存档）：直接开始序章
-    if (this.mode === 'new') return this.leave(() => this.scene.start('Reels'));
+    if (this.mode === 'new') { logEvent('new_game'); return this.leave(() => this.scene.start('Reels')); }
     // 打开网页时按 Start Journey：从头开始（序章刷视频 → 捏人 → 机舱）
     if (this.save && !window.confirm('Start a new journey? Your saved trip will be replaced.')) return;
     clearSave();
@@ -136,9 +137,9 @@ export class TitleScene extends Phaser.Scene {
     this.panel = c;
     c.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.55).setOrigin(0).setInteractive());
     const g = this.add.graphics();
-    g.fillStyle(0x5A1A12, 1).fillRoundedRect(196, 96, 248, 168, 8);
-    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(199, 99, 242, 162, 6);
-    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(205, 105, 230, 150, 4);
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(196, 96, 248, 200, 8);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(199, 99, 242, 194, 6);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(205, 105, 230, 182, 4);
     c.add(g);
     const T = (text, x, y, size, color, bold) => { const o = this.label({ text, x, y, size, color, bold }); o.forEach(t => c.add(t)); return o; };
     T('Settings', 320, 122, 16, '#5A1A12', true);
@@ -152,15 +153,20 @@ export class TitleScene extends Phaser.Scene {
     };
     row(160, 'Sound', this.set.sound, () => { this.set.sound = !this.set.sound; saveSettings(this.set); applySettings(this.game, this.set); this.drawPanel(); });
     row(194, 'Chinese subtitles', this.set.zh, () => this.toggleLang());
-    const btn = (x, label, color, fn) => {
+    const btn = (x, y, w, label, color, fn) => {
       const b = this.add.graphics();
-      b.fillStyle(color, 1).fillRoundedRect(x, 222, 80, 24, 6);
+      b.fillStyle(color, 1).fillRoundedRect(x, y, w, 22, 6);
       c.add(b);
-      T(label, x + 40, 234, 12, '#FCEBC8', true);
-      c.add(this.add.rectangle(x, 222, 80, 24, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', fn));
+      T(label, x + w / 2, y + 11, 12, '#FCEBC8', true);
+      c.add(this.add.rectangle(x, y, w, 22, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', fn));
     };
-    btn(232, 'Credits', 0x6A4C9C, () => this.drawCredits());
-    btn(328, 'Close', 0xA0461F, () => this.closeSettings());
+    // 试玩记录：用户测试时下载，换下一位测试者前清空（只存在这台电脑，不记名字）
+    T('Test log', 254, 226, 12, '#4A2414');
+    T(String(logCount()), 302, 226, 10, '#8A7A68');
+    btn(322, 215, 52, 'Save', 0x3E7A4A, () => downloadLog());
+    btn(380, 215, 48, 'Clear', 0x9A8A78, () => { clearLog(); this.drawPanel(); });
+    btn(232, 254, 80, 'Credits', 0x6A4C9C, () => this.drawCredits());
+    btn(328, 254, 80, 'Close', 0xA0461F, () => this.closeSettings());
   }
 
   // 版权页：素材来源（CC BY 的鞭炮声必须署名）

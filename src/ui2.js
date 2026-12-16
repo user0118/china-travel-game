@@ -18,6 +18,7 @@ import { toZh } from './zh_ui.js';
 import { tipTitle, claimTitle } from './journal.js';
 import { sfx, voFor } from './audio.js';
 import { playerPortraitFile } from './create.js';
+import { logEvent } from './playlog.js';
 
 const P = 'u2:';   // 纹理名前缀
 
@@ -452,6 +453,7 @@ export const Ui2Mixin = {
     this.screen2(scr, { text: qc ? {} : q.card.claimText });
     const pick = guess => {
       this.S.guesses[id] = guess;
+      logEvent('guess', { id, guess, right: guess === (q.answer === true || q.answer === 'true') });
       if (revealNow) return this.showReveal2(id, q);
       this.next();
     };
@@ -480,6 +482,7 @@ export const Ui2Mixin = {
       }
     });
     this.screen2(scr, { text: over });
+    this.linkSource(q.source);
     // 换 ✓ / ✗：从另一张卡上剪下来盖住
     const bakedTick = scr !== 'reveal_false';
     if (guessed && right !== bakedTick) {
@@ -508,6 +511,7 @@ export const Ui2Mixin = {
     // 核查完的说法记进手册（Fact-check 页），第一次才弹提示条
     this.S.checked = this.S.checked || [];
     if (!this.S.checked.includes(id)) { this.S.checked.push(id); if (this.journalNote) this.journalNote('Fact-check', claimTitle(id, this.W)); }
+    logEvent('reveal', { id });
     this.clearUI();
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);
@@ -556,6 +560,7 @@ export const Ui2Mixin = {
     }
     if (this.mimi) this.mimi.setVisible(false);
     this.ui.add(items);
+    this.linkSource(q.source);
     const rect = cont ? [cont.x - 54, cont.y - 9, 116, 18] : [337, 293, 108, 16];
     this.primary2(rect, () => {
       const lines = [];   // 12/15：卡已经是中文了，不再让咩咩重复讲一遍
@@ -569,13 +574,35 @@ export const Ui2Mixin = {
     });
   },
 
+  // 卡片上的「Source: …」一行可以点：在新分页打开 C 核实过的原文（来源透明，答辩可以现场点）
+  linkSource(src) {
+    const url = src && src.url;
+    if (!url) return;
+    const objs = this.ui.list.filter(o => o.type === 'Text' && o.visible && /^(Source|出处)/.test(o.text || ''));
+    if (!objs.length) return;
+    const b = objs[0].getBounds();
+    objs.slice(1).forEach(o => Phaser.Geom.Rectangle.Union(b, o.getBounds(), b));
+    const g = this.add.graphics();
+    g.lineStyle(1, 0x8A5A12, 0.9).lineBetween(b.x, b.bottom + 0.5, b.right, b.bottom + 0.5);
+    // 小箭头 ↗
+    const ax = b.right + 3, ay = b.y + 1, s2 = Math.max(4, Math.round(b.height * 0.55));
+    g.lineBetween(ax, ay + s2, ax + s2, ay).lineBetween(ax + 1, ay, ax + s2, ay).lineBetween(ax + s2, ay, ax + s2, ay + s2 - 1);
+    this.ui.add(g);
+    this.hot([b.x, b.y - 2, b.width + s2 + 6, b.height + 4], () => {
+      logEvent('source', { detail: url });
+      window.open(url, '_blank', 'noopener');
+    });
+  },
+
   // 服务卡
   showCard2(id) {
     if (!this.S.cards.includes(id)) { this.S.cards.push(id); if (this.journalNote) this.journalNote('Tips', tipTitle(id, this.W)); }
+    logEvent('card', { id });
     this.clearUI();
     this.mode = 'screen';
     const cd = (this.W.cards || {})[id] || {};
     this.screen2('service_' + id.replace(/-/g, '_'), { text: cd.cardText });   // cardText：C 定稿的出处等
+    this.linkSource(cd.source);
     this.primary2(BTN.service.save, () => this.next());
   },
 
@@ -603,7 +630,7 @@ export const Ui2Mixin = {
   phraseAudio(key) {
     if (!key) return;
     sfx(this, key, { delay: 350 });
-    this.hot(BTN.phrase_xiexie.Play, () => sfx(this, key));
+    this.hot(BTN.phrase_xiexie.Play, () => { sfx(this, key); logEvent('phrase', { id: key }); });
   },
 
   showTeach2(t) {
@@ -851,6 +878,7 @@ export const Ui2Mixin = {
       this.ui.removeAll(true);
       this.openPhone(pk + 'pay_paid', { text: { ...names(item), '¥30.00': money } });
       sfx(this, 'sfx_pay_success', { delay: 150 });
+      this.S.flags['paid-phone'] = true;   // 核查报告「实用技能」里的手机付款
       this.primary2(BTN.pay_paid.Done, () => { this.closePhone(); this.next(); });
     };
     this.primary2(null, toPay);
