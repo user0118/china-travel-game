@@ -127,10 +127,7 @@
         "en": "Look up the Spring Festival date of your birth year.",
         "zh": "查一下你出生那年春节是哪天。"
       },
-      "source": {
-        "name": "Xinhua (People's Daily Overseas), 2015-02-05",
-        "checked": "2026-12-14"
-      },
+      "source": {"name": "Xinhua (People's Daily Overseas), 2015-02-05", "url": "https://www.xinhuanet.com/politics/2015-02/05/c_127459258.htm", "checked": "2026-12-16"},
       "_出处": "C 12/14：《生肖起点 立春？正月初一？》民间多按正月初一换生肖",
       "card": {
         "claim": "claim_temple_fair",
@@ -151,10 +148,7 @@
         "en": "It's a folk custom, not a rule.",
         "zh": "这是民俗，不是规定。"
       },
-      "source": {
-        "name": "Hunan Today, 2024-01",
-        "checked": "2026-12-14"
-      },
+      "source": {"name": "Hunan Today, 2024-01", "url": "https://www.hunantoday.cn/news/xhn/202401/19243985.html", "checked": "2026-12-16"},
       "_出处": "C 12/14：维持「错」；民俗说本命年要小心，「最走运」把民俗说反了",
       "card": {
         "claim": "claim_temple_fair",

@@ -148,7 +148,7 @@ export const ZH = {
   'Look for the TAX FREE sign.': '找有 TAX FREE 标志的店。',
   'Spend ¥200+ in one store, one day.': '同一天同一家店买满 200 元。',
   'Show passport, ask for instant refund.': '出示护照，说要即买即退。',
-  'Leave China from any port.': '从任何口岸离境都可以。',
+  'Get your refund confirmed when you leave China.': '离境时确认退税。',
   'Card pre-auth needed. Leave in': '要用银行卡预授权。',
   "28 days or it's charged back.": '28 天内不离境会被扣回。',
   'Last checked: Dec 2026': '最后核查：2026 年 12 月',
@@ -175,7 +175,7 @@ export const ZH = {
   'Buy tickets online, scan to get in.': '网上买票，扫码入园。',
   '2027 dates are only planned.': '2027 年的日期还只是计划。',
   "Check the park's notice.": '以公园公告为准。',
-  'Source: Ditan & Longtan park notices': '出处：地坛、龙潭公园公告',
+  'Source: Dongcheng District notices, 2026': '出处：东城区公告，2026',
   'Station entry': '进站',
   'ID, please!': '请出示证件！',
   'Passport': '护照',
@@ -280,7 +280,7 @@ export const ZH = {
   'portrait rights. Museums set their own rules.': '博物馆有自己的规定。',
   'Tip: look for no-photo signs, and': '小提示：留意禁止拍照的标志，',
   'ask before you film people.': '拍人之前先问一句。',
-  'Source: Military Facilities Law': '出处：《军事设施保护法》',
+  'Source: Military Facilities Protection Law, Art. 17': '出处：《军事设施保护法》第十七条',
 
   // ---------- 潮汕 ----------
   'Halal': '清真',

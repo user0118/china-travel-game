@@ -113,6 +113,8 @@
           "from": "beijing",
           "to": "chengdu",
           "by": "sleeper",
+          "by_seat": "hsr2",
+          "_说明": "买了卧铺（bj-berth）走动卧；没买卧铺（二等座等）走 B 12/16 的二等座过场 hsr2_bj_cd",
           "card": "city_card_chengdu"
         }
       },
@@ -491,7 +493,7 @@
         "speaker": "mimi",
         "text": {
           "en": "Checked! In December 2026, Chinese cuisine joined UNESCO's intangible heritage list. This is its first Spring Festival since!",
-          "zh": "核查完毕！2026 年 12 月，中餐列入联合国教科文组织非遗名录。这是之后的第一个春节！"
+          "zh": "核查完毕！2026 年 12 月，中餐列入人类非物质文化遗产代表作名录。这是中餐申遗后的第一个春节！"
         },
         "face": "happy",
         "id": "cd-07e",
@@ -648,7 +650,7 @@
           "zh": "有些餐馆当晚关门或只做套餐。"
         }
       ],
-      "source": {"name": "Sichuan Daily, Jan 2026", "checked": "2026-12-16"}
+      "source": {"name": "Sichuan Daily (Chuanguan News), Nov 2026", "url": "https://cbgc.scol.com.cn/news/8178926", "checked": "2026-12-16"}
     }
   }
 }

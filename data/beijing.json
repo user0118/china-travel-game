@@ -1080,11 +1080,7 @@
         "en": "Before New Year's Eve, try a New Year market instead.",
         "zh": "除夕前去的话，可以改逛年货市集。"
       },
-      "source": {
-        "name": "Dongcheng District 2026 temple fair plan (via Sina)",
-        "url": "https://news.sina.cn/sx/2025-12-31/detail-inhesten3727151.d.html",
-        "checked": "2026-12-07"
-      },
+      "source": {"name": "Dongcheng District, Dec 2025 (2026 plan)", "url": "https://news.sina.cn/sx/2025-12-31/detail-inhesten3727151.d.html", "checked": "2026-12-16"},
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false",

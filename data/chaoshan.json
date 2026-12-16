@@ -225,7 +225,7 @@
         "speaker": "mimi",
         "text": {
           "en": "Use the filters at the top to match what you eat. Tap one to switch.",
-          "zh": "用菜单上面的筛选，选适合你吃的。点一下就能换。"
+          "zh": "用菜单上方的筛选，选出适合你的菜，点一下就能切换。"
         },
         "face": "smile",
         "_占位": "A 12/15：菜单筛选能切换 Halal / Vegetarian / No pork 了，台词改成通用的"
@@ -614,7 +614,7 @@
         "speaker": "mimi",
         "text": {
           "en": "I want to dance like that! The fair teaches the beats. Let's try it later!",
-          "zh": "我也想那样跳！庙会可以学鼓点，等会儿去试试！"
+          "zh": "我也想那样跳！庙会上能学打鼓点，等会儿去试试！"
         },
         "face": "happy",
         "_出处": "小游戏玩法说明 v2 第 5 节：主线里的预告台词（中文 A 译，待 C 看）"
@@ -734,11 +734,7 @@
         "en": "Just listen politely. It's a saying, not a rule.",
         "zh": "听听就好，这是说法，不是规定。"
       },
-      "source": {
-        "name": "Taipei City Gov. almanac 2027",
-        "url": "https://www-ws.gov.taipei/001/Upload/439/relfile/21703/3425086/26a88cec-7828-4623-995c-ea7b402723cc.pdf",
-        "checked": "2026-12-14"
-      },
+      "source": {"name": "Guangxi Daily via Chuanguan News, Feb 2026", "url": "https://cbgc.scol.com.cn/news/7293122", "checked": "2026-12-16"},
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false"
