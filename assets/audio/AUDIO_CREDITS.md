@@ -13,9 +13,6 @@
 |---|---|---|---|---|---|---|
 | bgm_nianyefan.mp3 | 年夜饭、尾声 | Chinese Lunar New Year / ViacheslavStarostin | https://pixabay.com/music/china-chinese-lunar-new-year-465871/ | Pixabay | 2:51 | 0.25 |
 | bgm_miaohui.mp3 | 庙会、灯会 | Lunar Chinese New Year Music / STAROSTIN | https://pixabay.com/music/adventure-lunar-chinese-new-year-music-284432/ | Pixabay | 2:54 | 0.25 |
-| bgm_gongxifacai.mp3 | 待定 | Gong Xi Fa Cai / FASSounds | https://pixabay.com/music/china-gong-xi-fa-cai-chinese-new-year-music-280691/ | Pixabay | 1:57 | 0.25 |
-
-⚠️ bgm_gongxifacai：用之前先试听，确认旋律不是刘德华《恭喜发财》。如果是，就不能用，直接删掉这个文件。
 
 ## 序章刷抖音（每条 10 秒）
 
@@ -65,4 +62,4 @@
 ## 备注
 
 - 鞭炮声用的是 Freesound 的高音质试听版（MP3），因为原始 WAV 文件要登录才能下载。许可不变。
-- 3 首 BGM 是原始 256 kbps MP3，每首 3.6–5.4 MB。如果网页加载太慢，可以压到 128 kbps 再替换。
+- 2 首 BGM 是原始 256 kbps MP3，每首约 5.3 MB。如果网页加载太慢，可以压到 128 kbps 再替换。
