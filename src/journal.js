@@ -1,25 +1,75 @@
-// 旅行手册 My Travel Journal（玩法说明 v2 第 7 节）：单页，四个分页
-//   Badges：4 枚城市徽章（没拿到是灰的）+ 庙会的 4 枚印章
-//   Tips：存下的服务卡标题，点开看步骤
-//   Phrases：学过的中文（汉字、拼音、英文）
-//   Fact-check Log：核查过的说法和结论（TRUE / FALSE / TRUE, BUT…），以及当时猜对没有
-//   打开方式：地图右上角的书本按钮或按 J；庙会大厅右上角的书本按钮或按 J。打开时底下的场景暂停
-//   B 还没出手册的图，先用卡片的颜色由代码画；B 出图后照图换
+// 旅行手册 My Travel Journal（B 的 journal_v1，12/12）+ HUD 手册按钮和提示条（B 的 main_patch_1213 hud/，12/13）
+//   四个分页：Badges（4 枚城市徽章 + 三个分页各自最新一条）/ Tips（存下的服务卡）/ Phrases（学过的中文）/ Fact-check（核查过的说法和结论）
+//   图里没有字，字照 journal_v1_layout.json 用 Fusion Pixel 写
+//   打开：地图右上角的书本按钮或按 J；庙会大厅右上角同一个按钮。打开时底下的场景暂停、压暗
+//   在地图上走路时点列表里的一行：打开那张服务卡 / 出示卡 / 揭晓卡，看完回到手册（对话中、庙会里只看列表）
+//   journal_v1 里的 patch_1212/ 不用（已被 12/14 的新包取代）；徽章用 beijing_v2.2 的 badges/
+//   Fact-check 结论颜色：FALSE 赤陶、TRUE, BUT 深金、TRUE 墨绿，B 12/16 加 FOLK SAYING 紫色 #6A4C9C
 
-import { loadRec } from './minigames/common.js';
+const J = 'assets/journal_v1/';
+const HUD = 'assets/main_patch_1213/hud/';
+const BADGE_DIR = 'assets/beijing_v2.2/badges/';
+const PEEK = 'assets/beijing_v2.2/mimi_peek/';
+const CITIES = ['shanghai', 'beijing', 'chengdu', 'chaoshan'];
 
-const CITIES = ['Shanghai', 'Beijing', 'Chengdu', 'Chaoshan'];
-const TABS = ['Badges', 'Tips', 'Phrases', 'Fact-check Log'];
-const STAMPS = [['nian', 'Nian Chaser'], ['lantern', 'Riddle Master'], ['yingge', 'Yingge Star'], ['mahjong', 'Tile Master']];
-const VERDICT = { reveal_false: ['FALSE', 0xA0461F], reveal_true: ['TRUE', 0x3E7A4A], reveal_but: ['TRUE, BUT...', 0xC8963C], reveal_folk: ['FOLK BELIEF', 0x6A5AA0] };
+// 列表里的一行要短：服务卡的短标题、说法的短问句
+const TIP_SHORT = {
+  'sh-c1': { en: 'Pay by phone: link your bank card', zh: '手机付款：绑定银行卡' },
+  'sh-c2': { en: 'Tax refund at Yuyuan Station', zh: '豫园站即买即退' },
+  'bj-c1': { en: 'Buy train tickets with your passport', zh: '用护照买火车票' },
+  'bj-c2': { en: 'Temple fair dates: check each city', zh: '庙会日期：每座城市分别查' },
+  'cd-c1': { en: "Book New Year's Eve dinner early", zh: '年夜饭要早订' },
+  'cs-c1': { en: 'Small guesthouse? Message first', zh: '住小民宿：先发消息' }
+};
+const CLAIM_SHORT = {
+  'pr-q1': { en: 'Zodiac changes on January 1?', zh: '生肖 1 月 1 日就换？' },
+  'pr-q2': { en: 'Zodiac year is your luckiest?', zh: '本命年最走运？' },
+  'sh-q2': { en: 'Cash is useless in China?', zh: '在中国现金没用？' },
+  'sh-q3': { en: 'Only name is "Chinese New Year"?', zh: '英文只能叫 Chinese New Year？' },
+  'sh-q4': { en: 'Everything shuts for a week?', zh: '全部关门一星期？' },
+  'sh-q5': { en: 'Visitors can pay with Alipay?', zh: '外国游客能用支付宝？' },
+  'sh-q6': { en: 'Visa-free entry ends in 2026?', zh: '免签 2026 年结束？' },
+  'sh-q7': { en: 'Tax refund only in Shanghai?', zh: '只能在上海退税？' },
+  'bj-q1': { en: 'Train tickets only at the station?', zh: '火车票只能去窗口买？' },
+  'bj-q2': { en: 'Temple fairs open before New Year?', zh: '庙会过年前就开？' },
+  'cd-q1': { en: "Every fair opens on New Year's Day?", zh: '庙会都是初一开？' },
+  'cd-q2': { en: 'No need to book NYE dinner?', zh: '年夜饭不用订？' },
+  'cd-q3': { en: "Chinese food isn't heritage?", zh: '中餐不算遗产？' },
+  'cd-q4': { en: 'Film anything in public?', zh: '公共场所随便拍？' },
+  'cs-q1': { en: 'Firecrackers allowed anywhere?', zh: '哪里都能放鞭炮？' },
+  'cs-q2': { en: 'Guests must give red envelopes?', zh: '客人一定要给红包？' },
+  'cs-q3': { en: 'Any guesthouse takes foreigners?', zh: '民宿都能接外国人？' },
+  'cs-q4': { en: 'No Lichun means a "widow year"?', zh: '没立春就是寡年？' }
+};
+const VERDICTS = {
+  FALSE: { color: '#A0461F', zh: '错' },
+  'TRUE, BUT': { color: '#8A5A12', zh: '对，但…' },
+  TRUE: { color: '#3A5E38', zh: '对' },
+  'FOLK SAYING': { color: '#6A4C9C', zh: '民间说法' }
+};
 const en = v => (v && typeof v === 'object' ? v.en : v) || '';
 const zhOf = v => (v && typeof v === 'object' ? v.zh : '') || '';
+const L = v => (window.__NH_ZH && zhOf(v) ? zhOf(v) : en(v));
+const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
-// 记下学过的一句中文（地图里的出示卡、教中文、咩咩台词里「汉字, 拼音: 意思」的写法）
+// 一条说法的结论（照揭晓卡）
+export function verdictOf(id, q) {
+  if (id === 'cs-q4' || (q && q.verdict === 'folk')) return 'FOLK SAYING';
+  const r = q && q.card && typeof q.card.reveal === 'string' ? q.card.reveal : '';
+  if (/but/.test(r)) return 'TRUE, BUT';
+  if (/true/.test(r) || (q && q.answer === true && !/false/.test(r))) return 'TRUE';
+  return 'FALSE';
+}
+export const tipTitle = (id, W) => (TIP_SHORT[id] ? L(TIP_SHORT[id]) : L(((W && W.cards) || {})[id] && W.cards[id].title));
+export const claimTitle = (id, W) => (CLAIM_SHORT[id] ? L(CLAIM_SHORT[id]) : cut(L(((W && W.quizzes) || {})[id] && W.quizzes[id].question), 34));
+
+// 记下学过的一句中文；新的才返回 true（要弹提示条）
 export function notePhrase(S, p) {
-  if (!p || !p.zh) return;
+  if (!p || !p.zh) return false;
   S.phrases = S.phrases || [];
-  if (!S.phrases.some(x => x.zh === p.zh)) S.phrases.push({ zh: p.zh, pinyin: p.pinyin || '', en: p.en || '' });
+  if (S.phrases.some(x => x.zh === p.zh)) return false;
+  S.phrases.push({ zh: p.zh, pinyin: p.pinyin || '', en: p.en || '' });
+  return true;
 }
 export function phraseFromStep(s) {
   if (!s) return null;
@@ -35,19 +85,73 @@ export function phraseFromStep(s) {
   return null;
 }
 
-// 书本按钮（手册图还没出，先用代码画）：24×22，赤陶底 + 金边 + 两页
-export function bookButton(scene, x, y, fn) {
-  const c = scene.add.container(x, y);
-  const g = scene.add.graphics();
-  g.fillStyle(0x3B1E14, 0.9).fillRoundedRect(0, 0, 24, 22, 4).lineStyle(1, 0xC8963C, 1).strokeRoundedRect(0, 0, 24, 22, 4);
-  g.fillStyle(0xA0461F, 1).fillRect(5, 5, 14, 12);
-  g.fillStyle(0xFCEBC8, 1).fillRect(6, 6, 5, 10).fillRect(13, 6, 5, 10);
-  g.fillStyle(0xC8963C, 1).fillRect(11, 5, 2, 12);
-  c.add(g);
-  const z = scene.add.rectangle(0, 0, 24, 22, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
-  z.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); fn(); });
-  c.add(z);
-  return c;
+// ---------- HUD 右上角的手册按钮（30×30，(602, 10)）、新内容红点、往左长出来的提示条 ----------
+export function loadJournalHud(scene) {
+  ['hud_journal_btn', 'hud_journal_btn_hover', 'hud_journal_new_dot', ...[0, 1, 2, 3, 4, 5].map(i => 'toast_open_' + i)]
+    .forEach(n => { if (!scene.textures.exists('jh_' + n)) scene.load.image('jh_' + n, HUD + n + '.png'); });
+}
+
+export function journalButton(scene, fn, parent) {
+  const S = scene.registry.get('state') || {};
+  const btn = scene.add.image(602, 10, 'jh_hud_journal_btn').setOrigin(0).setInteractive({ useHandCursor: true });
+  btn.on('pointerover', () => btn.setTexture('jh_hud_journal_btn_hover'));
+  btn.on('pointerout', () => btn.setTexture('jh_hud_journal_btn'));
+  btn.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); fn(); });
+  const dot = scene.add.image(625, 8, 'jh_hud_journal_new_dot').setOrigin(0).setVisible(!!S.journalNew);
+  if (parent) parent.add([btn, dot]);
+  return { btn, dot };
+}
+
+// 提示条：按钮往左长出来（右缘 x = 632 不动），6 帧各 40 ms → 停 1.6 秒写两行字 → 倒着收回 → 亮红点
+export function journalToast(scene, hudRef, tab, title) {
+  const S = scene.registry.get('state');
+  if (S) S.journalNew = true;
+  scene._jq = scene._jq || [];
+  scene._jq.push([tab, title]);
+  if (scene._jBusy) return;
+  const run = () => {
+    const item = scene._jq.shift();
+    const ref = hudRef();
+    if (!item || !ref || !scene.sys.isActive()) { scene._jBusy = false; return; }
+    scene._jBusy = true;
+    const parent = ref.btn.parentContainer;
+    ref.btn.setVisible(false);
+    ref.dot.setVisible(false);
+    const im = scene.add.image(632, 10, 'jh_toast_open_0').setOrigin(1, 0);
+    if (parent) parent.add(im);
+    const texts = [];
+    const tabZh = { Tips: '服务卡', Phrases: '学过的中文', 'Fact-check': '核查' };
+    const line1 = window.__NH_ZH ? '已存进手册' : 'Added to Journal';
+    const line2 = `${window.__NH_ZH ? tabZh[item[0]] : item[0]}  ${cut(item[1], 22)}`;
+    const { font, R } = scene.registry.get('cfg');
+    let f = 0;
+    const step = (dir, done) => {
+      if (!im.scene) { scene._jBusy = false; return; }   // HUD 重画了，提示条已经没了
+      im.setTexture('jh_toast_open_' + f);
+      const end = dir > 0 ? 5 : 0;
+      if (f === end) return done();
+      scene.time.delayedCall(40, () => { f += dir; step(dir, done); });
+    };
+    step(1, () => {
+      [[line1, 20, 12, '#4A2414'], [line2, 31, 10, '#7A4224']].forEach(([t, y, sz, c]) => {
+        const o = scene.add.text(466, y, t, { fontFamily: font, fontSize: sz + 'px', color: c, resolution: R }).setOrigin(0, 0.5);
+        texts.push(o);
+        if (parent) parent.add(o);
+      });
+      scene.time.delayedCall(1600, () => {
+        texts.forEach(o => o.destroy());
+        f = 4;
+        step(-1, () => {
+          im.destroy();
+          const r2 = hudRef();
+          if (r2) { r2.btn.setVisible(true); r2.dot.setVisible(true); }
+          scene._jBusy = false;
+          if (scene._jq.length) run();
+        });
+      });
+    });
+  };
+  run();
 }
 
 export class JournalScene extends Phaser.Scene {
@@ -56,204 +160,199 @@ export class JournalScene extends Phaser.Scene {
   init(data) {
     this.from = data.from;
     this.tab = data.tab || 0;
-    this.page = 0;
-    this.open = null;
+    this.page = data.page || 0;
   }
 
   preload() {
-    const MG = 'assets/minigames_v2.2/';
-    STAMPS.forEach(([k]) => { if (!this.textures.exists('mg_stamp_' + k)) this.load.image('mg_stamp_' + k, MG + `common/stamps/stamp_${k}.png`); });
-    CITIES.forEach(c => { const k = 'badge_' + c.toLowerCase(); if (!this.textures.exists(k)) this.load.image(k, `assets/ui/badge/${k}.png`); });
-    if (!this.textures.exists('mg_stamp_locked')) this.load.image('mg_stamp_locked', MG + 'common/stamps/stamp_locked.png');
+    if (!this.cache.json.exists('journal_layout')) this.load.json('journal_layout', J + 'journal_v1_layout.json');
+    const img = (k, p) => { if (!this.textures.exists(k)) this.load.image(k, p); };
+    img('jr_badges_page', J + 'ui/journal_badges_page.png');
+    img('jr_list_page', J + 'ui/journal_list_page.png');
+    [0, 1, 2, 3].forEach(i => img('jr_tab' + i, J + `ui/layers/tab_selected_${i}.png`));
+    ['row_frame', 'icon_tips', 'icon_phrases', 'icon_fact', 'arrow_prev', 'arrow_next'].forEach(n => img('jr_' + n, J + 'ui/layers/' + n + '.png'));
+    CITIES.forEach(c => { img('jr_badge_' + c, BADGE_DIR + `badge_${c}.png`); img('jr_badge_' + c + '_locked', BADGE_DIR + `badge_${c}_locked.png`); });
+    img('jr_peek_body', PEEK + 'mimi_peekR_wink_body.png');
+    img('jr_peek_hooves', PEEK + 'mimi_peekR_wink_hooves.png');
   }
 
   create() {
     const cfg = this.registry.get('cfg');
     this.R = cfg.R; this.FONT = cfg.font;
     this.cameras.main.setZoom(this.R).centerOn(320, 180);
+    this.L = this.cache.json.get('journal_layout');
     this.S = this.registry.get('state') || { badges: [], cards: [], guesses: {}, phrases: [] };
+    this.S.journalNew = false;   // 打开过就算看过了
     this.W = this.registry.get('world') || {};
-    this.zh = this.S.lang === 'zh';
-    this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.55).setOrigin(0).setInteractive();
-    const g = this.add.graphics();
-    g.fillStyle(0x5A1A12, 1).fillRoundedRect(56, 26, 528, 314, 10);
-    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(59, 29, 522, 308, 8);
-    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(66, 70, 508, 258, 4);
-    this.T('My Travel Journal', 82, 46, 16, '#5A1A12', { bold: true, anchor: 'lm' });
-    // 关闭
-    this.T('✕ Close (J)', 568, 46, 10, '#7A4224', { anchor: 'rm' });
-    this.hit([500, 36, 76, 20], () => this.close());
-    this.tabG = this.add.graphics();
-    this.tabT = [];
-    TABS.forEach((t, i) => this.hit([70 + i * 127, 56, 123, 18], () => this.setTab(i)));
-    this.body = this.add.container(0, 0);
-    this.drawTabs();
+    const zone = this.from === 'Zone' ? this.scene.get('Zone') : null;
+    this.canOpenCards = !!(zone && zone.journalCanShow && zone.journalCanShow());
+    const d = this.L.dim_scene;
+    this.add.rectangle(0, 0, 640, 360, Phaser.Display.Color.HexStringToColor(d.color).color, d.alpha).setOrigin(0).setInteractive();
+    this.layer = this.add.container(0, 0);
     this.render();
     const k = this.input.keyboard;
     ['J', 'ESC'].forEach(n => k.on('keydown-' + n, () => this.close()));
     k.on('keydown-LEFT', () => this.flip(-1));
     k.on('keydown-RIGHT', () => this.flip(1));
-    k.on('keydown-TAB', e => { e.preventDefault && e.preventDefault(); this.setTab((this.tab + 1) % 4); });
+    k.on('keydown-TAB', e => { if (e.preventDefault) e.preventDefault(); this.setTab((this.tab + 1) % 4); });
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((n, i) => k.on('keydown-' + n, () => this.setTab(i)));
   }
 
-  T(text, x, y, size, color, o = {}) {
-    const t = this.add.text(x, y, String(text), {
-      fontFamily: this.FONT, fontSize: size + 'px', color, resolution: this.R,
-      ...(o.wrap ? { wordWrap: { width: o.wrap, useAdvancedWrap: true }, lineSpacing: 3 } : {})
-    });
-    t.setOrigin(o.anchor === 'mm' ? 0.5 : o.anchor === 'rm' ? 1 : 0, o.top ? 0 : 0.5);
-    const out = [t];
-    if (o.bold) out.push(this.add.text(x + 1, y, String(text), { fontFamily: this.FONT, fontSize: size + 'px', color, resolution: this.R }).setOrigin(t.originX, t.originY));
-    if (o.into) o.into.add(out);
-    return t;
+  // 一行字：bold = 画两次，第二次 x + 1
+  T(t, o = {}) {
+    const spec = { ...t, ...o };
+    const mk = dx => this.add.text(spec.x + dx, spec.y, String(spec.text), { fontFamily: this.FONT, fontSize: spec.size + 'px', color: spec.color, resolution: this.R })
+      .setOrigin(spec.anchor === 'mm' ? 0.5 : spec.anchor === 'rm' ? 1 : 0, 0.5);
+    const out = [mk(0)];
+    if (spec.bold) out.push(mk(1));
+    this.layer.add(out);
+    return out[0];
   }
-  hit(r, fn, into) {
+  img(k, x, y, o = 0) { const im = this.add.image(x, y, k).setOrigin(o); this.layer.add(im); return im; }
+  hit(r, fn) {
     const z = this.add.rectangle(r[0], r[1], r[2], r[3], 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
     z.on('pointerdown', fn);
-    if (into) into.add(z);
+    this.layer.add(z);
     return z;
   }
 
-  drawTabs() {
-    this.tabG.clear();
-    this.tabT.forEach(t => t.destroy());
-    this.tabT = [];
-    TABS.forEach((t, i) => {
-      const on = i === this.tab;
-      this.tabG.fillStyle(on ? 0xA0461F : 0xF3DDB0, 1).fillRoundedRect(70 + i * 127, 56, 123, 18, 5);
-      const tt = this.T(t, 70 + i * 127 + 61, 65, 10, on ? '#FCEBC8' : '#7A4224', { anchor: 'mm' });
-      this.tabT.push(tt);
+  setTab(i) { if (i === this.tab) return; this.tab = i; this.page = 0; this.render(); }
+  flip(d) {
+    const p = Phaser.Math.Clamp(this.page + d, 0, (this.pages || 1) - 1);
+    if (p !== this.page) { this.page = p; this.render(); }
+  }
+
+  // 图层从下到上：咩咩身体 → 底图 → 选中的分页 → 内容 → 咩咩蹄子 → 字
+  render() {
+    this.layer.removeAll(true);
+    this.pages = 1;
+    const L = this.L;
+    this.img('jr_peek_body', L.mimi.x, L.mimi.y);
+    this.img(this.tab === 0 ? 'jr_badges_page' : 'jr_list_page', 0, 0);
+    const tb = L.tabs[this.tab];
+    this.img('jr_tab' + this.tab, tb.x, tb.y);
+    const later = [];
+    if (this.tab === 0) this.badges(later); else this.list(later);
+    this.img('jr_peek_hooves', L.mimi.x, L.mimi.y);
+    // 字
+    this.T(L.title, { text: window.__NH_ZH ? '我的旅行手册' : L.title.text });
+    const tabZh = ['徽章', '服务卡', '学过的中文', '核查'];
+    L.tabs.forEach((t, i) => {
+      this.T(t.text, { text: window.__NH_ZH ? tabZh[i] : t.text.text, color: i === this.tab ? t.text.color_on : t.text.color_off });
+      this.hit([t.x, t.y, t.w, 33], () => this.setTab(i));
+    });
+    later.forEach(fn => fn());
+    this.T(L.close, { text: window.__NH_ZH ? '关闭' : L.close.text });
+    this.hit(L.close.click, () => this.close());
+  }
+
+  // ---------- Badges：4 枚徽章、「几 / 4」、三个分页各自最新一条 ----------
+  badges(later) {
+    const B = this.L.badges_page;
+    const got = c => (this.S.badges || []).some(b => String(b).toLowerCase() === c);
+    B.badges.forEach(b => this.img(got(b.city) ? 'jr_badge_' + b.city : 'jr_badge_' + b.city + '_locked', b.cx, b.cy, 0.5).setScale(b.scale || 2));
+    const n = CITIES.filter(got).length;
+    const cards = (this.S.cards || []).filter(id => this.W.cards && this.W.cards[id]);
+    const phrases = this.S.phrases || [];
+    const checked = this.checkedIds();
+    const ZH = window.__NH_ZH;
+    const lastTip = cards.length ? `${ZH ? '服务卡：' : 'Tip: '}${tipTitle(cards[cards.length - 1], this.W)}` : '—';
+    const p = phrases[phrases.length - 1];
+    const lastPhrase = p ? `${ZH ? '中文：' : 'Phrase: '}${p.zh}  ${p.pinyin}  ${p.en}` : '—';
+    const c = checked[checked.length - 1];
+    let lastCheck = '—', verdict = null;
+    if (c) {
+      verdict = verdictOf(c, this.W.quizzes[c]);
+      lastCheck = `${ZH ? '核查：' : 'Checked: '}${claimTitle(c, this.W)}`;
+    }
+    later.push(() => {
+      this.T(B.count, { text: `${n} / 4` });
+      const rows = B.latest_rows;
+      this.T(rows[0], { text: cut(lastTip, 46) });
+      this.T(rows[1], { text: cut(lastPhrase, 46) });
+      if (!verdict) this.T(rows[2], { text: lastCheck });
+      else {
+        // 说法 + 结论（结论用结论的颜色），整行置中
+        const vText = ZH ? VERDICTS[verdict].zh : verdict;
+        const a = this.T(rows[2], { text: lastCheck + ' ', anchor: 'lm', x: 0 });
+        const b = this.T(rows[2], { text: vText, anchor: 'lm', x: 0, color: VERDICTS[verdict].color });
+        // 放不下就把说法截短（这一行的框大约 320 px 宽）
+        for (let n = lastCheck.length - 1; a.width + b.width > 318 && n > 8; n--) a.setText(cut(lastCheck, n) + ' ');
+        a.x = rows[2].x - (a.width + b.width) / 2;
+        b.x = a.x + a.width;
+      }
     });
   }
-  setTab(i) { this.tab = i; this.page = 0; this.open = null; this.drawTabs(); this.render(); }
-  flip(d) {
-    if (this.pages == null) return;
-    const p = Phaser.Math.Clamp(this.page + d, 0, this.pages - 1);
-    if (p !== this.page) { this.page = p; this.open = null; this.render(); }
+
+  // 核查过的说法：揭晓过的（S.checked）；旧存档没有这个，就用猜过的
+  checkedIds() {
+    const Q = this.W.quizzes || {};
+    const list = this.S.checked && this.S.checked.length ? this.S.checked : Object.keys(this.S.guesses || {});
+    return list.filter(id => Q[id]);
   }
 
-  render() {
-    this.body.removeAll(true);
-    this.pages = null;
-    [this.badges, this.tips, this.phrases, this.log][this.tab].call(this);
-  }
-
-  // 翻页：每页 n 条
-  paged(list, n, draw) {
-    this.pages = Math.max(1, Math.ceil(list.length / n));
-    list.slice(this.page * n, this.page * n + n).forEach((it, k) => draw(it, k));
+  // ---------- 列表页：有几条画几行，超过 5 条才有翻页 ----------
+  list(later) {
+    const P = this.L.list_page;
+    const kind = ['', 'tips', 'phrases', 'factcheck'][this.tab];
+    const ZH = window.__NH_ZH;
+    let items = [];
+    if (kind === 'tips') items = (this.S.cards || []).filter(id => this.W.cards && this.W.cards[id]).map(id => ({ id, text: tipTitle(id, this.W) }));
+    if (kind === 'phrases') items = (this.S.phrases || []).map(p => ({ id: p.zh, p, text: `${p.zh}  ${p.pinyin}  ${p.en}` }));
+    if (kind === 'factcheck') items = this.checkedIds().map(id => ({ id, text: claimTitle(id, this.W), verdict: verdictOf(id, this.W.quizzes[id]) }));
+    if (!items.length) {
+      const empty = {
+        tips: ZH ? '还没有存服务卡。旅途中在服务卡上点「存进手册」。' : 'No tips yet. Tap "Save to handbook" on a service card.',
+        phrases: ZH ? '还没有学过的中文。路上咩咩会教你！' : 'No phrases yet. Mimi will teach you on the trip!',
+        factcheck: ZH ? '还没有核查过的说法。' : 'Nothing checked yet.'
+      }[kind];
+      later.push(() => this.T({ text: empty, x: 322, y: 180, size: 12, color: '#7A4224', anchor: 'mm' }));
+      return;
+    }
+    const per = P.rows_per_page;
+    this.pages = Math.ceil(items.length / per);
+    const icon = { tips: 'jr_icon_tips', phrases: 'jr_icon_phrases', factcheck: 'jr_icon_fact' }[kind];
+    items.slice(this.page * per, this.page * per + per).forEach((it, k) => {
+      const y = P.row_y0 + k * P.row_step;
+      this.img('jr_row_frame', P.row_x, y);
+      this.img(icon, P.icon.center_x, y + P.icon.center_y_in_row, 0.5);
+      if (this.canOpenCards) this.hit([P.row_x, y, 365, 34], () => this.openItem(kind, it));
+      later.push(() => {
+        if (kind === 'factcheck') {
+          const F = P.factcheck_text;
+          this.T({ text: cut(it.text, 34), x: F.claim.x, y: y + F.y_in_row, size: F.size, color: '#4A2414', anchor: 'lm' });
+          this.T({ text: ZH ? VERDICTS[it.verdict].zh : it.verdict, x: F.verdict.x, y: y + F.y_in_row, size: F.size, color: VERDICTS[it.verdict].color, anchor: 'rm' });
+        } else {
+          const C = P.text_centered;
+          this.T({ ...C, text: cut(it.text, 40), y: y + C.y_in_row });
+        }
+      });
+    });
     if (this.pages > 1) {
-      const b = this.body;
-      this.T(`◀  ${this.page + 1} / ${this.pages}  ▶`, 320, 318, 10, '#7A4224', { anchor: 'mm', into: b });
-      this.hit([270, 310, 30, 16], () => this.flip(-1), b);
-      this.hit([340, 310, 30, 16], () => this.flip(1), b);
+      const G = P.pager;
+      this.img('jr_arrow_prev', G.prev.x, G.prev.y).setAlpha(this.page > 0 ? 1 : 0.35);
+      this.img('jr_arrow_next', G.next.x, G.next.y).setAlpha(this.page < this.pages - 1 ? 1 : 0.35);
+      this.hit([G.prev.x - 8, G.prev.y - 6, 24, 24], () => this.flip(-1));
+      this.hit([G.next.x - 8, G.next.y - 6, 24, 24], () => this.flip(1));
+      later.push(() => this.T(G.text, { text: `${this.page + 1} / ${this.pages}` }));
     }
   }
-  empty(text) { this.T(text, 320, 190, 12, '#9A7A60', { anchor: 'mm', wrap: 420, into: this.body }); }
 
-  // ---------- Badges ----------
-  badges() {
-    const b = this.body;
-    this.T('City badges', 90, 88, 12, '#5A1A12', { bold: true, anchor: 'lm', into: b });
-    CITIES.forEach((c, i) => {
-      const x = 120 + i * 112, y = 130;
-      const key = this.textures.exists('badge_' + c) ? 'badge_' + c : this.textures.exists('badge_' + c.toLowerCase()) ? 'badge_' + c.toLowerCase() : null;
-      const got = (this.S.badges || []).some(x => String(x).toLowerCase() === c.toLowerCase());
-      if (key) { const im = this.add.image(x, y, key).setScale(1.4); if (!got) im.setTintFill(0x5A3A2A).setAlpha(0.3); b.add(im); }
-      this.T(c, x, y + 32, 10, got ? '#4A2414' : '#9A8A78', { anchor: 'mm', into: b });
-    });
-    this.T('New Year Fair stamps', 90, 196, 12, '#5A1A12', { bold: true, anchor: 'lm', into: b });
-    const rec = loadRec();
-    STAMPS.forEach(([k, name], i) => {
-      const x = 120 + i * 112, y = 240;
-      const got = !!rec.stamps[k];
-      b.add(this.add.image(x, y, got ? 'mg_stamp_' + k : 'mg_stamp_locked'));
-      this.T(name, x, y + 32, 10, got ? '#4A2414' : '#9A8A78', { anchor: 'mm', into: b });
-    });
-  }
-
-  // ---------- Tips ----------
-  tips() {
-    const ids = (this.S.cards || []).filter(id => this.W.cards && this.W.cards[id] && this.W.cards[id].title);
-    if (!ids.length) return this.empty('No tips saved yet. Tap "Save to handbook" on a service card during your trip.');
-    if (this.open) return this.tipOpen(this.open);
-    const b = this.body;
-    this.paged(ids, 6, (id, k) => {
-      const c = this.W.cards[id];
-      const y = 92 + k * 36;
-      const g = this.add.graphics();
-      g.fillStyle(0xF3DDB0, 1).fillRoundedRect(84, y - 4, 472, 30, 5);
-      b.add(g);
-      this.T(this.zh && zhOf(c.title) ? zhOf(c.title) : en(c.title), 96, y + 11, 12, '#4A2414', { anchor: 'lm', into: b });
-      this.T('Open ▶', 544, y + 11, 10, '#A0461F', { anchor: 'rm', into: b });
-      this.hit([84, y - 4, 472, 30], () => { this.open = id; this.render(); }, b);
-    });
-  }
-  tipOpen(id) {
-    const b = this.body, c = this.W.cards[id];
-    const L = v => (this.zh && zhOf(v) ? zhOf(v) : en(v));
-    this.T('◀ Back', 84, 88, 10, '#A0461F', { anchor: 'lm', into: b });
-    this.hit([80, 80, 60, 16], () => { this.open = null; this.render(); }, b);
-    this.T(L(c.title), 320, 104, 12, '#5A1A12', { anchor: 'mm', into: b, bold: true });
-    let y = 120;
-    (c.steps || []).forEach((s, i) => {
-      const t = this.T(`${i + 1}. ${L(s)}`, 90, y, 10, '#4A2414', { top: true, wrap: 460, into: b });
-      y += t.height + 5;
-    });
-    const tips = c.tips || [];
-    tips.slice(0, 2).forEach(s => {
-      const t = this.T(`Watch out: ${L(s)}`, 90, y + 2, 10, '#A0461F', { top: true, wrap: 460, into: b });
-      y += t.height + 7;
-    });
-    if (tips.length > 2) { this.T(`+${tips.length - 2} more tips on the card in the game`, 90, y + 2, 8, '#9A7A60', { top: true, into: b }); y += 14; }
-    const src = c.source && (c.source.name || (typeof c.source === 'string' ? c.source : ''));
-    if (src) this.T(`Source: ${src}`, 90, Math.min(y + 4, 310), 8, '#9A7A60', { top: true, wrap: 460, into: b });
-  }
-
-  // ---------- Phrases ----------
-  phrases() {
-    const list = this.S.phrases || [];
-    if (!list.length) return this.empty('No phrases yet. Mimi will teach you some Chinese on the trip!');
-    const b = this.body;
-    this.paged(list, 6, (p, k) => {
-      const col = k % 2, row = Math.floor(k / 2);
-      const x = 84 + col * 240, y = 86 + row * 72;
-      const g = this.add.graphics();
-      g.fillStyle(0xF3DDB0, 1).fillRoundedRect(x, y, 232, 64, 6);
-      b.add(g);
-      this.T(p.zh, x + 14, y + 22, p.zh.length > 3 ? 16 : 20, '#A0461F', { anchor: 'lm', into: b, bold: true });
-      this.T(p.pinyin, x + 14, y + 44, 10, '#7A4224', { anchor: 'lm', into: b });
-      this.T(p.en, x + 14, y + 56, 10, '#4A2414', { anchor: 'lm', into: b });
-    });
-  }
-
-  // ---------- Fact-check Log ----------
-  log() {
-    const Q = this.W.quizzes || {};
-    const ids = Object.keys(this.S.guesses || {}).filter(id => Q[id]);
-    if (!ids.length) return this.empty('Nothing checked yet. Guess TRUE or FALSE on the posts you see, then Mimi checks them with you.');
-    const b = this.body;
-    this.paged(ids, 4, (id, k) => {
-      const q = Q[id];
-      const y = 84 + k * 56;
-      const rv = (q.card && typeof q.card.reveal === 'string' && q.card.reveal) || (q.answer ? 'reveal_true' : 'reveal_false');
-      const [label, color] = VERDICT[rv] || VERDICT[q.answer ? 'reveal_true' : 'reveal_false'];
-      const truth = q.answer;
-      const right = this.S.guesses[id] === truth;
-      const g = this.add.graphics();
-      g.fillStyle(0xF3DDB0, 1).fillRoundedRect(84, y, 472, 50, 5);
-      g.fillStyle(color, 1).fillRoundedRect(92, y + 8, 92, 16, 4);
-      b.add(g);
-      this.T(label, 138, y + 16, 9, '#FCEBC8', { anchor: 'mm', into: b, bold: true });
-      this.T(right ? '✓ you guessed right' : '✗ not what you guessed', 138, y + 36, 8, right ? '#3E7A4A' : '#A0461F', { anchor: 'mm', into: b });
-      const claim = this.zh && zhOf(q.question) ? zhOf(q.question) : en(q.question);
-      this.T('“' + claim + '”', 196, y + 6, 10, '#4A2414', { top: true, wrap: 350, into: b });
-    });
+  // 点一行：关掉手册，在地图上打开那张卡，看完再回到手册同一页
+  openItem(kind, it) {
+    const zone = this.scene.get('Zone');
+    if (!zone || !zone.journalShow) return;
+    const tab = this.tab, page = this.page;
+    this.registry.set('journalClosedAt', Date.now());
+    this.scene.stop();
+    this.scene.resume('Zone');
+    zone.journalShow(kind, it, tab, page);
   }
 
   close() {
     this.registry.set('journalClosedAt', Date.now());   // 同一下 J 不要又把手册打开
     this.scene.stop();
     if (this.from) this.scene.resume(this.from);
+    const from = this.from && this.scene.get(this.from);
+    if (from && from.journalHud && from.journalHud.dot.scene) from.journalHud.dot.setVisible(false);
   }
 }

@@ -24,7 +24,7 @@ import { MahjongScene } from './minigames/mahjong.js';
 import { EndingMixin } from './ending.js';
 import { TitleScene } from './title.js';
 import { toZh } from './zh_ui.js';
-import { JournalScene, notePhrase, phraseFromStep, bookButton } from './journal.js';
+import { JournalScene, notePhrase, phraseFromStep, loadJournalHud, journalButton, journalToast, tipTitle, claimTitle } from './journal.js';
 import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
@@ -198,6 +198,7 @@ class BootScene extends Phaser.Scene {
     }
     if (world.prologue) loadCabin(this, world.prologue, world);
     // 庙会集齐 4 枚印章后，主世界的咩咩也换上新年装（B 的 mimi_newyear_sheet，帧序一样）
+    loadJournalHud(this);   // HUD 右上角的手册按钮和提示条（B main_patch_1213）
     sheet('mimi', loadRec().outfit ? 'assets/minigames_v2.2/mimi/mimi_newyear_sheet.png' : 'assets/mimi/mimi_sheet.png');
     sheet('mimi_portrait', 'assets/mimi/portrait/mimi_portrait_sheet.png', 48, 48);
     sheet('emotes', 'assets/sprites/emote_bubbles_v2.png', 16, 16);
@@ -457,11 +458,41 @@ class ZoneScene extends Phaser.Scene {
     }
   }
 
-  openJournal() {
+  openJournal(tab = 0, page = 0) {
     if (this.leaving || this.phoneOpen || this.mode === 'arrival' || this.scene.isActive('Journal')) return;
     if (Date.now() - (this.registry.get('journalClosedAt') || 0) < 300) return;
     this.scene.pause();
-    this.scene.launch('Journal', { from: 'Zone' });
+    this.scene.launch('Journal', { from: 'Zone', tab, page });
+  }
+
+  // 存进手册时：右上角的按钮往左长出提示条
+  journalNote(tab, title) {
+    if (!title) return;
+    journalToast(this, () => (this.journalHud && this.journalHud.btn.scene ? this.journalHud : null), tab, title);
+  }
+
+  // 手册里点一行能不能打开卡：只有在地图上自由走动的时候
+  journalCanShow() { return !this.busy && !this.mode && !this.leaving; }
+
+  // 从手册打开一张卡（服务卡 / 出示卡 / 揭晓卡），看完回到手册同一页
+  journalShow(kind, it, tab, page) {
+    const back = () => {
+      delete this.next;
+      this.clearUI();
+      this.busy = false;
+      this.mode = null;
+      if (this.hud) this.hud.setVisible(true);
+      if (this.mimi) this.mimi.setVisible(true);
+      this.showIdleHint();
+      this.openJournal(tab, page);
+    };
+    this.busy = true;
+    this.next = back;
+    if (kind === 'tips') return this.showCard2(it.id);
+    if (kind === 'phrases') return this.showScreen2({ screen: 'phrase_nihao', screenText: { '你好': it.p.zh, 'nǐ hǎo': it.p.pinyin, Hello: it.p.en } }, back);
+    const q = this.W.quizzes[it.id], qc = this.W.qcards && this.W.qcards[it.id];
+    if (q && qc && qc.reveal) return this.showRevealCard(it.id, q, qc);
+    back();
   }
 
   // 中英切换：英文模式整个界面只有英文；中文模式对话框里换成中文（按 C 或点左上角的按钮）
@@ -855,7 +886,9 @@ class ZoneScene extends Phaser.Scene {
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
     if ((s.if || s.unless) && !this.ok(s)) return this.next();   // 有条件的步骤：条件不满足就跳过
-    notePhrase(this.S, phraseFromStep(s));   // 学过的中文记进旅行手册
+    // 学过的中文记进旅行手册，新的就弹提示条
+    const ph = phraseFromStep(s);
+    if (notePhrase(this.S, ph)) this.journalNote('Phrases', `${ph.zh} ${ph.pinyin}`);
     if (s.set) { [].concat(s.set).forEach(f => { this.S.flags[f] = true; }); return this.next(); }
     if (s.goal != null) {
       this.S.hud.goal = en(s.goal);
@@ -1361,13 +1394,14 @@ class ZoneScene extends Phaser.Scene {
       if (t1) this.hud.add(t1);
       if (t2) this.hud.add(t2);
     }
+    // 12/16：最右边留给 B 的手册按钮（602, 10），徽章和中英切换往左挪 36
     BADGES.forEach((c, i) => {
-      const img = this.add.image(GAME_W - 152 + i * 36, 8, 'badge_' + c).setOrigin(0);
+      const img = this.add.image(GAME_W - 188 + i * 36, 8, 'badge_' + c).setOrigin(0);
       if (!this.S.badges.includes(c)) img.setTintFill(C.coffee).setAlpha(0.35);
       this.hud.add(img);
     });
     // 中英切换按钮：EN | 中文，当前语言高亮
-    const bx = GAME_W - 152 - 80, by = 10;
+    const bx = GAME_W - 188 - 80, by = 10;
     this.hud.add(this.add.rectangle(bx, by, 72, 22, C.coffee, 0.9).setOrigin(0).setStrokeStyle(1, C.gold));
     const zhOn = this.S.lang === 'zh';
     this.hud.add(this.add.rectangle(zhOn ? bx + 36 : bx, by, 36, 22, C.brick).setOrigin(0));
@@ -1376,8 +1410,8 @@ class ZoneScene extends Phaser.Scene {
     const hit = this.add.rectangle(bx, by, 72, 22, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
     hit.on('pointerdown', () => this.toggleLang());
     this.hud.add(hit);
-    // 旅行手册（按 J 也行）
-    this.hud.add(bookButton(this, bx - 30, by, () => this.openJournal()));
+    // 旅行手册按钮（按 J 也行），有新内容时右上角亮红点
+    this.journalHud = journalButton(this, () => this.openJournal(), this.hud);
   }
 
   showIdleHint() {

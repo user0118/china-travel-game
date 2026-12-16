@@ -3,13 +3,14 @@
 //   集齐 4 枚印章：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
 
 import { MG, GAMES, MiniScene, loadRec, saveRec, fmtTime } from './common.js';
-import { bookButton } from '../journal.js';
+import { loadJournalHud, journalButton } from '../journal.js';
 
 export class FairScene extends MiniScene {
   constructor() { super('Fair'); }
 
   preload() {
     MiniScene.loadCommon(this);
+    loadJournalHud(this);
     ['scene_fair_bg', 'stall_sign', 'stall_sign_lit', 'icon_star', 'banner_red_150x34', 'mimi_bubble_176x42', 'mimi_excl'].forEach(n => this.img('fair_' + n, 'hub/' + n + '.png'));
     ['nian', 'lantern', 'yingge', 'mahjong'].forEach(k => this.img('fair_st24_' + k, `hub/stamps/stamp_${k}_24.png`));
     if (!this.textures.exists('fair_burst')) this.load.spritesheet('fair_burst', MG + 'hub/burst_sheet_9x128.png', { frameWidth: 128, frameHeight: 128 });
@@ -53,8 +54,9 @@ export class FairScene extends MiniScene {
 
     this.T({ text: '← →  choose     Space  play     J  journal', x: 320, y: 350, size: 10, color: '#FCEBC8', anchor: 'mm' });
     // 右上角：旅行手册
-    const jb = H.journal_btn && /\((\d+), (\d+)\)/.exec(String(H.journal_btn));
-    bookButton(this, jb ? +jb[1] : 602, jb ? +jb[2] : 10, () => this.openJournal()).setDepth(4000);
+    const jh = journalButton(this, () => this.openJournal());
+    jh.btn.setDepth(4000); jh.dot.setDepth(4001);
+    this.journalHud = jh;
     this.key('J', () => this.openJournal());
     this.sel = H.stalls.findIndex(s => GAMES[s.key].scene === (data && data.from));
     if (this.sel < 0) this.sel = 1;   // 默认选猜灯谜
