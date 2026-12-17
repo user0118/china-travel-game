@@ -67,10 +67,24 @@ export class FairScene extends MiniScene {
     this.key('RIGHT', () => this.select((this.sel + 1) % 4));
     this.key('SPACE', () => this.enter(this.sel));
     this.key('ENTER', () => this.enter(this.sel));
+    // 从开始界面直接进来的（12/17）：左上角给一个回开始界面的按钮，Esc 也回去
+    if (data && data.fromTitle) this.registry.set('fairFromTitle', true);
+    if (this.registry.get('fairFromTitle')) {
+      const bk = this.T({ text: window.__NH_ZH ? '◀ 回开始界面' : '◀ Title', x: 12, y: 16, size: 12, color: '#FCEBC8', anchor: 'lm' });
+      const tb = bk[0].getBounds();
+      this.hit([tb.x - 6, tb.y - 4, tb.width + 12, tb.height + 8], () => this.toTitle());
+      this.key('ESC', () => this.toTitle());
+    }
 
     const n = Object.keys(rec.stamps).filter(k => rec.stamps[k]).length;
     if (n >= 4 && !rec.outfit) this.later(400, () => this.allFour());
     else this.say(n >= 4 ? ['Happy New Year!', 'Play again any time. Baa.'] : ['Pick a stall!', 'Win a stamp at each. Baa.']);
+  }
+
+  toTitle() {
+    this.registry.set('fairFromTitle', false);
+    this.cameras.main.fadeOut(300, 64, 51, 46);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Title', { mode: this.registry.get('titleMode') || 'boot' }));
   }
 
   openJournal() {

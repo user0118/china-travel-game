@@ -46,14 +46,7 @@ export const TitlesMixin = {
     const TL = L.text_layout;
     const word = [t.chapter, t.city, t.date, null, t.countdown];
     TL.forEach((o, i) => { if (word[i]) this.t2({ ...o, text: word[i] }).forEach(x => ui.add(x)); });
-    // 中文字幕开着时，城市名下面加一行小字
-    //   12/15：只写地点（日期下面的牌子已经有了），往上挪进框里
-    if (this.S.lang === 'zh' && zh(s.subtitle)) {
-      const zp = zh(s.subtitle).split(/\s{2,}/);
-      const place = /\d{4}/.test(zp[0]) ? zp.slice(2).join('  ') : zp.join('  ');
-      const cityZh = { shanghai: '上海', beijing: '北京', chengdu: '成都', chaoshan: '潮汕' }[city];
-      if (place && place !== cityZh) ui.add(this.t2({ text: place, x: 320, y: 119, size: 12, color: '#7A4224', anchor: 'mm' })[0]);
-    }
+    // 12/17 vv：城市名下面那行地点小字拿掉（四章都是），城市名在框里居中
     const spr = this.add.sprite(L.anim.pos[0], L.anim.pos[1], 'tt_lantern', 0).setOrigin(0);
     ui.add(spr);
     const numO = TL[3];

@@ -13,6 +13,7 @@ export class TitleScene extends Phaser.Scene {
 
   init(data) {
     this.mode = (data && data.mode) || 'boot';      // new：第一次打开；boot：有存档时打开；prologue：（旧）序章刚结束
+    if (this.mode !== 'prologue') this.registry.set('titleMode', this.mode);   // 从庙会回开始界面时用
     this.next = (data && data.next) || 'sh-border';
     this.busy = false;
     this.panel = null;
@@ -20,6 +21,7 @@ export class TitleScene extends Phaser.Scene {
 
   preload() {
     if (!this.cache.json.exists('title_layout')) this.load.json('title_layout', DIR + 'title_v1_layout.json');
+    if (!this.textures.exists('ttl_fair_icon')) this.load.image('ttl_fair_icon', 'assets/minigames_v2.2/nian/tools/icon_lantern.png');
     ['title_bg', 'logo_200', 'btn_main_normal', 'btn_main_hover', 'btn_main_pressed', 'btn_small_normal', 'btn_small_hover', 'btn_small_pressed', 'chip_lang', 'bottom_ornament_ends']
       .forEach(n => { if (!this.textures.exists('ttl_' + n)) this.load.image('ttl_' + n, DIR + 'ui/' + n + '.png'); });
   }
@@ -50,6 +52,7 @@ export class TitleScene extends Phaser.Scene {
     this.add.rectangle(chip[0], chip[1], chip[2], chip[3], 0, 0).setOrigin(0).setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.toggleLang());
     this.updateChip();
+    this.fairButton();
 
     if (!canContinue) this.texts[1].forEach(o => o.setAlpha(0.45));
     this.input.keyboard.on('keydown-ENTER', () => { if (!this.panel) this.start(); });
@@ -82,6 +85,27 @@ export class TitleScene extends Phaser.Scene {
     z.on('pointerout', () => im.setTexture(key('normal')));
     z.on('pointerdown', () => { if (!this.panel) im.setTexture(key('pressed')); });
     z.on('pointerup', () => { im.setTexture(key('hover')); if (!this.panel) fn(); });
+  }
+
+  // 左上角：直接进庙会小游戏（12/17 vv：试玩、答辩时不用整趟走完也能玩）。样子跟右上角语言牌一样
+  fairButton() {
+    const x = 10, y = 10, h = 26;
+    const t = this.add.text(0, 0, this.set.zh ? '庙会小游戏' : 'Mini-games', { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.R }).setOrigin(0, 0.5);
+    const w = 8 + 13 + 5 + Math.ceil(t.width) + 10;
+    const g = this.add.graphics();
+    const draw = hover => {
+      g.clear();
+      g.fillStyle(0x3B1E14, 1).fillRoundedRect(x, y, w, h, 5);
+      g.fillStyle(0xE9B95E, 1).fillRoundedRect(x + 2, y + 2, w - 4, h - 4, 4);
+      g.fillStyle(hover ? 0xFFF4DC : 0xFCEBC8, 1).fillRoundedRect(x + 4, y + 4, w - 8, h - 8, 3);
+    };
+    draw(false);
+    this.add.image(x + 8, y + h / 2, 'ttl_fair_icon').setOrigin(0, 0.5).setScale(0.5);
+    t.setPosition(x + 8 + 13 + 5, y + h / 2).setDepth(1);
+    this.fairLabel = t;
+    this.add.rectangle(x, y, w, h, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true })
+      .on('pointerover', () => draw(true)).on('pointerout', () => draw(false))
+      .on('pointerup', () => { if (this.panel) return; logEvent('fair_from_title'); this.leave(() => this.scene.start('Fair', { fromTitle: true })); });
   }
 
   leave(fn) {
@@ -117,7 +141,7 @@ export class TitleScene extends Phaser.Scene {
     this.updateChip();
     if (this.panel) this.drawPanel();
   }
-  updateChip() { this.relabel(3, this.set.zh ? '中文 / EN' : 'EN / 中文'); }
+  updateChip() { this.relabel(3, this.set.zh ? '中文 / EN' : 'EN / 中文'); if (this.fairLabel) this.fairLabel.setText(this.set.zh ? '庙会小游戏' : 'Mini-games'); }
 
   // 设置：声音、中文字幕（卡片用代码画，跟游戏里的米色卡同色）
   openSettings() {
