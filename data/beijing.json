@@ -336,7 +336,9 @@
           "zh": "春节文化庙会，拟于正月初一至初七举办，布展期间闭园。",
           "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the New Year. The park is closed during setup."
         },
-        "screen": "notice_temple_fair"
+        "screen": "notice_temple_fair",
+        "screenText": { "of the Lunar New Year.": "of the New Year." },
+        "_说明": "12/18：B 的公告图英文写了 Lunar，游戏里不用这个词，换掉"
       },
       {
         "id": "bj-04",
