@@ -214,8 +214,9 @@ export class TitleScene extends Phaser.Scene {
       'Yingge drum songs: synthesized in code with AI help',
       'Font: Fusion Pixel Font (SIL OFL 1.1)',
       'Map: standard map GS(2016)2923',
+      'Gala images on the TV: CMG 2027 Spring Festival Gala promo',
       'Art, story and code: our three-person team'
-    ].forEach((line, i) => T(line, 320, 110 + i * 19, 11, '#4A2414'));
+    ].forEach((line, i) => T(line, 320, 108 + i * 17, 11, '#4A2414'));
     const b = this.add.graphics();
     b.fillStyle(0xA0461F, 1).fillRoundedRect(280, 266, 80, 24, 6);
     c.add(b);

@@ -221,6 +221,12 @@ class BootScene extends Phaser.Scene {
     this.load.image('bonk_text', 'assets/mimi/bonk/bonk_text.png');
     if (profile.look) this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
     if (profile.look) this.load.image('u2:' + playerPortraitFile(profile.look), playerPortraitFile(profile.look));   // 玩家说话时的头像
+    // 年夜饭看春晚的电视（assets/gala_v1/gala.json 列出图，有才读）
+    this.load.json('cs_gala', 'assets/gala_v1/gala.json');
+    this.load.once('filecomplete-json-cs_gala', (k, t, G) => {
+      if (G && G.frame && !this.textures.exists('cs_tv_frame')) this.load.image('cs_tv_frame', 'assets/gala_v1/' + G.frame);
+      ((G && G.screens) || []).forEach((f, i) => { if (!this.textures.exists('cs_gala_' + i)) this.load.image('cs_gala_' + i, 'assets/gala_v1/' + f); });
+    });
     // 潮汕点餐第 2、3 页的菜（vv 12/17 用 AI 生成，tools/dish_icon.py 缩成 48×38）
     ['haolao', 'niurouwan', 'yuwan', 'zhou', 'guozhi', 'caitouguo', 'yamunian', 'caoguo']
       .forEach(n => this.load.image('dish_' + n, `assets/dishes_v1/${n}.png`));
@@ -957,6 +963,7 @@ class ZoneScene extends Phaser.Scene {
       if (s.phone === 'chat') return this.phoneChat(s);
       if (s.phone === 'ride') return this.phoneRide(s);
       if (s.phone === 'order') return this.phoneOrder(s);
+      if (s.tv) return this.showTV(s);
       const qid = s.raise || s.quiz || s.reveal;
       const q = qid && this.W.quizzes[qid];
       if (q && q.card) {

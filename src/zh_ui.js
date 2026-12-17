@@ -580,6 +580,7 @@ export const ZH = {
   'Yingge drum songs: synthesized in code with AI help': '英歌鼓乐：借助 AI 用代码合成',
   'Font: Fusion Pixel Font (SIL OFL 1.1)': '字体：缝合像素字体（SIL OFL 1.1）',
   'Map: standard map GS(2016)2923': '地图：标准地图 审图号 GS(2016)2923号',
+  'Gala images on the TV: CMG 2027 Spring Festival Gala promo': '电视里的春晚画面：总台 2027 年春晚宣传图',
   'Art, story and code: our three-person team': '美术、剧情和程序：本小组三人',
   'Create my traveler': '创建我的旅行者',
   'Covered by the hijab': '戴头巾就看不到头发',
