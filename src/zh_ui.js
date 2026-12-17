@@ -514,6 +514,7 @@ export const ZH = {
   'MISS': '失误',
   'No moves left!': '没有能配的牌了！',
   'No moves left! Press Mix (3) to shuffle.': '没有能配的牌了！按洗牌（3）。',
+  'Stuck! Spreading the tiles out.': '牌叠住解不开了！帮你散开。',
   'No moves left! Try Undo (2).': '没有能配的牌了！试试撤回（2）。',
   'No pairs! Try Mix.': '没有能配的！试试洗牌。',
   'Nothing to undo.': '没有可以撤回的。',
