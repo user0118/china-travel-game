@@ -9,6 +9,8 @@
 //   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
 
 import { playerFile, playerPortraitFile } from './create.js';
+import { fixPunct } from './ui2.js';
+import { FactsMixin } from './facts.js';
 import { CreateTravelerScene, QuickCheckScene } from './prologue.js';
 import { StageMixin, MetroMixin } from './stage.js';
 import { Ui2Mixin, loadUi2, mergeUi2 } from './ui2.js';
@@ -48,6 +50,12 @@ export const undot = v => (typeof v === 'string'
   const zhify = v => (window.__NH_ZH && typeof v === 'string' ? toZh(v) : v);
   const one = v => zhify(undot(v));
   T.setText = function (v) { return setText.call(this, Array.isArray(v) ? v.map(one) : one(v)); };
+  // 自动换行后：中文标点不放行首（12/17 vv：不要莫名其妙地换行），全游戏的文字都走这里
+  const rww = T.runWordWrap;
+  T.runWordWrap = function (text) {
+    const out = rww.call(this, text);
+    return /[\u4e00-\u9fff]/.test(out) ? fixPunct(out.split('\n')).join('\n') : out;
+  };
 })();
 
 const GAME_W = 640;
@@ -428,6 +436,8 @@ class ZoneScene extends Phaser.Scene {
 
     this.ui = this.u(this.add.container(0, 0));
     this.hud = this.u(this.add.container(0, 0));
+    this.factsStop = null;
+    if (zone.metro) this.time.delayedCall(600, () => this.startFacts());   // 坐地铁：顶部轮播新年小知识
     this.busy = false;
     this.mode = null;
     this.drawHud();
@@ -435,6 +445,7 @@ class ZoneScene extends Phaser.Scene {
     this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D');
     this.input.on('pointerdown', (pointer, over) => {
       if (over.length) return;
+      if (this.busy && this.mode === 'screen' && this.needButton) return this.needButton();
       if (this.busy) this.advance();
       else if (this.stage) this.stageClick(pointer);   // 透视场景：点地面走过去，点 NPC 上前说话
     });
@@ -1031,6 +1042,7 @@ class ZoneScene extends Phaser.Scene {
     this.ui.removeAll(true);
     this.idleHintOn = false;
     this.primary = null;
+    this.needButton = null;   // 有按钮的手机界面：点空白处不继续，只抖一下
     if (this.hud) this.hud.setVisible(!this.phoneOpen && !this.cabin);   // 机舱里还没有日期，先不显示
     if (this.mimi && !this.phoneOpen) this.mimi.setVisible(true);
   }
@@ -1458,7 +1470,7 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, App12306Mixin, TitlesMixin);
+Object.assign(ZoneScene.prototype, FactsMixin, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, App12306Mixin, TitlesMixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
 
@@ -1552,6 +1564,10 @@ function enterGame(scene, world) {
   scene.load.image('player_sit', sitFile(profile.look));
   scene.load.image('player_sit_n', sitNeutralFile(profile.look));
   scene.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
+  // 玩家说话时的大头像（B player_portrait_v1）：刚捏完人这一趟也要读，不然要重开网页才有（12/17 vv）
+  const pp = 'u2:' + playerPortraitFile(profile.look);
+  if (scene.textures.exists(pp)) scene.textures.remove(pp);
+  scene.load.image(pp, playerPortraitFile(profile.look));
   scene.load.once('complete', done);
   scene.load.start();
 }

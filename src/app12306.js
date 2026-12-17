@@ -2,7 +2,7 @@ import { sfx } from './audio.js';
 // 《年好！》  北京一幕：12306 模拟购票 App（B 的 ui_12306_v2，README_ui_12306.md）
 //
 // 对话里写 { "phone": "12306" }。流程：
-//   ① 车次列表（2/3 北京 → 成都：G323 / D965 / D967）：点车次卡展开席别，一次只展开一张；拖动 / 滚轮滚动
+//   ① 车次列表（2/3 北京 → 成都夜车：D965 / D967；下午的 G323 12/17 拿掉了）：点车次卡展开席别，一次只展开一张；拖动 / 滚轮滚动
 //       刷新 2 次，或连点 Sold out 3 次 → 咩咩说 bj-25，给三个选项：换车 / 去车站窗口 / 硬买高级动卧
 //       点 D965 高级动卧的 Book → 咩咩 bj-25b：Buy it anyway / Let me look again
 //   ② 订票确认 → Purchase → Paying… 0.8 秒 → ③ 支付成功 → Done 关手机
@@ -166,20 +166,26 @@ export const App12306Mixin = {
       say({ en: 'Sold out? Only the deluxe sleeper is left, and it costs way more!', zh: '没票？只剩高级动卧，贵得多！' }, 'worried', null, () =>
         say({ en: "It's the Spring Festival rush. Lots of people head home by train, so seats go fast.", zh: '现在是春运，很多人坐火车回家，座位一下就没了。' }, 'worried', null, () =>
           say({ en: "Refreshing won't bring seats back. Try another train, or ask at the station window. Baa.", zh: '一直刷新也刷不出票。试试别的车次，或者去车站窗口问问。咩。' }, 'smile', [
-            { label: { en: 'Pick another train', zh: '换一趟车次' }, fn: () => { expand(2); hint({ en: 'D967 leaves 5 minutes later. Seats left!', zh: 'D967 晚 5 分钟发车，还有座！' }); } },
+            { label: { en: 'Pick another train', zh: '换一趟车次' }, fn: () => { expand(idx('D967')); hint({ en: 'D967 leaves 5 minutes later. Seats left!', zh: 'D967 晚 5 分钟发车，还有座！' }); } },
             { label: { en: 'Go to the station window', zh: '去北京丰台站窗口' }, fn: () => finish({ 'bj-window': true }) },
             { label: { en: 'Buy the deluxe sleeper (¥1840)', zh: '买高级动卧（¥1840）' }, fn: () => deluxeTalk() }
           ])));
     };
     const deluxeTalk = () => {
       say({ en: "Whoa, ¥1840 for one berth! That's about three times a second-class seat. Still want it? It's your trip!", zh: '哇，一个铺位 1840！差不多是二等座的三倍。还要买吗？你的旅行你做主！' }, 'surprised', [
-        { label: { en: 'Buy it anyway', zh: '照买' }, fn: () => book(1, 2) },
-        { label: { en: 'Let me look again', zh: '我再看看' }, fn: () => { expand(1); hint({ en: 'Take your time. Tap a train to see its seats.', zh: '慢慢看。点车次看看席别。' }); } }
+        { label: { en: 'Buy it anyway', zh: '照买' }, fn: () => book(idx('D965'), T[idx('D965')].seats.findIndex(x => x[0] === 'EMU deluxe sleeper')) },
+        { label: { en: 'Let me look again', zh: '我再看看' }, fn: () => { expand(idx('D965')); hint({ en: 'Take your time. Tap a train to see its seats.', zh: '慢慢看。点车次看看席别。' }); } }
       ]);
     };
 
     // ---------- ① 车次列表 ----------
-    const T = L.data.trains;
+    // vv 12/17：我们是晚上出发，下午的 G323 不放；美术只画了「高级动卧」和「二等座」两条路线，
+    //   所以只有 D965 高级动卧、D967 二等座能买，其他席别都售罄（不改 B 的 layout，这里覆盖）
+    const OPEN = { D965: ['EMU deluxe sleeper'], D967: ['second-class seat'] };
+    const T = L.data.trains.filter(t => OPEN[t.no]).map(t => ({
+      ...t, seats: t.seats.map(s2 => [s2[0], s2[1], OPEN[t.no].includes(s2[0]) ? 'book' : 'sold_out', ...s2.slice(3)])
+    }));
+    const idx = no => T.findIndex(t => t.no === no);
     const rowH = seat => (seat[3] && typeof seat[3] === 'object') ? 32 : (seat[3] || seat[4]) ? 26 : 22;
     const cardH = i => i === expanded ? 46 + T[i].seats.reduce((a, s2) => a + rowH(s2), 0) + 10 : 46;
 

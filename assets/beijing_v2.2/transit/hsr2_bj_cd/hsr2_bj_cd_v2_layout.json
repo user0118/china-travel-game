@@ -1,0 +1,43 @@
+{
+ "pack": "hsr2_bj_cd_v2",
+ "date": "2026-12-17",
+ "replaces": "hsr2_bj_cd_v1（v1 的白天行程是错的，整包作废）",
+ "what": "北京 → 成都 二等座夜车：晚上从丰台站出发，坐着过一夜，第二天清晨到成都东站。玩家在北京选「二等座」走这条，选「高级动卧」走 b32_v2。",
+ "order": [
+  "丰台站站台（夜）",
+  "二等座车厢（夜）：窗外灯光往后跑",
+  "二等座车厢（清晨）",
+  "成都东站站台（清晨）"
+ ],
+ "platform_beijing": {
+  "bg": "beijing_v2.2/transit/b32_v2/b32v2_platform_beijing.png",
+  "walk": "跟 b32_v2.platform_beijing 完全一样（同一张图）"
+ },
+ "carriage_night": {
+  "bg": "transit/hsr2_bj_cd/hsr2_carriage_night_glassless.png（窗玻璃已挖空）",
+  "full": "hsr2_carriage_night_bg.png 是没挖空的原图，只给参考",
+  "fg": "transit/hsr2_bj_cd/hsr2_carriage_night_fg_armrests.png",
+  "behind_window": {
+   "how": "最底层先铺一层 #0E142C，再画灯光，然后才画 glassless bg",
+   "lights": "跟动卧一样：14 个小灯点往左跑，远的 1×1、40 px/s；近的 7×1、160 px/s；颜色 #FFD68C / #FFAA6E；y 在 140–240 之间",
+   "pole": "电线杆影子 4 px 宽 #080C1A，260 px/s"
+  },
+  "seat": "跟 shanghai_v1.2 hsr_in_v2.seat 一样：玩家 player_sit_neutral 底边中点 x=428、底 y=342，keep_rows 109；咩咩 mimi_sit_neutral 左上角 (476,216)，keep_rows 95",
+  "order": "窗后底色和灯光 → glassless bg → 玩家整张 → 咩咩整张 → fg_armrests → 玩家第 0–109 行 → 咩咩第 0–95 行",
+  "tint": "坐姿图 setTint(0xC8CEE2)（夜里偏冷）",
+  "shake": "每 1 秒整个画面往下 1 px 再回来"
+ },
+ "carriage_dawn": {
+  "bg": "transit/hsr2_bj_cd/hsr2_carriage_dawn_bg.png",
+  "fg": "transit/hsr2_bj_cd/hsr2_carriage_dawn_fg_armrests.png",
+  "seat": "同上",
+  "tint": "坐姿图 setTint(0xFFF0DC)（清晨暖光）",
+  "shake": "同上"
+ },
+ "platform_chengdu": {
+  "bg": "beijing_v2.2/transit/b32_v2/b32v2_platform_chengdu.png",
+  "walk": "跟 b32_v2.platform_chengdu 完全一样"
+ },
+ "window_mask": "transit/hsr2_bj_cd/hsr2_carriage_window_mask.png：白 = 窗玻璃，夜和清晨两张都对得上（构图没动）",
+ "made_by": "两张车厢都是 Gemini 改图（基于 v1 的二等座车厢），已叠图检查没有跑位"
+}

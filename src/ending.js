@@ -9,6 +9,7 @@ import { sfx } from './audio.js';
 // 数据新闻页五页的图表和引语还是 B 的占位（等 A 的 Reddit 数据、C 的采访）。
 
 import { writeSave } from './save.js';
+import { toZh } from './zh_ui.js';
 
 const CITIES = ['Shanghai', 'Beijing', 'Chengdu', 'Chaoshan'];
 
@@ -37,11 +38,16 @@ export const EndingMixin = {
 
   // 在界面上按字找按钮，点它或按空格
   endButton(items, label, fn, primary = false) {
-    const t = (items || []).find(o => o && o.text === label);
+    // 中文模式下按钮上的字已经换成中文（setText 钩子），两种都要认，不然找不到按钮（12/17 vv：「生成我的卡片」点了跳去数据故事）
+    const zl = toZh(label);
+    const t = (items || []).find(o => o && (o.text === label || o.text === zl));
     if (!t) { if (primary) this.primary2(null, fn); return; }
     const b = t.getBounds();
     const r = [b.x - 18, b.y - 6, b.width + 36, b.height + 12];
     if (primary) this.primary2(r, fn); else this.hot(r, fn);
+    // 12/17 vv：有按钮的结尾界面，点空白处不会当成按了按钮，按钮抖一下提示
+    const prev = this.needButton;
+    this.needButton = () => { if (prev) prev(); this.shake([t], 2); };
   },
 
   // ---------- 核查报告 ----------
@@ -146,9 +152,16 @@ export const EndingMixin = {
     const items = this.screen2('share_card', { extra, mimi: false });
     this.endButton(items, 'Download', () => this.downloadCard());
     this.endButton(items, 'Play again', () => { location.href = location.pathname; });
-    // 看完分享卡：咩咩说庙会开了，进小游戏大厅（玩法说明 v2 第 0 节）
+    // 看完分享卡：咩咩说庙会开了，进小游戏大厅（玩法说明 v2 第 0 节）。右下角放一个看得见的按钮，鼠标也能点
     this.primary2(null, () => this.toFair());
-    this.ui.add(this.continueHint(624, 352));
+    const goT = this.t2({ text: this.Lx({ en: 'Mini-games ▶', zh: '去庙会玩小游戏 ▶' }), x: 624, y: 346, size: 12, color: '#FCEBC8', anchor: 'rm', bold: true });
+    const gb = goT[0].getBounds();
+    const bg = this.add.graphics();
+    bg.fillStyle(0xBF4932, 1).fillRoundedRect(gb.x - 8, gb.y - 4, gb.width + 16, gb.height + 8, 4);
+    bg.lineStyle(2, 0xE9B95E, 1).strokeRoundedRect(gb.x - 8, gb.y - 4, gb.width + 16, gb.height + 8, 4);
+    this.ui.add(bg); goT.forEach(o => this.ui.add(o));
+    this.tweens.add({ targets: [bg, ...goT], alpha: 0.75, duration: 700, yoyo: true, repeat: -1 });
+    this.hot([gb.x - 8, gb.y - 4, gb.width + 16, gb.height + 8], () => this.toFair());
   },
 
   toFair() {

@@ -26,7 +26,19 @@ export class ReelsScene extends Phaser.Scene {
   create() {
     const { R } = this.cfg();
     this.cameras.main.setZoom(R).centerOn(320, 180);
-    this.L = this.cache.json.get('rl_layout');
+    // 12/17 vv：穿插两条跟清单无关的视频（一条搞笑、一条中国风景），不会自动收藏（claim: null）。
+    //   图是组里现成的：潮汕捶牛肉丸（B chaoshan_v1.2 beefball，两帧来回换）、成都熊猫灯笼（chengdu_v1.1 cd2）
+    const L0 = this.cache.json.get('rl_layout');
+    const EXTRA = [
+      { at: 3, r: { id: 'pr-x1', file: 'assets/reels_extra_v1/reel_x1_beefball.png', frame2: 'assets/reels_extra_v1/reel_x1_beefball_up.png', author: 'Snack hunter', avatar: 3, claim: null, likes: '87.3K', comments: '5.2K', shares: '14.8K', text: 'Chaoshan beef balls are pounded by hand for ages. My arms gave up before the beef did.', tags: ['#Chaoshan', '#beefballs'] } },
+      { at: 9, r: { id: 'pr-x2', file: 'assets/reels_extra_v1/reel_x2_panda.png', author: 'Night walker', avatar: 0, claim: null, likes: '64.0K', comments: '2.9K', shares: '8.1K', text: 'Chengdu at night: even the lanterns are pandas. I tried to count them and gave up.', tags: ['#Chengdu', '#panda'] } }
+    ];
+    const reels = [...L0.reels];
+    EXTRA.forEach(e => reels.splice(e.at, 0, e.r));
+    this.L = { ...L0, reels };
+    // 每条的声音跟着挪：新加的两条没有声音
+    this.reelAudio = [...REEL];
+    EXTRA.forEach(e => this.reelAudio.splice(e.at, 0, null));
     music(this, null); ambience(this, null);   // 刷视频时只放视频自己的声音
     this.reelSnd = null;
     this.events.once('shutdown', () => { if (this.reelSnd) this.reelSnd.stop(); });
@@ -44,7 +56,11 @@ export class ReelsScene extends Phaser.Scene {
     sheet('rl_av24', 'avatar_sheet_24_plus.png', 24, 28);
     sheet('rl_av16', 'avatar_sheet_16.png', 16, 16);
     sheet('rl_thumb', 'thumb_sheet_24.png', 24, 24);
-    this.L.reels.forEach((r, i) => img('rl_reel_' + i, 'reels/' + r.video));
+    this.L.reels.forEach((r, i) => {
+      const k = 'rl_reel_' + i;
+      if (r.file) { if (!this.textures.exists(k)) this.load.image(k, r.file); if (r.frame2 && !this.textures.exists(k + 'b')) this.load.image(k + 'b', r.frame2); }
+      else img(k, 'reels/' + r.video);
+    });
     if (!this.textures.exists('pr_glow')) this.load.image('pr_glow', PRO + 'transition/screen_glow.png');
     this.load.once('complete', () => this.build());
     this.load.start();
@@ -155,12 +171,19 @@ export class ReelsScene extends Phaser.Scene {
 
   showReel(i) {
     if (this.reelSnd) this.reelSnd.stop();
-    this.reelSnd = this.mode === 'leaving' ? null : sfx(this, REEL[i]);
+    this.reelSnd = this.mode === 'leaving' ? null : sfx(this, this.reelAudio[i]);
     this.videoLayer.removeAll(true);
     this.overLayer.removeAll(true);
     this.page = this.buildReelPage(i, 0);
     this.videoLayer.add(this.page.v);
     this.overLayer.add(this.page.o);
+    // 有第二帧的（捶牛肉丸）：两帧来回换，像在动
+    if (this.flip) { this.flip.remove(); this.flip = null; }
+    if (this.textures.exists('rl_reel_' + i + 'b')) {
+      let up = false;
+      const v = this.page.v;
+      this.flip = this.time.addEvent({ delay: 220, loop: true, callback: () => { up = !up; if (v.active) v.setTexture('rl_reel_' + i + (up ? 'b' : '')); } });
+    }
     this.updateCounter();
     this.makeHits();
     // 带说法的帖子：停 0.5 秒自动收藏（书签变实心 + 提示条）

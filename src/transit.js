@@ -7,7 +7,8 @@ import { ambience, zoneAmbience } from './audio.js';
 //   2. 交通过场：hsr_am / hsr_pm = 高铁车外 → 车厢内（玩家和咩咩坐着，shanghai_v1.2 的 hsr_in_v2）；
 //      plane = 飞机在云海上 → 白天机舱（chaoshan_v1.2 的 cabin_day_v2）；
 //      sleeper = 动卧 B32 v2（beijing_v2.2）：丰台站站台走上车 → 夜里的包厢 → 成都东站站台走下车
-//      hsr2 = 北京 → 成都二等座（B hsr2_bj_cd_v1）：早上站台走上车 → 白天车厢坐着、过一次隧道 → 傍晚成都东站走下车
+//      hsr2 = 北京 → 成都二等座夜车（B hsr2_bj_cd_v2，12/17）：丰台站站台（夜）走上车 → 夜里车厢坐着、窗外灯光往后跑
+//             → 清晨车厢 → 成都东站站台（清晨）走下车。两个站台跟动卧共用
 //      写 "by_seat": "hsr2" 的话，没买卧铺（flags 里没有 bj-berth）就走二等座这条
 //   3. 淡出，接着往下走对话
 // 地图依据自然资源部标准地图 GS(2016)2923 号，左下角必须写审图号（城市卡的字里已经有，没有卡时这里补上）。
@@ -35,7 +36,7 @@ export function loadTransit(scene) {
   abs('mimi_sit_n', SH + 'sprites/mimi_sit_neutral.png');
   ['cabin_day_bg', 'cabin_day_fg_armrests', 'belt_player', 'belt_mimi'].forEach(n => abs('cd2_' + n, CS + 'transit/cabin_day_v2/' + n + '.png'));
   ['platform_beijing', 'platform_chengdu', 'room_night_glassless'].forEach(n => abs('b32_' + n, BJ + 'transit/b32_v2/b32v2_' + n + '.png'));
-  ['platform_beijing_morning', 'platform_chengdu_evening', 'carriage_bg', 'carriage_fg_armrests', 'carriage_window_mask'].forEach(n => abs('h2_' + n, BJ + 'transit/hsr2_bj_cd/hsr2_' + n + '.png'));
+  ['carriage_night_glassless', 'carriage_night_fg_armrests', 'carriage_dawn_bg', 'carriage_dawn_fg_armrests'].forEach(n => abs('h2_' + n, BJ + 'transit/hsr2_bj_cd/hsr2_' + n + '.png'));
   if (!scene.textures.exists('tr_pin')) scene.load.image('tr_pin', 'assets/ui/cards/pin_pointer.png');
 }
 
@@ -55,7 +56,7 @@ export const TransitMixin = {
     ambience(this, cfg.by === 'plane' ? 'sfx_cabin_engine' : 'sfx_train_interior');   // 路上：火车 / 飞机的声音
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);
-    const layer = this.add.container(0, 0);
+    let layer = this.add.container(0, 0);
     this.ui.add(layer);
     let step = 0;
     let ticker = null;
@@ -65,6 +66,7 @@ export const TransitMixin = {
       layer.removeAll(true);
       step += 1;
       if (step === 1) return travel();
+      this.stopFacts();
       this.cameras.main.fadeOut(250, 0, 0, 0);
       this.time.delayedCall(260, () => {
         layer.destroy();
@@ -170,7 +172,7 @@ export const TransitMixin = {
     // 坐着：底图 → 玩家整张 → 咩咩整张 → 扶手 → 玩家、咩咩只画上半身 →（飞机）安全带
     const seated = (bg, fg, belts, tint, under) => {
       layer.add(this.add.image(0, 0, bg).setOrigin(0));
-      if (under) under();   // 底图和人中间的一层（二等座的隧道）
+      if (under) under();   // 底图和人中间如果要再垫一层（现在没用到）
       const ps = this.textures.exists('player_sit_n') ? this.textures.get('player_sit_n').getSourceImage() : null;
       const px = ps ? Math.floor(SIT.px - ps.width / 2) : 0, py = ps ? SIT.pb - ps.height : 0;
       const parts2 = [];
@@ -193,34 +195,40 @@ export const TransitMixin = {
       let f = 0;
       return () => { f += 1; who.forEach(([o, base]) => { o.setFrame(base + (f % 4)); o.x += 8; }); };
     };
-    // 二等座车厢（下午）：坐姿照上海高铁；进车厢 2.5 秒后过一次隧道（窗玻璃 0.3 秒变深蓝 → 1.5 秒 → 0.3 秒退掉，
-    // 同时全画面暗 10%）；每秒车厢往下晃 1 px
-    const tunnelTex = () => {
-      if (this.textures.exists('h2_tunnel')) return;
-      const src = this.textures.get('h2_carriage_window_mask').getSourceImage();
-      const ct = this.textures.createCanvas('h2_tunnel', src.width, src.height);
-      const cx = ct.getContext();
-      cx.drawImage(src, 0, 0);
-      const d = cx.getImageData(0, 0, src.width, src.height);
-      for (let i = 0; i < d.data.length; i += 4) { const a = d.data[i]; d.data[i] = 0x0E; d.data[i + 1] = 0x14; d.data[i + 2] = 0x2C; d.data[i + 3] = a; }
-      cx.putImageData(d, 0, 0);
-      ct.refresh();
-    };
-    const carriage2 = () => {
-      tunnelTex();
-      let dark = null;
-      const keep = layer;
-      seated('h2_carriage_bg', 'h2_carriage_fg_armrests', null, 0xFFF8F0, () => { dark = this.add.image(0, 0, 'h2_tunnel').setOrigin(0).setAlpha(0); layer.add(dark); });
-      const dim = this.add.rectangle(0, 0, 640, 360, 0x000000, 0).setOrigin(0);
-      layer.add(dim);
+    // 二等座夜车车厢（B hsr2_bj_cd_v2）：窗玻璃挖空了，最底层铺 #0E142C，画往左跑的灯点和电线杆影子
+    //   （大小、速度、颜色跟动卧一样；窗户比动卧宽四倍多，灯点也多放几倍，密度才一样），再叠车厢和坐着的人。
+    //   night = 夜里（坐姿偏冷），否则清晨（窗外是画好的，坐姿偏暖）；每秒车厢往下晃 1 px
+    const carriage2 = night => {
+      const W0 = { x: 12, y: 133, w: 615, h: 118 };
+      const back = this.add.container(0, 0);
+      const lights = [];
+      let pole = null;
+      if (night) {
+        back.add(this.add.rectangle(W0.x, W0.y, W0.w, W0.h, 0x0E142C).setOrigin(0));
+        for (let i = 0; i < 56; i++) {
+          const near = i % 3 === 0;
+          const r = this.add.rectangle(W0.x + Math.random() * W0.w, 140 + Math.random() * 100, near ? 7 : 1, 1, i % 2 ? 0xFFD68C : 0xFFAA6E).setOrigin(0);
+          lights.push([r, near ? 160 : 40]);
+          back.add(r);
+        }
+        pole = this.add.rectangle(W0.x + W0.w, W0.y, 4, W0.h, 0x080C1A).setOrigin(0);
+        back.add(pole);
+        layer.add(back);
+      }
+      const inner = this.add.container(0, 0);
+      layer.add(inner);
+      const outer = layer;
+      layer = inner;   // seated() 往 layer 里加，暂时指到车厢这一层
+      if (night) seated('h2_carriage_night_glassless', 'h2_carriage_night_fg_armrests', null, 0xC8CEE2);
+      else seated('h2_carriage_dawn_bg', 'h2_carriage_dawn_fg_armrests', null, 0xFFF0DC);
+      layer = outer;
       let t = 0;
       return dt => {
         t += dt;
-        // 隧道：2500–2800 淡入，2800–4300 全黑，4300–4600 淡出
-        const a = t < 2500 ? 0 : t < 2800 ? (t - 2500) / 300 : t < 4300 ? 1 : t < 4600 ? 1 - (t - 4300) / 300 : 0;
-        if (dark) dark.setAlpha(a);
-        dim.fillAlpha = 0.1 * a;
-        keep.y = (t % 1000) < 120 ? 1 : 0;
+        lights.forEach(([r, v]) => { r.x -= v * dt / 1000; if (r.x < W0.x - 8) { r.x = W0.x + W0.w; r.y = 140 + Math.random() * 100; } });
+        if (pole) { pole.x -= 260 * dt / 1000; if (pole.x < W0.x - 400) pole.x = W0.x + W0.w; }
+        const dy = (t % 1000) < 120 ? 1 : 0;
+        inner.y = dy; back.y = dy;
       };
     };
     // 动卧包厢：窗玻璃挖空了，后面铺深蓝，再画往左跑的灯点、电线杆影子；每秒车厢往下晃 1 px
@@ -251,12 +259,13 @@ export const TransitMixin = {
       };
     };
     const travel = () => {
+      this.startFacts();   // 路上：顶部轮播新年小知识（12/17）
       const by = cfg.by_seat && !this.S.flags['bj-berth'] ? cfg.by_seat : cfg.by;
       const plane = by === 'plane';
       const pm = by === 'hsr_pm' ? '_pm' : '';
       const B32 = (this.W.b32 || {});
       const parts = by === 'sleeper' ? [['b32_bj', ''], ['b32_room', ''], ['b32_cd', '']]
-        : by === 'hsr2' ? [['h2_bj', ''], ['h2_in', ''], ['h2_cd', '']]
+        : by === 'hsr2' ? [['h2_bj', ''], ['h2_night', ''], ['h2_dawn', ''], ['h2_cd', '']]
         : plane ? [['plane', ''], ['cabin', '']] : [['hsr', pm], ['inside', pm]];
       let k = 0;
       const show = () => {
@@ -265,29 +274,28 @@ export const TransitMixin = {
         layer.y = 0;
         const [kind, suf] = parts[k];
         const tiles = [];
-        let tick = null, hold = 2600;
+        let tick = null, hold = 4200;   // 12/17：拉长一点，让人看得完小知识（原来 2.6 秒）
         if (kind === 'inside') {
           seated('hsr2_bg', 'hsr2_fg', null, 0xFFF6EC);
         } else if (kind === 'cabin') {
           seated('cd2_cabin_day_bg', 'cd2_cabin_day_fg_armrests', ['cd2_belt_player', 'cd2_belt_mimi'], null);
-        } else if (kind === 'h2_in') {
-          tick = carriage2();
-          hold = 5200;   // 2.5 秒后进隧道，出来再坐一会儿
+        } else if (kind === 'h2_night' || kind === 'h2_dawn') {
+          tick = carriage2(kind === 'h2_night');
+          hold = kind === 'h2_night' ? 5600 : 4200;
         } else if (kind === 'b32_bj' || kind === 'b32_cd' || kind === 'h2_bj' || kind === 'h2_cd') {
-          // 二等座的两个站台是动卧站台换了光线，走路数值一样
+          // 二等座夜车的两个站台直接用动卧的（B hsr2_bj_cd_v2），走路数值一样
           const bj = kind === 'b32_bj' || kind === 'h2_bj';
           const P0 = bj ? (B32.platform_beijing || {}) : (B32.platform_chengdu || {});
-          const bgKey = kind === 'h2_bj' ? 'h2_platform_beijing_morning' : kind === 'h2_cd' ? 'h2_platform_chengdu_evening'
-            : bj ? 'b32_platform_beijing' : 'b32_platform_chengdu';
+          const bgKey = bj ? 'b32_platform_beijing' : 'b32_platform_chengdu';
           const step = walkers(bgKey,
             P0.player || { x_start: bj ? 196 : 380, top_y: 208, scale: 3 },
             P0.mimi || { x_start: bj ? 120 : 300, top_y: 210, scale: 3 });
           let acc = 0;
           tick = dt => { acc += dt; while (acc >= 160) { acc -= 160; step(); } };
-          hold = 3200;
+          hold = 4000;
         } else if (kind === 'b32_room') {
           tick = room();
-          hold = 3000;
+          hold = 5200;
         } else {
           LAYERS[kind].forEach(([key, speed]) => {
             const tex = key + suf;

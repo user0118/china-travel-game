@@ -71,6 +71,90 @@ const col = c => parseInt(String(c).replace('#', '0x'));
 // 对话框：16 px、一页 2 行（B 的设计）。放不下就翻页，但按句子断，不把一句话切在两页中间
 const LINE_SIZE = 16, LINE_STEP = 20, LINES = 2;
 
+// ---------- 中文排版（12/17 vv：不要莫名其妙地换行，没位置了才换） ----------
+// 标点不放行首：下一行以这些开头时，把上一行最后一个字挪下来
+const NO_HEAD = /^[，。！？、；：」』）》〉】…!?,.;:)]/;
+export function fixPunct(lines) {
+  const out = lines.slice();
+  for (let i = 1; i < out.length; i++) {
+    if (NO_HEAD.test(out[i]) && out[i - 1].length > 1) {
+      out[i] = out[i - 1].slice(-1) + out[i];
+      out[i - 1] = out[i - 1].slice(0, -1);
+    }
+  }
+  return out;
+}
+// 字宽（像素字体：中文一个字 = 字号，英文、数字半个）
+const charW = (c, size) => (/[\u2E80-\uFFEF]/.test(c) ? size : size / 2);
+const textW = (str, size) => [...str].reduce((a, c) => a + charW(c, size), 0);
+// 按宽度断行（中文逐字，英文按空格），再套标点规则
+export function wrapZh(str, width, size) {
+  const lines = [];
+  String(str).split('\n').forEach(par => {
+    let cur = '', w = 0;
+    const tokens = par.match(/[A-Za-z0-9'’\-]+\s*|\s+|./gu) || [];
+    tokens.forEach(tk => {
+      const tw = textW(tk, size);
+      if (w + tw > width && cur) { lines.push(cur.trimEnd()); cur = ''; w = 0; if (/^\s+$/.test(tk)) return; }
+      cur += tk; w += tw;
+    });
+    lines.push(cur.trimEnd());
+  });
+  return fixPunct(lines);
+}
+// B 的版式把英文先拆成好几行（一行一个 text），中文逐行翻译以后也跟着断，明明一行写得下。
+// 中文模式下：同一段（x、字号、颜色、对齐一样，上下挨着）合起来按原来最宽那行重新排；行数变少时在原来那块里上下居中。
+// 返回 Map：段首序号 → 新的几行 { lines, ys }；段里其他序号 → 'skip'
+function zhParagraphs(list, hasOver) {
+  const plan = new Map();
+  if (!window.__NH_ZH) return plan;
+  const same = (a, b) => a.x === b.x && a.size === b.size && a.color === b.color && (a.anchor || '') === (b.anchor || '') && !!a.bold === !!b.bold && !a.rotate && !b.rotate;
+  let i = 0;
+  while (i < list.length) {
+    let j = i;
+    while (j + 1 < list.length && same(list[j], list[j + 1]) && list[j + 1].y - list[j].y > 0 && list[j + 1].y - list[j].y <= list[j].size * 1.9) j++;
+    const grp = list.slice(i, j + 1);
+    const ok = grp.length > 1 && grp.every((t, k) => !hasOver(t, i + k) && typeof t.text === 'string' && toZh(t.text) !== t.text);
+    if (ok) {
+      const size = grp[0].size;
+      const pieces = grp.map(t => toZh(t.text).trim());
+      const whole = toZh(grp.map(t => t.text.trim()).join(' '));   // 整句有翻译就用整句
+      const zh = whole !== grp.map(t => t.text.trim()).join(' ') ? whole
+        : pieces.reduce((a, b) => (a && /[A-Za-z0-9]$/.test(a) && /^[A-Za-z0-9]/.test(b) ? a + ' ' + b : a + b), '');
+      const enW = Math.max(...grp.map(t => textW(t.text, size)));   // 原来最宽那行
+      let lines;
+      if (textW(zh, size) <= enW + size) lines = [zh];   // 一行放得下（最多比英文最宽那行多一个字）就放一行
+      else {
+        // 先看最宽 enW + 一个字要几行，再把每行排得差不多长（不会最后一行只剩一两个字，也不会顶到旁边的图）
+        const n = wrapZh(zh, enW + size, size).length;
+        let w = Math.ceil(textW(zh, size) / n);
+        lines = wrapZh(zh, w, size);
+        while (lines.length > n && w < enW + size) { w += size / 2; lines = wrapZh(zh, w, size); }
+        // 要两行时：优先在标点后面断，两行尽量一样长
+        if (lines.length === 2) {
+          let best = null;
+          [...zh].forEach((c, k) => {
+            if (!/[，。：；、！？]/.test(c) || k === zh.length - 1) return;
+            const a = zh.slice(0, k + 1), b = zh.slice(k + 1);
+            if (textW(a, size) > enW + size || textW(b, size) > enW + size) return;
+            const d = Math.abs(textW(a, size) - textW(b, size));
+            if (!best || d < best.d) best = { d, a, b };
+          });
+          if (best) lines = [best.a, best.b];
+          // 没有标点可断：照英文原来怎么分行就怎么分（每行各自的翻译），每行放得下就用
+          else if (pieces.length === 2 && pieces.every(pc => textW(pc, size) <= enW + 2 * size)) lines = pieces;
+        }
+      }
+      const step = (grp[grp.length - 1].y - grp[0].y) / (grp.length - 1);
+      const mid = (grp[0].y + grp[grp.length - 1].y) / 2;
+      plan.set(i, { lines, ys: lines.map((_, k) => mid + (k - (lines.length - 1) / 2) * step) });
+      for (let k = i + 1; k <= j; k++) plan.set(k, 'skip');
+    }
+    i = j + 1;
+  }
+  return plan;
+}
+
 // 把一句台词分成几页：先按句子，句子太长再按逗号，还不行才按行硬切
 function paginate(text, measure, per, cjk) {
   const join = (a, b) => (a ? a + (cjk ? '' : ' ') + b : b);
@@ -212,7 +296,11 @@ export const Ui2Mixin = {
     items.push(this.add.image(0, 0, this.tk(spec, spec.layer)).setOrigin(0));
     if (m) items.push(this.add.image(m.hooves.x, m.hooves.y, P + md + m.hooves.file).setOrigin(0));
     const over = opts.text || {};
+    const zp = zhParagraphs(spec.text, (t, i) => i in over || t.text in over || Object.keys(over).some(k => k.endsWith('*') && String(t.text).startsWith(k.slice(0, -1))));
     spec.text.forEach((t, i) => {
+      const pz = zp.get(i);
+      if (pz === 'skip') return;
+      if (pz) { pz.lines.forEach((ln, k) => items.push(...this.t2({ ...t, text: ln, y: pz.ys[k] }))); return; }
       let v = i in over ? over[i] : (t.text in over ? over[t.text] : undefined);
       // 「Source:*」这种以 * 结尾的键：只要原文以前面那段开头就换（B 改了出处措辞也对得上）
       if (v === undefined) { const k = Object.keys(over).find(k => k.endsWith('*') && String(t.text).startsWith(k.slice(0, -1))); if (k) v = over[k]; }
@@ -316,7 +404,7 @@ export const Ui2Mixin = {
     const cacheKey = `${right}|${width}|${size}|${full}`;
     if (!line._pages || line._pages.key !== cacheKey) {
       const probe = this.add.text(0, 0, '', { fontFamily: this.FONT, fontSize: size + 'px', wordWrap: { width, useAdvancedWrap: true } });
-      const measure = str => { probe.setText(str); return probe.getWrappedText(); };
+      const measure = str => { probe.setText(str); return fixPunct(probe.getWrappedText()); };
       // 中文为主才按中文断句（英文句子里夹一个「春节」不算）
       const list = paginate(full, measure, per, (full.match(/[\u4e00-\u9fff]/g) || []).length > (full.match(/[A-Za-z]/g) || []).length).map(measure);
       probe.destroy();
@@ -689,19 +777,31 @@ export const Ui2Mixin = {
     this.clearUI();
     this.mode = 'screen';
     const items = this.screen2('station_select');
-    const ask = items.filter(o => o.text === 'ID, please!');
+    // 中文模式下字已经换成中文，两种都要认
+    const ask = items.filter(o => o.text === 'ID, please!' || o.text === toZh('ID, please!'));
     const done = () => {
       this.clearUI();
       this.mode = 'screen';
       this.screen2('station_done');
       this.primary2(BTN.station_done.Completed, () => this.next());
     };
-    const wrong = () => {
-      ask.forEach(o => o.setText('Passport, please!'));
-      this.shake(ask, 2);
+    // 12/17 vv：点手机、银行卡，工作人员在气泡里说话（两句不一样，第三次起提醒用买票的那本护照）
+    let said = null, wrongs = 0;
+    const wrong = which => {
+      wrongs += 1;
+      const line = wrongs >= 3 ? { en: 'Use the passport you bought the ticket with.', zh: '要用买票时登记的那本护照哦。' }
+        : which === 'phone' ? { en: "That's a phone. I need your passport!", zh: '这是手机哦，要护照才行！' }
+          : { en: "A bank card won't work. Passport, please!", zh: '银行卡不行哦，请出示护照！' };
+      const a0 = ask[0];
+      if (!a0) return;
+      ask.forEach(o => o.setVisible(false));
+      if (said) said.destroy();
+      said = this.add.text(a0.x - a0.width * a0.originX, a0.y, wrapZh(this.Lx(line), 156, 12).join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: a0.style.color, resolution: this.res(), lineSpacing: 2 }).setOrigin(0, 0.5);
+      this.ui.add(said);
+      this.shake([said], 2);
     };
-    this.hot(BTN.station_select.Phone, wrong);
-    this.hot(BTN.station_select['Bank card'], wrong);
+    this.hot(BTN.station_select.Phone, () => wrong('phone'));
+    this.hot(BTN.station_select['Bank card'], () => wrong('card'));
     this.hot(BTN.station_select.Passport, done);
     this.primary2(BTN.station_select.Show, done);
   },
@@ -1023,18 +1123,26 @@ export const Ui2Mixin = {
     if (this.hud) this.hud.setVisible(false);
     const ui = this.ui;
     ui.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.59).setOrigin(0));
-    ui.add(this.add.image(spec.x, spec.y, this.tk(spec, spec.layer)).setOrigin(0));
+    const phoneParts = [this.add.image(spec.x, spec.y, this.tk(spec, spec.layer)).setOrigin(0)];
+    ui.add(phoneParts[0]);
     const over = opts.text || {};
     const drawn = [];
-    (spec.text || []).forEach(t => {
+    const zp = zhParagraphs(spec.text || [], t => t.text in over || Object.keys(opts.buttons || {}).includes(t.text));
+    (spec.text || []).forEach((t, i) => {
+      const pz = zp.get(i);
+      if (pz === 'skip') return;
+      if (pz) {
+        pz.lines.forEach((ln, k) => this.t2({ ...t, text: ln, x: t.x + spec.x, y: pz.ys[k] + spec.y }).forEach(o => { ui.add(o); phoneParts.push(o); }));
+        return;
+      }
       let v = over[t.text];
       if (v === null) return;
       if (typeof v === 'string') v = { text: v };
       const items = this.t2({ ...t, x: t.x + spec.x, y: t.y + spec.y }, v || {});
-      items.forEach(o => ui.add(o));
+      items.forEach(o => { ui.add(o); phoneParts.push(o); });
       drawn.push({ label: t.text, obj: items[0] });
     });
-    (opts.extra || []).forEach(o => ui.add(o));
+    (opts.extra || []).forEach(o => { ui.add(o); phoneParts.push(o); });
     // 咩咩的对话框
     const md = spec.mimi_dialog;
     if (md && opts.mimi !== false) {
@@ -1046,7 +1154,7 @@ export const Ui2Mixin = {
       ui.add(this.add.rectangle(386, 274, 92, 18, 0x55645A).setOrigin(0).setStrokeStyle(2, 0xD9A441));
       ui.add(this.add.text(432, 283, this.Lx({ en: 'Mimi', zh: '咩咩' }), { fontFamily: this.FONT, fontSize: '12px', color: '#FCEBC8', resolution: this.res() }).setOrigin(0.5));
       const lines = opts.mimi && opts.mimi.text ? [this.Lx(opts.mimi.text)] : md.lines.map(l => (window.__NH_ZH ? toZh(l.text) : l.text));
-      ui.add(this.add.text(390, 302, lines.join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.res(), lineSpacing: 4, wordWrap: { width: 205, useAdvancedWrap: true } }).setOrigin(0));
+      ui.add(this.add.text(390, 302, wrapZh(lines.join('\n'), 205, 12).join('\n'), { fontFamily: this.FONT, fontSize: '12px', color: '#4A2414', resolution: this.res(), lineSpacing: 4 }).setOrigin(0));
     }
     // 按钮：在画好的字周围放点击区
     let first = null;
@@ -1059,6 +1167,10 @@ export const Ui2Mixin = {
     });
     (opts.hits || []).forEach(h => this.hot(h.rect, h.fn, 0));
     this.primary2(null, first || opts.space || (() => {}));
+    // 12/17 vv：有按钮的界面，点按钮以外的地方不会继续（以前会当成按了第一个按钮），手机抖一下提示
+    if (first) {
+      this.needButton = () => { if (!this.tweens.isTweening(phoneParts[0])) this.shake(phoneParts, 3); };
+    }
     return drawn;
   },
 
@@ -1133,31 +1245,40 @@ export const Ui2Mixin = {
       { zh: '鸭母捻', p: 10, en: 'Sweet rice balls', short: 'sweet rice balls', lard: 1, icon: 'yamunian' },
       { zh: '草粿', p: 6, en: 'Grass jelly', short: 'grass jelly', icon: 'caoguo' }
     ];
-    const PAGES = Math.ceil(DISHES.length / 4);
     let page = 0;
-    // 菜单上方三个筛选：0 Halal、1 Vegetarian、2 No pork；-1 = 不筛选（默认按序章里填的饮食需要；
-    //   「没有忌口」「其他」默认不筛选；再点一次选中的按钮就取消筛选）
+    // 12/17 vv 定的规则：
+    //   ① 锁菜看创建角色时选的饮食：选清真 → 猪肉和用猪油的都不能点；选素食 → 肉、海鲜、用猪油的都不能点。跟上面按哪个筛选无关
+    //   ② 上面三个按钮（清真 / 素食 / 不含猪肉）只是筛选：只列出那一类人能吃的菜；再点一次取消，回到全部
+    //   ③ 没有忌口的人点了筛选，咩咩说明「这些是给 X 的人吃的，你没有忌口，随便挑」
+    //   进来时：选清真的默认开「清真」，选素食的默认开「素食」，其他不筛选
     const CHIPS = [[17, 50], [75, 57], [138, 49]];
     const diet = ((this.profile && this.profile.situation) || {}).diet;
-    let chip = diet === 'Vegetarian' ? 1 : diet === 'Halal' ? 0 : diet === 'No pork' ? 2 : -1;
+    const mine = diet === 'Halal' ? 0 : diet === 'Vegetarian' ? 1 : -1;   // 自己的饮食对应哪个按钮
+    let chip = mine;
     let asked = false;      // 问过老板菜头粿了没
     let askStep = 0;        // 1 = 咩咩教你问，等你点一下听老板回答
     let beefTold = false;   // 牛肉提醒只说一次
-    // 不能点的原因；null = 可以点
+    const okFor = (k, d) => k === 1 ? !(d.meat || d.seafood || d.lard) : !(d.pork || d.lard);   // 0 清真、2 不含猪肉都是「不含猪肉、猪油」
+    const shown = () => chip < 0 ? DISHES : DISHES.filter(d => okFor(chip, d));
+    const pages = () => Math.max(1, Math.ceil(shown().length / 4));
+    // 自己不能吃的原因；null = 可以点
     const why = d => {
-      if (chip < 0) return null;
+      if (mine < 0 || okFor(mine, d)) return null;
       if (d.lard) return { en: 'Made with lard', zh: '用了猪油' };
-      if (chip === 2) return d.pork ? { en: 'Contains pork', zh: '含猪肉' } : null;
-      if (chip === 1) return d.meat ? { en: 'Contains meat', zh: '有肉' } : d.seafood ? { en: 'Seafood', zh: '海鲜' } : null;
-      return d.meat ? { en: 'Not halal-certified', zh: '非清真认证' } : null;
+      if (mine === 0) return { en: 'Contains pork', zh: '含猪肉' };
+      return d.seafood ? { en: 'Seafood', zh: '海鲜' } : { en: 'Contains meat', zh: '有肉' };
     };
-    const needAsk = d => d.ask && !asked && chip >= 0;
-    const CHIP_SAY = [
-      { en: 'No halal label here, so go meat-free. Baa.', zh: '这家没有清真认证，选不含肉的吧。咩。' },
-      { en: 'Vegetarian: no meat, no seafood. Baa.', zh: '素食：不含肉、不含海鲜的才行。咩。' },
-      { en: 'No pork: skip pork, and dishes made with lard.', zh: '不含猪肉：猪肉和用猪油做的都跳过。' }
-    ];
-    const CHIP_OFF = { en: 'No filter: order anything you like. Baa.', zh: '不筛选：想吃什么都可以点。咩。' };
+    // 菜头粿：自己有忌口、或开着筛选，又还没问过老板，就要先问
+    const needAsk = d => d.ask && !asked && (mine >= 0 || chip >= 0);
+    const CHIP_NAME = [{ en: 'halal', zh: '清真' }, { en: 'vegetarian', zh: '吃素' }, { en: 'no-pork', zh: '不吃猪肉' }];
+    const chipSay = i => {
+      if (mine < 0) return i === 1
+        ? { en: "These are for vegetarians. You've no limits, so pick anything!", zh: '这些是给吃素的人的。你没有忌口，想吃什么随便挑！' }
+        : { en: `These are for ${CHIP_NAME[i].en} eaters. You've no limits, so pick anything!`, zh: `这些是给${CHIP_NAME[i].zh}的人吃的。你没有忌口，想吃什么随便挑！` };
+      if (i === mine) return i === 1 ? { en: 'Only dishes with no meat or seafood. Baa.', zh: '只列出不含肉、不含海鲜的菜。咩。' } : { en: 'Only dishes with no pork or lard. Baa.', zh: '只列出不含猪肉、猪油的菜。咩。' };
+      return i === 1 ? { en: 'Only vegetarian dishes now. Baa.', zh: '现在只列出素菜。咩。' } : { en: 'Only dishes with no pork or lard. Baa.', zh: '只列出不含猪肉、猪油的菜。咩。' };
+    };
+    const CHIP_OFF = { en: 'Showing every dish. Baa.', zh: '全部的菜都列出来了。咩。' };
     const MAX_EACH = 3, MAX_KINDS = 3;   // 购物车只画得下三行
     const qty = {};
     const byName = n => DISHES.find(d => d.zh === n);
@@ -1166,7 +1287,8 @@ export const Ui2Mixin = {
     const count = () => list().reduce((n, d) => n + qty[d.zh], 0);
     const spec = () => this.W.ui2[this.uiId('order_menu')];
     const menuTex = () => this.tk(spec(), spec().layer);
-    const said = { en: 'No English on the menu! Tap a dish to add it. Tap ◀ ▶ up top for more.', zh: '菜单没有英文！点一道菜就能加。点上面的 ◀ ▶ 看更多。' };
+    const said = mine >= 0 ? { en: `Only dishes you can eat (${CHIP_NAME[mine].en}). Tap one to add it!`, zh: `先只列出你能吃的（${['清真', '素食'][mine]}）。点一道菜就能加！` }
+      : { en: 'No English on the menu! Tap a dish to add it. Tap ◀ ▶ up top for more.', zh: '菜单没有英文！点一道菜就能加。点上面的 ◀ ▶ 看更多。' };
     // 底图上第 1 页的字不画，按当前页自己画
     const HIDE = {};
     ['牛肉丸粿条', '¥18', '卤鹅片', '¥48', '发粿', '¥6', '卤猪脚', '¥38'].forEach(k => { HIDE[k] = null; });
@@ -1174,14 +1296,21 @@ export const Ui2Mixin = {
     const say = (en, zh) => { try { const u = new SpeechSynthesisUtterance(zh); u.lang = 'zh-CN'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* 没有语音就算了 */ } };
     const menu = () => {
       const S0 = spec();
-      const rows = DISHES.slice(page * 4, page * 4 + 4);
+      const PAGES = pages();
+      if (page >= PAGES) page = PAGES - 1;
+      const rows = shown().slice(page * 4, page * 4 + 4);
       const extra = [];
       // 第 2、3 页：盖掉底图上的菜图，换成这一页的
       rows.forEach((d, i) => {
         const cy = ROW_Y[i];
-        if (!d.row) {
+        // 底图这一格画的不是这道菜（第 2、3 页，或筛选后挪了位置）：盖掉，换上这道的图
+        if (d.row !== cy) {
           extra.push(this.add.rectangle(S0.x + 20, S0.y + cy - 23, 56, 46, 0xFEEBCC).setOrigin(0));
-          if (this.textures.exists('dish_' + d.icon)) extra.push(this.add.image(S0.x + 47, S0.y + cy, 'dish_' + d.icon));
+          if (d.row) {
+            const ic = this.add.image(0, 0, menuTex()).setOrigin(0).setCrop(22, d.row - 20, 50, 40);
+            ic.setPosition(S0.x, S0.y + cy - d.row);
+            extra.push(ic);
+          } else if (this.textures.exists('dish_' + d.icon)) extra.push(this.add.image(S0.x + 47, S0.y + cy, 'dish_' + d.icon));
         }
         extra.push(...this.t2({ text: d.zh, x: S0.x + 79, y: S0.y + NAME_Y[i], size: 12, color: '#3B1E14', anchor: 'lm' }));
         extra.push(...this.t2({ text: '¥' + d.p, x: S0.x + 79, y: S0.y + PRICE_Y[i], size: 16, color: '#3B1E14', anchor: 'lm' }));
@@ -1233,13 +1362,12 @@ export const Ui2Mixin = {
       // 翻页
       if (page > 0) this.hot([S0.x + 34, S0.y + 26, 26, 26], () => { page -= 1; mimiLine = null; menu(); }, 0);
       if (page < PAGES - 1) this.hot([S0.x + 146, S0.y + 26, 26, 26], () => { page += 1; mimiLine = null; menu(); }, 0);
-      // 点筛选按钮：换筛选；购物车里不符合的菜自动拿掉
+      else if (PAGES === 1) this.hot([S0.x + 146, S0.y + 26, 26, 26], () => { mimiLine = { en: 'That is every dish on this list.', zh: '这一类就这几道。' }; menu(); }, 0);
+      // 点筛选按钮：只列出那一类能吃的菜；再点一次取消（筛选只管看，不动购物车）
       CHIPS.forEach(([cx, w], i) => this.hot([S0.x + cx, S0.y + 63, w, 24], () => {
-        chip = chip === i ? -1 : i;   // 再点一次 = 取消筛选
-        if (chip < 0) { mimiLine = CHIP_OFF; return menu(); }
-        const gone = list().filter(d => why(d));
-        gone.forEach(d => { delete qty[d.zh]; });
-        mimiLine = gone.length ? { en: CHIP_SAY[i].en + ` I took ${gone.map(d => d.short).join(' and ')} out of the cart.`, zh: CHIP_SAY[i].zh + `已经把${gone.map(d => d.zh).join('、')}从购物车拿掉了。` } : CHIP_SAY[i];
+        chip = chip === i ? -1 : i;
+        page = 0;
+        mimiLine = chip < 0 ? CHIP_OFF : chipSay(i);
         menu();
       }, 0));
       if (count()) this.hot([S0.x + 24, S0.y + 312, 156, 20], cart, 0);
@@ -1247,11 +1375,10 @@ export const Ui2Mixin = {
     const tap = d => {
       const r = why(d);
       if (r) {
-        if (chip === 2 && d.zh === '卤猪脚') return detail();   // B 画的详情页就是卤猪脚
+        if (mine === 0 && d.zh === '卤猪脚') return detail();   // B 画的详情页就是卤猪脚
         mimiLine = d.lard ? { en: `${d.en} is made with lard. Let's skip it.`, zh: `${d.zh}是用猪油做的，跳过吧。` }
-          : chip === 1 ? { en: `${d.en}: ${r.en.toLowerCase()}. You're eating vegetarian, so skip it.`, zh: `${d.zh}${r.zh === '海鲜' ? '是海鲜' : '有肉'}，你吃素，跳过吧。` }
-          : chip === 2 ? { en: `${d.en} has pork in it. Skip it.`, zh: `${d.zh}有猪肉，跳过吧。` }
-          : { en: `${d.en} has meat, and it's not halal-certified. Skip it.`, zh: `${d.zh}有肉，又没有清真认证，跳过吧。` };
+          : mine === 1 ? { en: `${d.en}: ${r.en.toLowerCase()}. You eat vegetarian, so skip it.`, zh: `${d.zh}${r.zh === '海鲜' ? '是海鲜' : '有肉'}，你吃素，跳过吧。` }
+          : { en: `${d.en} has pork. You eat halal, so skip it.`, zh: `${d.zh}有猪肉，你吃清真，跳过吧。` };
         return menu();
       }
       if (needAsk(d)) {
