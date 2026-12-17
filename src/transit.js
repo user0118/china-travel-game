@@ -20,7 +20,8 @@ const LAYERS = {
 
 export function loadTransit(scene) {
   const img = (k, f) => { if (!scene.textures.exists(k)) scene.load.image(k, T + f); };
-  img('tr_map', 'map/china_map.png');
+  // 12/17：china_map_v2 = 原图只改了海和陆地的颜色、海岸外加一像素阴影；所有界线、海岛、断续线的像素一个都没动（标准地图不能改界线）
+  img('tr_map', 'map/china_map_v2.png');
   img('tr_train', 'map/icon_train.png');
   img('tr_plane', 'map/icon_plane.png');
   if (!scene.textures.exists('tr_marker')) scene.load.spritesheet('tr_marker', T + 'map/city_marker_sheet.png', { frameWidth: 13, frameHeight: 13 });
@@ -87,6 +88,21 @@ export const TransitMixin = {
         if (!C[c]) return;
         const f = c === cfg.to ? 1 : i < toIdx ? 2 : 0;
         layer.add(this.add.image(C[c][0], C[c][1], 'tr_marker', f).setOrigin(0.5));
+      });
+      // 城市名牌（中文模式显示中文）：要去的城市红底，去过的米色，还没去的灰
+      const TAG = { shanghai: [10, 0, 'Shanghai'], beijing: [10, -2, 'Beijing'], chengdu: [-10, 0, 'Chengdu'], chaoshan: [10, 2, 'Chaoshan'] };
+      ORDER.forEach((c, i) => {
+        if (!C[c] || !TAG[c]) return;
+        const [ox, oy, name] = TAG[c];
+        const cur = c === cfg.to, done = i < toIdx || c === cfg.from;
+        const t = this.t2({ text: name, x: 0, y: 0, size: 10, color: cur ? '#FCEBC8' : done ? '#5A2A1A' : '#8A7A6A', anchor: 'lm' })[0];
+        const w = Math.ceil(t.width) + 8, h = 13;
+        const x0 = ox < 0 ? C[c][0] + ox - w : C[c][0] + ox, y0 = C[c][1] + oy - h / 2;
+        const bg = this.add.graphics();
+        bg.fillStyle(cur ? 0xB8412E : done ? 0xFCEBC8 : 0xE6DDCC, cur || done ? 0.95 : 0.85).fillRoundedRect(x0, y0, w, h, 3);
+        bg.lineStyle(1, cur ? 0x7A2418 : 0xA0805A, 0.9).strokeRoundedRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1, 3);
+        t.setPosition(x0 + 4, y0 + h / 2);
+        layer.add(bg); layer.add(t);
       });
       // 走过的路段先画好（火车红、飞机蓝，全游戏只有成都→潮汕是飞机）
       const past = this.add.graphics();
@@ -304,6 +320,7 @@ export const TransitMixin = {
       show();
     };
 
+    this.cameras.main.fadeIn(450, 0, 0, 0);   // 地图淡入，不再硬切
     map();
     this.events.once('shutdown', stopTicker);
   }
