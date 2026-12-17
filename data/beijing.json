@@ -504,8 +504,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "No ticket needed: just tap your Visa or Mastercard at the gate.",
-          "zh": "不用买票，直接在闸机上拍 Visa 或万事达卡就能进站。"
+          "en": "Just tap your Visa or Mastercard at the gate. No ticket needed.",
+          "zh": "直接在闸机上拍 Visa 或万事达卡就能进站，不用买票。"
         },
         "face": "wink",
         "_出处": "C 12/14 定稿：北京没有「扫码坐地铁」的官方发布，有的是拍外卡"
@@ -940,10 +940,41 @@
         "id": "bj-26a",
         "speaker": "window",
         "text": {
-          "en": "Passport, please. One ticket to Chengdu East? Here you go.",
-          "zh": "请出示护照。一张去成都东？给你。"
-        }
+          "en": "Passport, please. Tonight to Chengdu East: deluxe sleeper or second-class seat?",
+          "zh": "请出示护照。今晚去成都东：高级动卧还是二等座？"
+        },
+        "_说明": "12/17：B 脚本定稿，去成都的夜车玩家二选一。窗口跟 12306 一样：D965 高级动卧 ¥1840（走 b32）或 D967 二等座 ¥598（走 hsr2）"
       },
+      {
+        "id": "bj-26b",
+        "choose": [
+          {
+            "label": { "en": "Deluxe sleeper (¥1840)", "zh": "高级动卧（¥1840）" },
+            "run": "bj-window-berth"
+          },
+          {
+            "label": { "en": "Second-class seat (¥598)", "zh": "二等座（¥598）" },
+            "run": "bj-window-seat"
+          }
+        ]
+      }
+    ],
+    "bj-window-berth": [
+      { "set": "bj-berth" },
+      {
+        "speaker": "window",
+        "text": { "en": "D965, deluxe sleeper. Here you go.", "zh": "D965，高级动卧。给你。" }
+      },
+      { "run": "bj-window-done" }
+    ],
+    "bj-window-seat": [
+      {
+        "speaker": "window",
+        "text": { "en": "D967, second-class seat. Here you go.", "zh": "D967，二等座。给你。" }
+      },
+      { "run": "bj-window-done" }
+    ],
+    "bj-window-done": [
       {
         "id": "bj-27a",
         "speaker": "mimi",

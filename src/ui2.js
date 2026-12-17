@@ -1299,6 +1299,8 @@ export const Ui2Mixin = {
   phoneBooking(s) {
     const done = () => this.next();
     this.phone3('booking', {
+      // B 12/17 脚本定稿 cd-07a：订位界面旁边咩咩说
+      mimi: { face: 'surprised', text: { en: 'Every dinner slot is full... Only lunch is left!', zh: '晚餐全满了……只剩午餐！' } },
       buttons: {
         'Book lunch': () => {
           this.S.flags['cd-lunch'] = true;
@@ -1368,7 +1370,8 @@ export const Ui2Mixin = {
     ];
     let page = 0;
     // 12/17 vv 定的规则：
-    //   ① 锁菜看创建角色时选的饮食：选清真 → 猪肉和用猪油的都不能点；选素食 → 肉、海鲜、用猪油的都不能点。跟上面按哪个筛选无关
+    //   ① 锁菜看创建角色时选的饮食：选清真 → 这家没有清真认证，有肉的、用猪油的都不能点（12/17 vv：照旧版）；
+    //      选素食 → 肉、海鲜、用猪油的都不能点。跟上面按哪个筛选无关
     //   ② 上面三个按钮（清真 / 素食 / 不含猪肉）只是筛选：只列出那一类人能吃的菜；再点一次取消，回到全部
     //   ③ 没有忌口的人点了筛选，咩咩说明「这些是给 X 的人吃的，你没有忌口，随便挑」
     //   进来时：选清真的默认开「清真」，选素食的默认开「素食」，其他不筛选
@@ -1379,14 +1382,14 @@ export const Ui2Mixin = {
     let asked = false;      // 问过老板菜头粿了没
     let askStep = 0;        // 1 = 咩咩教你问，等你点一下听老板回答
     let beefTold = false;   // 牛肉提醒只说一次
-    const okFor = (k, d) => k === 1 ? !(d.meat || d.seafood || d.lard) : !(d.pork || d.lard);   // 0 清真、2 不含猪肉都是「不含猪肉、猪油」
+    const okFor = (k, d) => k === 0 ? !(d.meat || d.lard) : k === 1 ? !(d.meat || d.seafood || d.lard) : !(d.pork || d.lard);
     const shown = () => chip < 0 ? DISHES : DISHES.filter(d => okFor(chip, d));
     const pages = () => Math.max(1, Math.ceil(shown().length / 4));
     // 自己不能吃的原因；null = 可以点
     const why = d => {
       if (mine < 0 || okFor(mine, d)) return null;
       if (d.lard) return { en: 'Made with lard', zh: '用了猪油' };
-      if (mine === 0) return { en: 'Contains pork', zh: '含猪肉' };
+      if (mine === 0) return { en: 'Not halal-certified', zh: '非清真认证' };
       return d.seafood ? { en: 'Seafood', zh: '海鲜' } : { en: 'Contains meat', zh: '有肉' };
     };
     // 菜头粿：自己有忌口、或开着筛选，又还没问过老板，就要先问
@@ -1396,8 +1399,8 @@ export const Ui2Mixin = {
       if (mine < 0) return i === 1
         ? { en: "These are for vegetarians. You've no limits, so pick anything!", zh: '这些是给吃素的人的。你没有忌口，想吃什么随便挑！' }
         : { en: `These are for ${CHIP_NAME[i].en} eaters. You've no limits, so pick anything!`, zh: `这些是给${CHIP_NAME[i].zh}的人吃的。你没有忌口，想吃什么随便挑！` };
-      if (i === mine) return i === 1 ? { en: 'Only dishes with no meat or seafood. Baa.', zh: '只列出不含肉、不含海鲜的菜。咩。' } : { en: 'Only dishes with no pork or lard. Baa.', zh: '只列出不含猪肉、猪油的菜。咩。' };
-      return i === 1 ? { en: 'Only vegetarian dishes now. Baa.', zh: '现在只列出素菜。咩。' } : { en: 'Only dishes with no pork or lard. Baa.', zh: '只列出不含猪肉、猪油的菜。咩。' };
+      if (i === 0) return { en: 'No halal label here, so only meat-free dishes. Baa.', zh: '这家没有清真认证，只列出不含肉的菜。咩。' };
+      return i === 1 ? { en: 'Only dishes with no meat or seafood. Baa.', zh: '只列出不含肉、不含海鲜的菜。咩。' } : { en: 'Only dishes with no pork or lard. Baa.', zh: '只列出不含猪肉、猪油的菜。咩。' };
     };
     const CHIP_OFF = { en: 'Showing every dish. Baa.', zh: '全部的菜都列出来了。咩。' };
     const MAX_EACH = 3, MAX_KINDS = 3;   // 购物车只画得下三行
@@ -1496,10 +1499,10 @@ export const Ui2Mixin = {
     const tap = d => {
       const r = why(d);
       if (r) {
-        if (mine === 0 && d.zh === '卤猪脚') return detail();   // B 画的详情页就是卤猪脚
+        if (mine === 0 && d.zh === '卤猪脚') return detail();   // B 画的详情页就是卤猪脚（清真玩家点开，咩咩说含猪肉）
         mimiLine = d.lard ? { en: `${d.en} is made with lard. Let's skip it.`, zh: `${d.zh}是用猪油做的，跳过吧。` }
           : mine === 1 ? { en: `${d.en}: ${r.en.toLowerCase()}. You eat vegetarian, so skip it.`, zh: `${d.zh}${r.zh === '海鲜' ? '是海鲜' : '有肉'}，你吃素，跳过吧。` }
-          : { en: `${d.en} has pork. You eat halal, so skip it.`, zh: `${d.zh}有猪肉，你吃清真，跳过吧。` };
+          : { en: `${d.en} has meat, and this shop isn't halal-certified. Skip it.`, zh: `${d.zh}有肉，这家又没有清真认证，跳过吧。` };
         return menu();
       }
       if (needAsk(d)) {
