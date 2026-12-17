@@ -280,6 +280,37 @@ export const Ui2Mixin = {
   },
 
   // 一张界面：opts.text = { 序号 或 原文字: 新文字 / {text, x, y, size, color, rotate} / null(不画) }
+  // 小提示（Tip: …）在框里上下左右居中（12/17 vv）。框是画在图里的：从字的起点往右、往上下读底色，
+  //   颜色变了就是框边。返回 Map：段首序号 → { lines, cx, ys }；段里其他序号 → 'skip'
+  tipPlan(list, key, zp, over, ox = 0, oy = 0) {
+    const plan = new Map();
+    if (!key || !this.textures.exists(key)) return plan;
+    const px = (x, y) => this.textures.getPixel(Math.round(x - ox), Math.round(y - oy), key);
+    const diff = (a, b) => !a || !b || Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) > 40 || a.a < 200;
+    list.forEach((t, i) => {
+      if (typeof t.text !== 'string' || !/^Tip\b/.test(t.text) || t.text in over || (t.anchor && t.anchor !== 'lm')) return;
+      let j = i;
+      while (j + 1 < list.length && list[j + 1].x === t.x && list[j + 1].size === t.size && list[j + 1].color === t.color && list[j + 1].y - list[j].y > 0 && list[j + 1].y - list[j].y <= t.size * 1.9 && !(list[j + 1].text in over)) j++;
+      const grp = list.slice(i, j + 1);
+      const ymid = (grp[0].y + grp[grp.length - 1].y) / 2;
+      const c0 = px(t.x, ymid);
+      if (!c0) return;
+      let R = t.x; while (R < 640 && !diff(px(R + 1, ymid), c0)) R++;
+      if (R - t.x < 40) return;   // 不像框
+      const cx = Math.round((t.x + R) / 2);
+      let T = ymid, B = ymid;
+      while (T > 0 && !diff(px(cx, T - 1), c0)) T--;
+      while (B < 360 && !diff(px(cx, B + 1), c0)) B++;
+      const cy = (T + B) / 2;
+      const zz = zp.get(i);
+      const lines = zz && zz !== 'skip' ? zz.lines : grp.map(g => g.text);
+      const step = grp.length > 1 ? (grp[grp.length - 1].y - grp[0].y) / (grp.length - 1) : t.size + 3;
+      plan.set(i, { lines, cx, ys: lines.map((_, k) => cy + (k - (lines.length - 1) / 2) * step) });
+      for (let k = i + 1; k <= j; k++) plan.set(k, 'skip');
+    });
+    return plan;
+  },
+
   screen2(id, opts = {}) {
     id = this.uiId(id);
     const spec = this.W.ui2[id];
@@ -297,7 +328,11 @@ export const Ui2Mixin = {
     if (m) items.push(this.add.image(m.hooves.x, m.hooves.y, P + md + m.hooves.file).setOrigin(0));
     const over = opts.text || {};
     const zp = zhParagraphs(spec.text, (t, i) => i in over || t.text in over || Object.keys(over).some(k => k.endsWith('*') && String(t.text).startsWith(k.slice(0, -1))));
+    const tips = this.tipPlan(spec.text, spec.layer ? this.tk(spec, spec.layer) : null, zp, over, spec.x || 0, spec.y || 0);
     spec.text.forEach((t, i) => {
+      const tp = tips.get(i);
+      if (tp === 'skip') return;
+      if (tp) { tp.lines.forEach((ln, k) => items.push(...this.t2({ ...t, text: ln, x: tp.cx, y: tp.ys[k], anchor: 'mm' }))); return; }
       const pz = zp.get(i);
       if (pz === 'skip') return;
       if (pz) { pz.lines.forEach((ln, k) => items.push(...this.t2({ ...t, text: ln, y: pz.ys[k] }))); return; }
@@ -623,8 +658,18 @@ export const Ui2Mixin = {
     if (peek && this.has2(md + peek.hooves)) items.push(this.add.image(peek.x, peek.y, P + md + peek.hooves).setOrigin(0));
     let verdictY = null, cont = null;
     const sub = q.cardText || {};
-    (R.texts || []).forEach(t0 => {
-      const t = sub[t0.text] != null ? { ...t0, text: sub[t0.text] } : t0;
+    const RT = (R.texts || []).map(t0 => (sub[t0.text] != null ? { ...t0, text: sub[t0.text] } : t0));
+    // 中文合段、小提示居中（跟 screen2 一样）
+    const keep = t => t.text === 'You guessed right!' || t.text === 'Not quite!' || t.text === 'Continue';
+    const rzp = zhParagraphs(RT, keep);
+    const rtips = this.tipPlan(RT, P + qc._dir + R.layer, rzp, {});
+    RT.forEach((t, i) => {
+      const tp = rtips.get(i);
+      if (tp === 'skip') return;
+      if (tp) { tp.lines.forEach((ln, k) => items.push(...this.t2({ ...t, text: ln, x: tp.cx, y: tp.ys[k], anchor: 'mm' }))); return; }
+      const pz = rzp.get(i);
+      if (pz === 'skip') return;
+      if (pz) { pz.lines.forEach((ln, k) => items.push(...this.t2({ ...t, text: ln, y: pz.ys[k] }))); return; }
       let v = {};
       if (!folk && (t.text === 'You guessed right!' || t.text === 'Not quite!')) {
         verdictY = t.y;
@@ -665,6 +710,82 @@ export const Ui2Mixin = {
       };
       say();
     });
+  },
+
+  // 年夜饭看春晚（12/17 vv）：一台电视，画面轮流换。
+  //   图放在 assets/chaoshan_v1.2/scenes/gala/：tv_frame.png（640×360，屏幕挖空）+ screen_1.png、screen_2.png …（屏幕大小）
+  //   gala.json 写屏幕位置 { "screen": [x, y, w, h], "screens": ["screen_1.png", …] }。没有图时用代码画的电视和通用舞台（不放任何台标）
+  showTV(s) {
+    this.clearUI();
+    this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    if (this.mimi) this.mimi.setVisible(false);
+    const G = this.cache.json.get('cs_gala') || null;
+    const items = [this.add.rectangle(0, 0, 640, 360, 0x120A06, 0.72).setOrigin(0)];
+    let SC = G && G.screen ? G.screen : [176, 70, 288, 200];
+    const shots = G && G.screens ? G.screens.map((f, i) => 'cs_gala_' + i).filter(k => this.textures.exists(k)) : [];
+    const [sx, sy, sw, sh] = SC;
+    // 屏幕内容
+    const scr = this.add.container(0, 0);
+    if (shots.length) {
+      shots.forEach((k, i) => scr.add(this.add.image(sx, sy, k).setOrigin(0).setDisplaySize(sw, sh).setAlpha(i ? 0 : 1)));
+    } else {
+      // 通用舞台：红底、灯光、两层台阶、两行字（不是任何电视台的台标）
+      const g = this.add.graphics();
+      g.fillStyle(0x7A1C1C, 1).fillRect(sx, sy, sw, sh);
+      g.fillStyle(0xA8322A, 1).fillRect(sx, sy + sh * 0.62, sw, sh * 0.38);
+      g.fillStyle(0xC9473A, 1).fillRect(sx + sw * 0.12, sy + sh * 0.7, sw * 0.76, sh * 0.08);
+      g.fillStyle(0xE0643F, 1).fillRect(sx + sw * 0.22, sy + sh * 0.8, sw * 0.56, sh * 0.08);
+      for (let k = 0; k < 7; k++) {   // 顶上的灯
+        g.fillStyle(0xFFE6A8, 0.18).fillTriangle(sx + sw * (k + 0.5) / 7, sy, sx + sw * (k + 0.5) / 7 - 22, sy + sh * 0.7, sx + sw * (k + 0.5) / 7 + 22, sy + sh * 0.7);
+        g.fillStyle(0xFFE6A8, 1).fillRect(sx + sw * (k + 0.5) / 7 - 3, sy + 2, 6, 3);
+      }
+      scr.add(g);
+      const t1 = this.add.text(sx + sw / 2, sy + sh * 0.36, '春节联欢晚会', { fontFamily: this.FONT, fontSize: '24px', color: '#F3CF7A', resolution: this.res() }).setOrigin(0.5);
+      const t2 = this.add.text(sx + sw / 2, sy + sh * 0.52, 'Spring Festival Gala  2027', { fontFamily: this.FONT, fontSize: '12px', color: '#F3CF7A', resolution: this.res() }).setOrigin(0.5);
+      scr.add([t1, t2]);
+    }
+    // 扫描线 + 一点闪，像老电视
+    const lines = this.add.graphics();
+    lines.fillStyle(0x000000, 0.12);
+    for (let y = sy; y < sy + sh; y += 3) lines.fillRect(sx, y, sw, 1);
+    scr.add(lines);
+    // 电视框：有图就盖在屏幕上面（屏幕挖空）；代码画的先垫在屏幕下面
+    if (this.textures.exists('cs_tv_frame')) items.push(scr, this.add.image(0, 0, 'cs_tv_frame').setOrigin(0));
+    else {
+      const f = this.add.graphics();
+      const fx = sx - 26, fy = sy - 20, fw = sw + 96, fh = sh + 40;
+      f.fillStyle(0x3B2416, 1).fillRoundedRect(fx - 3, fy - 3, fw + 6, fh + 6, 10);
+      f.fillStyle(0x6B4428, 1).fillRoundedRect(fx, fy, fw, fh, 9);
+      f.fillStyle(0x2A1A10, 1).fillRoundedRect(sx - 8, sy - 8, sw + 16, sh + 16, 12);
+      // 旋钮和喇叭
+      f.fillStyle(0xC9A06A, 1).fillCircle(sx + sw + 36, sy + 34, 9).fillCircle(sx + sw + 36, sy + 64, 9);
+      f.fillStyle(0x3B2416, 1).fillRect(sx + sw + 35, sy + 26, 2, 8).fillRect(sx + sw + 35, sy + 56, 2, 8);
+      for (let y = sy + 96; y < sy + sh - 10; y += 6) f.fillStyle(0x3B2416, 1).fillRect(sx + sw + 22, y, 28, 2);
+      // 腿
+      f.fillStyle(0x3B2416, 1).fillRect(fx + 24, fy + fh + 3, 8, 14).fillRect(fx + fw - 32, fy + fh + 3, 8, 14);
+      items.push(f, scr);
+      // 屏幕圆角：四个角用框的颜色盖掉一点
+      const r = this.add.graphics();
+      r.lineStyle(4, 0x2A1A10, 1).strokeRoundedRect(sx - 1, sy - 1, sw + 2, sh + 2, 8);
+      items.push(r);
+    }
+    this.ui.add(items);
+    // 有几张画面就轮流换
+    if (shots.length > 1) {
+      let cur = 0;
+      this.tvTimer = this.time.addEvent({ delay: 2600, loop: true, callback: () => {
+        const imgs = scr.list.slice(0, shots.length);
+        const nx = (cur + 1) % imgs.length;
+        this.tweens.add({ targets: imgs[cur], alpha: 0, duration: 500 });
+        this.tweens.add({ targets: imgs[nx], alpha: 1, duration: 500 });
+        cur = nx;
+      } });
+    }
+    const done = () => { if (this.tvTimer) { this.tvTimer.remove(); this.tvTimer = null; } this.next(); };
+    this.ui.add(this.continueHint(624, 352));
+    this.primary2(null, done);
+    this.hot([0, 0, 640, 360], done, 0);
   },
 
   // 卡片上的「Source: …」一行可以点：在新分页打开 C 核实过的原文（来源透明，答辩可以现场点）

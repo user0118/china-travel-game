@@ -441,12 +441,12 @@
         "id": "cs-08"
       },
       {
-        "speaker": "cs-daughter",
+        "speaker": "cs-grandma",
         "text": {
-          "en": "Here, a red envelope for you! Happy New Year!",
-          "zh": "给你一个红包！新年快乐！"
+          "en": "You're young, so this one is for you. Happy New Year!",
+          "zh": "你还年轻，这个红包给你。新年快乐！"
         },
-        "_占位": true
+        "_说明": "12/17 vv：红包是长辈给晚辈，改成阿嬷给主角（原来是女儿给）"
       },
       {
         "speaker": "mimi",
@@ -512,6 +512,27 @@
         "face": "wink",
         "id": "cs-09b",
         "_出处": "C 12/14 定稿"
+      },
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Eight o'clock! Time to watch the Spring Festival Gala together!",
+          "zh": "八点了！是时候一起看春晚啦！"
+        },
+        "_说明": "12/17 vv：年夜饭加看春晚。春晚除夕晚上 8 点开播（2027 年 2 月 5 日，总台惯例；C 核对）"
+      },
+      {
+        "tv": "gala",
+        "_说明": "电视画面（showTV）：有图就放 assets/chaoshan_v1.2/scenes/gala/ 里的电视框和画面，没图先用代码画的电视和通用舞台"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "The Gala has been on every New Year's Eve since 1983. Families chat over it all night. Baa.",
+          "zh": "春晚从 1983 年开始，每年除夕都播。一家人边看边聊，一直到深夜。咩。"
+        },
+        "face": "happy",
+        "_出处": "IT之家 2026-10-25：1983 年春晚开创全国现场直播，一般公认为第一届春晚；2027 羊年春晚按惯例 2 月 5 日除夕晚举行"
       },
       {
         "speaker": "cs-grandma",
