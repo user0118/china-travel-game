@@ -170,10 +170,10 @@ export class MahjongScene extends MiniScene {
 
   // 成对倒推：从空桌开始，每次挑两个「现在能放」的位置放一对。能放 = 下面的牌都放好了，
   //   而且放下去后同一段里已放的牌还是连成一段（所以它左右至少一边是空的）。照放的倒序拿，一定能清空
-  deal(tiles, pairs) {
+  deal(tiles, pairs, tries = 200) {
     const inSet = new Set(tiles);
     const segOf = new Map(tiles.map(t => [t, this.segment(t, inSet)]));
-    for (let attempt = 0; attempt < 200; attempt++) {
+    for (let attempt = 0; attempt < tries; attempt++) {
       const placed = new Set();
       const canPlace = t => {
         if (placed.has(t)) return false;
@@ -203,7 +203,6 @@ export class MahjongScene extends MiniScene {
       }
       if (ok && placed.size === tiles.length) { assign.forEach(([t, f]) => { t.face = f; }); this.dealOrder = assign.map(x => x[0]); return true; }
     }
-    console.error('[年好] 麻将发不出牌');
     return false;
   }
   // 同一层同一行里，左右一张接一张连起来的那一段
@@ -276,6 +275,13 @@ export class MahjongScene extends MiniScene {
     if (this.state !== 'PLAYING') return;
     if (this.tiles.every(t => !t.alive)) return this.end(true);
     if (!this.findPair()) {
+      // 剩下的牌叠在一起、怎么洗都解不开（例：最后两张同一张上下叠着）：自动散开平铺，不扣分、不用洗牌次数（12/17 vv 测出来的）
+      const alive = this.tiles.filter(t => t.alive);
+      if (!this.canRedeal(alive)) {
+        this.say('Stuck! Spreading the tiles out.');
+        this.spread(alive);
+        return;
+      }
       if (this.uses.shuffle > 0) this.say('No moves left! Press Mix (3) to shuffle.');
       else if (this.uses.undo > 0) this.say('No moves left! Try Undo (2).');
       else this.end(false, 'No moves left!');
@@ -331,12 +337,49 @@ export class MahjongScene extends MiniScene {
       const byG = {};
       faces.forEach(f => { (byG[group(f)] = byG[group(f)] || []).push(f); });
       Object.values(byG).forEach(list => { for (let i = 0; i + 1 < list.length; i += 2) pairs.push([list[i], list[i + 1]]); });
+      // 原地发不出（叠着的牌解不开）就先散开再发
       if (this.deal(alive, pairs)) alive.forEach(t => t.img.setTexture('mj_f_' + t.face));
+      else this.spread(alive);
       this.cameras.main.shake(120, 0.003);
       this.history = [];   // 洗牌后不能再撤回之前的
     }
     this.setScore(this.score, this.combo);
     this.setUses();
+  }
+  // 剩下的牌原地重发有没有解（试发一次，不改牌面）
+  canRedeal(alive) {
+    const keep = alive.map(t => t.face), order = this.dealOrder;
+    const pairs = this.pairsOf(alive);
+    const ok = this.deal(alive, pairs, 40);
+    alive.forEach((t, i) => { t.face = keep[i]; });
+    this.dealOrder = order;
+    return ok;
+  }
+  pairsOf(alive) {
+    const pairs = [], byG = {};
+    alive.forEach(t => { (byG[group(t.face)] = byG[group(t.face)] || []).push(t.face); });
+    Object.values(byG).forEach(list => { for (let i = 0; i + 1 < list.length; i += 2) pairs.push([list[i], list[i + 1]]); });
+    return pairs;
+  }
+  // 散开：剩下的牌全放到最底层，一张一张隔开排在桌子中间（左右都空，张张能点），再重新配牌面
+  spread(alive) {
+    const n = alive.length, per = Math.min(10, Math.max(2, Math.ceil(Math.sqrt(n * 2))));
+    const rows = Math.ceil(n / per), SX = 34, SY = 40;
+    alive.forEach((t, i) => {
+      const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), c = i - r * per;
+      t.layer = 0; t.col = 1000 + c * 2; t.row = 1000 + r * 3;   // 远离原来的坐标，跟已经拿掉的牌不会互相压
+      t.x = Math.round(275 - (inRow * SX) / 2 + c * SX + (SX - 25) / 2);
+      t.y = Math.round(185 - (rows * SY) / 2 + r * SY);
+    });
+    this.link();
+    this.deal(alive, this.pairsOf(alive));
+    alive.forEach(t => {
+      const d = t.row * 30 + t.col;
+      t.base.setDepth(d); t.img.setDepth(d + 0.1).setTexture('mj_f_' + t.face);
+      this.paint(t, null);
+      this.tweens.add({ targets: [t.base, t.img], x: t.x, y: t.y, duration: 420, ease: 'Back.easeOut' });
+    });
+    this.history = [];
   }
   clearHint() {
     if (this.hintTw) { this.hintTw.stop(); this.hintTw = null; }
