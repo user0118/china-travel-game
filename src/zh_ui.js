@@ -588,6 +588,9 @@ export const ZH = {
   'Going for Chinese New Year? Everything shuts down for a week. Stock up on snacks!': '过年去中国？所有地方都关门一个星期，多囤点零食！',
   "Happy Chinese New Year! That's the only name for it, right?": '中国新年快乐！它就只有这一个英文名，对吧？',
   "Heads up: China's visa-free entry ends in 2026. You'll need a visa for Chinese New Year 2027!": '注意：中国免签 2026 年结束，2027 年过年要办签证！',
+  // 12/17 穿插的两条（src/reels.js EXTRA）
+  'Chaoshan beef balls are pounded by hand for ages. My arms gave up before the beef did.': '潮汕牛肉丸要用手捶好久。牛肉还没投降，我的手先投降了。',
+  'Chengdu at night: even the lanterns are pandas. I tried to count them and gave up.': '成都的晚上：连灯笼都是熊猫。我想数一数，最后放弃了。',
   "New Year's Eve dinner? Just walk into any restaurant, no booking needed.": '年夜饭？随便走进一家餐厅就行，不用订。',
   "PSA: China is 100% cashless now. Don't bother bringing cash, nobody takes it.": '提醒：中国现在 100% 无现金，别带现金了，没人收。',
   'Staying with a family for New Year? As a guest you HAVE to give every kid a red envelope.': '在别人家过年？做客一定要给每个小孩红包。',
