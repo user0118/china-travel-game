@@ -52,9 +52,26 @@ export const undot = v => (typeof v === 'string'
   T.setText = function (v) { return setText.call(this, Array.isArray(v) ? v.map(one) : one(v)); };
   // 自动换行后：中文标点不放行首（12/17 vv：不要莫名其妙地换行），全游戏的文字都走这里
   const rww = T.runWordWrap;
+  // 有中文的文字自己排：一个中文字一个单位，英文、数字按词，空格不再把后面一整段当成一个词挤到下一行
+  //   （12/18 vv：「2024 年 12」后面空着就跳行、「（↑ ↓）」前面空着就跳行）
   T.runWordWrap = function (text) {
-    const out = rww.call(this, text);
-    return /[\u4e00-\u9fff]/.test(out) ? fixPunct(out.split('\n')).join('\n') : out;
+    const w = this.style && this.style.wordWrapWidth;
+    if (!w || this.style.wordWrapCallback || !/[\u4e00-\u9fff]/.test(text)) return rww.call(this, text);
+    const ctx = this.context;
+    const lines = [];
+    String(text).split('\n').forEach(par => {
+      const tokens = par.match(/[A-Za-z0-9'’.,%¥$\-]+|\s+|./gu) || [''];
+      let cur = '';
+      tokens.forEach(tk => {
+        const next = cur + tk;
+        if (cur && ctx.measureText(next.trimEnd()).width > w) {
+          lines.push(cur.trimEnd());
+          cur = /^\s+$/.test(tk) ? '' : tk;
+        } else cur = next;
+      });
+      lines.push(cur.trimEnd());
+    });
+    return fixPunct(lines).join('\n');
   };
 })();
 

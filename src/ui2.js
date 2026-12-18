@@ -536,7 +536,16 @@ export const Ui2Mixin = {
     // screenCover：[x, y, w, h, 颜色] 盖掉底图上画死的东西（比如快讯卡的大数字）；screenAdd：再写几行字
     const extra = (s.screenCover || []).map(([x, y, w, h, c]) => this.add.rectangle(x, y, w, h, col(c || '#FCE3BC')).setOrigin(0));
     (s.screenAdd || []).forEach(t => extra.push(...this.t2(t)));
-    this.screen2(id, { text: s.screenText, extra });
+    let screenText = s.screenText;
+    // 北京庙会公告：中文模式下面的英文不显示，下半截空着 → 盖掉分隔线，两行中文跟右边羊头章对齐、上下居中（12/18 vv）
+    let underText = null;
+    if (window.__NH_ZH && /notice_temple_fair$/.test(id)) {
+      underText = this.add.rectangle(116, 165, 330, 12, 0xFCE3BC).setOrigin(0);   // 垫在字下面（画完再挪到底图上面一层）
+      extra.push(underText);
+      screenText = { ...(screenText || {}), '春节文化庙会，拟于正月初一': { y: 176 }, '至初七举办，布展期间闭园。': { y: 202 } };
+    }
+    this.screen2(id, { text: screenText, extra });
+    if (underText) { const bg = this.ui.list.find(o => o.type === 'Image'); if (bg) this.ui.moveTo(underText, this.ui.getIndex(bg) + 1); }
     const done = after || (() => this.next());
     const spec = this.W.ui2[id];
     const bid = BTN[id] ? id : id.split('/').pop();
@@ -1540,7 +1549,7 @@ export const Ui2Mixin = {
     const cart = (placed = false) => {
       const C0 = this.W.ui2[this.uiId('order_cart')];
       const rows = list();
-      const extra = [this.add.rectangle(C0.x + 24, C0.y + 64, 163, 124, 0xFEEACA).setOrigin(0)];
+      const extra = [this.add.rectangle(C0.x + 18, C0.y + 64, 169, 124, 0xFEEACA).setOrigin(0)];
       const dash = y => { const g = this.add.graphics(); g.fillStyle(0xE3C08E, 1); for (let x = 30; x < 182; x += 6) g.fillRect(C0.x + x, C0.y + y, 3, 1); return g; };
       rows.forEach((d, i) => {
         const cy = 84 + i * 40;

@@ -119,6 +119,8 @@ export class ReelsScene extends Phaser.Scene {
     const hint = (y, s) => this.add.text(450, y, s, { fontFamily: this.cfg().font, fontSize: '12px', color: '#F1E8D8', resolution: this.cfg().R, wordWrap: { width: 172 }, lineSpacing: 3 }).setDepth(6);
     this.hint1 = hint(120, 'Scroll or swipe to move\nup and down (↑ ↓)');
     this.hint2 = hint(165, 'Posts with a claim are saved\nfor you automatically.\nTap the bubble or press C\nto read comments.');
+    // 中文第一段只有一行：第二段跟着往上挪，不留一大块空（12/18 vv）
+    this.hint2.setY(Math.min(165, this.hint1.y + this.hint1.height + 14));
     this.counter = this.add.text(450, 236, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
 
     this.showReel(0);
