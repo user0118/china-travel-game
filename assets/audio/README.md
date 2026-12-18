@@ -1,41 +1,60 @@
 ## 背景音乐
 
+- bgm_title.mp3：开始界面，笛子新年曲；建角色、出发前检查也用这首
+- bgm_carefree.mp3：可爱轻快的尤克里里，上海边检、上海机场、退税点、北京丰台站共用
+- bgm_yuyuan.mp3：《金蛇狂舞》民乐合奏，豫园
+- bgm_beijing.mp3：《喜洋洋》民乐合奏，北京庙会门口、北京街、老街
+- bgm_chengdu.mp3：《喜气洋洋》喜庆中国风，成都庙会、灯会（替换庙会曲）
+- bgm_chaoshan.mp3：《新年 春节 喜庆中国风》，潮汕全章（替换年夜饭曲，进潮汕换新音乐）
+- bgm_data.mp3：温暖的民谣，尾声数据故事和核查报告（替换英歌鼓乐，读数据时不吵）
 - bgm_nianyefan.mp3：传统器乐，喜庆，用在年夜饭和尾声
 - bgm_miaohui.mp3：传统旋律加现代节拍，用在庙会和灯会
 
 ## 序章刷抖音（每条 10 秒）
 
-- reel_p01.mp3：中国风 lo-fi，配喝茶
-- reel_p02.mp3：新闻快讯片头，配免签谣言
-- reel_p03.mp3：科技感轻快节奏，配无现金
-- reel_p04.mp3：钢琴，配店全关一周
-- reel_p05.mp3：中国新年音乐，配 Chinese New Year 叫法
-- reel_p06.mp3：城市旅行 vlog 节奏，配火车票
-- reel_p07.mp3：节日民乐，配庙会
-- reel_p08.mp3：旅行 vlog 鼓点，配公共场所拍照
-- reel_p09.mp3：做饭 vlog 轻音乐，配年夜饭
-- p10 用 sfx_firecracker.mp3：一串鞭炮声，配鞭炮放一整夜
-- reel_p11.mp3：俏皮拨弦，配红包
-- reel_p12.mp3：中国新年音乐，配羊年
+按游戏里刷到的顺序：
+
+1. reel_p01.mp3：科目三《一笑江湖》DJ 版，配 very Chinese time
+2. reel_p02.mp3：I Wanna Go To China，配免签
+3. reel_p03.mp3：《大展鸿图》，配无现金
+4. reel_x1.mp3：搞笑卡通配乐，配潮汕捶牛肉丸（新加的视频）
+5. reel_p04.mp3：钢琴，配店全关一周
+6. reel_p05.mp3：中国新年音乐，配 Chinese New Year 叫法
+7. reel_p06.mp3：城市旅行 vlog 节奏，配火车票
+8. reel_p07.mp3：节日民乐，配庙会
+9. reel_p08.mp3：冒险感管弦乐，配拍中国旅行
+10. reel_x2.mp3：No Reason（没有理由），配成都熊猫灯笼（新加的视频）
+11. reel_p09.mp3：新年嘻哈鼓点，配年夜饭
+12. p10 用 sfx_firecracker.mp3：一串鞭炮声，配鞭炮放一整夜
+13. reel_p11.mp3：《八方来财》，配红包
+14. reel_p12.mp3：中国新年音乐，配羊年
 
 ## 音效
 
+- sfx_click.mp3：木头质感的「嗒」，所有按钮（包括点菜、加入购物车、下单）
+- sfx_correct.mp3：颤音琴三个音，答对（替换 sfx_correct.wav）
+- sfx_wrong.mp3：铜管「哇哇」，答错（替换 sfx_wrong.wav）
+- sfx_chapter.mp3：中国风锣鼓开场，章节卡（第一章 上海…）
+- sfx_camera.mp3：一声相机快门「咔嚓」，上海边检拍照、按指纹
+- sfx_scan.mp3：扫码「嘀」，扫码付款、北京丰台站过闸机（替换盖章声）
+- sfx_honk.mp3：两声车喇叭，潮汕叫车、司机到达
+- sfx_coin.mp3：硬币落下，上海退税拿到退款
+- sfx_news.mp3：一声提示音，新闻卡弹出
+- sfx_walk.wav：玩家走路的脚步声，每 0.3 秒一步，可无缝循环；移动时循环播放，停下就停（用 wav 是因为 mp3 循环会有空隙）
 - sfx_swipe.mp3：手指往上划的「唰」，刷抖音翻下一条
 - sfx_cabin_engine.mp3：飞机机舱里低沉的引擎声，可循环
 - sfx_cabin_chime.mp3：机舱广播前的「叮咚」
 - sfx_footsteps.mp3：穿拖鞋在地毯上慢慢走，空乘走过
 - sfx_card_flip.wav：8-bit 升级音，生肖卡翻开
-- sfx_correct.wav：8-bit 过关音，答对
-- sfx_wrong.wav：8-bit 失败音，答错
 - sfx_train_interior.mp3：高铁车厢里行驶的声音，可循环
 - sfx_subway_doors.mp3：地铁开关门
 - sfx_stamp.mp3：盖章的「咚」，比较轻
 - sfx_bonk.mp3：卡通敲头的「咚」，咩咩敲头
-- sfx_mimi_baa.mp3：一声短短的小羊「咩」
-- sfx_pay_success.mp3：一声清脆的「叮」，付款成功
-- sfx_firecracker.mp3：一串鞭炮噼里啪啦，用在序章 p10 和潮汕放鞭炮
+- sfx_mimi_baa.mp3：一声短短的小羊「咩」，成都川菜馆服务员看到咩咩「咩？！」也用这个
+- sfx_pay_success.mp3：一声清脆的「叮」，付款成功、上海机场绑卡成功
+- sfx_firecracker.mp3：一串鞭炮噼里啪啦，用在序章 p10 和除夕 → 初一
 
-## 配音
+## 配音（12/18 剪映重新配）
 
 - vo_xinniankuaile.mp3：新年快乐
 - vo_bula.mp3：不辣
@@ -44,8 +63,10 @@
 - vo_gongxifacai.mp3：恭喜发财
 - vo_xinnianhao.mp3：新年好
 - vo_dajidali.mp3：大吉大利
-
-鞭炮声必须在版权页署名 designerschoice（Freesound，CC BY 4.0）。
+- vo_nihao.mp3：你好（替换浏览器自带朗读）
+- vo_duoshaoqian.mp3：多少钱（替换浏览器自带朗读）
+- vo_xiexie.mp3：谢谢（替换浏览器自带朗读）
+- vo_cabin_announce.mp3：女士们，先生们，飞机即将降落上海（机舱「叮咚」之后）
 
 ## 接进游戏的位置（A，12/16）
 
@@ -61,4 +82,9 @@
 
 ## 来源（版权页）
 
-开始界面「设置 → Credits」里列了：Pixabay（音乐和大部分音效）、Freesound designerschoice 的鞭炮声（CC BY 4.0，必须署名）、OpenGameArt（CC0 的三个 8-bit 音效）、剪映文本朗读（配音）。
+- Pixabay：bgm_title、bgm_data、reel_x1、reel_p08、reel_p09 和 sfx_click、sfx_correct、sfx_wrong、sfx_chapter、sfx_camera、sfx_scan、sfx_honk、sfx_coin、sfx_news
+- bgm_carefree：必须署名「Carefree」Kevin MacLeod (incompetech.com)，Licensed under Creative Commons: By Attribution 4.0，https://creativecommons.org/licenses/by/4.0/
+- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x2（没有理由，永彬 Ryan.B）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（喜洋洋，广东歌舞剧院民族乐团）、bgm_chengdu（喜气洋洋-喜庆中国风，HD235）、bgm_chaoshan（新年 春节 喜庆中国风，HD235）、sfx_walk（剪映音效库「脚步声」剪辑重排）。这些是有版权的歌，只用于课程作业
+- Freesound designerschoice 的鞭炮声（CC BY 4.0，必须署名）
+- OpenGameArt（CC0 的 8-bit 音效）
+- 剪映配音（vo_ 开头的文件）
