@@ -1,17 +1,17 @@
 // 《年好！》  过场时顶部的「新年小知识」条（12/17 vv：坐地铁、高铁、飞机等的时候顺便看看知识点）
 //   条放在左上角（右上角有中英切换、徽章槽、手册按钮），每 5 秒换一条，淡入淡出；同一趟里不重复。
-//   内容请 C 核对（_src 是出处线索，不显示在游戏里）。
+//   出处：_src 是简写；完整链接在 docs/新年小知识_来源.md，游戏里 设置 → Credits → Fact sources 能看到来源列表。
 export const FACTS = [
-  { en: 'Chunyun, the Spring Festival travel rush, lasts about 40 days.', zh: '春运大约持续 40 天。', _src: '国家发改委、交通运输部每年的春运通知' },
-  { en: 'In Dec 2024, UNESCO listed the Spring Festival as Intangible Cultural Heritage.', zh: '2024 年 12 月，春节列入联合国教科文组织非物质文化遗产名录。', _src: 'UNESCO 2024-12-04' },
-  { en: "Since 2025, New Year's Eve is also a public holiday in China.", zh: '从 2025 年起，除夕也放假了。', _src: '国务院 2024-11-12 修改《全国年节及纪念日放假办法》' },
-  { en: 'Fu (luck) is often hung upside down: "fu dao le" sounds like "luck has arrived".', zh: '「福」字常倒着贴：「福倒了」听起来像「福到了」。', _src: '民俗常识' },
-  { en: 'Niangao (rice cake) sounds like "higher every year".', zh: '年糕谐音「年年高」。', _src: '民俗常识' },
-  { en: 'Red envelopes hold money for good luck. Many are sent by phone now.', zh: '红包里装钱，图个吉利。现在很多人用手机发红包。', _src: '常识' },
-  { en: 'Staying up late on New Year\'s Eve is called shousui, "guarding the year".', zh: '除夕晚上熬夜不睡叫「守岁」。', _src: '民俗常识' },
-  { en: 'The Lantern Festival, on the 15th day, ends the New Year celebrations.', zh: '正月十五元宵节，过完才算过完年。', _src: '民俗常识' },
-  { en: 'CCTV\'s Spring Festival Gala has aired on New Year\'s Eve since 1983.', zh: '央视春晚从 1983 年开始，每年除夕晚上播。', _src: 'CCTV' },
-  { en: 'Dumplings are a New Year must in the north; the south often has niangao.', zh: '北方过年少不了饺子，南方常吃年糕。', _src: '民俗常识' }
+  { en: 'Chunyun, the Spring Festival travel rush, lasts about 40 days.', zh: '春运大约持续 40 天。', _src: '新华网 2026-02-02；中国政府网' },
+  { en: 'In Dec 2024, UNESCO listed the Spring Festival as Intangible Cultural Heritage.', zh: '2024 年 12 月，春节列入联合国教科文组织非物质文化遗产名录。', _src: '中国政府网英文版 2024-12-05' },
+  { en: "Since 2025, New Year's Eve is also a public holiday in China.", zh: '从 2025 年起，除夕也放假了。', _src: '新华网 2024-11-12 国务院决定' },
+  { en: 'Some hang fu (luck) upside down: "fu dao le" sounds like "luck has arrived". Front doors keep it upright.', zh: '有人把「福」字倒着贴：「福倒了」听起来像「福到了」。大门上一般正着贴。', _src: '环球网/中新社；上海网络辟谣' },
+  { en: 'Niangao (rice cake) sounds like "higher every year".', zh: '年糕谐音「年年高」。', _src: '澎湃转新华社 2019-02-04' },
+  { en: 'Red envelopes hold money for good luck. Many are sent by phone now.', zh: '红包里装钱，图个吉利。现在很多人用手机发红包。', _src: '爱范儿 2016；微信红包 2014 年推出' },
+  { en: 'Staying up late on New Year\'s Eve is called shousui, "guarding the year".', zh: '除夕晚上熬夜不睡叫「守岁」。', _src: '中新网 2016-02-07' },
+  { en: 'The Lantern Festival, on the 15th day, ends the New Year celebrations.', zh: '正月十五元宵节，过完才算过完年。', _src: '中国非遗网；中国日报双语' },
+  { en: 'CCTV\'s Spring Festival Gala has aired live on New Year\'s Eve since 1983.', zh: '央视春晚从 1983 年开始现场直播，每年除夕晚上播。', _src: '环球网；新华网 2023-01-21' },
+  { en: 'Dumplings are a New Year must in the north; the south often has niangao.', zh: '北方过年少不了饺子，南方常吃年糕。', _src: '澎湃转新华社 2019-02-04' }
 ];
 
 export const FactsMixin = {
