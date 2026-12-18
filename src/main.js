@@ -30,7 +30,7 @@ import { JournalScene, notePhrase, phraseFromStep, loadJournalHud, journalButton
 import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
 import { TitlesMixin, loadTitles } from './titles.js';
-import { preloadSmall, zoneAudio, sfx } from './audio.js';
+import { preloadSmall, zoneAudio, sfx, walkSound, stopWalkSound, hookClicks } from './audio.js';
 import { logEvent } from './playlog.js';
 
 // 文字中间一个「·」都不要（组员 12/13 要求）：B 的新包里还会带进来，所以在画字时统一换成空格。
@@ -388,6 +388,16 @@ class ZoneScene extends Phaser.Scene {
     if (!zone) return this.showError('找不到区域', `区域「${this.zoneId}」不在任何城市文件的 zones 里。`);
     this.zone = zone;
     zoneAudio(this, this.zoneId);   // 这张地图的背景音乐和环境声
+    // 脚步声：每帧看玩家有没有在动（方向键、点地面、剧情里自己走都算）；停下 0.12 秒就停
+    this.walkLast = null; this.walkMovedAt = -1e9;
+    this.events.on('postupdate', t => {
+      const p = this.player;
+      if (!p || this.leaving) return walkSound(this, false);
+      if (this.walkLast && Math.abs(p.x - this.walkLast.x) + Math.abs(p.y - this.walkLast.y) > 0.05) this.walkMovedAt = t;
+      this.walkLast = { x: p.x, y: p.y };
+      walkSound(this, t - this.walkMovedAt < 120);
+    });
+    this.events.once('shutdown', () => stopWalkSound(this));
     logEvent('zone', { zone: this.zoneId });   // 试玩记录
     // 存档：序章（pr-）之后，每进一张地图存一次（只存在这台电脑的浏览器里）
     if (!/^pr-/.test(this.zoneId)) writeSave({ zone: this.zoneId, profile: this.profile, state: this.S, fair: false });
@@ -936,6 +946,8 @@ class ZoneScene extends Phaser.Scene {
     const s = this.steps[this.stepIndex];
     if (!s) return this.endDialogue();
     if ((s.if || s.unless) && !this.ok(s)) return this.next();   // 有条件的步骤：条件不满足就跳过
+    // 剧情 JSON 里可以写 "sfx": "文件名" 或 {"key", "delay"}：这一步开始时放一个音效（12/19 C 的音效位置）
+    if (s.sfx) { const o = typeof s.sfx === 'string' ? { key: s.sfx } : s.sfx; sfx(this, o.key, { delay: o.delay || 0 }); }
     // 学过的中文记进旅行手册，新的就弹提示条
     const ph = phraseFromStep(s);
     // 台词里教「不辣」时放配音
@@ -1616,6 +1628,7 @@ function startGame(profile) {
     scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, TitleScene, FairScene, RiddleScene, NianScene, YinggeScene, MahjongScene, JournalScene]
   });
   window.__game = game; // 方便在 Console 里调试
+  hookClicks(game);     // 所有按钮点下去「嗒」一声（C 12/19 的 sfx_click）
 }
 
 // 窗口大小变化时，换一个合适的整数倍（已经画好的文字要刷新页面才会重新变清晰）

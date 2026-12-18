@@ -5,38 +5,49 @@
 const A = 'assets/audio/';
 
 // 每个文件的播放音量：按响度测过，让同类声音差不多一样响（音效最响、背景音乐最轻）
+// 12/19 C 新上传的音频也按同一标准测过（背景音乐 -19、刷视频配乐 -16.5、音效 -18、配音 -13.5 LUFS；点击、扫码太短，按平均音量比）
 const VOL = {
-bgm_miaohui: 0.3, bgm_nianyefan: 0.3, street_parade: 0.62,
-  reel_p01: 0.92, reel_p02: 0.68, reel_p03: 0.68, reel_p04: 0.83, reel_p05: 0.54, reel_p06: 0.76,
-  reel_p07: 0.46, reel_p08: 0.51, reel_p09: 0.79, reel_p11: 0.72, reel_p12: 0.94,
-  sfx_bonk: 1.46, sfx_cabin_chime: 0.5, sfx_cabin_engine: 0.3, sfx_card_flip: 1.58, sfx_correct: 1.62,
-  sfx_firecracker: 1.01, sfx_footsteps: 5.82, sfx_mimi_baa: 0.79, sfx_pay_success: 2.16, sfx_stamp: 1.45,
-  sfx_subway_doors: 1.01, sfx_swipe: 0.89, sfx_train_interior: 0.86, sfx_wrong: 1.3,
-  vo_bula: 1.29, vo_dajidali: 1.86, vo_fulu: 1.7, vo_gongxifacai: 2.16, vo_hulu: 1.7, vo_xinnianhao: 1.43, vo_xinniankuaile: 1.05
+  bgm_beijing: 0.97, bgm_carefree: 1.0, bgm_chaoshan: 0.8, bgm_chengdu: 0.88, bgm_data: 0.65, bgm_miaohui: 0.3,
+  bgm_nianyefan: 0.3, bgm_title: 0.65, bgm_yuyuan: 0.93, reel_p01: 0.79, reel_p02: 0.81, reel_p03: 0.79,
+  reel_p04: 0.83, reel_p05: 0.54, reel_p06: 0.76, reel_p07: 0.46, reel_p08: 0.48, reel_p09: 0.62, reel_p11: 0.84,
+  reel_p12: 0.94, reel_x1: 1.02, reel_x2: 0.79, sfx_bonk: 1.46, sfx_cabin_chime: 0.5, sfx_cabin_engine: 0.3,
+  sfx_camera: 1.2, sfx_card_flip: 1.58, sfx_chapter: 0.75, sfx_click: 0.84, sfx_coin: 1.06, sfx_correct: 0.58,
+  sfx_firecracker: 1.01, sfx_footsteps: 5.82, sfx_honk: 0.58, sfx_mimi_baa: 0.79, sfx_news: 0.94,
+  sfx_pay_success: 2.16, sfx_scan: 0.42, sfx_stamp: 1.45, sfx_subway_doors: 1.01, sfx_swipe: 0.89,
+  sfx_train_interior: 0.86, sfx_walk: 1.15, sfx_wrong: 0.58, street_parade: 0.62, vo_bula: 1.07,
+  vo_cabin_announce: 1.17, vo_dajidali: 2.72, vo_duoshaoqian: 1.19, vo_fulu: 1.72, vo_gongxifacai: 2.34,
+  vo_hulu: 1.68, vo_nihao: 1.26, vo_xiexie: 1.64, vo_xinnianhao: 2.24, vo_xinniankuaile: 1.07
 };
-const WAV = new Set(['sfx_card_flip', 'sfx_correct', 'sfx_wrong']);
+const WAV = new Set(['sfx_card_flip', 'sfx_walk']);   // 答对答错 12/19 换成 C 的 mp3；脚步声用 wav（mp3 循环有空隙）
 const url = k => (k === 'street_parade' ? A + 'yingge/street_parade.mp3' : A + k + (WAV.has(k) ? '.wav' : '.mp3'));
 
 // 开机就下载的小文件（都在 100 KB 以内）
 export const SMALL = ['sfx_bonk', 'sfx_cabin_chime', 'sfx_card_flip', 'sfx_correct', 'sfx_wrong', 'sfx_mimi_baa', 'sfx_pay_success',
-  'sfx_stamp', 'sfx_swipe', 'sfx_subway_doors', 'vo_bula', 'vo_dajidali', 'vo_fulu', 'vo_gongxifacai', 'vo_hulu', 'vo_xinnianhao', 'vo_xinniankuaile'];
+  'sfx_stamp', 'sfx_swipe', 'sfx_subway_doors', 'vo_bula', 'vo_dajidali', 'vo_fulu', 'vo_gongxifacai', 'vo_hulu', 'vo_xinnianhao', 'vo_xinniankuaile',
+  'sfx_click', 'sfx_camera', 'sfx_chapter', 'sfx_coin', 'sfx_honk', 'sfx_news', 'sfx_scan', 'sfx_walk',
+  'vo_nihao', 'vo_duoshaoqian', 'vo_xiexie', 'vo_cabin_announce'];
 
-// 每张地图的背景音乐和环境声（没写 = 安静）
-// 庙会、灯会、年货街用庙会曲；潮汕除夕到年夜饭用年夜饭曲；尾声英歌巡游用英歌鼓乐
+// 每张地图的背景音乐和环境声（没写 = 安静）。12/19 照 C 的 assets/audio/README.md：
+// 上海边检、机场、退税点、北京丰台站用轻快的尤克里里；豫园、北京、成都、潮汕各一首；成都川菜馆仍用年夜饭曲；尾声英歌巡游用英歌鼓乐
 const ZONE_BGM = {
-  'sh-yuyuan': 'bgm_miaohui', 'bj-gate': 'bgm_miaohui', 'bj-street': 'bgm_miaohui', 'bj-street-old': 'bgm_miaohui',
-  'cd-fair': 'bgm_miaohui', 'cd-lantern': 'bgm_miaohui', 'cd-restaurant': 'bgm_nianyefan',
-  'cs-street': 'bgm_nianyefan', 'cs-guesthouse': 'bgm_nianyefan', 'cs-dinner': 'bgm_nianyefan', 'ep-morning': 'bgm_nianyefan',
+  'sh-border': 'bgm_carefree', 'sh-airport': 'bgm_carefree', 'sh-taxrefund': 'bgm_carefree', 'bj-fengtai': 'bgm_carefree',
+  'sh-yuyuan': 'bgm_yuyuan',
+  'bj-gate': 'bgm_beijing', 'bj-street': 'bgm_beijing', 'bj-street-old': 'bgm_beijing',
+  'cd-fair': 'bgm_chengdu', 'cd-lantern': 'bgm_chengdu', 'cd-restaurant': 'bgm_nianyefan',
+  'cs-street': 'bgm_chaoshan', 'cs-guesthouse': 'bgm_chaoshan', 'cs-dinner': 'bgm_chaoshan', 'ep-morning': 'bgm_chaoshan',
   'ep-yingge': 'street_parade'
 };
 const ZONE_AMB = { 'pr-cabin': 'sfx_cabin_engine', 'sh-metro-1': 'sfx_train_interior', 'bj-metro-1': 'sfx_train_interior', 'bj-metro-2': 'sfx_train_interior' };
 export const FAIR_BGM = 'bgm_miaohui';
+export const TITLE_BGM = 'bgm_title';   // 开始界面、捏人、出发前检查
+export const DATA_BGM = 'bgm_data';     // 尾声核查报告、数据新闻页（读数据时不吵）
 
-// 序章 12 条短视频的配乐（第 10 条是鞭炮声）
-export const REEL = ['reel_p01', 'reel_p02', 'reel_p03', 'reel_p04', 'reel_p05', 'reel_p06', 'reel_p07', 'reel_p08', 'reel_p09', 'sfx_firecracker', 'reel_p11', 'reel_p12'];
+// 序章 14 条短视频的配乐，按刷到的顺序（第 4 条牛肉丸、第 10 条熊猫灯是 12/17 新加的；第 12 条是鞭炮声）
+export const REEL = ['reel_p01', 'reel_p02', 'reel_p03', 'reel_x1', 'reel_p04', 'reel_p05', 'reel_p06', 'reel_p07', 'reel_p08', 'reel_x2', 'reel_p09', 'sfx_firecracker', 'reel_p11', 'reel_p12'];
 
 // 教的中文 → 配音
-const VO = { 恭喜发财: 'vo_gongxifacai', 新年好: 'vo_xinnianhao', 新年快乐: 'vo_xinniankuaile', 不辣: 'vo_bula', 大吉大利: 'vo_dajidali', 葫芦: 'vo_hulu', 福禄: 'vo_fulu' };
+const VO = { 恭喜发财: 'vo_gongxifacai', 新年好: 'vo_xinnianhao', 新年快乐: 'vo_xinniankuaile', 不辣: 'vo_bula', 大吉大利: 'vo_dajidali', 葫芦: 'vo_hulu', 福禄: 'vo_fulu',
+  你好: 'vo_nihao', 多少钱: 'vo_duoshaoqian', 谢谢: 'vo_xiexie' };
 export const voFor = zh => VO[String(zh || '').replace(/[！!。，,\s]/g, '')] || null;
 
 export function preloadSmall(scene) {
@@ -109,3 +120,40 @@ export function zoneAudio(scene, zoneId) {
   if (/metro/.test(zoneId)) sfx(scene, 'sfx_subway_doors', { delay: 300 });
 }
 export const zoneAmbience = zoneId => ZONE_AMB[zoneId] || null;
+
+// 走路的脚步声：玩家在动就循环播放，停下就停（12/19 C 的 sfx_walk.wav，每 0.3 秒一步）
+export function walkSound(scene, moving) {
+  const cur = scene.__walkSnd;
+  if (moving) {
+    if (cur) { if (!cur.isPlaying) cur.play(); return; }
+    if (!scene.cache.audio.exists('sfx_walk')) return;
+    try { scene.__walkSnd = scene.sound.add('sfx_walk', { loop: true, volume: VOL.sfx_walk }); scene.__walkSnd.play(); } catch (e) { /* 浏览器还没允许播放 */ }
+  } else if (cur && cur.isPlaying) cur.stop();
+}
+export function stopWalkSound(scene) {
+  const cur = scene.__walkSnd;
+  scene.__walkSnd = null;
+  if (cur) { try { cur.stop(); cur.destroy(); } catch (e) { /* 已经停了 */ } }
+}
+
+// 按钮的「嗒」：所有带手形光标的按钮（main.js 给每个场景挂上）。节奏、打地鼠小游戏自己点得很密，不放
+const NO_CLICK = new Set(['Yingge', 'Nian', 'Reels']);
+export function hookClicks(game) {
+  // 场景是游戏开起来以后才建的、换场景时输入的监听会被清掉：每帧看一眼，正在跑的场景没挂上就挂上
+  const fns = new Map();
+  game.events.on('step', () => {
+    game.scene.getScenes(true).forEach(sc => {
+      const key = sc.sys.settings.key;
+      if (NO_CLICK.has(key) || !sc.input) return;
+      let fn = fns.get(sc);
+      if (!fn) { fn = (p, obj) => { if (obj && obj.input && obj.input.cursor) sfx(sc, 'sfx_click'); }; fns.set(sc, fn); }
+      if (!sc.input.listeners('gameobjectdown').includes(fn)) sc.input.on('gameobjectdown', fn);
+    });
+  });
+  // 捏人那页是网页表单（不是 Phaser 画的）：按钮也嗒一下
+  document.addEventListener('click', e => {
+    if (!e.target.closest || !e.target.closest('button, .chip, [role="button"]')) return;
+    const sc = game.scene.getScenes(true)[0];
+    if (sc) sfx(sc, 'sfx_click');
+  }, true);
+}

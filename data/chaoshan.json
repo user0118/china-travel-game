@@ -573,7 +573,9 @@
         "subtitle": {
           "en": "February 6, 2027  New Year's Day  Chaoshan",
           "zh": "2027年2月6日  大年初一  潮汕"
-        }
+        },
+        "sfx": "sfx_firecracker",
+        "_说明": "12/19 C：除夕 → 初一放一串鞭炮声"
       },
       {
         "goal": "Wish the family a happy New Year",

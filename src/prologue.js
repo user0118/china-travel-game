@@ -1,4 +1,5 @@
 import { playVideos, preloadVideos, PROLOGUE_VIDEOS } from './videos.js';
+import { music, TITLE_BGM } from './audio.js';
 // 序章：创建旅行者（Create my traveler）→ 免签提示条 → 前测（Quick check）
 // 美术和坐标都来自 B：
 //   assets/ui/ui_create_traveler/ui_create_traveler_layout.json
@@ -137,6 +138,7 @@ export class CreateTravelerScene extends PrologueBase {
   }
 
   create() {
+    music(this, TITLE_BGM);   // 捏人：跟开始界面同一首（C 12/19）
     this.look = { skin: 'medium', hairstyle: 'short', hair: 'darkbrown', jacket: 'coral' };
     this.lastHair = 'darkbrown';
     this.situation = { passport: null, chinese: null, diet: null };
@@ -321,6 +323,7 @@ export class QuickCheckScene extends PrologueBase {
   }
 
   create() {
+    music(this, TITLE_BGM);   // 出发前检查：同一首，不重播
     preloadVideos();   // 答题时先在后台下载穿越视频，答完马上能播
     this.setupCamera();
     this.cameras.main.fadeIn(250, 0, 0, 0);
@@ -423,6 +426,7 @@ export class QuickCheckScene extends PrologueBase {
     this.registry.set('pretest', { ...this.answers });
     this.cameras.main.fadeOut(400, 0, 0, 0);
     // 前测之后「穿越」：吸入视频 + 梦境视频（B 12/14 的顺序），都可以 Skip，播完进机舱
+    music(this, null, 600);   // 穿越视频有自己的声音
     this.cameras.main.once('camerafadeoutcomplete', () => playVideos(this, PROLOGUE_VIDEOS, () => this.registry.get('cfg').enterGame(this)));
   }
 }
