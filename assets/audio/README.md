@@ -4,6 +4,8 @@
 - bgm_carefree.mp3：可爱轻快的尤克里里，上海边检、上海机场、退税点、北京丰台站共用
 - bgm_yuyuan.mp3：《金蛇狂舞》民乐合奏，豫园
 - bgm_beijing.mp3：《喜洋洋》民乐合奏，北京庙会门口、北京街、老街
+- bgm_chengdu.mp3：《喜气洋洋》喜庆中国风，成都庙会、灯会（替换庙会曲）
+- bgm_chaoshan.mp3：《新年 春节 喜庆中国风》，潮汕全章（替换年夜饭曲，进潮汕换新音乐）
 - bgm_data.mp3：温暖的民谣，尾声数据故事和核查报告（替换英歌鼓乐，读数据时不吵）
 - bgm_nianyefan.mp3：传统器乐，喜庆，用在年夜饭和尾声
 - bgm_miaohui.mp3：传统旋律加现代节拍，用在庙会和灯会
@@ -38,6 +40,7 @@
 - sfx_honk.mp3：两声车喇叭，潮汕叫车、司机到达
 - sfx_coin.mp3：硬币落下，上海退税拿到退款
 - sfx_news.mp3：一声提示音，新闻卡弹出
+- sfx_walk.wav：玩家走路的脚步声，每 0.3 秒一步，可无缝循环；移动时循环播放，停下就停（用 wav 是因为 mp3 循环会有空隙）
 - sfx_swipe.mp3：手指往上划的「唰」，刷抖音翻下一条
 - sfx_cabin_engine.mp3：飞机机舱里低沉的引擎声，可循环
 - sfx_cabin_chime.mp3：机舱广播前的「叮咚」
@@ -81,7 +84,7 @@
 
 - Pixabay：bgm_title、bgm_data、reel_x1、reel_p08、reel_p09 和 sfx_click、sfx_correct、sfx_wrong、sfx_chapter、sfx_camera、sfx_scan、sfx_honk、sfx_coin、sfx_news
 - bgm_carefree：必须署名「Carefree」Kevin MacLeod (incompetech.com)，Licensed under Creative Commons: By Attribution 4.0，https://creativecommons.org/licenses/by/4.0/
-- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x2（没有理由，永彬 Ryan.B）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（喜洋洋，广东歌舞剧院民族乐团）。这些是有版权的歌，只用于课程作业
+- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x2（没有理由，永彬 Ryan.B）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（喜洋洋，广东歌舞剧院民族乐团）、bgm_chengdu（喜气洋洋-喜庆中国风，HD235）、bgm_chaoshan（新年 春节 喜庆中国风，HD235）、sfx_walk（剪映音效库「脚步声」剪辑重排）。这些是有版权的歌，只用于课程作业
 - Freesound designerschoice 的鞭炮声（CC BY 4.0，必须署名）
 - OpenGameArt（CC0 的 8-bit 音效）
 - 剪映配音（vo_ 开头的文件）
