@@ -1,5 +1,5 @@
 import { logEvent } from './playlog.js';
-import { sfx } from './audio.js';
+import { sfx, music, DATA_BGM } from './audio.js';
 // 《年好！》  潮汕章的结尾界面（B 的 chaoshan_v1：对比卡、核查报告、数据新闻页、分享卡）
 //
 //   { "compare": true }   对比卡「马来西亚 vs 潮汕」：只给入境卡上选马来西亚的玩家看（卡上写的是 In Malaysia）
@@ -82,6 +82,7 @@ export const EndingMixin = {
 
   showEnding() {
     this.clearUI();
+    music(this, DATA_BGM);   // 核查报告、数据新闻页：换成温暖的民谣，读数据时不吵（C 12/19）
     if (!this.saidNewYear) { this.saidNewYear = true; sfx(this, 'vo_xinniankuaile', { delay: 600 }); }
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);

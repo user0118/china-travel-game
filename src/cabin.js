@@ -165,6 +165,7 @@ export const CabinMixin = {
     const A = this.cabin.announce;
     sfx(this, 'sfx_cabin_chime');
     const text = this.fill(this.Lx(s.announce));
+    if (/降落/.test((s.announce && s.announce.zh) || '')) sfx(this, 'vo_cabin_announce', { delay: 1400 });   // 「叮咚」之后的降落广播（C 12/19）
     const probe = this.add.text(0, 0, text, { fontFamily: this.FONT, fontSize: A.text.size + 'px' });
     const w = Math.ceil(24 + probe.width + 12);
     probe.destroy();

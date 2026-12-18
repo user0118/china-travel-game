@@ -36,9 +36,8 @@ export class ReelsScene extends Phaser.Scene {
     const reels = [...L0.reels];
     EXTRA.forEach(e => reels.splice(e.at, 0, e.r));
     this.L = { ...L0, reels };
-    // 每条的声音跟着挪：新加的两条没有声音
+    // 每条的声音：REEL 已经按刷到的顺序排好（12/19 新加的两条也有 C 配的音乐）
     this.reelAudio = [...REEL];
-    EXTRA.forEach(e => this.reelAudio.splice(e.at, 0, null));
     music(this, null); ambience(this, null);   // 刷视频时只放视频自己的声音
     this.reelSnd = null;
     this.events.once('shutdown', () => { if (this.reelSnd) this.reelSnd.stop(); });

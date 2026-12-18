@@ -348,7 +348,7 @@ export const Ui2Mixin = {
     if (spec.stamp && opts.stamp !== false) {
       const st = this.add.image(spec.stamp.x + 38, spec.stamp.y + 38, this.tk(spec, spec.stamp.file)).setScale(1.6).setAlpha(0);
       this.tweens.add({ targets: st, scale: 1, alpha: 1, duration: 220, ease: 'Back.out', delay: 150 });
-      sfx(this, 'sfx_stamp', { delay: 300 });
+      sfx(this, /station_done$/.test(id) ? 'sfx_scan' : 'sfx_stamp', { delay: 300 });   // 丰台站过闸机：扫码「嘀」（C 12/19）
       items.push(st);
     }
     (opts.extra || []).forEach(o => items.push(o));
@@ -537,6 +537,7 @@ export const Ui2Mixin = {
     const extra = (s.screenCover || []).map(([x, y, w, h, c]) => this.add.rectangle(x, y, w, h, col(c || '#FCE3BC')).setOrigin(0));
     (s.screenAdd || []).forEach(t => extra.push(...this.t2(t)));
     let screenText = s.screenText;
+    if (/news_flash/.test(id)) sfx(this, 'sfx_news', { delay: 150 });   // 新闻卡弹出（C 12/19）
     // 北京庙会公告：中文模式下面的英文不显示，下半截空着 → 盖掉分隔线，两行中文跟右边羊头章对齐、上下居中（12/18 vv）
     let underText = null;
     if (window.__NH_ZH && /notice_temple_fair$/.test(id)) {
@@ -568,6 +569,7 @@ export const Ui2Mixin = {
 
   // 章节字幕（B 的全屏图），同时更新左上角日期
   showChapter2(s) {
+    sfx(this, 'sfx_chapter', { delay: 200 });   // 章节卡：锣鼓开场（C 12/19）
     const parts = en(s.subtitle).split(/\s{2,}/);
     if (/\d{4}/.test(parts[0])) { this.S.hud.date = parts.slice(0, 2).join('  '); this.drawHud(); }
     if (this.titlesReady && this.titlesReady()) return this.showChapterAnim(s);   // B 的新灯笼动画（ui_titles_v1）
@@ -1084,6 +1086,7 @@ export const Ui2Mixin = {
     // 1. 扫码
     this.openPhone(pk + 'pay_scan');
     const toPay = () => {
+      sfx(this, 'sfx_scan');   // 扫码「嘀」（C 12/19）
       this.ui.removeAll(true);
       this.openPhone(pk + 'pay_pay', { text: { ...names(item), '¥ 30.00': { text: '¥ ' } } });
       const amt = this.phoneC.list.filter(o => o.text === '¥ ');
@@ -1182,6 +1185,7 @@ export const Ui2Mixin = {
       this.ui.add(flash);
       this.tweens.add({ targets: flash, alpha: 0, duration: 250 });
       this.cameras.main.shake(150, 0.004);
+      sfx(this, 'sfx_camera');   // 边检拍照、按指纹：快门「咔嚓」（C 12/19）
       this.primary2(BTN.border_check_stamped.Continue, () => this.next());
     });
   },
@@ -1213,6 +1217,7 @@ export const Ui2Mixin = {
           const line = s.done || { speaker: 'staff', text: { en: 'Your card has been added!', zh: '您的卡已经绑好啦！' } };
           const { items } = this.drawLine2(line, 0, true, [16, 286]);
           this.ui.add(items);
+          sfx(this, 'sfx_pay_success', { delay: 100 });   // 绑卡成功（C 12/19）
           this.primary2(BTN.wallet_b.OK, () => this.next());
         }
       }
@@ -1235,6 +1240,7 @@ export const Ui2Mixin = {
       this.keyChoice = v => { card = !v; show(); };
       this.primary2(BTN.tax_refund.Confirm, () => {
         this.S.flags[card ? 'refund-epay' : 'refund-cash'] = true;   // 右边那个按钮现在写 E-pay（电子支付领取）
+        sfx(this, 'sfx_coin');   // 拿到退款（C 12/19）
         this.next();
       });
     };
@@ -1350,7 +1356,10 @@ export const Ui2Mixin = {
 
   // 潮汕：网约车。先空着目的地 → 贴上地址 → 叫车 → 司机快到了
   phoneRide(s) {
-    const arriving = () => this.phone3('ride_arriving', { buttons: { Call: () => this.next(), Message: () => this.next() }, space: () => this.next() });
+    const arriving = () => {
+      sfx(this, 'sfx_honk', { delay: 250 });   // 叫到车、司机快到了：两声喇叭（C 12/19）
+      this.phone3('ride_arriving', { buttons: { Call: () => this.next(), Message: () => this.next() }, space: () => this.next() });
+    };
     const filled = () => this.phone3('ride_request', { buttons: { 'Request ride': arriving } });
     this.phone3('ride_request_empty', { buttons: { 'Where to?': filled }, text: { 'Request ride': { alpha: 0.45 } } });
   },

@@ -1,4 +1,5 @@
 import { logEvent, downloadLog, clearLog, logCount } from './playlog.js';
+import { music, TITLE_BGM } from './audio.js';
 // 开始界面（B 的 title_v1）
 //   放在哪：序章空姐叫醒之后、进第 1 章上海之前（B 12/14 定）；有存档时，打开网页也先到这里
 //   按钮：Start Journey（开始旅程）/ Continue（读存档，没有就变灰）/ Settings（声音、中文字幕）/ EN·中文
@@ -29,6 +30,7 @@ export class TitleScene extends Phaser.Scene {
   create() {
     const cfg = this.registry.get('cfg');
     this.R = cfg.R; this.FONT = cfg.font;
+    music(this, TITLE_BGM);   // 开始界面：笛子新年曲（C 12/19）
     this.cameras.main.setZoom(this.R).centerOn(320, 180);
     this.L = this.cache.json.get('title_layout');
     if (!this.registry.get('state')) this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' }, lang: 'en', showZh: false });
@@ -207,18 +209,45 @@ export class TitleScene extends Phaser.Scene {
     const T = (text, x, y, size, color, bold) => { this.label({ text, x, y, size, color, bold }).forEach(t => c.add(t)); };
     T('Credits', 320, 82, 16, '#5A1A12', true);
     [
-      'Music and most sound effects: Pixabay',
-      'Firecracker sound by designerschoice (Freesound), CC BY 4.0',
-      '8-bit sounds: OpenGameArt, CC0',
-      'Voice lines: CapCut text-to-speech',
+      'Music and sounds: see Music credits below',
       'Yingge drum songs: synthesized in code with AI help',
       'Font: Fusion Pixel Font (SIL OFL 1.1)',
       'Map: standard map GS(2016)2923',
       'Gala images on the TV: CMG 2027 Spring Festival Gala promo',
       'Art, story and code: our three-person team'
     ].forEach((line, i) => T(line, 320, 108 + i * 17, 11, '#4A2414'));
-    this.panelBtn(c, T, 226, 266, 92, 'Fact sources', 0x6A4C9C, () => this.drawFactSources());
-    this.panelBtn(c, T, 330, 266, 84, 'Back', 0xA0461F, () => this.drawPanel());
+    this.panelBtn(c, T, 182, 266, 84, 'Music credits', 0x3F6B55, () => this.drawMusicCredits());
+    this.panelBtn(c, T, 274, 266, 96, 'Fact sources', 0x6A4C9C, () => this.drawFactSources());
+    this.panelBtn(c, T, 378, 266, 80, 'Back', 0xA0461F, () => this.drawPanel());
+  }
+
+  // 音乐和音效的来源（12/19 照 C 的 assets/audio/README.md「来源」）。Carefree 是 CC BY 4.0，必须照这个格式署名
+  drawMusicCredits() {
+    if (this.panel) this.panel.destroy();
+    const c = this.add.container(0, 0).setDepth(100);
+    this.panel = c;
+    c.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.55).setOrigin(0).setInteractive());
+    const g = this.add.graphics();
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(130, 56, 380, 248, 8);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(133, 59, 374, 242, 6);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(139, 65, 362, 230, 4);
+    c.add(g);
+    const T = (text, x, y, size, color, bold) => { this.label({ text, x, y, size, color, bold }).forEach(t => c.add(t)); };
+    T('Music credits', 320, 80, 15, '#5A1A12', true);
+    [
+      'Title, ending music and most sound effects: Pixabay',
+      '"Carefree" Kevin MacLeod (incompetech.com)',
+      'Licensed under Creative Commons: By Attribution 4.0',
+      'CapCut music library, used for this course project only:',
+      '一笑江湖 DJ版（闻人听書）  I Wanna Go To China（Ki哩哩）',
+      '大展鸿图、八方来财（揽佬）  没有理由（永彬 Ryan.B）',
+      '金蛇狂舞（广东民族乐团）  喜洋洋（广东歌舞剧院民族乐团）',
+      '喜气洋洋、新年 春节 喜庆中国风（HD235）',
+      'Footsteps: CapCut sound effects   Voices: CapCut text-to-speech',
+      'Firecrackers: designerschoice (Freesound), CC BY 4.0',
+      '8-bit sounds: OpenGameArt, CC0'
+    ].forEach((line, i) => T(line, 320, 101 + i * 14, 10, '#4A2414'));
+    this.panelBtn(c, T, 280, 266, 80, 'Back', 0xA0461F, () => this.drawCredits());
   }
 
   panelBtn(c, T, x, y, w, label, color, fn) {
