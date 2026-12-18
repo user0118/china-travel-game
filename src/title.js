@@ -217,10 +217,44 @@ export class TitleScene extends Phaser.Scene {
       'Gala images on the TV: CMG 2027 Spring Festival Gala promo',
       'Art, story and code: our three-person team'
     ].forEach((line, i) => T(line, 320, 108 + i * 17, 11, '#4A2414'));
+    this.panelBtn(c, T, 226, 266, 92, 'Fact sources', 0x6A4C9C, () => this.drawFactSources());
+    this.panelBtn(c, T, 330, 266, 84, 'Back', 0xA0461F, () => this.drawPanel());
+  }
+
+  panelBtn(c, T, x, y, w, label, color, fn) {
     const b = this.add.graphics();
-    b.fillStyle(0xA0461F, 1).fillRoundedRect(280, 266, 80, 24, 6);
+    b.fillStyle(color, 1).fillRoundedRect(x, y, w, 24, 6);
     c.add(b);
-    T('Back', 320, 278, 12, '#FCEBC8', true);
-    c.add(this.add.rectangle(280, 266, 80, 24, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.drawPanel()));
+    T(label, x + w / 2, y + 12, 12, '#FCEBC8', true);
+    c.add(this.add.rectangle(x, y, w, 24, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', fn));
+  }
+
+  // 新年小知识的出处（12/18 vv：资料来源放进游戏）。完整链接在 docs/新年小知识_来源.md
+  drawFactSources() {
+    if (this.panel) this.panel.destroy();
+    const c = this.add.container(0, 0).setDepth(100);
+    this.panel = c;
+    c.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.55).setOrigin(0).setInteractive());
+    const g = this.add.graphics();
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(130, 56, 380, 248, 8);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(133, 59, 374, 242, 6);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(139, 65, 362, 230, 4);
+    c.add(g);
+    const T = (text, x, y, size, color, bold) => { this.label({ text, x, y, size, color, bold }).forEach(t => c.add(t)); };
+    T('New Year fact sources', 320, 80, 15, '#5A1A12', true);
+    [
+      '1 Chunyun 40 days: Xinhua, gov.cn (2026)',
+      '2 UNESCO listing: gov.cn (Dec 2024)',
+      '3 Eve holiday: State Council decision (Nov 2024)',
+      '4 Upside-down fu: Huanqiu, China News Service',
+      '5 Niangao: Xinhua (2019)',
+      '6 Phone red envelopes: WeChat, since 2014',
+      '7 Shousui: China News Service (2016)',
+      '8 Lantern Festival: ihchina.cn, China Daily',
+      '9 Gala since 1983: Huanqiu, Xinhua (2023)',
+      '10 Dumplings and niangao: Xinhua (2019)'
+    ].forEach((line, i) => T(line, 320, 101 + i * 15, 11, '#4A2414'));
+    T('Full links: docs folder of our GitHub repo', 320, 254, 10, '#8A7A68');
+    this.panelBtn(c, T, 280, 266, 80, 'Back', 0xA0461F, () => this.drawCredits());
   }
 }
