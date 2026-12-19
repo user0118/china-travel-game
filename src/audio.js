@@ -104,12 +104,22 @@ function channel(name) {
         const s = scene.sound.add(key, { loop: true, volume: 0 });
         s.play();
         g['__nh_' + name] = s;
-        fade(s, VOL[key] || 0.3, ms);
+        fade(s, bgmLevel(g, key), ms);
       } catch (e) { /* 浏览器还没允许播放 */ }
     });
   };
 }
 export const music = channel('bgm');
+
+// 小游戏右上角的「♪」：只关庙会背景音乐（12/19 vv）。回到剧情、开始界面不受影响；记在浏览器里，下次进来还是关的
+const BGM_OFF_KEY = 'nianhao_fair_music_off';
+export function fairMusicOff() { try { return localStorage.getItem(BGM_OFF_KEY) === '1'; } catch (e) { return false; } }
+function bgmLevel(g, key) { return key === FAIR_BGM && fairMusicOff() ? 0 : (VOL[key] || 0.3); }
+export function setFairMusicOff(scene, off) {
+  try { localStorage.setItem(BGM_OFF_KEY, off ? '1' : '0'); } catch (e) { /* 存不了就只管这一次 */ }
+  const cur = scene.game.__nh_bgm;
+  if (cur && cur.key === FAIR_BGM) fade(cur, bgmLevel(scene.game, cur.key), 250);
+}
 export const ambience = channel('amb');
 export const isKeep = (scene, snd) => snd === scene.game.__nh_bgm || snd === scene.game.__nh_amb;
 
@@ -137,7 +147,7 @@ export function stopWalkSound(scene) {
 }
 
 // 按钮的「嗒」：所有带手形光标的按钮（main.js 给每个场景挂上）。节奏、打地鼠小游戏自己点得很密，不放
-const NO_CLICK = new Set(['Yingge', 'Nian', 'Reels']);
+const NO_CLICK = new Set(['Yingge', 'Nian']);   // 打年兽在 nian.js 里自己放（打中「嗒」、打错「错」）
 export function hookClicks(game) {
   // 场景是游戏开起来以后才建的、换场景时输入的监听会被清掉：每帧看一眼，正在跑的场景没挂上就挂上
   const fns = new Map();

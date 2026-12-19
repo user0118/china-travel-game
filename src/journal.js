@@ -1,3 +1,4 @@
+import { sfx } from './audio.js';
 // 旅行手册 My Travel Journal（B 的 journal_v1，12/12）+ HUD 手册按钮和提示条（B 的 main_patch_1213 hud/，12/13）
 //   四个分页：Badges（4 枚城市徽章 + 三个分页各自最新一条）/ Tips（存下的服务卡）/ Phrases（学过的中文）/ Fact-check（核查过的说法和结论）
 //   图里没有字，字照 journal_v1_layout.json 用 Fusion Pixel 写
@@ -96,7 +97,7 @@ export function journalButton(scene, fn, parent) {
   const btn = scene.add.image(602, 10, 'jh_hud_journal_btn').setOrigin(0).setInteractive({ useHandCursor: true });
   btn.on('pointerover', () => btn.setTexture('jh_hud_journal_btn_hover'));
   btn.on('pointerout', () => btn.setTexture('jh_hud_journal_btn'));
-  btn.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); fn(); });
+  btn.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); sfx(scene, 'sfx_click'); fn(); });
   const dot = scene.add.image(625, 8, 'jh_hud_journal_new_dot').setOrigin(0).setVisible(!!S.journalNew);
   if (parent) parent.add([btn, dot]);
   return { btn, dot };

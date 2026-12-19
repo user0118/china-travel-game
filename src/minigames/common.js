@@ -1,5 +1,5 @@
 import { logEvent } from '../playlog.js';
-import { isKeep } from '../audio.js';
+import { isKeep, sfx, fairMusicOff, setFairMusicOff } from '../audio.js';
 // 《年好！》年货庙会小游戏：四个游戏共用的东西
 //   素材：assets/minigames_v2.2/（B 12/13 整包），坐标都在 minigames_v2.2_layout.json
 //   规则：Project 里的 小游戏_玩法说明_v2.md；和 README 不一样的地方以 README 为准
@@ -99,7 +99,7 @@ export class MiniScene extends Phaser.Scene {
   // 一块看不见的点击区；r = [x, y, w, h]
   hit(r, fn, layer) {
     const z = this.add.rectangle(r[0], r[1], r[2], r[3], 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
-    z.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); fn(); });
+    z.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); sfx(this, 'sfx_click'); fn(); });
     if (layer) layer.add(z);
     return z;
   }
@@ -211,6 +211,28 @@ export class MiniScene extends Phaser.Scene {
     this.hit([p.xy[0], p.xy[1], 38, 38], () => this.pause()).setDepth(4001);
     this.key('P', () => this.pause());
     this.key('ESC', () => this.pause());
+    this.musicButton(p.xy[0] - 44, p.xy[1]);
+  }
+
+  // 暂停键左边的「♪」：点一下关掉 / 打开背景音乐（M 键也行）。节奏小游戏不放（它要听鼓乐）
+  musicButton(x, y) {
+    const g = this.add.graphics().setDepth(4000);
+    const draw = () => {
+      const off = fairMusicOff();
+      g.clear();
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(x, y, 38, 38, 7);
+      g.fillStyle(0xFCEBC8, 1).fillRoundedRect(x + 3, y + 3, 32, 32, 5);
+      g.fillStyle(0x7A3A1C, 1);
+      // 八分音符（像素块画）：符头、符干、符尾
+      g.fillRect(x + 9, y + 23, 10, 7); g.fillRect(x + 10, y + 22, 8, 9);
+      g.fillRect(x + 16, y + 8, 3, 18);
+      g.fillRect(x + 19, y + 8, 5, 3); g.fillRect(x + 22, y + 11, 4, 3); g.fillRect(x + 24, y + 14, 3, 5); g.fillRect(x + 23, y + 19, 2, 2);
+      if (off) { g.lineStyle(3, 0xC0392B, 1).lineBetween(x + 7, y + 7, x + 31, y + 31); }
+    };
+    draw();
+    const toggle = () => { setFairMusicOff(this, !fairMusicOff()); draw(); };
+    this.hit([x, y, 38, 38], toggle).setDepth(4001);
+    this.key('M', toggle);
   }
 
   // 左上角分数牌（连击 ≥ 2 时下面挂飘带）
