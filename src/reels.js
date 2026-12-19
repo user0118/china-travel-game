@@ -38,6 +38,13 @@ export class ReelsScene extends Phaser.Scene {
     this.L = { ...L0, reels };
     // 每条的声音：REEL 已经按刷到的顺序排好（12/19 新加的两条也有 C 配的音乐）
     this.reelAudio = [...REEL];
+    // 12/19 vv：带歌词的歌（剪映那 5 首）原来都挤在前面，打散穿插纯音乐。画面和配乐一起换顺序；第一条开场、最后一条羊年不动
+    //   现在第 1、3、6、9、12 条是有歌词的
+    const ORDER = [0, 4, 1, 3, 5, 2, 6, 7, 9, 8, 11, 12, 10, 13];
+    if (ORDER.length === reels.length) {
+      this.L.reels = ORDER.map(i => reels[i]);
+      this.reelAudio = ORDER.map(i => REEL[i]);
+    }
     music(this, null); ambience(this, null);   // 刷视频时只放视频自己的声音
     this.reelSnd = null;
     this.events.once('shutdown', () => { if (this.reelSnd) this.reelSnd.stop(); });
@@ -212,7 +219,7 @@ export class ReelsScene extends Phaser.Scene {
     const RC = this.L.reel_screen.right_column;
     const zone = (r, fn) => {
       const z = this.add.zone(S.x + r[0], S.y + r[1], r[2], r[3]).setOrigin(0).setDepth(7).setInteractive({ useHandCursor: true });
-      z.on('pointerdown', (p, x, y, ev) => { ev.stopPropagation(); this.dragY = null; fn(); });
+      z.on('pointerdown', (p, x, y, ev) => { ev.stopPropagation(); this.dragY = null; sfx(this, 'sfx_click'); fn(); });
       return z;
     };
     this.hits = [
@@ -266,7 +273,7 @@ export class ReelsScene extends Phaser.Scene {
       paint();
       heart.setInteractive({ useHandCursor: true, hitArea: new Phaser.Geom.Rectangle(-4, -4, 24, 34), hitAreaCallback: Phaser.Geom.Rectangle.Contains });
       heart.on('pointerdown', (p, x, yy, ev) => {
-        ev.stopPropagation(); this.dragY = null;
+        ev.stopPropagation(); this.dragY = null; sfx(this, 'sfx_click');
         if (this.cLiked.has(key)) this.cLiked.delete(key); else this.cLiked.add(key);
         paint();
         this.tweens.add({ targets: heart, scale: { from: 1, to: 0.75 }, duration: 150, ease: 'Back.out' });

@@ -8,6 +8,7 @@
 //   评级：吓跑的年兽占全部出现的比例 ≥90% S，≥75% A，≥55% B；三条命用完最多 B
 
 import { MiniScene, loadRec } from './common.js';
+import { sfx } from '../audio.js';
 
 const TOOLS = ['couplet', 'lantern', 'gong'];
 const STAGES = [
@@ -231,6 +232,7 @@ export class NianScene extends MiniScene {
   tap(x, y) {
     if (this.state !== 'PLAYING' || this.card) return;
     if (x > 570) return;   // 右边是道具栏
+    sfx(this, 'sfx_click');   // 每一下都「嗒」（12/19 vv）
     // 前排先判定（前排盖在后排上面）
     const hit = [...this.holes].reverse().find(h => {
       const w = h.who;
@@ -256,6 +258,7 @@ export class NianScene extends MiniScene {
 
   hitKid(h) {
     const w = h.who;
+    sfx(this, 'sfx_wrong');   // 打到小朋友：打错的声音
     this.fx('oops', h.cx, w.sp.y + 30);
     this.score = Math.max(0, this.score - 200);
     this.combo = 0;
@@ -270,7 +273,8 @@ export class NianScene extends MiniScene {
     const top = w.sp.y;
     const ok = w.kind === 'big' ? !w.hits.has(tool) : (!WEAK[w.kind] || WEAK[w.kind] === tool);
     if (!ok) {
-      // 用错道具：偷笑 + 哈哈
+      // 用错道具：偷笑 + 哈哈 + 打错的声音
+      sfx(this, 'sfx_wrong');
       this.combo = 0;
       this.setScore(this.score, 0);
       this.fx('haha', h.cx, top + 10);

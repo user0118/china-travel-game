@@ -360,7 +360,8 @@ export const Ui2Mixin = {
   // 透明的点击区
   hot(r, fn, pad = 2) {
     const z = this.add.rectangle(r[0] - pad, r[1] - pad, r[2] + pad * 2, r[3] + pad * 2, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
-    z.on('pointerdown', (p, x, y, ev) => { ev && ev.stopPropagation && ev.stopPropagation(); fn(); });
+    // 按钮「嗒」：这里把点击拦下了，场景那一层听不到，所以在这里放（C 12/19 的 sfx_click）
+    z.on('pointerdown', (p, x, y, ev) => { ev && ev.stopPropagation && ev.stopPropagation(); sfx(this, 'sfx_click'); fn(); });
     this.ui.add(z);
     return z;
   },
@@ -560,9 +561,14 @@ export const Ui2Mixin = {
       if (spec && !spec.phone) this.ui.add(this.continueHint(624, 352));
     }
     // 拜年话卡的 Play 放在最上层（不然点 Play 会被「点任意处继续」接走）
-    if (/phrase_/.test(id)) {
+    // 12/19 vv：成都「不辣」卡的 id 就叫 phrase（没有下划线），以前没认出来，点 Play 会被当成「继续」
+    if (/^phrase($|_)|_phrase/.test(id)) {
       const st = s.screenText || {};
-      const zh = st['新年好'] || st['你好'] || st['谢谢'] || (/xinnianhao/.test(id) ? '新年好' : /nihao/.test(id) ? '你好' : /xiexie/.test(id) ? '谢谢' : '');
+      let zh = st['新年好'] || st['你好'] || st['谢谢'] || (/xinnianhao/.test(id) ? '新年好' : /nihao/.test(id) ? '你好' : /xiexie/.test(id) ? '谢谢' : '');
+      if (!zh && spec && spec.text) {   // B 的卡上写的那个中文词（例如「不辣」）
+        const t = [].concat(spec.text).map(x => (x && x.text) || '').find(x => /^[\u4e00-\u9fff]{1,6}$/.test(x));
+        if (t) zh = st[t] || t;
+      }
       this.phraseAudio(voFor(zh), zh);
     }
   },
@@ -1465,7 +1471,9 @@ export const Ui2Mixin = {
       CHIPS.forEach(([cx, w], i) => {
         const g = this.add.graphics();
         g.fillStyle(i === chip ? 0xF6BE5B : 0xFEE8C7, 1).fillRect(S0.x + cx + 2, S0.y + 65, w - 3, 20);
-        extra.push(g, ...this.t2({ ...CH[i], x: S0.x + CH[i].x, y: S0.y + CH[i].y, bold: i === chip }));
+        // 12/19 vv：有忌口的人只用自己那个按钮，别的变灰（吃素的不会看到清真的提示，反过来也一样）
+        const off = mine >= 0 && i !== mine;
+        extra.push(g, ...this.t2({ ...CH[i], x: S0.x + CH[i].x, y: S0.y + CH[i].y, bold: i === chip, alpha: off ? 0.35 : 1 }));
       });
       // 标题两边的花纹当翻页键，加个小箭头比较看得出来
       [[48, '◀', page > 0], [158, '▶', page < PAGES - 1]].forEach(([x, t, on]) => {
@@ -1507,6 +1515,11 @@ export const Ui2Mixin = {
       else if (PAGES === 1) this.hot([S0.x + 146, S0.y + 26, 26, 26], () => { mimiLine = { en: 'That is every dish on this list.', zh: '这一类就这几道。' }; menu(); }, 0);
       // 点筛选按钮：只列出那一类能吃的菜；再点一次取消（筛选只管看，不动购物车）
       CHIPS.forEach(([cx, w], i) => this.hot([S0.x + cx, S0.y + 63, w, 24], () => {
+        if (mine >= 0 && i !== mine) {
+          mimiLine = mine === 1 ? { en: 'You eat vegetarian, so use the vegetarian filter. Baa.', zh: '你吃素，看「素食」这一栏就好。咩。' }
+            : { en: 'You picked halal, so use the halal filter. Baa.', zh: '你选的是清真，看「清真」这一栏就好。咩。' };
+          return menu();
+        }
         chip = chip === i ? -1 : i;
         page = 0;
         mimiLine = chip < 0 ? CHIP_OFF : chipSay(i);
