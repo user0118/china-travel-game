@@ -17,23 +17,23 @@
 1. reel_p01.mp3：科目三《一笑江湖》DJ 版，配 very Chinese time
 2. reel_p02.mp3：I Wanna Go To China，配免签
 3. reel_p03.mp3：《大展鸿图》，配无现金
-4. reel_x1.mp3：搞笑卡通配乐，配潮汕捶牛肉丸（新加的视频）
-5. reel_p04.mp3：钢琴，配店全关一周
-6. reel_p05.mp3：中国新年音乐，配 Chinese New Year 叫法
+4. reel_x1.mp3：舌尖美食音乐，配潮汕捶牛肉丸（新加的视频）
+5. reel_p04.mp3：China-除夕（喜庆纯音乐），配店全关一周
+6. reel_p05.mp3：瞳瞳日 NEW YEAR，配 Chinese New Year 叫法
 7. reel_p06.mp3：城市旅行 vlog 节奏，配火车票
 8. reel_p07.mp3：节日民乐，配庙会
-9. reel_p08.mp3：冒险感管弦乐，配拍中国旅行
-10. reel_x2.mp3：No Reason（没有理由），配成都熊猫灯笼（新加的视频）
+9. reel_p08.mp3：China-E（徐梦圆，中国风电子纯音乐），配拍中国旅行
+10. reel_x2.mp3：《熊猫》（李不言），配成都熊猫灯笼（新加的视频）
 11. reel_p09.mp3：新年嘻哈鼓点，配年夜饭
-12. p10 用 sfx_firecracker.mp3：一串鞭炮声，配鞭炮放一整夜
+12. reel_p10.mp3：鞭炮声夹着喜庆音乐，配鞭炮放一整夜（新文件，代替原来的 sfx_firecracker）
 13. reel_p11.mp3：《八方来财》，配红包
 14. reel_p12.mp3：中国新年音乐，配羊年
 
 ## 音效
 
 - sfx_click.mp3：木头质感的「嗒」，所有按钮（包括点菜、加入购物车、下单）
-- sfx_correct.mp3：颤音琴三个音，答对（替换 sfx_correct.wav）
-- sfx_wrong.mp3：铜管「哇哇」，答错（替换 sfx_wrong.wav）
+- sfx_correct.mp3：答题正确提示音，答对
+- sfx_wrong.mp3：错误提示音，答错
 - sfx_chapter.mp3：中国风锣鼓开场，章节卡（第一章 上海…）
 - sfx_camera.mp3：一声相机快门「咔嚓」，上海边检拍照、按指纹
 - sfx_scan.mp3：扫码「嘀」，扫码付款、北京丰台站过闸机（替换盖章声）
@@ -48,11 +48,15 @@
 - sfx_card_flip.wav：8-bit 升级音，生肖卡翻开
 - sfx_train_interior.mp3：高铁车厢里行驶的声音，可循环
 - sfx_subway_doors.mp3：地铁开关门
-- sfx_stamp.mp3：盖章的「咚」，比较轻
+- sfx_stamp.mp3：盖章「戳一下」，所有盖章
 - sfx_bonk.mp3：卡通敲头的「咚」，咩咩敲头
 - sfx_mimi_baa.mp3：一声短短的小羊「咩」，成都川菜馆服务员看到咩咩「咩？！」也用这个
 - sfx_pay_success.mp3：一声清脆的「叮」，付款成功、上海机场绑卡成功
-- sfx_firecracker.mp3：一串鞭炮噼里啪啦，用在序章 p10 和除夕 → 初一
+- sfx_firecracker.mp3：一串鞭炮噼里啪啦，除夕 → 初一
+- sfx_clear.mp3：综艺正确提示音，小游戏通关后
+- sfx_nian_hit.mp3：「砰」一下，打年兽小游戏打中年兽
+- sfx_nian_flee.mp3：「嗖」一溜烟，打年兽小游戏年兽被吓跑
+- sfx_kid_cry.mp3：卡通小孩哭，打年兽小游戏打到邻居小孩
 
 ## 配音（12/18 剪映重新配）
 
@@ -80,9 +84,9 @@
 
 ## 来源（版权页）
 
-- Pixabay：bgm_title、bgm_data、reel_x1、reel_p08、reel_p09 和 sfx_click、sfx_correct、sfx_wrong、sfx_chapter、sfx_camera、sfx_scan、sfx_honk、sfx_coin、sfx_news
+- Pixabay：bgm_title、bgm_data、reel_p09 和 sfx_click、sfx_chapter、sfx_camera、sfx_scan、sfx_honk、sfx_coin、sfx_news
 - bgm_carefree：必须署名「Carefree」Kevin MacLeod (incompetech.com)，Licensed under Creative Commons: By Attribution 4.0，https://creativecommons.org/licenses/by/4.0/
-- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x2（没有理由，永彬 Ryan.B）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（喜洋洋，广东歌舞剧院民族乐团）、bgm_chengdu（喜气洋洋-喜庆中国风，HD235）、bgm_chaoshan（新年 春节 喜庆中国风，HD235）、sfx_walk（剪映音效库「脚步声」剪辑重排）。这些是有版权的歌，只用于课程作业
+- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x1（舌尖美食音乐-中华美食，洪尘）、reel_x2（熊猫，李不言）、reel_p04（China-除夕，HoWiggin）、reel_p05（瞳瞳日NEW YEAR，莼夏）、reel_p08（China-E，徐梦圆）、reel_p10（鞭炮声，吴健培）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（喜洋洋，广东歌舞剧院民族乐团）、bgm_chengdu（喜气洋洋-喜庆中国风，HD235）、bgm_chaoshan（新年 春节 喜庆中国风，HD235）、sfx_walk（剪映音效库「脚步声」剪辑重排）、sfx_correct、sfx_wrong、sfx_stamp、sfx_clear、sfx_nian_hit、sfx_nian_flee、sfx_kid_cry（剪映音效库）。这些是有版权的歌，只用于课程作业
 - Freesound designerschoice 的鞭炮声（CC BY 4.0，必须署名）
 - OpenGameArt（CC0 的 8-bit 音效）
 - 剪映配音（vo_ 开头的文件）
