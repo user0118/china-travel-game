@@ -3,7 +3,8 @@
 - bgm_title.mp3：开始界面，笛子新年曲；建角色、出发前检查也用这首
 - bgm_carefree.mp3：可爱轻快的尤克里里，上海边检、上海机场、退税点、北京丰台站共用
 - bgm_yuyuan.mp3：《金蛇狂舞》民乐合奏，豫园
-- bgm_beijing.mp3：《喜洋洋》民乐合奏，北京庙会门口、北京街、老街
+- bgm_beijing.mp3：《胡同大爷-惬意北京味儿》，老北京味的轻快纯音乐，北京庙会门口、北京街、老街（替换喜洋洋，原来的太吵）
+- bgm_cabin.mp3：轻快可爱的轻音乐（放慢、调柔、调小声的舒缓版），序章飞机机舱里，和引擎环境声一起放
 - bgm_chengdu.mp3：《喜气洋洋》喜庆中国风，成都庙会、灯会（替换庙会曲）
 - bgm_chaoshan.mp3：《新年 春节 喜庆中国风》，潮汕全章（替换年夜饭曲，进潮汕换新音乐）
 - bgm_data.mp3：温暖的民谣，尾声数据故事和核查报告（替换英歌鼓乐，读数据时不吵）
@@ -51,6 +52,8 @@
 - sfx_stamp.mp3：盖章「戳一下」，所有盖章
 - sfx_bonk.mp3：卡通敲头的「咚」，咩咩敲头
 - sfx_mimi_baa.mp3：一声短短的小羊「咩」，成都川菜馆服务员看到咩咩「咩？！」也用这个
+- sfx_mimi_baa2.mp3、sfx_mimi_baa3.mp3：两声不同的羊叫，咩咩说话时偶尔叫一声、她笑的那几句也用这个（两个轮流放）
+- sfx_talk.mp3：很轻的一声「嗒」，和 NPC 对话时每弹出一句 / 翻一页放一次
 - sfx_pay_success.mp3：一声清脆的「叮」，付款成功、上海机场绑卡成功
 - sfx_firecracker.mp3：一串鞭炮噼里啪啦，除夕 → 初一
 - sfx_clear.mp3：综艺正确提示音，小游戏通关后
@@ -71,6 +74,7 @@
 - vo_duoshaoqian.mp3：多少钱（替换浏览器自带朗读）
 - vo_xiexie.mp3：谢谢（替换浏览器自带朗读）
 - vo_cabin_announce.mp3：女士们，先生们，飞机即将降落上海（机舱「叮咚」之后）
+- vo_fuqidao.mp3：福气到！（北京买春联时教「福」，和葫芦、福禄同一个配音）
 
 ## 接进游戏的位置（A，12/19 按 C 的新音频更新）
 
@@ -86,7 +90,7 @@
 
 - Pixabay：bgm_title、bgm_data、reel_p09 和 sfx_click、sfx_chapter、sfx_camera、sfx_scan、sfx_honk、sfx_coin、sfx_news
 - bgm_carefree：必须署名「Carefree」Kevin MacLeod (incompetech.com)，Licensed under Creative Commons: By Attribution 4.0，https://creativecommons.org/licenses/by/4.0/
-- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x1（舌尖美食音乐-中华美食，洪尘）、reel_x2（熊猫，李不言）、reel_p04（China-除夕，HoWiggin）、reel_p05（瞳瞳日NEW YEAR，莼夏）、reel_p08（China-E，徐梦圆）、reel_p10（鞭炮声，吴健培）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（喜洋洋，广东歌舞剧院民族乐团）、bgm_chengdu（喜气洋洋-喜庆中国风，HD235）、bgm_chaoshan（新年 春节 喜庆中国风，HD235）、sfx_walk（剪映音效库「脚步声」剪辑重排）、sfx_correct、sfx_wrong、sfx_stamp、sfx_clear、sfx_nian_hit、sfx_nian_flee、sfx_kid_cry（剪映音效库）。这些是有版权的歌，只用于课程作业
+- 剪映音乐库：reel_p01（一笑江湖 DJ 版，闻人听書）、reel_p02（I Wanna Go To China，Ki哩哩）、reel_p03（大展鸿图，揽佬）、reel_x1（舌尖美食音乐-中华美食，洪尘）、reel_x2（熊猫，李不言）、reel_p04（China-除夕，HoWiggin）、reel_p05（瞳瞳日NEW YEAR，莼夏）、reel_p08（China-E，徐梦圆）、reel_p10（鞭炮声，吴健培）、reel_p11（八方来财，揽佬）、bgm_yuyuan（金蛇狂舞，广东民族乐团）、bgm_beijing（胡同大爷-惬意北京味儿，原调音乐）、bgm_cabin（欢快轻快可爱，Mr.music）、bgm_chengdu（喜气洋洋-喜庆中国风，HD235）、bgm_chaoshan（新年 春节 喜庆中国风，HD235）、sfx_walk（剪映音效库「脚步声」剪辑重排）、sfx_correct、sfx_wrong、sfx_stamp、sfx_clear、sfx_nian_hit、sfx_nian_flee、sfx_kid_cry、sfx_mimi_baa2、sfx_mimi_baa3、sfx_talk（剪映音效库）。这些是有版权的歌，只用于课程作业
 - Freesound designerschoice 的鞭炮声（CC BY 4.0，必须署名）
 - OpenGameArt（CC0 的 8-bit 音效）
 - 剪映配音（vo_ 开头的文件）
