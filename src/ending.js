@@ -141,15 +141,7 @@ export const EndingMixin = {
       const name = CITIES.includes(p.text) ? p.text : p.text;
       extra.push(this.t2({ text: name, x: p.x_center, y: p.y_center, size: p.size, color: p.color, anchor: 'mm' })[0]);
     });
-    // 玩家自己的成绩：照片底下一条，下载的卡上也有
-    const n = this.reportNumbers();
-    const strip = this.add.rectangle(56, 262, 214, 30, 0xFCEBC8, 0.92).setOrigin(0);
-    extra.push(strip);
-    const zh = !!window.__NH_ZH;
-    const l1 = zh ? `核查 ${n.checked} 条  猜对 ${n.right} 条` : `${n.checked} claims checked, ${n.right} right`;
-    const l2 = zh ? `服务卡 ${n.cards} 张  拜年话 ${n.phrases} 句  徽章 ${n.badges}/4` : `${n.cards} tips, ${n.phrases} phrases, ${n.badges}/4 badges`;
-    extra.push(this.t2({ text: l1, x: 163, y: 270, size: 10, color: '#4A2414', anchor: 'mm' })[0]);
-    extra.push(this.t2({ text: l2, x: 163, y: 284, size: 10, color: '#4A2414', anchor: 'mm' })[0]);
+    // 12/19 组员：照片底下那条成绩字去掉，合照只留人
     const items = this.screen2('share_card', { extra, mimi: false });
     this.endButton(items, 'Download', () => this.downloadCard());
     this.endButton(items, 'Play again', () => { location.href = location.pathname; });

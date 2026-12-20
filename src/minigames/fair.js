@@ -67,12 +67,19 @@ export class FairScene extends MiniScene {
     this.key('RIGHT', () => this.select((this.sel + 1) % 4));
     this.key('SPACE', () => this.enter(this.sel));
     this.key('ENTER', () => this.enter(this.sel));
-    // 从开始界面直接进来的（12/17）：左上角给一个回开始界面的按钮，Esc 也回去
+    this.clickButton(560, 6);   // 旅行手册左边：「嗒」开关
+    // 左上角退出键（12/19 vv：从结局进来的也要能出去）：回开始界面，Esc 也行
     if (data && data.fromTitle) this.registry.set('fairFromTitle', true);
-    if (this.registry.get('fairFromTitle')) {
-      const bk = this.T({ text: window.__NH_ZH ? '◀ 回开始界面' : '◀ Title', x: 12, y: 16, size: 12, color: '#FCEBC8', anchor: 'lm' });
-      const tb = bk[0].getBounds();
-      this.hit([tb.x - 6, tb.y - 4, tb.width + 12, tb.height + 8], () => this.toTitle());
+    {
+      const label = window.__NH_ZH ? '◀ 退出' : '◀ Exit';
+      const t = this.T({ text: label, x: 22, y: 25, size: 12, color: '#4A2414', anchor: 'lm', bold: true });
+      const b = t[0].getBounds();
+      const r = [12, 8, Math.ceil(b.width) + 22, 34];
+      const g = this.add.graphics();
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(r[0], r[1], r[2], r[3], 7);
+      g.fillStyle(0xFCEBC8, 1).fillRoundedRect(r[0] + 3, r[1] + 3, r[2] - 6, r[3] - 6, 5);
+      t.forEach(o => o.setDepth(1));
+      this.hit(r, () => this.toTitle());
       this.key('ESC', () => this.toTitle());
     }
 

@@ -16,7 +16,7 @@
 // 服务卡：ui 里有 service_<卡片 id> 就用 B 的图。
 import { toZh } from './zh_ui.js';
 import { tipTitle, claimTitle } from './journal.js';
-import { sfx, voFor } from './audio.js';
+import { sfx, voFor, masterVolume, setMasterVolume } from './audio.js';
 import { playerPortraitFile } from './create.js';
 import { logEvent } from './playlog.js';
 
@@ -864,10 +864,48 @@ export const Ui2Mixin = {
     const speak = () => {
       if (key) return sfx(this, key);
       if (!tts || this.sound.mute) return;
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(zh); u.lang = 'zh-CN'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) { /* 没有中文语音就算了 */ }
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(zh); u.lang = 'zh-CN'; u.rate = 0.8; u.volume = masterVolume(); speechSynthesis.speak(u); } catch (e) { /* 没有中文语音就算了 */ }
     };
     if (key || tts) setTimeout(speak, 350);
     this.hot(BTN.phrase_xiexie.Play, () => { speak(); logEvent('phrase', { id: key || zh }); });
+    this.volumeKnob(speak);
+  },
+
+  // 短语卡右边的金色喇叭（画在卡上，四张卡位置一样）：点开一条五格音量，− / + 或直接点格子，调完念一遍试听（12/19 vv）
+  volumeKnob(preview) {
+    const SPK = [474, 131, 52, 52], cx = 500, cy = 157;
+    const slash = this.add.graphics();
+    this.ui.add(slash);
+    const drawSlash = () => { slash.clear(); if (masterVolume() === 0) slash.lineStyle(3, 0xC0392B, 1).lineBetween(cx - 14, cy - 14, cx + 14, cy + 14); };
+    drawSlash();
+    let pop = null;
+    const close = () => { if (pop) { pop.forEach(o => o.destroy()); pop = null; } };
+    const open = () => {
+      const X = 446, Y = 190, W = 124, H = 30;
+      const g = this.add.graphics();
+      const items = [g];
+      const draw = () => {
+        const lv = Math.round(masterVolume() * 5);
+        g.clear();
+        g.fillStyle(0x7A3A1C, 1).fillRoundedRect(X, Y, W, H, 6);
+        g.fillStyle(0xFCEBC8, 1).fillRoundedRect(X + 2, Y + 2, W - 4, H - 4, 5);
+        g.fillStyle(0x7A3A1C, 1).fillRect(X + 9, Y + 14, 10, 3);                         // −
+        g.fillRect(X + W - 19, Y + 14, 10, 3).fillRect(X + W - 15.5, Y + 10, 3, 10);    // +
+        for (let i = 0; i < 5; i++) {
+          const bh = 6 + i * 3, bx = X + 30 + i * 13;
+          g.fillStyle(i < lv ? 0xE9A23B : 0xD9C3A0, 1).fillRect(bx, Y + H - 6 - bh, 9, bh);
+          g.lineStyle(1, 0x7A3A1C, 1).strokeRect(bx, Y + H - 6 - bh, 9, bh);
+        }
+      };
+      const set = v => { setMasterVolume(this.game, v); draw(); drawSlash(); if (preview) preview(); };
+      draw();
+      items.push(this.hot([X + 2, Y + 2, 24, H - 4], () => set(masterVolume() - 0.2), 0));
+      items.push(this.hot([X + W - 26, Y + 2, 24, H - 4], () => set(masterVolume() + 0.2), 0));
+      for (let i = 0; i < 5; i++) items.push(this.hot([X + 28 + i * 13, Y + 2, 13, H - 4], () => set((i + 1) / 5), 0));
+      this.ui.add(g);
+      pop = items;
+    };
+    this.hot(SPK, () => (pop ? close() : open()), 0);
   },
 
   showTeach2(t) {
@@ -1141,7 +1179,8 @@ export const Ui2Mixin = {
   // =====================================================================
   // 上海（shanghai_v1）
   // =====================================================================
-  // 玩家自己的半身像（正面待机帧），画到一张小图上：photo = 护照照片，circle = 右边圆框
+  // 玩家自己的半身像（正面待机帧），画到一张小图上：photo = 护照照片，circle = 边检右边圆框，avatar = 12306 乘客头像
+  // 先量出这一帧头发和脸实际占多宽（卷发能到 30 px），按宽度缩放，整个头都放得进框，不会被裁成圆
   playerBust(kind) {
     const key = 'bust_' + kind;
     if (this.textures.exists(key)) this.textures.remove(key);
@@ -1149,18 +1188,34 @@ export const Ui2Mixin = {
     if (!src || src.key === '__MISSING') return null;
     const fr = src.get(1);
     const img = fr.source.image;
-    const k = kind === 'circle' ? 2 : 1;
-    const size = kind === 'circle' ? 50 : 30, wd = kind === 'circle' ? 50 : 26;
-    const c = this.textures.createCanvas(key, wd, size);
+    // 第 1 帧前 26 行（头 + 肩）里不透明像素的左右边界和最上面一行
+    const probe = document.createElement('canvas');
+    probe.width = 32; probe.height = 26;
+    const pc = probe.getContext('2d');
+    pc.drawImage(img, fr.cutX, fr.cutY, 32, 26, 0, 0, 32, 26);
+    const px = pc.getImageData(0, 0, 32, 26).data;
+    let x0 = 32, x1 = -1, y0 = 26;
+    for (let y = 0; y < 26; y++) for (let x = 0; x < 32; x++) {
+      if (px[(y * 32 + x) * 4 + 3] > 0) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }
+    }
+    if (x1 < 0) { x0 = 4; x1 = 27; y0 = 2; }
+    const hw = x1 - x0 + 1, cx = (x0 + x1 + 1) / 2;
+    const cfg = {
+      photo:  { wd: 30, ht: 30, round: false, bg: '#CDB19E', pad: 0, top: 2, maxK: 1 },
+      circle: { wd: 50, ht: 50, round: true,  bg: '#CDB9A0', pad: 4, top: 4, maxK: 2 },
+      avatar: { wd: 20, ht: 20, round: true,  bg: '#E9D9C0', pad: 2, top: 2, maxK: 1 },
+    }[kind] || {};
+    const { wd, ht, round, bg, pad, top, maxK } = cfg;
+    const k = Math.min(maxK, (wd - pad * 2) / hw);
+    const c = this.textures.createCanvas(key, wd, ht);
     const ctx = c.getContext();
     ctx.imageSmoothingEnabled = false;
     ctx.save();
-    if (kind === 'circle') { ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.clip(); }
-    ctx.fillStyle = kind === 'circle' ? '#CDB9A0' : '#CDB19E';
-    ctx.fillRect(0, 0, wd, size);
-    // 头顶留 2 px，人物居中；只画到胸口
-    const sw = Math.ceil(wd / k), sx = fr.cutX + 16 - sw / 2, sy = fr.cutY + 2;
-    ctx.drawImage(img, sx, sy, sw, Math.ceil(size / k), 0, 2, sw * k, Math.ceil(size / k) * k);
+    if (round) { ctx.beginPath(); ctx.arc(wd / 2, ht / 2, wd / 2, 0, Math.PI * 2); ctx.clip(); }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, wd, ht);
+    // 头顶留 top px，头居中；只画这一帧（32×48）本身，缩放后比框宽也不会带进隔壁帧
+    ctx.drawImage(img, fr.cutX, fr.cutY, 32, 48, wd / 2 - cx * k, top - y0 * k, 32 * k, 48 * k);
     ctx.restore();
     c.refresh();
     return key;
@@ -1177,7 +1232,7 @@ export const Ui2Mixin = {
       const g = this.add.graphics().fillStyle(0xCDB19E, 1)
         .fillPoints([{ x: 241, y: 263 }, { x: 273, y: 265 }, { x: 269, y: 296 }, { x: 235, y: 295 }], true);
       ex.push(g);
-      if (ph) ex.push(this.add.image(242, 265, ph).setOrigin(0));
+      if (ph) ex.push(this.add.image(240, 265, ph).setOrigin(0));
       if (ci) ex.push(this.add.image(506, 240, ci).setOrigin(0.5));
       return ex;
     };

@@ -67,6 +67,7 @@ export function ensure(scene, key, cb) {
 // 一次性的声音（音效、配音）
 export function sfx(scene, key, opts = {}) {
   if (!key || !scene || !scene.sound) return null;
+  if (key === 'sfx_click' && MINI_SCENES.has(scene.sys.settings.key) && miniClickOff()) return null;
   let snd = null;
   const go = () => {
     try { snd = scene.sound.add(key, { volume: (VOL[key] || 1) * (opts.vol || 1) }); snd.once('complete', () => snd.destroy()); snd.play(); } catch (e) { /* 浏览器还没允许播放 */ }
@@ -146,9 +147,28 @@ export function stopWalkSound(scene) {
   if (cur) { try { cur.stop(); cur.destroy(); } catch (e) { /* 已经停了 */ } }
 }
 
+// 小游戏右上角「嗒」开关：只管小游戏和庙会里的按钮点击声（12/19 vv）；打年兽打错的「错」照样响
+const MINI_SCENES = new Set(['Fair', 'Nian', 'Riddle', 'Mahjong', 'Yingge']);
+const CLICK_OFF_KEY = 'nianhao_mini_click_off';
+export function miniClickOff() { try { return localStorage.getItem(CLICK_OFF_KEY) === '1'; } catch (e) { return false; } }
+export function setMiniClickOff(off) { try { localStorage.setItem(CLICK_OFF_KEY, off ? '1' : '0'); } catch (e) { /* 存不了就算了 */ } }
+
+// 总音量（短语卡右边的喇叭键调，0–1，五格）：全局声音管理器的音量，记在浏览器里
+const VOLUME_KEY = 'nianhao_volume';
+export function masterVolume() {
+  try { const v = parseFloat(localStorage.getItem(VOLUME_KEY)); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; } catch (e) { return 1; }
+}
+export function setMasterVolume(game, v) {
+  v = Math.max(0, Math.min(1, Math.round(v * 5) / 5));
+  try { localStorage.setItem(VOLUME_KEY, String(v)); } catch (e) { /* 存不了就只管这一次 */ }
+  if (game && game.sound) game.sound.volume = v;
+  return v;
+}
+
 // 按钮的「嗒」：所有带手形光标的按钮（main.js 给每个场景挂上）。节奏、打地鼠小游戏自己点得很密，不放
 const NO_CLICK = new Set(['Yingge', 'Nian']);   // 打年兽在 nian.js 里自己放（打中「嗒」、打错「错」）
 export function hookClicks(game) {
+  if (game.sound) game.sound.volume = masterVolume();
   // 场景是游戏开起来以后才建的、换场景时输入的监听会被清掉：每帧看一眼，正在跑的场景没挂上就挂上
   const fns = new Map();
   game.events.on('step', () => {

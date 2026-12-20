@@ -76,6 +76,7 @@ export class YinggeScene extends MiniScene {
     this.hit([pb[0], pb[1], 38, 38], () => this.pause()).setDepth(4001);
     this.key('P', () => this.pause());
     this.key('ESC', () => this.pause());
+    this.clickButton(pb[0] - 44, pb[1]);   // 节奏游戏不放「♪」，只放「嗒」开关
 
     // 触屏的四个鼓
     if (this.sys.game.device.input.touch) {
