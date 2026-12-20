@@ -337,14 +337,9 @@ export const App12306Mixin = {
       const pc = this.add.container(12, 194); page.add(pc);
       nine(pc, 0, 0, 'card_9slice', 256, 44, 8);
       img(pc, 8, 8, 'avatar_frame');
-      if (this.textures.exists('player')) {
-        // 玩家角色的头：第 1 帧裁 x 6–25、y 4–23，圆形遮罩
-        const head = this.add.image(12 - 6, 12 - 4, 'player', 1).setOrigin(0).setCrop(6, 4, 20, 20);
-        pc.add(head);
-        const mg = this.make.graphics({ add: false });
-        mg.fillStyle(0xffffff).fillCircle(PX + 12 + 12 + 10, PY + 194 + 12 + 10, 10);
-        head.setMask(mg.createGeometryMask());
-      }
+      // 玩家的头：按头发实际宽度缩放进 20 px 圆框（卷发也不会被裁）
+      const av = this.playerBust && this.playerBust('avatar');
+      if (av) pc.add(this.add.image(12, 12, av).setOrigin(0));
       const name = [this.profile.name, this.profile.family].filter(Boolean).join(' ') || 'Traveler';
       tx(pc, 44, 8, name, 12, 'text_main');
       nine(pc, 44, 25, 'tag_9slice', 38, 14, 3);

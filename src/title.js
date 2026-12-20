@@ -221,7 +221,7 @@ export class TitleScene extends Phaser.Scene {
     this.panelBtn(c, T, 378, 266, 80, 'Back', 0xA0461F, () => this.drawPanel());
   }
 
-  // 音乐和音效的来源（12/19 照 C 的 assets/audio/README.md「来源」）。Carefree 是 CC BY 4.0，必须照这个格式署名
+  // 音乐和音效的来源（12/19、12/20 照 C 的 assets/audio/README.md「来源」）。Carefree 是 CC BY 4.0，必须照这个格式署名
   drawMusicCredits() {
     if (this.panel) this.panel.destroy();
     const c = this.add.container(0, 0).setDepth(100);
@@ -235,18 +235,20 @@ export class TitleScene extends Phaser.Scene {
     const T = (text, x, y, size, color, bold) => { this.label({ text, x, y, size, color, bold }).forEach(t => c.add(t)); };
     T('Music credits', 320, 80, 15, '#5A1A12', true);
     [
-      'Title, ending music and most sound effects: Pixabay',
+      'Title, ending music and some sound effects: Pixabay',
       '"Carefree" Kevin MacLeod (incompetech.com)',
       'Licensed under Creative Commons: By Attribution 4.0',
       'CapCut music library, used for this course project only:',
       '一笑江湖 DJ版（闻人听書）  I Wanna Go To China（Ki哩哩）',
-      '大展鸿图、八方来财（揽佬）  没有理由（永彬 Ryan.B）',
-      '金蛇狂舞（广东民族乐团）  喜洋洋（广东歌舞剧院民族乐团）',
-      '喜气洋洋、新年 春节 喜庆中国风（HD235）',
-      'Footsteps: CapCut sound effects   Voices: CapCut text-to-speech',
+      '大展鸿图、八方来财（揽佬）  熊猫（李不言）',
+      '舌尖美食音乐-中华美食（洪尘）  China-除夕（HoWiggin）',
+      '瞳瞳日NEW YEAR（莼夏）  China-E（徐梦圆）  鞭炮声（吴健培）',
+      '金蛇狂舞（广东民族乐团）  胡同大爷-惬意北京味儿（原调音乐）',
+      '喜气洋洋、新年 春节 喜庆中国风（HD235）  欢快轻快可爱（Mr.music）',
+      'Footsteps, game sounds: CapCut   Voices: CapCut text-to-speech',
       'Firecrackers: designerschoice (Freesound), CC BY 4.0',
       '8-bit sounds: OpenGameArt, CC0'
-    ].forEach((line, i) => T(line, 320, 101 + i * 14, 10, '#4A2414'));
+    ].forEach((line, i) => T(line, 320, 99 + i * 12.5, 10, '#4A2414'));
     this.panelBtn(c, T, 280, 266, 80, 'Back', 0xA0461F, () => this.drawCredits());
   }
 

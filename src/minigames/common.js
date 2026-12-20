@@ -1,5 +1,5 @@
 import { logEvent } from '../playlog.js';
-import { isKeep, sfx, fairMusicOff, setFairMusicOff } from '../audio.js';
+import { isKeep, sfx, fairMusicOff, setFairMusicOff, miniClickOff, setMiniClickOff } from '../audio.js';
 // 《年好！》年货庙会小游戏：四个游戏共用的东西
 //   素材：assets/minigames_v2.2/（B 12/13 整包），坐标都在 minigames_v2.2_layout.json
 //   规则：Project 里的 小游戏_玩法说明_v2.md；和 README 不一样的地方以 README 为准
@@ -97,9 +97,10 @@ export class MiniScene extends Phaser.Scene {
   }
 
   // 一块看不见的点击区；r = [x, y, w, h]
-  hit(r, fn, layer) {
+  // before：在放「嗒」之前先做的事（「嗒」开关用）
+  hit(r, fn, layer, before) {
     const z = this.add.rectangle(r[0], r[1], r[2], r[3], 0, 0).setOrigin(0).setInteractive({ useHandCursor: true });
-    z.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); sfx(this, 'sfx_click'); fn(); });
+    z.on('pointerdown', (p, lx, ly, ev) => { if (ev) ev.stopPropagation(); if (before) before(); sfx(this, 'sfx_click'); fn(); });
     if (layer) layer.add(z);
     return z;
   }
@@ -212,6 +213,28 @@ export class MiniScene extends Phaser.Scene {
     this.key('P', () => this.pause());
     this.key('ESC', () => this.pause());
     this.musicButton(p.xy[0] - 44, p.xy[1]);
+    this.clickButton(p.xy[0] - 88, p.xy[1]);
+  }
+
+  // 「嗒」开关：小游戏和庙会里按钮的点击声（12/19 vv）。像素手指 + 两道声波，关了画红斜线
+  clickButton(x, y) {
+    const g = this.add.graphics().setDepth(4000);
+    const draw = () => {
+      g.clear();
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(x, y, 38, 38, 7);
+      g.fillStyle(0xFCEBC8, 1).fillRoundedRect(x + 3, y + 3, 32, 32, 5);
+      g.fillStyle(0x7A3A1C, 1);
+      // 食指（竖）+ 手掌，指尖朝上点
+      g.fillRect(x + 13, y + 9, 4, 12);
+      g.fillRect(x + 11, y + 19, 14, 9); g.fillRect(x + 17, y + 17, 3, 3); g.fillRect(x + 21, y + 18, 3, 2);
+      g.fillRect(x + 12, y + 28, 12, 2);
+      // 声波
+      g.fillRect(x + 21, y + 8, 2, 2); g.fillRect(x + 24, y + 6, 2, 2); g.fillRect(x + 23, y + 11, 3, 2); g.fillRect(x + 27, y + 10, 3, 2);
+      if (miniClickOff()) { g.lineStyle(3, 0xC0392B, 1).lineBetween(x + 7, y + 7, x + 31, y + 31); }
+    };
+    draw();
+    // 先改设置再走 hit 的「嗒」：打开时听得到一声，关掉时不响
+    this.hit([x, y, 38, 38], () => draw(), null, () => setMiniClickOff(!miniClickOff())).setDepth(4001);
   }
 
   // 暂停键左边的「♪」：点一下关掉 / 打开背景音乐（M 键也行）。节奏小游戏不放（它要听鼓乐）
@@ -257,6 +280,7 @@ export class MiniScene extends Phaser.Scene {
     if (this.state === 'FINISHED') return;
     this.state = 'FINISHED';
     this.cleanup();
+    if (res.cleared !== false) sfx(this, 'sfx_clear');   // 通关：综艺「叮叮叮」（12/20 C）；没过关不放
     const saved = saveResult(game, res);
     const c = this.openCard('mg_card_result');
     const tx = this.L.common.cards.texts.result;

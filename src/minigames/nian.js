@@ -258,7 +258,7 @@ export class NianScene extends MiniScene {
 
   hitKid(h) {
     const w = h.who;
-    sfx(this, 'sfx_wrong');   // 打到小朋友：打错的声音
+    sfx(this, 'sfx_kid_cry');   // 打到小朋友：小孩哭（12/20 C，原来是打错的声音）
     this.fx('oops', h.cx, w.sp.y + 30);
     this.score = Math.max(0, this.score - 200);
     this.combo = 0;
@@ -283,12 +283,14 @@ export class NianScene extends MiniScene {
       return;
     }
     this.fx(tool, h.cx, top + 10);
+    sfx(this, 'sfx_nian_hit');   // 打中年兽「砰」（12/20 C）
     if (w.kind === 'big') {
       w.hits.add(tool);
       this.bigIcons(h);
       if (w.hits.size < 3) { this.cameras.main.shake(80, 0.003); return; }
     }
-    // 吓跑了
+    // 吓跑了：「嗖」一溜烟
+    sfx(this, 'sfx_nian_flee', { delay: 180 });
     this.chased += 1;
     this.combo += 1;
     this.bestCombo = Math.max(this.bestCombo, this.combo);
