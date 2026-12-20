@@ -98,52 +98,65 @@ export const App12306Mixin = {
     };
 
     // ---------- 右栏：咩咩对话框 ----------
+    // 12/19：改用北京包的右侧对话框（dialog_box_right + 深绿名牌 + 头像站在框左下），跟其他手机页面一样
     const say = (text, face, choices, then) => {
       talking = true;
-      side.removeAll(true);
-      const lines = this.add.text(334, 0, this.Lx(text), { fontFamily: this.FONT, fontSize: '12px', color: col('text_main'), resolution: this.res(), wordWrap: { width: 272, useAdvancedWrap: true }, lineSpacing: 4 });
-      const n = Math.max(1, Math.round(lines.height / 16));
-      const h = 26 + n * 16 + 8, top = 355 - h;
-      lines.y = top + 26;
-      const box = this.add.graphics();
-      box.fillStyle(0x3B1E14).fillRect(320, top, 295, h);
-      box.fillStyle(0xE09A3A).fillRect(322, top + 2, 291, h - 4);
-      box.fillStyle(0xFCEBC8).fillRect(324, top + 4, 287, h - 8);
-      side.add(box);
-      const pf = `${this.W.ui2base}portraits/portrait_mimi_${face || 'smile'}.png`;
-      const ptop = top - 36;
-      if (this.textures.exists('u2:' + pf)) side.add(this.add.image(328, ptop, 'u2:' + pf).setOrigin(0).setScale(0.5));
-      side.add(this.add.text(384, top + 8, this.Lx({ en: 'Mimi', zh: '咩咩' }), { fontFamily: this.FONT, fontSize: '12px', color: col('text_train_no'), resolution: this.res() }));
-      side.add(lines);
-      if (choices && choices.length) {
-        choices.forEach((c, i) => {
-          const y = ptop - 4 - (choices.length - i) * 26 + 4;
-          const b = this.add.nineslice(399, y, K(i === 0 ? 'btn_red_9slice' : 'btn_outline_9slice'), null, 216, 22, 6, 6, 6, 6).setOrigin(0).setInteractive({ useHandCursor: true });
-          b.on('pointerup', () => { side.removeAll(true); talking = false; c.fn(); });
-          side.add(b);
-          side.add(this.add.text(399 + 108, y + 11, this.Lx(c.label), { fontFamily: this.FONT, fontSize: '12px', color: i === 0 ? col('text_on_red') : col('red'), resolution: this.res() }).setOrigin(0.5));
-        });
-        this.primary2(null, () => { side.removeAll(true); talking = false; choices[0].fn(); });
-      } else {
-        // 点一下或按空格继续
-        const z = this.add.zone(0, 0, 640, 360).setOrigin(0).setInteractive();
-        const go = () => { side.removeAll(true); talking = false; (then || (() => {}))(); };
-        z.on('pointerup', go);
-        side.addAt(z, 0);
-        this.primary2(null, go);
-      }
+      hintToken++;
+      const line = { speaker: 'mimi', face: face || 'smile', text };
+      let page = 0;
+      const draw = () => {
+        side.removeAll(true);
+        const { items, pages } = this.drawLine2(line, page, true);
+        items.forEach(o => side.add(o));
+        const box = this.W.dialog2.right_box.rect;   // [x, y, w, h]
+        if (page < pages - 1) {
+          // 还有下一页：点一下或按空格翻页
+          const z = this.add.zone(0, 0, 640, 360).setOrigin(0).setInteractive();
+          const nextPage = () => { page++; draw(); };
+          z.on('pointerup', nextPage);
+          side.addAt(z, 0);
+          this.primary2(null, nextPage);
+        } else if (choices && choices.length) {
+          // 选项按钮放在名牌上面
+          choices.forEach((c, i) => {
+            const y = box[1] - 16 - (choices.length - i) * 26;
+            const b = this.add.nineslice(box[0] + box[2] - 232, y, K(i === 0 ? 'btn_red_9slice' : 'btn_outline_9slice'), null, 216, 22, 6, 6, 6, 6).setOrigin(0).setInteractive({ useHandCursor: true });
+            b.on('pointerup', () => { side.removeAll(true); talking = false; c.fn(); });
+            side.add(b);
+            side.add(this.add.text(box[0] + box[2] - 232 + 108, y + 11, this.Lx(c.label), { fontFamily: this.FONT, fontSize: '12px', color: i === 0 ? col('text_on_red') : col('red'), resolution: this.res() }).setOrigin(0.5));
+          });
+          this.primary2(null, () => { side.removeAll(true); talking = false; choices[0].fn(); });
+        } else {
+          // 点一下或按空格继续
+          const z = this.add.zone(0, 0, 640, 360).setOrigin(0).setInteractive();
+          const go = () => { side.removeAll(true); talking = false; (then || (() => {}))(); };
+          z.on('pointerup', go);
+          side.addAt(z, 0);
+          this.primary2(null, go);
+        }
+      };
+      draw();
     };
-    const hint = text => {   // 不挡操作的小提示
-      side.removeAll(true);
-      const t = this.add.text(334, 0, this.Lx(text), { fontFamily: this.FONT, fontSize: '12px', color: col('text_main'), resolution: this.res(), wordWrap: { width: 272, useAdvancedWrap: true }, lineSpacing: 4 });
-      const h = t.height + 16, top = 355 - h;
-      t.y = top + 8;
-      const g = this.add.graphics();
-      g.fillStyle(0x3B1E14).fillRect(320, top, 295, h);
-      g.fillStyle(0xFCEBC8).fillRect(322, top + 2, 291, h - 4);
-      side.add(g); side.add(t);
-      const pf = `${this.W.ui2base}portraits/portrait_mimi_smile.png`;
-      if (this.textures.exists('u2:' + pf)) side.add(this.add.image(328, top - 52, 'u2:' + pf).setOrigin(0).setScale(0.5));
+    let hintToken = 0;
+    const hint = text => {   // 不挡操作的小提示：同一个右侧对话框，只在框上能点；两页的话点框或 3.5 秒后自动翻页
+      const line = { speaker: 'mimi', face: 'smile', text };
+      const my = ++hintToken;
+      let page = 0;
+      const draw = () => {
+        if (my !== hintToken || talking) return;
+        side.removeAll(true);
+        const { items, pages } = this.drawLine2(line, page, true);
+        items.forEach(o => side.add(o));
+        if (page < pages - 1) {
+          const r = this.W.dialog2.right_box.rect;
+          const z = this.add.zone(r[0], r[1], r[2], r[3]).setOrigin(0).setInteractive({ useHandCursor: true });
+          const nextPage = () => { if (my === hintToken && page < pages - 1) { page++; draw(); } };
+          z.on('pointerup', nextPage);
+          side.add(z);
+          this.time.delayedCall(3500, nextPage);
+        }
+      };
+      draw();
     };
 
     // ---------- 结果 ----------
