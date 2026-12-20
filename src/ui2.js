@@ -16,7 +16,7 @@
 // 服务卡：ui 里有 service_<卡片 id> 就用 B 的图。
 import { toZh } from './zh_ui.js';
 import { tipTitle, claimTitle } from './journal.js';
-import { sfx, voFor, masterVolume, setMasterVolume } from './audio.js';
+import { sfx, voFor, masterVolume, setMasterVolume, lineSound } from './audio.js';
 import { playerPortraitFile } from './create.js';
 import { logEvent } from './playlog.js';
 
@@ -461,12 +461,14 @@ export const Ui2Mixin = {
   },
 
   showLine2(line) {
+    const again = line === this.lastLine && this.mode === 'line';   // 切换中英文时重画同一句，不再出声
     this.clearUI();
     this.mode = 'line';
     this.lastLine = line;
     let page = 0;
     const show = () => {
       this.ui.removeAll(true);
+      if (!again && !line.sfx) lineSound(this, line, page);
       const { items, pages } = this.drawLine2(line, page, !!this.phoneOpen);
       this.ui.add(items);
       this.pageNext = page < pages - 1 ? () => { page += 1; show(); } : null;
@@ -483,6 +485,7 @@ export const Ui2Mixin = {
     this.ui.add(layer);
     const show = () => {
       layer.removeAll(true);
+      lineSound(this, line, page);
       const { items, pages } = this.drawLine2(line, page, !!this.phoneOpen);
       layer.add(items);
       this.subAdvance = () => {
@@ -851,6 +854,7 @@ export const Ui2Mixin = {
       // 葫芦 → 福禄：两个词都念一遍
       const q0 = cfg.question && cfg.question['福'];
       if (q0 && (q0.text || q0) === '葫芦') { sfx(this, 'vo_hulu', { delay: 300 }); sfx(this, 'vo_fulu', { delay: 1500 }); }
+      else if (base === 'fu') sfx(this, 'vo_fuqidao', { delay: 300 });   // 倒福：揭晓「福到了」时念「福气到！」（12/20 C）
       this.primary2(BTN[`lucky_${base}_reveal`]['Got it'], () => this.next());
     };
     this.primary2(BTN.lucky_question['Why?'], reveal);

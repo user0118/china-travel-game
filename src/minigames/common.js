@@ -280,6 +280,7 @@ export class MiniScene extends Phaser.Scene {
     if (this.state === 'FINISHED') return;
     this.state = 'FINISHED';
     this.cleanup();
+    if (res.cleared !== false) sfx(this, 'sfx_clear');   // 通关：综艺「叮叮叮」（12/20 C）；没过关不放
     const saved = saveResult(game, res);
     const c = this.openCard('mg_card_result');
     const tx = this.L.common.cards.texts.result;
