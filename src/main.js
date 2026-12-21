@@ -572,7 +572,7 @@ class ZoneScene extends Phaser.Scene {
     [this.markerLabel, this.edgeLabel].forEach(t => { if (t && t.active) t.setText('HERE'); });
     if (!this.busy && this.idleHintOn) this.showIdleHint();
     if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
-    else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose);
+    else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose.filter(o => this.ok(o)), this.steps[this.stepIndex].prompt);
   }
 
   // 放进地图层 / 界面层
@@ -845,7 +845,32 @@ class ZoneScene extends Phaser.Scene {
     if (dir) this.checkSpots();
   }
 
+  // 出口亮起来：HUD 写「逛够了就往前走」，地上的 HERE 光圈指着出口
+  openExit(to) {
+    this.exitTo = to;
+    const e = this.zone.exit;
+    this.S.hud.goal = "Look around, then walk on ▶";
+    this.S.hud.target = { x: e.x, y: e.feet };
+    this.drawHud();
+    this.placeMarker();
+  }
+
+  leaveByExit() {
+    if (!this.exitTo) return;
+    const to = this.exitTo;
+    this.exitTo = null;
+    this.goto(to);
+    // 选了「先跟旅伴聊」：聊完 goto 会再走一次；选「继续走」就直接换场景。万一没走成，出口留着
+    if (!this.leaving) this.exitTo = to;
+  }
+
   checkSpots() {
+    // 走到出口光圈 → 进下一段
+    if (this.exitTo && this.zone.exit) {
+      const e = this.zone.exit;
+      const px = this.pA ? this.pA.x : this.player.x, pf = this.pA ? this.pA.feet : this.player.y;
+      if (Math.hypot(px - e.x, pf - e.feet) < 26) return this.leaveByExit();
+    }
     const { x, y } = this.player;
     // 触发点：走进去自动播放对话
     const spots = this.zone.spots || [];
@@ -870,6 +895,14 @@ class ZoneScene extends Phaser.Scene {
 
   goto(zoneId) {
     if (this.leaving) return;
+    // 12/21 vv：这个场景的 G20 旅伴还没聊过就要走了 → 咩咩提醒一次（选「先继续走」就不再提）
+    const G = this.W.g20;
+    const t = G && zoneId !== this.zoneId && G.travelers.find(x => x.zone === this.zoneId);
+    if (t && !this.S.flags[t.id] && !this.S.flags['g20-reminded-' + t.code] && this.W.dialogues['g20-remind-' + t.code]) {
+      this.S.flags['g20-reminded-' + t.code] = true;
+      if (this.busy && this.steps) this.endDialogue();
+      return this.play('g20-remind-' + t.code, () => this.goto(zoneId));
+    }
     this.leaving = true;
     this.busy = true;
     this.cameras.main.fadeOut(300, 64, 51, 46);
@@ -972,7 +1005,11 @@ class ZoneScene extends Phaser.Scene {
       this.placeMarker();
       return this.next();
     }
-    if (s.goto) { this.endDialogue(); return this.goto(s.goto); }
+    if (s.goto) {
+      // 12/21 vv：舞台场景剧情走完先不换场景 —— 出口亮起来，玩家可以继续逛、再跟人聊，走到出口才进下一段
+      if (this.stage && this.zone.exit && !this.stage.fixed && !s.now) { this.endDialogue(); return this.openExit(s.goto); }
+      this.endDialogue(); return this.goto(s.goto);
+    }
     if (s.run) return this.play(s.run, this.onDialogueDone);
     // B 的新界面（src/ui2.js）
     if (this.W.ui2) {
@@ -1017,7 +1054,8 @@ class ZoneScene extends Phaser.Scene {
       if (s.teach) return this.showTeach2(s.teach);
       if (s.badge) return this.showBadge2(s.badge);
     }
-    if (s.choose) return this.showChoose(s.choose);
+    // 选项可以写 if / unless：问过的话题就不再列出来（12/21 G20 旅伴的聊天选项）；prompt 换掉「你要怎么做？」
+    if (s.choose) return this.showChoose(s.choose.filter(o => this.ok(o)), s.prompt);
     if (s.phrase) return this.showPhrase(s.phrase);
     if (s.subtitle) return this.titlesReady && this.titlesReady() ? this.showLocation(s.subtitle) : this.showSubtitle(s.subtitle);
     if (s.notice) return this.showNotice(s.notice);
@@ -1326,8 +1364,8 @@ class ZoneScene extends Phaser.Scene {
   }
 
   // ---------- 选择（分支） ----------
-  showChoose(options) {
-    if (this.W.dialog2) return this.showChoose2(options);
+  showChoose(options, prompt) {
+    if (this.W.dialog2) return this.showChoose2(options, prompt);
     this.clearUI();
     this.mode = 'choice';
     this.choiceGo = [];   // 键盘 1 / 2 / 3 也能选
@@ -1545,7 +1583,9 @@ function injectG20(world, g) {
     const dx = t.side === 'right' ? 46 : -46;
     st.stops = { ...(st.stops || {}), [stop]: { player: [t.x + dx, t.feet + 4], player_face: dx > 0 ? 5 : 9, mimi: [t.x + dx * 2, t.feet + 8], mimi_face: 0 } };
     if (st.keep_clear) st.keep_clear.push({ x: t.x + dx, feet: t.feet + 4, r: 30 });
-    z.npcs = [...(z.npcs || []), { id: t.id, talk: [{ unless: t.id, dialogue: t.id }, { dialogue: t.id + '-again' }] }];
+    // 第一次：自我介绍 → 选话题 → 出题；帮过以后再找：新年小测验（每人一道，12/21）；都玩过了：一句新年问候
+    const bonus = ((g.dialogues || {})[t.id + '-offer'] || (world.dialogues || {})[t.id + '-offer']) ? [{ if: t.id, unless: t.id + '-bonus', dialogue: t.id + '-offer' }] : [];
+    z.npcs = [...(z.npcs || []), { id: t.id, talk: [{ unless: t.id, dialogue: t.id }, ...bonus, { dialogue: t.id + '-again' }] }];
   });
 }
 

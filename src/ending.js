@@ -157,8 +157,9 @@ export const EndingMixin = {
       const pk = 'u2:' + `assets/g20/portraits/portrait_g20_${t.code}_smile.png`;
       if (this.textures.exists(pk)) {
         // 头像只露上半身：底边对齐格子里名字上面一点
-        const im = add(this.add.image(x + FW / 2, y + 6, pk).setOrigin(0.5, 0));
-        im.setCrop(0, 0, im.width, Math.min(im.height, 78));
+        const top = t.portrait_top || 0;   // 头上有发髻的（索菲亚）往下裁一点，才露出脖子
+        const im = add(this.add.image(x + FW / 2, y + 6 - top, pk).setOrigin(0.5, 0));
+        im.setCrop(0, top, im.width, Math.min(im.height - top, 78));
         if (!on) im.setTintFill(0xCDAA82);
       }
       const fk = 'jr_flag_' + t.code;

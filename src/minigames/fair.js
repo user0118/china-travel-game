@@ -4,7 +4,6 @@ import { music, FAIR_BGM } from '../audio.js';
 //   集齐 5 枚印章（12/21 从 4 枚改成 5 枚；已经换过新年装的老存档不收回）：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
 
 import { MG, GAMES, MiniScene, loadRec, saveRec, fmtTime } from './common.js';
-import { GuandanScene } from './guandan.js';
 
 // 12/21：五个摊位（加了掼蛋桌）。木牌宽 127，五块排满 640 宽；B 的第 5 块木牌、印章交了以后照这个位置放
 const STALLS = [
@@ -24,7 +23,7 @@ export class FairScene extends MiniScene {
     MiniScene.loadCommon(this);
     loadJournalHud(this);
     ['scene_fair_bg', 'stall_sign', 'stall_sign_lit', 'icon_star', 'banner_red_150x34', 'mimi_bubble_176x42', 'mimi_excl'].forEach(n => this.img('fair_' + n, 'hub/' + n + '.png'));
-    ['nian', 'lantern', 'yingge', 'mahjong'].forEach(k => this.img('fair_st24_' + k, `hub/stamps/stamp_${k}_24.png`));
+    ['nian', 'lantern', 'yingge', 'mahjong', 'guandan'].forEach(k => this.img('fair_st24_' + k, `hub/stamps/stamp_${k}_24.png`));
     if (!this.textures.exists('fair_burst')) this.load.spritesheet('fair_burst', MG + 'hub/burst_sheet_9x128.png', { frameWidth: 128, frameHeight: 128 });
     if (!this.textures.exists('mimi')) this.load.spritesheet('mimi', 'assets/mimi/mimi_sheet.png', { frameWidth: 32, frameHeight: 48 });
     if (!this.textures.exists('mimi_newyear')) this.load.spritesheet('mimi_newyear', MG + 'mimi/mimi_newyear_sheet.png', { frameWidth: 32, frameHeight: 48 });
@@ -44,7 +43,6 @@ export class FairScene extends MiniScene {
     this.bannerT = this.T({ ...H.banner.text, anchor: 'mm', color: H.banner.text.color });
 
     // 五块木牌
-    GuandanScene.prototype.stampTextures.call(this);   // 掼蛋印章：B 的图交来前用代码画的
     this.signs = STALLS.map((s, i) => {
       const w = 127, left = s.cx - w / 2, top = H.sign_y;
       const ropes = this.add.graphics();
