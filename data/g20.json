@@ -25,8 +25,8 @@
     {
       "id": "g20-us",
       "name": {
-        "en": "Mason",
-        "zh": "梅森"
+        "en": "James",
+        "zh": "詹姆斯"
       },
       "sprite": "npc_g20_us",
       "portrait": "g20_us",
@@ -578,13 +578,13 @@
         "claim": "claim_train",
         "reveal": "reveal_but",
         "claimText": {
-          "From your check list": "Mason from USA asks",
+          "From your check list": "James from USA asks",
           "\"Train tickets?": "\"Layover in China?",
           "Station window only.\"": "Go out and explore!\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: foreigners can only buy train": "Mason heard: on a layover in China,",
+          "A post says: foreigners can only buy train": "James heard: on a layover in China,",
           "tickets at the station window.": "you can leave the airport without a visa.",
           "Foreigners can buy train tickets online with a passport": "Yes, with 240-hour visa-free transit: up to 10 days,",
           "(e.g. on 12306), or at the station window.": "in permitted areas, flying on to a third country.",
@@ -832,13 +832,13 @@
     "in permitted areas, flying on to a third country.": "在规定区域活动，之后飞往第三国。",
     "Tip: have a confirmed onward ticket": "小提示：要有确定日期和座位的",
     "to another country or region.": "去第三国或地区的联程票。",
-    "Mason from USA asks": "美国的梅森问",
+    "James from USA asks": "美国的詹姆斯问",
     "\"Layover in China?": "\"在中国转机？",
     "Go out and explore!\"": "可以出去逛！\"",
-    "Mason heard: on a layover in China,": "梅森听说：在中国转机，",
+    "James heard: on a layover in China,": "詹姆斯听说：在中国转机，",
     "you can leave the airport without a visa.": "不办签证也能出机场。",
     "\"Layover in China? Go out and explore!\"": "\"在中国转机？可以出去逛！\"",
-    "Mason heard: on a layover in China, you can leave the airport without a visa.": "梅森听说：在中国转机，不办签证也能出机场。",
+    "James heard: on a layover in China, you can leave the airport without a visa.": "詹姆斯听说：在中国转机，不办签证也能出机场。",
     "Oliver from UK asks": "英国的奥利弗问",
     "\"The UK is on": "\"英国在中国的",
     "the visa-free list.\"": "免签名单上。\"",
