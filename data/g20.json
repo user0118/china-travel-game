@@ -2063,13 +2063,13 @@
     },
     "g20-bq-jp": {
       "question": {
-        "en": "Nagasaki's lantern festival began as a Spring Festival party.",
-        "zh": "长崎灯会最早是当地华人过春节的活动。"
+        "en": "Nagasaki's lantern festival began as a Japanese New Year event.",
+        "zh": "长崎灯会最早是日本人过新年的活动。"
       },
-      "answer": true,
+      "answer": false,
       "explanation": {
-        "en": "True! Chinese residents of Nagasaki started it for Spring Festival. Since 1994 it has grown into a citywide festival with about 15,000 lanterns.",
-        "zh": "真的！长崎灯会最早是当地华人庆祝春节的活动，1994 年起扩大成全城的节日，挂起约 15,000 盏灯笼。"
+        "en": "False! Chinese residents of Nagasaki started it for Spring Festival. Since 1994 it has grown into a citywide festival with about 15,000 lanterns.",
+        "zh": "假的！长崎灯会最早是当地华人庆祝春节的活动，1994 年起扩大成全城的节日，挂起约 15,000 盏灯笼。"
       },
       "source": {
         "name": "Japan National Tourism Organization (JNTO): Nagasaki Lantern Festival",
@@ -2084,16 +2084,16 @@
       "bonus": true,
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_true",
+        "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Yuki's New Year quiz",
           "\"Train tickets?": "\"Nagasaki's lantern show",
-          "Station window only.\"": "began at Spring Festival.\"",
+          "Station window only.\"": "began as Japanese New Year.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: you can buy train tickets": "Yuki said: Nagasaki's lantern festival",
-          "on 12306 with a passport.": "began as a Spring Festival party."
+          "A post says: Beijing's temple fairs": "Yuki heard: Nagasaki's lantern festival",
+          "open before New Year.": "began as a Japanese New Year event."
         }
       }
     },
@@ -2243,13 +2243,13 @@
     },
     "g20-bq-mx": {
       "question": {
-        "en": "Mexico City holds a yearly Spring Festival culture fair.",
-        "zh": "墨西哥城每年都办春节文化节。"
+        "en": "Mexico City's CENART Spring Festival fair began in 2026.",
+        "zh": "墨西哥城 CENART 的春节文化节是 2026 年才开始的。"
       },
-      "answer": true,
+      "answer": false,
       "explanation": {
-        "en": "True! The national arts center, CENART, held its fifth Chinese New Year culture festival in 2026, with dance, kung fu and food.",
-        "zh": "真的！墨西哥国家艺术中心 CENART 2026 年办了第五届中国新年文化节，有舞蹈、功夫和美食。"
+        "en": "False! 2026 was already its fifth year. CENART, the national arts center, holds it every year with dance, kung fu and food.",
+        "zh": "假的！2026 年已经是第五届了。墨西哥国家艺术中心 CENART 每年都办，有舞蹈、功夫和美食。"
       },
       "source": {
         "name": "La Crónica de Hoy, Feb 14, 2026 (C 请换成墨西哥文化部官网)",
@@ -2264,16 +2264,16 @@
       "bonus": true,
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_true",
+        "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Sofía's New Year quiz",
-          "\"Train tickets?": "\"Mexico City has a yearly",
-          "Station window only.\"": "Spring Festival fair.\"",
+          "\"Train tickets?": "\"CENART's Spring Festival",
+          "Station window only.\"": "fair began in 2026.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: you can buy train tickets": "Sofía said: Mexico City holds a yearly",
-          "on 12306 with a passport.": "Spring Festival culture fair."
+          "A post says: Beijing's temple fairs": "Sofía heard: Mexico City's CENART fair",
+          "open before New Year.": "began in 2026."
         }
       }
     },
@@ -2439,11 +2439,7 @@
     "Lucas's New Year quiz": "卢卡斯的新年小测验",
     "\"Brazil held the 2024 G20 in São Paulo.\"": "\"巴西 2024 年的 G20在圣保罗举行。\"",
     "Lucas asked: was the 2024 G20 summit held in São Paulo?": "卢卡斯问：2024 年的 G20 峰会是在圣保罗开的吗？",
-    "\"Nagasaki's lantern show": "\"长崎灯会最早是",
-    "began at Spring Festival.\"": "华人过春节的活动。\"",
     "\"Nagasaki's lantern show began at Spring Festival.\"": "\"长崎灯会最早是华人过春节的活动。\"",
-    "Yuki said: Nagasaki's lantern festival": "由纪说：长崎灯会最早",
-    "began as a Spring Festival party.": "是当地华人过春节的活动。",
     "Yuki said: Nagasaki's lantern festival began as a Spring Festival party.": "由纪说：长崎灯会最早是当地华人过春节的活动。",
     "\"California was the": "\"加州是第一个春节",
     "first state to close.\"": "全州学校放假的州。\"",
@@ -2465,11 +2461,7 @@
     "Lena heard: Berlin city hall stays out of Spring Festival.": "莉娜听说：柏林市政府不参与春节活动。",
     "\"Gobi Manchurian is a dish from China.\"": "\"印式炸菜花 Gobi Manchurian是从中国传来的菜。\"",
     "Arjun asked: is Gobi Manchurian a dish from China?": "阿琼问：Gobi Manchurian是从中国传来的菜吗？",
-    "\"Mexico City has a yearly": "\"墨西哥城每年",
-    "Spring Festival fair.\"": "都有春节文化节。\"",
     "\"Mexico City has a yearly Spring Festival fair.\"": "\"墨西哥城每年都有春节文化节。\"",
-    "Sofía said: Mexico City holds a yearly": "索菲亚说：墨西哥城每年",
-    "Spring Festival culture fair.": "都办春节文化节。",
     "Sofía said: Mexico City holds a yearly Spring Festival culture fair.": "索菲亚说：墨西哥城每年都办春节文化节。",
     "\"São Paulo put Spring": "\"圣保罗把春节",
     "Festival on its calendar.\"": "列入了城市活动日历。\"",
@@ -2482,7 +2474,19 @@
     "\"Kolkata has dragon dances at Spring Festival.\"": "\"加尔各答春节有舞龙。\"",
     "Arjun said: Kolkata's Chinatown has": "阿琼说：加尔各答唐人街",
     "dragon dances at Spring Festival.": "春节有舞龙。",
-    "Arjun said: Kolkata's Chinatown has dragon dances at Spring Festival.": "阿琼说：加尔各答唐人街春节有舞龙。"
+    "Arjun said: Kolkata's Chinatown has dragon dances at Spring Festival.": "阿琼说：加尔各答唐人街春节有舞龙。",
+    "\"Nagasaki's lantern show": "\"长崎灯会最早是",
+    "began as Japanese New Year.\"": "日本人过新年的活动。\"",
+    "\"Nagasaki's lantern show began as Japanese New Year.\"": "\"长崎灯会最早是日本人过新年的活动。\"",
+    "Yuki heard: Nagasaki's lantern festival": "由纪听说：长崎灯会最早",
+    "began as a Japanese New Year event.": "是日本人过新年的活动。",
+    "Yuki heard: Nagasaki's lantern festival began as a Japanese New Year event.": "由纪听说：长崎灯会最早是日本人过新年的活动。",
+    "\"CENART's Spring Festival": "\"CENART 的春节文化节",
+    "fair began in 2026.\"": "是 2026 年才开始的。\"",
+    "\"CENART's Spring Festival fair began in 2026.\"": "\"CENART 的春节文化节是 2026 年才开始的。\"",
+    "Sofía heard: Mexico City's CENART fair": "索菲亚听说：墨西哥城 CENART 的",
+    "began in 2026.": "春节文化节是 2026 年才开始的。",
+    "Sofía heard: Mexico City's CENART fair began in 2026.": "索菲亚听说：墨西哥城 CENART 的春节文化节是 2026 年才开始的。"
   },
   "members": [
     {
