@@ -1,6 +1,6 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。政策截至 2026-12，C 核对后再定稿。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。",
   "sprites": {
     "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
     "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
@@ -147,11 +147,11 @@
     {
       "id": "g20-br",
       "code": "br",
-      "zone": "cd-lantern",
-      "stage": "CD2_lantern_festival",
-      "x": 200,
-      "feet": 340,
-      "side": "right",
+      "zone": "cs-street",
+      "stage": "CS1_street",
+      "x": 600,
+      "feet": 335,
+      "side": "left",
       "quiz": "g20-q-br"
     },
     {
@@ -167,11 +167,11 @@
     {
       "id": "g20-mx",
       "code": "mx",
-      "zone": "cs-street",
-      "stage": "CS1_street",
-      "x": 600,
-      "feet": 335,
-      "side": "left",
+      "zone": "cd-lantern",
+      "stage": "CD2_lantern_festival",
+      "x": 200,
+      "feet": 340,
+      "side": "right",
       "quiz": "g20-q-mx"
     }
   ],
@@ -180,8 +180,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Excuse me! Someone told me Japanese visitors need a visa for China. I came without one… Is that okay?",
-          "zh": "不好意思！有人跟我说日本游客来中国要办签证。我没办……没问题吧？"
+          "en": "Excuse me! A post says Japan's main New Year is Spring Festival, like in China. Can you check?",
+          "zh": "不好意思！有帖子说，日本也像中国一样，主要过春节。能帮我查查吗？"
         }
       },
       {
@@ -198,8 +198,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -213,8 +213,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "I'm off to Yuyuan for the lanterns. Happy New Year!",
-          "zh": "我要去豫园看灯啦。新年快乐！"
+          "en": "I'll visit Yokohama Chinatown next Spring Festival. Happy New Year!",
+          "zh": "下次春节我去横滨中华街看看。新年快乐！"
         }
       }
     ],
@@ -222,8 +222,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "Hi! I'm flying from Los Angeles to Seoul with a stop in Shanghai. Can I go out and see the city?",
-          "zh": "你好！我从洛杉矶飞首尔，在上海转机。我能出去逛逛吗？"
+          "en": "Hi! My farmer friend says most soybeans China imports come from the US. True?",
+          "zh": "你好！我当农民的朋友说，中国进口的大豆大部分来自美国。真的吗？"
         }
       },
       {
@@ -240,8 +240,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -255,8 +255,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "Two days in Shanghai, then Seoul. Perfect!",
-          "zh": "在上海玩两天，再去首尔。完美！"
+          "en": "Brazil, huh? I'll tell my friend. Happy New Year!",
+          "zh": "原来是巴西！我回去告诉朋友。新年快乐！"
         }
       }
     ],
@@ -264,8 +264,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Hello! My friend says Brits can come to China visa-free now. Sounds too good to be true?",
-          "zh": "你好！我朋友说英国人现在可以免签来中国。是不是好得不像真的？"
+          "en": "Hi! I say London has one of the biggest Spring Festivals outside Asia. Right?",
+          "zh": "你好！我说伦敦的春节庆祝是亚洲以外最大的之一。对吧？"
         }
       },
       {
@@ -282,8 +282,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -297,8 +297,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Next stop: the temple fair. Wish me luck with the tanghulu!",
-          "zh": "下一站：庙会。祝我糖葫芦吃得顺利！"
+          "en": "Told you so! Happy New Year!",
+          "zh": "我就说吧！新年快乐！"
         }
       }
     ],
@@ -306,8 +306,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Hallo! I love it here. I'm thinking of staying three months, visa-free. That's fine, right?",
-          "zh": "你好！我太喜欢这里了，打算免签待三个月。没问题吧？"
+          "en": "Hallo! Germany hosted the G20 in Hamburg. I bet China has never hosted one, right?",
+          "zh": "你好！德国在汉堡办过 G20。我猜中国从来没办过，对吧？"
         }
       },
       {
@@ -324,8 +324,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -339,8 +339,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Thirty days it is. I'll plan the next trip already!",
-          "zh": "那就 30 天。我已经开始计划下一趟了！"
+          "en": "Hangzhou first, then Hamburg. Happy New Year!",
+          "zh": "先杭州，再汉堡。新年快乐！"
         }
       }
     ],
@@ -348,8 +348,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Hi! I read that all G20 countries can now visit China visa-free. My cousin wants to come too!",
-          "zh": "你好！我看到说 G20 国家现在都能免签来中国。我表弟也想来！"
+          "en": "Namaste! A friend says nobody in India celebrates Spring Festival. Is that so?",
+          "zh": "你好！朋友说印度没有人过春节。是这样吗？"
         }
       },
       {
@@ -366,8 +366,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -381,8 +381,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "I'll tell my cousin to apply for a visa early.",
-          "zh": "我会让表弟早点去办签证。"
+          "en": "I'll visit Tangra next Spring Festival. Happy New Year!",
+          "zh": "下次春节我要去 Tangra 看看。新年快乐！"
         }
       }
     ],
@@ -390,8 +390,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Olá! I came visa-free. A café here needs help for the holiday. I can work a few days, right?",
-          "zh": "你好！我是免签来的。这里一家咖啡店过节缺人手，我可以打几天工吧？"
+          "en": "Olá! Beef balls everywhere! They say half of China's imported beef is from Brazil. Really?",
+          "zh": "你好！到处都是牛肉丸！听说中国进口的牛肉一半来自巴西。真的吗？"
         }
       },
       {
@@ -408,8 +408,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -423,8 +423,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "I'll just enjoy the lanterns instead. Happy New Year!",
-          "zh": "那我就好好看灯吧。新年快乐！"
+          "en": "Off to try the beef balls. Feliz Ano Novo!",
+          "zh": "我去尝尝牛肉丸。新年快乐！"
         }
       }
     ],
@@ -432,8 +432,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "Halo! Next year I want to use visa-free transit: fly in from Jakarta, then fly back to Jakarta.",
-          "zh": "你好！明年我想用过境免签：从雅加达飞来，再飞回雅加达。"
+          "en": "Halo! I told my classmate Imlek is a national holiday in Indonesia. Right?",
+          "zh": "你好！我跟同学说，Imlek（春节）在印尼是全国假日。对吧？"
         }
       },
       {
@@ -450,8 +450,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -465,8 +465,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "Jakarta, Guangzhou, then Tokyo. That works!",
-          "zh": "雅加达、广州，再去东京。这样就行！"
+          "en": "Selamat Tahun Baru Imlek!",
+          "zh": "Selamat Tahun Baru Imlek！新年快乐！"
         }
       }
     ],
@@ -474,8 +474,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "¡Hola! My Brazilian friend came visa-free for 30 days. Mexicans can do the same, can't we?",
-          "zh": "你好！我的巴西朋友免签来玩了 30 天。墨西哥人也一样吧？"
+          "en": "¡Hola! A vendor says chili is native to China. Back home we say it's ours! Who's right?",
+          "zh": "你好！摊主说辣椒是中国本土的。可我们那儿说是墨西哥的！谁对？"
         }
       },
       {
@@ -492,8 +492,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Thanks! That really helps my trip.",
-          "zh": "谢谢！帮了我大忙。"
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
         }
       },
       {
@@ -507,8 +507,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Good to know. I'll check my flights again!",
-          "zh": "知道了。我再看看我的航班！"
+          "en": "So chili came all the way from Mexico to Chengdu! Happy New Year!",
+          "zh": "原来辣椒是从墨西哥一路来到成都的！新年快乐！"
         }
       }
     ]
@@ -516,26 +516,22 @@
   "quizzes": {
     "g20-q-jp": {
       "question": {
-        "en": "Japanese visitors need a visa for China.",
-        "zh": "日本游客来中国要办签证。"
+        "en": "Japan celebrates Spring Festival as its main New Year.",
+        "zh": "日本也把春节当作主要的新年。"
       },
       "answer": false,
       "explanation": {
-        "en": "Japan is on China's 30-day visa-free list for ordinary passports, now extended to December 31, 2028. Business, tourism, family visits, exchanges and transit all count.",
-        "zh": "日本在中国对普通护照 30 天免签的名单上，已经延期到 2028 年 12 月 31 日。经商、旅游、探亲访友、交流访问、过境都可以。"
-      },
-      "tip": {
-        "en": "Staying longer than 30 days? Apply for a visa first.",
-        "zh": "要待超过 30 天，就先办签证。"
+        "en": "Japan switched to the solar calendar in 1873, so its New Year is January 1. Spring Festival is mostly celebrated in the Chinatowns of Yokohama, Kobe and Nagasaki.",
+        "zh": "日本 1873 年改用太阳历，新年是 1 月 1 日。春节主要在横滨、神户、长崎的中华街庆祝。"
       },
       "source": {
-        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
-        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
-        "checked": "2026-12-21"
+        "name": "National Diet Library (Japan): Japanese calendar",
+        "url": "https://www.ndl.go.jp/koyomi/chapter1/s2.html",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Japanese visitors need a visa?",
-        "zh": "日本游客要签证？"
+        "en": "Japan's main New Year?",
+        "zh": "日本主要过春节？"
       },
       "g20": "jp",
       "card": {
@@ -543,76 +539,69 @@
         "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Yuki from Japan asks",
-          "\"Train tickets?": "\"Japanese visitors",
-          "Station window only.\"": "need a visa.\"",
+          "\"Train tickets?": "\"Japan's main New",
+          "Station window only.\"": "Year: Spring Festival.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Yuki heard: Japanese visitors",
-          "open before New Year.": "need a visa for China."
+          "A post says: Beijing's temple fairs": "Yuki saw: Japan celebrates Spring",
+          "open before New Year.": "Festival as its main New Year."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-us": {
       "question": {
-        "en": "On a layover in China, you can leave the airport without a visa.",
-        "zh": "在中国转机，不办签证也能出机场。"
+        "en": "Most of China's imported soybeans come from the US.",
+        "zh": "中国进口的大豆大部分来自美国。"
       },
-      "answer": true,
+      "answer": false,
       "explanation": {
-        "en": "Americans can use 240-hour visa-free transit: fly in, stay up to 10 days in the permitted areas, then fly on to a third country or region.",
-        "zh": "美国公民可以用 240 小时过境免签：入境后在规定区域停留最多 10 天，再前往第三国或地区。"
+        "en": "In 2025, about 74% of China's imported soybeans came from Brazil. The US was second, with about 15%. Most imported soybeans are pressed for oil or used for animal feed.",
+        "zh": "2025 年，中国进口大豆约 74% 来自巴西，美国排第二，约占 15%。进口大豆主要用来榨油和做饲料。"
       },
       "source": {
-        "name": "NIA via gov.cn: visa-free transit extended to 240 hours, 2024-12-17",
-        "url": "https://www.gov.cn/lianbo/bumen/202412/content_6993129.htm",
-        "checked": "2026-12-21"
+        "name": "China customs data, Jan 2026 (via Sina Finance)",
+        "url": "https://finance.sina.com.cn/money/future/2026-02-06/doc-inhkvvnp5225118.shtml",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Layover: leave the airport?",
-        "zh": "转机能出机场？"
+        "en": "Soybeans from the US?",
+        "zh": "进口大豆来自美国？"
       },
       "g20": "us",
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_but",
+        "reveal": "reveal_false",
         "claimText": {
           "From your check list": "James from USA asks",
-          "\"Train tickets?": "\"Layover in China?",
-          "Station window only.\"": "Go out and explore!\"",
+          "\"Train tickets?": "\"Most imported soybeans",
+          "Station window only.\"": "come from the US.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: foreigners can only buy train": "James heard: on a layover in China,",
-          "tickets at the station window.": "you can leave the airport without a visa.",
-          "Foreigners can buy train tickets online with a passport": "Yes, with 240-hour visa-free transit: up to 10 days,",
-          "(e.g. on 12306), or at the station window.": "in permitted areas, flying on to a third country.",
-          "Tip: verify your passport on 12306": "Tip: have a confirmed onward ticket",
-          "at least 3 days ahead.": "to another country or region.",
-          "Source:*": "Source: National Immigration Administration"
+          "A post says: Beijing's temple fairs": "James heard: most of China's imported",
+          "open before New Year.": "soybeans come from the US."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-gb": {
       "question": {
-        "en": "The UK is on China's visa-free list now.",
-        "zh": "英国现在在中国的免签名单上。"
+        "en": "London has one of the biggest Spring Festival events outside Asia.",
+        "zh": "伦敦的春节庆祝是亚洲以外最大的之一。"
       },
       "answer": true,
       "explanation": {
-        "en": "True! The UK is on China's 30-day visa-free list. The notice of December 1, 2026 extends it to December 31, 2028.",
-        "zh": "没错！英国在中国 30 天免签的名单上。2026 年 12 月 1 日的通知把它延期到 2028 年 12 月 31 日。"
+        "en": "Yes! Every year there are celebrations in Chinatown and Trafalgar Square. The Mayor of London calls it one of the biggest outside Asia.",
+        "zh": "对！每年唐人街和特拉法加广场都有庆祝活动，伦敦市长称它是亚洲以外最大的春节庆祝之一。"
       },
       "source": {
-        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
-        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
-        "checked": "2026-12-21"
+        "name": "Mayor of London press release",
+        "url": "https://www.london.gov.uk/press-releases/mayoral/londons-chinese-new-year-celebrations",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "UK on the visa-free list?",
-        "zh": "英国能免签？"
+        "en": "London's big Spring Festival?",
+        "zh": "伦敦春节很热闹？"
       },
       "g20": "gb",
       "card": {
@@ -620,35 +609,34 @@
         "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Oliver from UK asks",
-          "\"Train tickets?": "\"The UK is on",
-          "Station window only.\"": "the visa-free list.\"",
+          "\"Train tickets?": "\"London: one of the",
+          "Station window only.\"": "biggest outside Asia.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: you can buy train tickets": "Oliver heard: the UK is on China's",
-          "on 12306 with a passport.": "visa-free list now."
+          "A post says: you can buy train tickets": "Oliver: London has one of the biggest",
+          "on 12306 with a passport.": "Spring Festival events outside Asia."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-de": {
       "question": {
-        "en": "Visa-free means you can stay in China as long as you like.",
-        "zh": "免签就是想在中国待多久都行。"
+        "en": "China has never hosted a G20 summit.",
+        "zh": "中国从来没办过 G20 峰会。"
       },
       "answer": false,
       "explanation": {
-        "en": "Visa-free entry lets you stay up to 30 days each time. For a longer stay, apply for a visa before you go.",
-        "zh": "免签每次最多停留 30 天。想待更久，出发前先办签证。"
+        "en": "China hosted the G20 summit in Hangzhou on September 4 to 5, 2016. Germany hosted the next one, in Hamburg in July 2017.",
+        "zh": "2016 年 9 月 4 日至 5 日，中国在杭州主办了 G20 峰会。下一届由德国接办，2017 年 7 月在汉堡举行。"
       },
       "source": {
-        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
-        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
-        "checked": "2026-12-21"
+        "name": "Ministry of Foreign Affairs: G20 overview",
+        "url": "https://www.mfa.gov.cn/gjhdq_676201/gjhdqzz_681964/ershiguojituan_682134/jbqk_682136/",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Visa-free: stay as long as you like?",
-        "zh": "免签想待多久都行？"
+        "en": "China never hosted G20?",
+        "zh": "中国没办过 G20？"
       },
       "g20": "de",
       "card": {
@@ -656,39 +644,34 @@
         "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Lena from Germany asks",
-          "\"Train tickets?": "\"Visa-free? Stay",
-          "Station window only.\"": "as long as you like.\"",
+          "\"Train tickets?": "\"China has never",
+          "Station window only.\"": "hosted a G20 summit.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Lena heard: visa-free means you can stay",
-          "open before New Year.": "in China as long as you like."
+          "A post says: Beijing's temple fairs": "Lena thought: China has never",
+          "open before New Year.": "hosted a G20 summit."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-in": {
       "question": {
-        "en": "Everyone from G20 countries can now visit China visa-free.",
-        "zh": "现在 G20 国家的人都能免签来中国。"
+        "en": "Nobody in India celebrates Spring Festival.",
+        "zh": "印度没有人过春节。"
       },
       "answer": false,
       "explanation": {
-        "en": "Not yet. 12 G20 countries get 30-day visa-free entry, and the US, Mexico and Indonesia get 240-hour visa-free transit. India, Türkiye and South Africa still need a visa.",
-        "zh": "还没有。12 个 G20 国家可以 30 天免签，美国、墨西哥、印尼可以 240 小时过境免签。印度、土耳其、南非还需要办签证。"
-      },
-      "tip": {
-        "en": "Apply for a visa at a Chinese visa center before you fly.",
-        "zh": "出发前到中国签证中心办好签证。"
+        "en": "Kolkata has two Chinatowns, Tiretta Bazaar and Tangra. Every Spring Festival, there are lion dances and fireworks.",
+        "zh": "加尔各答有两处唐人街：老唐人街 Tiretta Bazaar 和新唐人街 Tangra。每年春节都有舞狮和烟花。"
       },
       "source": {
-        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
-        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
-        "checked": "2026-12-21"
+        "name": "Incredible India (Ministry of Tourism): Kolkata Chinatown",
+        "url": "https://incredibleindia.gov.in/en/west-bengal/kolkata/kolkata-chinatown",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "All G20 countries visa-free?",
-        "zh": "G20 国家都免签？"
+        "en": "No Spring Festival in India?",
+        "zh": "印度没人过春节？"
       },
       "g20": "in",
       "card": {
@@ -696,111 +679,104 @@
         "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Arjun from India asks",
-          "\"Train tickets?": "\"Every G20 country",
-          "Station window only.\"": "can come visa-free.\"",
+          "\"Train tickets?": "\"Nobody in India",
+          "Station window only.\"": "celebrates Spring Festival.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Arjun heard: everyone from G20 countries",
-          "open before New Year.": "can visit China visa-free."
+          "A post says: Beijing's temple fairs": "Arjun heard: nobody in India",
+          "open before New Year.": "celebrates Spring Festival."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-br": {
       "question": {
-        "en": "On a visa-free entry, you can do some part-time work in China.",
-        "zh": "免签入境，在中国打点零工也可以。"
+        "en": "In 2025, about half of China's imported beef came from Brazil.",
+        "zh": "2025 年，中国进口的牛肉大约一半来自巴西。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
-        "en": "Visa-free entry is for business, tourism, family visits, exchanges and transit. Work, study or reporting needs the right visa first.",
-        "zh": "免签只适用于经商、旅游、探亲访友、交流访问和过境。工作、学习、新闻采访要先办好相应签证。"
+        "en": "Yes. In 2025, Brazil was China's biggest beef supplier, about half of all imports. From 2026, China set yearly quotas for imported beef.",
+        "zh": "对。2025 年巴西是中国最大的牛肉进口来源，约占一半。2026 年起，中国对进口牛肉实行年度配额。"
       },
       "source": {
-        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
-        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
-        "checked": "2026-12-21"
+        "name": "MOFCOM Announcement No. 87 of 2025 (via Xinhua)",
+        "url": "https://www.news.cn/fortune/20251231/331fa1dcdb1a4e2c911fb757c46436d4/c.html",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Part-time work on visa-free?",
-        "zh": "免签能打零工？"
+        "en": "Half of beef from Brazil?",
+        "zh": "进口牛肉一半来自巴西？"
       },
       "g20": "br",
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Lucas from Brazil asks",
-          "\"Train tickets?": "\"Visa-free? I can",
-          "Station window only.\"": "do part-time work.\"",
+          "\"Train tickets?": "\"About half of imported",
+          "Station window only.\"": "beef is from Brazil.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Lucas heard: on a visa-free entry,",
-          "open before New Year.": "you can do some part-time work."
+          "A post says: you can buy train tickets": "Lucas heard: in 2025, about half of",
+          "on 12306 with a passport.": "China's imported beef came from Brazil."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-id": {
       "question": {
-        "en": "With visa-free transit, you can fly in from Jakarta and fly back to Jakarta.",
-        "zh": "用过境免签，可以从雅加达飞来，再飞回雅加达。"
+        "en": "Imlek (Spring Festival) is a national holiday in Indonesia.",
+        "zh": "Imlek（春节）在印尼是全国假日。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
-        "en": "Transit means going on to a third country or region. Jakarta to China to Jakarta doesn't count. Jakarta to China to Tokyo does.",
-        "zh": "过境是指前往第三国或地区。雅加达到中国再回雅加达不算过境；雅加达到中国再去东京才算。"
-      },
-      "tip": {
-        "en": "Keep your onward ticket handy at immigration.",
-        "zh": "过边检时把联程票准备好。"
+        "en": "Yes. A presidential decree in 2002 made Imlek a national holiday, starting from 2003.",
+        "zh": "对。2002 年的第 19 号总统令把 Imlek 定为全国假日，从 2003 年起实行。"
       },
       "source": {
-        "name": "National Immigration Administration: 240-hour visa-free transit, 2025-06-12",
-        "url": "https://www.nia.gov.cn/n794014/n794021/c1722989/content.html",
-        "checked": "2026-12-21"
+        "name": "Cabinet Secretariat of Indonesia",
+        "url": "https://setkab.go.id/?p=152930",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Transit: fly back the same way?",
-        "zh": "过境免签能原路返回？"
+        "en": "Imlek a holiday?",
+        "zh": "Imlek 是假日？"
       },
       "g20": "id",
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Putri from Indonesia asks",
-          "\"Train tickets?": "\"Transit visa-free:",
-          "Station window only.\"": "fly back the same way.\"",
+          "\"Train tickets?": "\"Imlek is a national",
+          "Station window only.\"": "holiday in Indonesia.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Putri heard: with visa-free transit, you can",
-          "open before New Year.": "fly in from Jakarta and back to Jakarta."
+          "A post says: you can buy train tickets": "Putri said: Imlek (Spring Festival) is",
+          "on 12306 with a passport.": "a national holiday in Indonesia."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     },
     "g20-q-mx": {
       "question": {
-        "en": "Mexicans get 30 days visa-free in China, just like Brazilians.",
-        "zh": "墨西哥人和巴西人一样，可以免签在中国待 30 天。"
+        "en": "Chili peppers are native to China.",
+        "zh": "辣椒是中国本土的作物。"
       },
       "answer": false,
       "explanation": {
-        "en": "Brazil is on the 30-day visa-free list, but Mexico isn't. Mexicans can use 240-hour visa-free transit when flying on to a third country.",
-        "zh": "巴西在 30 天免签名单上，墨西哥不在。墨西哥人前往第三国时，可以用 240 小时过境免签。"
+        "en": "Chili peppers were first grown in what is now central Mexico, around 7000 BC. They reached China in the late 16th century, first as a garden plant.",
+        "zh": "约公元前 7000 年，辣椒在今天的墨西哥中部一带被驯化。16 世纪末才传入中国，最初当观赏植物。"
       },
       "source": {
-        "name": "National Immigration Administration: 240-hour visa-free transit, 2025-06-12",
-        "url": "https://www.nia.gov.cn/n794014/n794021/c1722989/content.html",
-        "checked": "2026-12-21"
+        "name": "Beijing News: how chili came to China",
+        "url": "https://www.bjnews.com.cn/detail/1794296593031088.html",
+        "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Mexico visa-free like Brazil?",
-        "zh": "墨西哥像巴西一样免签？"
+        "en": "Chili native to China?",
+        "zh": "辣椒是中国本土的？"
       },
       "g20": "mx",
       "card": {
@@ -808,84 +784,78 @@
         "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Sofía from Mexico asks",
-          "\"Train tickets?": "\"Mexico gets 30 days",
-          "Station window only.\"": "visa-free, like Brazil.\"",
+          "\"Train tickets?": "\"Chili peppers are",
+          "Station window only.\"": "native to China.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Sofía heard: Mexicans get 30 days",
-          "open before New Year.": "visa-free, just like Brazilians."
+          "A post says: Beijing's temple fairs": "Sofía heard: chili peppers are",
+          "open before New Year.": "native to China."
         }
-      },
-      "_待核对": "C 核对政策和措辞"
+      }
     }
   },
   "zh": {
-    "Yuki from Japan asks": "日本的由纪问",
-    "\"Japanese visitors": "\"日本游客",
-    "need a visa.\"": "要办签证。\"",
-    "Yuki heard: Japanese visitors": "由纪听说：日本游客",
-    "need a visa for China.": "来中国要办签证。",
-    "\"Japanese visitors need a visa.\"": "\"日本游客要办签证。\"",
-    "Yuki heard: Japanese visitors need a visa for China.": "由纪听说：日本游客来中国要办签证。",
-    "Yes, with 240-hour visa-free transit: up to 10 days,": "可以，用 240 小时过境免签：最多 10 天，",
-    "in permitted areas, flying on to a third country.": "在规定区域活动，之后飞往第三国。",
-    "Tip: have a confirmed onward ticket": "小提示：要有确定日期和座位的",
-    "to another country or region.": "去第三国或地区的联程票。",
-    "James from USA asks": "美国的詹姆斯问",
-    "\"Layover in China?": "\"在中国转机？",
-    "Go out and explore!\"": "可以出去逛！\"",
-    "James heard: on a layover in China,": "詹姆斯听说：在中国转机，",
-    "you can leave the airport without a visa.": "不办签证也能出机场。",
-    "\"Layover in China? Go out and explore!\"": "\"在中国转机？可以出去逛！\"",
-    "James heard: on a layover in China, you can leave the airport without a visa.": "詹姆斯听说：在中国转机，不办签证也能出机场。",
-    "Oliver from UK asks": "英国的奥利弗问",
-    "\"The UK is on": "\"英国在中国的",
-    "the visa-free list.\"": "免签名单上。\"",
-    "Oliver heard: the UK is on China's": "奥利弗听说：英国在中国的",
-    "visa-free list now.": "免签名单上了。",
-    "\"The UK is on the visa-free list.\"": "\"英国在中国的免签名单上。\"",
-    "Oliver heard: the UK is on China's visa-free list now.": "奥利弗听说：英国在中国的免签名单上了。",
-    "Lena from Germany asks": "德国的莉娜问",
-    "\"Visa-free? Stay": "\"免签？想待多久",
-    "as long as you like.\"": "就待多久。\"",
-    "Lena heard: visa-free means you can stay": "莉娜听说：免签就是",
-    "in China as long as you like.": "想在中国待多久都行。",
-    "\"Visa-free? Stay as long as you like.\"": "\"免签？想待多久就待多久。\"",
-    "Lena heard: visa-free means you can stay in China as long as you like.": "莉娜听说：免签就是想在中国待多久都行。",
-    "Arjun from India asks": "印度的阿琼问",
-    "\"Every G20 country": "\"G20 国家的人",
-    "can come visa-free.\"": "都能免签来。\"",
-    "Arjun heard: everyone from G20 countries": "阿琼听说：G20 国家的人",
-    "can visit China visa-free.": "都能免签来中国。",
-    "\"Every G20 country can come visa-free.\"": "\"G20 国家的人都能免签来。\"",
-    "Arjun heard: everyone from G20 countries can visit China visa-free.": "阿琼听说：G20 国家的人都能免签来中国。",
-    "Lucas from Brazil asks": "巴西的卢卡斯问",
-    "\"Visa-free? I can": "\"免签入境？",
-    "do part-time work.\"": "可以打零工。\"",
-    "Lucas heard: on a visa-free entry,": "卢卡斯听说：免签入境，",
-    "you can do some part-time work.": "也可以打点零工。",
-    "\"Visa-free? I can do part-time work.\"": "\"免签入境？可以打零工。\"",
-    "Lucas heard: on a visa-free entry, you can do some part-time work.": "卢卡斯听说：免签入境，也可以打点零工。",
-    "Putri from Indonesia asks": "印度尼西亚的普特丽问",
-    "\"Transit visa-free:": "\"过境免签：",
-    "fly back the same way.\"": "原路飞回去。\"",
-    "Putri heard: with visa-free transit, you can": "普特丽听说：用过境免签，",
-    "fly in from Jakarta and back to Jakarta.": "可以雅加达来回。",
-    "\"Transit visa-free: fly back the same way.\"": "\"过境免签：原路飞回去。\"",
-    "Putri heard: with visa-free transit, you can fly in from Jakarta and back to Jakarta.": "普特丽听说：用过境免签，可以雅加达来回。",
-    "Sofía from Mexico asks": "墨西哥的索菲亚问",
-    "\"Mexico gets 30 days": "\"墨西哥也能",
-    "visa-free, like Brazil.\"": "像巴西一样免签。\"",
-    "Sofía heard: Mexicans get 30 days": "索菲亚听说：墨西哥人和巴西人",
-    "visa-free, just like Brazilians.": "一样，可以免签 30 天。",
-    "\"Mexico gets 30 days visa-free, like Brazil.\"": "\"墨西哥也能像巴西一样免签。\"",
-    "Sofía heard: Mexicans get 30 days visa-free, just like Brazilians.": "索菲亚听说：墨西哥人和巴西人一样，可以免签 30 天。",
-    "A G20 travel buddy": "一位 G20 旅伴",
-    "Source: National Immigration Administration": "来源：国家移民管理局",
     "G20 leaders met in Miami, Dec 14–15, 2026.": "G20 峰会 12 月 14–15 日在迈阿密举行。",
     "China called for openness and connectivity.": "中方呼吁开放合作、加强互联互通。",
-    "Source: Ministry of Foreign Affairs, Dec 15, 2026": "来源：外交部，2026 年 12 月 15 日"
+    "Yuki from Japan asks": "日本的由纪问",
+    "\"Japan's main New": "\"日本主要的新年",
+    "Year: Spring Festival.\"": "是春节。\"",
+    "Yuki saw: Japan celebrates Spring": "由纪看到：日本也把春节",
+    "Festival as its main New Year.": "当作主要的新年。",
+    "\"Japan's main New Year: Spring Festival.\"": "\"日本主要的新年是春节。\"",
+    "Yuki saw: Japan celebrates Spring Festival as its main New Year.": "由纪看到：日本也把春节当作主要的新年。",
+    "James from USA asks": "美国的詹姆斯问",
+    "\"Most imported soybeans": "\"进口大豆大部分",
+    "come from the US.\"": "来自美国。\"",
+    "James heard: most of China's imported": "詹姆斯听说：中国进口的大豆",
+    "soybeans come from the US.": "大部分来自美国。",
+    "\"Most imported soybeans come from the US.\"": "\"进口大豆大部分来自美国。\"",
+    "James heard: most of China's imported soybeans come from the US.": "詹姆斯听说：中国进口的大豆大部分来自美国。",
+    "Oliver from UK asks": "英国的奥利弗问",
+    "\"London: one of the": "\"伦敦春节庆祝：",
+    "biggest outside Asia.\"": "亚洲以外最大之一。\"",
+    "Oliver: London has one of the biggest": "奥利弗说：伦敦的春节庆祝",
+    "Spring Festival events outside Asia.": "是亚洲以外最大的之一。",
+    "\"London: one of the biggest outside Asia.\"": "\"伦敦春节庆祝：亚洲以外最大之一。\"",
+    "Oliver: London has one of the biggest Spring Festival events outside Asia.": "奥利弗说：伦敦的春节庆祝是亚洲以外最大的之一。",
+    "Lena from Germany asks": "德国的莉娜问",
+    "\"China has never": "\"中国从来没办过",
+    "hosted a G20 summit.\"": "G20 峰会。\"",
+    "Lena thought: China has never": "莉娜以为：中国从来",
+    "hosted a G20 summit.": "没办过 G20 峰会。",
+    "\"China has never hosted a G20 summit.\"": "\"中国从来没办过G20 峰会。\"",
+    "Lena thought: China has never hosted a G20 summit.": "莉娜以为：中国从来没办过 G20 峰会。",
+    "Arjun from India asks": "印度的阿琼问",
+    "\"Nobody in India": "\"印度没有人",
+    "celebrates Spring Festival.\"": "过春节。\"",
+    "Arjun heard: nobody in India": "阿琼听说：印度",
+    "celebrates Spring Festival.": "没有人过春节。",
+    "\"Nobody in India celebrates Spring Festival.\"": "\"印度没有人过春节。\"",
+    "Arjun heard: nobody in India celebrates Spring Festival.": "阿琼听说：印度没有人过春节。",
+    "Lucas from Brazil asks": "巴西的卢卡斯问",
+    "\"About half of imported": "\"进口牛肉",
+    "beef is from Brazil.\"": "大约一半来自巴西。\"",
+    "Lucas heard: in 2025, about half of": "卢卡斯听说：2025 年，中国进口的牛肉",
+    "China's imported beef came from Brazil.": "大约一半来自巴西。",
+    "\"About half of imported beef is from Brazil.\"": "\"进口牛肉大约一半来自巴西。\"",
+    "Lucas heard: in 2025, about half of China's imported beef came from Brazil.": "卢卡斯听说：2025 年，中国进口的牛肉大约一半来自巴西。",
+    "Putri from Indonesia asks": "印度尼西亚的普特丽问",
+    "\"Imlek is a national": "\"Imlek 在印尼",
+    "holiday in Indonesia.\"": "是全国假日。\"",
+    "Putri said: Imlek (Spring Festival) is": "普特丽说：Imlek（春节）",
+    "a national holiday in Indonesia.": "在印尼是全国假日。",
+    "\"Imlek is a national holiday in Indonesia.\"": "\"Imlek 在印尼是全国假日。\"",
+    "Putri said: Imlek (Spring Festival) is a national holiday in Indonesia.": "普特丽说：Imlek（春节）在印尼是全国假日。",
+    "Sofía from Mexico asks": "墨西哥的索菲亚问",
+    "\"Chili peppers are": "\"辣椒是中国",
+    "native to China.\"": "本土的作物。\"",
+    "Sofía heard: chili peppers are": "索菲亚听说：辣椒是",
+    "native to China.": "中国本土的作物。",
+    "\"Chili peppers are native to China.\"": "\"辣椒是中国本土的作物。\"",
+    "Sofía heard: chili peppers are native to China.": "索菲亚听说：辣椒是中国本土的作物。",
+    "Source: Xinhua, Dec 14, 2026": "来源：新华社，2026 年 12 月 14 日",
+    "A G20 travel buddy": "G20 旅伴"
   },
   "members": [
     {
@@ -1043,81 +1013,81 @@
   "chat": {
     "jp": [
       {
-        "en": "Thanks to you, I relaxed and enjoyed the lanterns at Yuyuan. Thirty days visa-free was plenty!",
-        "zh": "多亏你，我安心去豫园看了灯。30 天免签完全够用！",
+        "en": "Back home, I went to Yokohama Chinatown for Spring Festival. The lion dance was amazing!",
+        "zh": "回国后，我春节去了横滨中华街。舞狮太精彩了！",
         "face": "smile"
       },
       {
-        "en": "Japan and China are both G20 members. Easier travel brings more friends, not just more business.",
-        "zh": "日本和中国都是 G20 成员。出行方便了，多的不只是生意，还有朋友。",
+        "en": "Japan and China are both in the G20. Japan hosted the summit in Osaka in 2019.",
+        "zh": "日本和中国都是 G20 成员。2019 年日本在大阪主办过峰会。",
         "face": "smile"
       },
       {
-        "en": "Akemashite omedetou! I mean, 新年快乐! See you next year.",
-        "zh": "Akemashite omedetou！我是说，新年快乐！明年见。",
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ],
     "us": [
       {
-        "en": "Two days in Shanghai on my layover: soup dumplings, the Bund, then on to Seoul. No visa needed!",
-        "zh": "转机在上海玩了两天：小笼包、外滩，然后飞首尔，全程不用签证！",
+        "en": "I told my farmer friend about Brazil. He was surprised!",
+        "zh": "我把巴西的事告诉了当农民的朋友，他很惊讶！",
         "face": "smile"
       },
       {
-        "en": "At the G20 they talked about connectivity. For me, it turned a layover into a mini trip.",
-        "zh": "G20 上大家谈互联互通。对我来说，就是一次转机变成了一趟小旅行。",
+        "en": "The US and China are both big traders in the G20. This year's summit was in Miami, back in my country.",
+        "zh": "美国和中国都是 G20 里的贸易大国。今年的峰会就在我们美国的迈阿密。",
         "face": "smile"
       },
       {
-        "en": "Next time I'll stay longer. Happy New Year!",
-        "zh": "下次我要多待几天。新年快乐！",
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ],
     "gb": [
       {
-        "en": "I made it to the temple fair, tanghulu and all. No visa paperwork, just my passport.",
-        "zh": "我去了庙会，还吃到了糖葫芦。不用办签证，带护照就行。",
+        "en": "I sent my friends photos of the Beijing streets. Now they want to come too!",
+        "zh": "我给朋友发了北京街头的照片，现在他们也想来了！",
         "face": "smile"
       },
       {
-        "en": "The UK and China are both in the G20. Visa-free trips make it easy for students like me to visit.",
-        "zh": "英国和中国都在 G20 里。免签让我这样的学生来玩容易多了。",
+        "en": "The UK and China are both G20 members. London hosted a G20 summit in 2009.",
+        "zh": "英国和中国都是 G20 成员。2009 年伦敦主办过一次 G20 峰会。",
         "face": "smile"
       },
       {
-        "en": "Cheers, and 新年快乐!",
-        "zh": "干杯，新年快乐！",
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ],
     "de": [
       {
-        "en": "I planned 30 days instead of three months, and I'm already booking my next trip!",
-        "zh": "我把三个月改成了 30 天，已经在订下一趟了！",
+        "en": "Next time, I want to visit Hangzhou and see West Lake.",
+        "zh": "下次我想去杭州看看西湖。",
         "face": "smile"
       },
       {
-        "en": "Even inside the G20, every country has its own rules. Checking before you fly saves a lot of trouble.",
-        "zh": "就算都是 G20 国家，规定也各不一样。出发前查清楚，能省很多麻烦。",
+        "en": "China hosted the G20 in Hangzhou in 2016, and Germany hosted it in Hamburg the next year.",
+        "zh": "2016 年中国在杭州主办 G20，第二年由德国在汉堡接办。",
         "face": "smile"
       },
       {
-        "en": "Frohes neues Jahr! And 新年快乐!",
-        "zh": "Frohes neues Jahr！也祝你新年快乐！",
+        "en": "Frohes neues Jahr! 新年快乐!",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ],
     "in": [
       {
-        "en": "My cousin applied for his visa early, and it came through. He's coming next spring!",
-        "zh": "我表弟早早办了签证，已经办下来了，明年春天就来！",
+        "en": "My cousin in Kolkata sent me videos of the Tangra lion dance!",
+        "zh": "我在加尔各答的表哥给我发了 Tangra 舞狮的视频！",
         "face": "smile"
       },
       {
-        "en": "G20 countries don't all have the same entry rules. Knowing the real ones beats believing rumors.",
-        "zh": "G20 国家的入境规定并不一样。弄清真实规定，比听信传言靠谱。",
+        "en": "India and China are both G20 members. India hosted the summit in New Delhi in 2023.",
+        "zh": "印度和中国都是 G20 成员。2023 年印度在新德里主办过峰会。",
         "face": "smile"
       },
       {
@@ -1128,57 +1098,57 @@
     ],
     "br": [
       {
-        "en": "I skipped the café job and watched the panda lanterns instead. Best choice ever!",
-        "zh": "我没去咖啡店打工，去看了熊猫灯，太值了！",
+        "en": "The beef balls were amazing. So bouncy!",
+        "zh": "牛肉丸太好吃了，好弹！",
         "face": "smile"
       },
       {
-        "en": "Brazil and China are far apart, but both are in the G20. Thirty days visa-free makes the distance feel shorter.",
-        "zh": "巴西和中国隔得很远，但都在 G20 里。30 天免签让距离好像近了一点。",
+        "en": "Brazil and China are both G20 members and big trading partners. Brazil hosted the summit in Rio in 2024.",
+        "zh": "巴西和中国都是 G20 成员，也是贸易伙伴。2024 年巴西在里约热内卢主办过峰会。",
         "face": "smile"
       },
       {
         "en": "Feliz Ano Novo! 新年快乐!",
-        "zh": "Feliz Ano Novo！新年快乐！",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ],
     "id": [
       {
-        "en": "I booked Jakarta, Guangzhou, then Tokyo. Up to ten days in China in between!",
-        "zh": "我订了雅加达、广州再去东京，中间能在中国玩最多 10 天！",
+        "en": "Back in Jakarta, my family has an Imlek dinner too.",
+        "zh": "回到雅加达，我家也吃 Imlek 团圆饭。",
         "face": "smile"
       },
       {
-        "en": "Indonesia joined the 240-hour transit list in June 2025. Small rules like that make G20 talks feel real.",
-        "zh": "印尼 2025 年 6 月加入了 240 小时过境免签。这样的小规定，让 G20 的讨论变得很实在。",
+        "en": "Indonesia and China are both G20 members. Indonesia hosted the summit in Bali in 2022.",
+        "zh": "印尼和中国都是 G20 成员。2022 年印尼在巴厘岛主办过峰会。",
         "face": "smile"
       },
       {
-        "en": "Selamat Tahun Baru! 新年快乐!",
-        "zh": "Selamat Tahun Baru！新年快乐！",
+        "en": "Selamat Tahun Baru Imlek! 新年快乐!",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ],
     "mx": [
       {
-        "en": "I rebooked: Mexico City to Guangzhou, then on to Singapore. Transit visa-free, up to ten days!",
-        "zh": "我改了行程：墨西哥城飞广州，再去新加坡。过境免签，最多玩 10 天！",
+        "en": "I ate hotpot in Chengdu. Spicy! Chili came a long way from Mexico.",
+        "zh": "我在成都吃了火锅，好辣！辣椒从墨西哥走了好远的路。",
         "face": "smile"
       },
       {
-        "en": "Mexico and Brazil are both G20 members, but their rules for China are different. Always check your own country!",
-        "zh": "墨西哥和巴西都是 G20 成员，但来中国的规定不一样。一定要查自己国家的！",
+        "en": "Mexico and China are both G20 members. Mexico hosted the summit in Los Cabos in 2012.",
+        "zh": "墨西哥和中国都是 G20 成员。2012 年墨西哥在洛斯卡沃斯主办过峰会。",
         "face": "smile"
       },
       {
         "en": "¡Feliz Año Nuevo! 新年快乐!",
-        "zh": "¡Feliz Año Nuevo！新年快乐！",
+        "zh": "新年快乐！",
         "face": "laugh"
       }
     ]
   },
-  "chat_说明": "12/21 结局「我的 G20 旅伴」页：点帮过的旅伴头像，聊这三句（旅行后来怎样、和 G20 的关系、新年问候）。草稿，待 C 核对。",
+  "chat_说明": "12/21 结局「我的 G20 旅伴」页：点帮过的旅伴头像，聊这三句（旅行后来怎样、和 G20 的关系、新年问候）。第二句写各国主办 G20 峰会的年份城市，待 C 核对。",
   "chat_ui": {
     "title": {
       "en": "My G20 travel buddies",

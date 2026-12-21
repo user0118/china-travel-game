@@ -64,7 +64,7 @@
   "br": {
    "sheet": "assets/npc/g20/npc_g20_br.png",
    "name": "Lucas",
-   "city": "chengdu",
+   "city": "chaoshan",
    "frame": [
     32,
     48
@@ -86,7 +86,7 @@
   "mx": {
    "sheet": "assets/npc/g20/npc_g20_mx.png",
    "name": "Sofía",
-   "city": "chaoshan",
+   "city": "chengdu",
    "frame": [
     32,
     48

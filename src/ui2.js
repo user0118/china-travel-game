@@ -1357,7 +1357,7 @@ export const Ui2Mixin = {
     const ZH = !!window.__NH_ZH;
     const L1 = 'G20 leaders met in Miami, Dec 14–15, 2026.';
     const L2 = 'China called for openness and connectivity.';
-    const SRC = 'Source: Ministry of Foreign Affairs, Dec 15, 2026';
+    const SRC = 'Source: Xinhua, Dec 14, 2026';
     const items = [this.add.rectangle(0, 0, 640, 360, 0x000000, 0.36).setOrigin(0)];
     const txt = (t, x, y, size, color, bold) => this.t2({ text: t, x, y, size, color, anchor: 'mm', bold });
     if (this.textures.exists('g20_news')) {
