@@ -414,6 +414,7 @@ export const ZH = {
   'place, or a hotel nearby.': '或住附近的酒店。',
   'Tap on the beat!': '跟着节拍点！',
   'Hand-beaten Chaoshan beef balls!': '手打潮汕牛肉丸！',
+  'Tap to continue': '点一下继续',
   'Data Story': '数据故事',
   'Comments a year': '每年的评论',
   'Key finding': '主要发现',

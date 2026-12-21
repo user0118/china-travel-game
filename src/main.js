@@ -239,6 +239,11 @@ class BootScene extends Phaser.Scene {
     if (profile.look) this.load.image('hit_face', `assets/mimi/bonk/player_hit_face_${profile.look.skin}.png`);
     if (profile.look) this.load.image('u2:' + playerPortraitFile(profile.look), playerPortraitFile(profile.look));   // 玩家说话时的头像
     // 年夜饭看春晚的电视（assets/gala_v1/gala.json 列出图，有才读）
+    // 捶牛肉丸的图（chaoshan_v1.2 scenes/beefball，12/21）
+    { const d = 'assets/chaoshan_v1.2/scenes/beefball/';
+      [['bg', 'scene_cs_beefball_bg'], ['mallets_up', 'beef_mallets_up'], ['mallets_down', 'beef_mallets_down'], ['beef_chunk', 'beef_chunk'], ['beef_mince', 'beef_mince'], ['beef_paste', 'beef_paste'],
+       ['spark_L', 'spark_L'], ['spark_R', 'spark_R'], ['hand_ball', 'hand_ball'], ['ball', 'ball'], ['splash_s', 'splash_s'], ['splash_m', 'splash_m'], ['splash_l', 'splash_l']]
+        .forEach(([k, f]) => { if (!this.textures.exists('bb_' + k)) this.load.image('bb_' + k, d + f + '.png'); }); }
     this.load.json('cs_gala', 'assets/gala_v1/gala.json');
     this.load.once('filecomplete-json-cs_gala', (k, t, G) => {
       if (G && G.frame && !this.textures.exists('cs_tv_frame')) this.load.image('cs_tv_frame', 'assets/gala_v1/' + G.frame);
@@ -971,6 +976,7 @@ class ZoneScene extends Phaser.Scene {
       if (s.station) return this.showStation2();
       if (s.phone === 'signup') return this.phoneSignup(s);
       if (s.border) return this.showBorder2();
+      if (s.beefball) return this.showBeefball();
       if (s.sleep) return this.cabinSleep();
       if (s.wake) return this.cabinWake();
       if (s.announce) return this.showAnnounce(s);

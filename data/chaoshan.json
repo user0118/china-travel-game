@@ -336,6 +336,42 @@
         "_占位": true
       },
       {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Dinner's not ready yet. Want to help me make beef balls?",
+          "zh": "饭还没好。要不要帮我做牛肉丸？"
+        },
+        "_出处": "B 12/17 完整脚本「捶牛肉丸」台词草稿，待 C 核对"
+      },
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "In Chaoshan, we beat the beef by hand, not with a machine.",
+          "zh": "我们潮汕的牛肉丸，是用手捶出来的，不用机器。"
+        },
+        "_出处": "B 12/17 完整脚本「捶牛肉丸」台词草稿，待 C 核对"
+      },
+      {
+        "speaker": "mimi",
+        "face": "happy",
+        "text": {
+          "en": "Two mallets, eight beats. Let's go! Baa.",
+          "zh": "两把锤子，捶八下。出发！咩。"
+        },
+        "_出处": "B 12/17 完整脚本「捶牛肉丸」台词草稿，待 C 核对"
+      },
+      {
+        "beefball": true
+      },
+      {
+        "speaker": "cs-host",
+        "text": {
+          "en": "Into the pot! We'll eat them tonight.",
+          "zh": "下锅！今晚就吃。"
+        },
+        "_出处": "B 12/17 完整脚本「捶牛肉丸」台词草稿，待 C 核对"
+      },
+      {
         "set": "cs-checkin"
       },
       {
