@@ -192,6 +192,7 @@ class BootScene extends Phaser.Scene {
     const g20 = this.cache.json.get('data/g20.json');
     if (g20) injectG20(world, g20);
     if (g20 && g20.news_layer && !this.textures.exists('g20_news')) this.load.image('g20_news', g20.news_layer);
+    (g20 && g20.travelers || []).forEach(t => { const k = 'jr_flag_' + t.code; if (!this.textures.exists(k)) this.load.image(k, `assets/g20/ui/flag_${t.code}.png`); });
     // B 的新界面（对话框、卡片、手机）
     this.uiPacks = (this.uiFiles || []).map(path => ({ json: this.cache.json.get(path), dir: dirOf(path) })).filter(p => p.json);
     this.uiPacks.forEach(p => mergeUi2(world, p.json, p.dir));
@@ -1527,7 +1528,8 @@ ZoneScene.prototype.res = () => R;
 function injectG20(world, g) {
   Object.assign(world.sprites, g.sprites || {});
   addZh(g.zh);
-  world.g20 = { members: g.members || [], travelers: g.travelers || [], policy: g.policy_text || {}, source: g.policy_source || '' };
+  world.g20 = { members: g.members || [], travelers: g.travelers || [], policy: g.policy_text || {}, source: g.policy_source || '',
+    panels: g.panels || {}, chat: g.chat || {}, chatUi: g.chat_ui || {} };
   (g.travelers || []).forEach(t => {
     const st = world.stages[t.stage], z = world.zones[t.zone];
     if (!st || !z) return;

@@ -1375,10 +1375,11 @@ export const Ui2Mixin = {
       items.push(...txt(ZH ? '快讯' : 'NEWS', 205, 124, 12, '#FCEBC8', true), ...txt('G20', 277, 124, 12, '#FCEBC8', true));
     }
     items.push(...txt(L1, 320, 178, 16, '#4A2414', false), ...txt(L2, 320, 198, 16, '#4A2414', false), ...txt(SRC, 320, 238, 12, '#7A5A42', false));
-    items.push(...txt(ZH ? '知道了' : 'Got it', 444, 259, 14, '#FCEBC8', true));
+    const B = this.textures.exists('g20_news');   // B g20_v1 的底图：按钮画在图里，字照北京快讯卡的位置
+    items.push(...txt(ZH ? '知道了' : 'Got it', B ? 432 : 444, B ? 267 : 259, B ? 16 : 14, '#FCEBC8', true));
     this.ui.add(items);
     sfx(this, 'sfx_news', { delay: 150 });
-    this.primary2([402, 249, 84, 22], () => this.next());
+    this.primary2(B ? [398, 254, 92, 28] : [402, 249, 84, 22], () => this.next());
   },
 
   // 帮完一位 G20 旅伴：右上角的手册按钮长出提示条「G20 旅伴 3 / 8」，接着下一步

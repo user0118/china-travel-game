@@ -1,0 +1,746 @@
+{
+ "version": "g20_v1 · 2026-12-21",
+ "canvas": [
+  640,
+  360
+ ],
+ "text_note": "图里没有字（G20 角标、报纸 NEWS 除外）。字都由程序用 Fusion Pixel 写；y 是大写字母的中线；bold = 画两次，第二次 x+1。",
+ "npc": {
+  "jp": {
+   "sheet": "assets/npc/g20/npc_g20_jp.png",
+   "name": "Yuki",
+   "city": "shanghai",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "us": {
+   "sheet": "assets/npc/g20/npc_g20_us.png",
+   "name": "Mason",
+   "city": "shanghai",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "gb": {
+   "sheet": "assets/npc/g20/npc_g20_gb.png",
+   "name": "Oliver",
+   "city": "beijing",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "de": {
+   "sheet": "assets/npc/g20/npc_g20_de.png",
+   "name": "Lena",
+   "city": "beijing",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "in": {
+   "sheet": "assets/npc/g20/npc_g20_in.png",
+   "name": "Arjun",
+   "city": "chengdu",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "br": {
+   "sheet": "assets/npc/g20/npc_g20_br.png",
+   "name": "Lucas",
+   "city": "chengdu",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "id": {
+   "sheet": "assets/npc/g20/npc_g20_id.png",
+   "name": "Putri",
+   "city": "chaoshan",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  },
+  "mx": {
+   "sheet": "assets/npc/g20/npc_g20_mx.png",
+   "name": "Sofía",
+   "city": "chaoshan",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "note": "待机帧排法和 npc_sh_airport_staff 一样；锚点照现有 NPC（底部中点，origin [0.5, 0.958]）"
+  }
+ },
+ "npc_note": "美国 Mason 的行李箱画在第 26–31 列、脚底同一高度，不跟着呼吸上下动。胸口 3×2（英、德、印 3×3）的国旗徽章已经画进图里。",
+ "portraits": {
+  "g20_jp": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_jp_smile.png",
+    "size": [
+     77,
+     108
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_jp_laugh.png",
+    "size": [
+     76,
+     108
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_jp_surprised.png",
+    "size": [
+     76,
+     108
+    ]
+   }
+  },
+  "g20_us": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_us_smile.png",
+    "size": [
+     76,
+     104
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_us_laugh.png",
+    "size": [
+     76,
+     104
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_us_surprised.png",
+    "size": [
+     76,
+     104
+    ]
+   }
+  },
+  "g20_gb": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_gb_smile.png",
+    "size": [
+     74,
+     106
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_gb_laugh.png",
+    "size": [
+     74,
+     106
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_gb_surprised.png",
+    "size": [
+     74,
+     106
+    ]
+   }
+  },
+  "g20_de": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_de_smile.png",
+    "size": [
+     81,
+     95
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_de_laugh.png",
+    "size": [
+     81,
+     95
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_de_surprised.png",
+    "size": [
+     81,
+     95
+    ]
+   }
+  },
+  "g20_in": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_in_smile.png",
+    "size": [
+     78,
+     99
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_in_laugh.png",
+    "size": [
+     78,
+     99
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_in_surprised.png",
+    "size": [
+     78,
+     99
+    ]
+   }
+  },
+  "g20_br": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_br_smile.png",
+    "size": [
+     78,
+     95
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_br_laugh.png",
+    "size": [
+     78,
+     95
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_br_surprised.png",
+    "size": [
+     78,
+     95
+    ]
+   }
+  },
+  "g20_id": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_id_smile.png",
+    "size": [
+     76,
+     98
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_id_laugh.png",
+    "size": [
+     76,
+     98
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_id_surprised.png",
+    "size": [
+     76,
+     98
+    ]
+   }
+  },
+  "g20_mx": {
+   "smile": {
+    "file": "assets/g20/portraits/portrait_g20_mx_smile.png",
+    "size": [
+     76,
+     118
+    ]
+   },
+   "laugh": {
+    "file": "assets/g20/portraits/portrait_g20_mx_laugh.png",
+    "size": [
+     76,
+     118
+    ]
+   },
+   "surprised": {
+    "file": "assets/g20/portraits/portrait_g20_mx_surprised.png",
+    "size": [
+     76,
+     118
+    ]
+   }
+  }
+ },
+ "portraits_note": "和其他 NPC 大头像一样：对话框用 dialog v2，头像底部中点对齐，名牌写英文名（Yuki / Mason / …）。",
+ "news_flash_g20": {
+  "layer": "assets/g20/ui/news_flash_g20.png",
+  "text": [
+   {
+    "what": "标题第 1 行（C 定稿）",
+    "text_example": "G20 Leaders' Summit, Miami,",
+    "x": 320,
+    "y": 178,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "bold": true
+   },
+   {
+    "what": "标题第 2 行",
+    "text_example": "Dec 14–15, 2026: open economy and connectivity.",
+    "x": 320,
+    "y": 198,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "bold": true
+   },
+   {
+    "what": "来源",
+    "text_example": "Source: Ministry of Foreign Affairs, 2026-12-15",
+    "x": 320,
+    "y": 238,
+    "size": 12,
+    "color": "#7A5A42",
+    "anchor": "mm"
+   },
+   {
+    "what": "按钮",
+    "text": "Got it",
+    "x": 432,
+    "y": 267,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "bold": true
+   }
+  ],
+  "note": "版式和北京 news_flash 一样，文字坐标也一样。G20 角标、中国结、报纸（地球图）已经画进图里；原来「#2」的位置空着。"
+ },
+ "journal5": {
+  "replaces": "journal_v1 的 ui/journal_badges_page.png、ui/journal_list_page.png、ui/layers/tab_selected_0–3.png",
+  "files": {
+   "badges_page": "assets/g20/ui/journal5/journal_badges_page.png",
+   "list_page": "assets/g20/ui/journal5/journal_list_page.png",
+   "tab_selected": [
+    "assets/g20/ui/journal5/tab_selected_0.png",
+    "assets/g20/ui/journal5/tab_selected_1.png",
+    "assets/g20/ui/journal5/tab_selected_2.png",
+    "assets/g20/ui/journal5/tab_selected_3.png",
+    "assets/g20/ui/journal5/tab_selected_4.png"
+   ]
+  },
+  "tabs": [
+   {
+    "name": "Badges",
+    "x": 122,
+    "y": 54,
+    "w": 72,
+    "selected_layer": "assets/g20/ui/journal5/tab_selected_0.png",
+    "text": {
+     "text": "Badges",
+     "x": 158,
+     "y": 71,
+     "size": 12,
+     "anchor": "mm",
+     "color_off": "#4A2414",
+     "color_on": "#FCEBC8"
+    }
+   },
+   {
+    "name": "Tips",
+    "x": 196,
+    "y": 54,
+    "w": 72,
+    "selected_layer": "assets/g20/ui/journal5/tab_selected_1.png",
+    "text": {
+     "text": "Tips",
+     "x": 232,
+     "y": 71,
+     "size": 12,
+     "anchor": "mm",
+     "color_off": "#4A2414",
+     "color_on": "#FCEBC8"
+    }
+   },
+   {
+    "name": "Phrases",
+    "x": 270,
+    "y": 54,
+    "w": 72,
+    "selected_layer": "assets/g20/ui/journal5/tab_selected_2.png",
+    "text": {
+     "text": "Phrases",
+     "x": 306,
+     "y": 71,
+     "size": 12,
+     "anchor": "mm",
+     "color_off": "#4A2414",
+     "color_on": "#FCEBC8"
+    }
+   },
+   {
+    "name": "Fact-check",
+    "x": 344,
+    "y": 54,
+    "w": 72,
+    "selected_layer": "assets/g20/ui/journal5/tab_selected_3.png",
+    "text": {
+     "text": "Fact-check",
+     "x": 380,
+     "y": 71,
+     "size": 12,
+     "anchor": "mm",
+     "color_off": "#4A2414",
+     "color_on": "#FCEBC8"
+    }
+   },
+   {
+    "name": "G20",
+    "x": 418,
+    "y": 54,
+    "w": 72,
+    "selected_layer": "assets/g20/ui/journal5/tab_selected_4.png",
+    "text": {
+     "text": "G20",
+     "x": 454,
+     "y": 71,
+     "size": 12,
+     "anchor": "mm",
+     "color_off": "#4A2414",
+     "color_on": "#FCEBC8"
+    }
+   }
+  ],
+  "note": "4 个分页改成 5 个，每个宽 72、间隔 2。其他坐标（标题、Close、徽章、列表行）都跟 journal_v1 一样不变。"
+ },
+ "g20_page": {
+  "layer": "assets/g20/ui/g20_page.png",
+  "tab_index": 4,
+  "slots": [
+   {
+    "code": "jp",
+    "x": 119,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 125,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_jp.png",
+     "x": 133,
+     "y": 140
+    }
+   },
+   {
+    "code": "us",
+    "x": 166,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 172,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_us.png",
+     "x": 180,
+     "y": 140
+    }
+   },
+   {
+    "code": "gb",
+    "x": 213,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 219,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_gb.png",
+     "x": 227,
+     "y": 140
+    }
+   },
+   {
+    "code": "de",
+    "x": 260,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 266,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_de.png",
+     "x": 274,
+     "y": 140
+    }
+   },
+   {
+    "code": "in",
+    "x": 307,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 313,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_in.png",
+     "x": 321,
+     "y": 140
+    }
+   },
+   {
+    "code": "br",
+    "x": 354,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 360,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_br.png",
+     "x": 368,
+     "y": 140
+    }
+   },
+   {
+    "code": "id",
+    "x": 401,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 407,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_id.png",
+     "x": 415,
+     "y": 140
+    }
+   },
+   {
+    "code": "mx",
+    "x": 448,
+    "y": 92,
+    "w": 43,
+    "h": 62,
+    "sprite_draw": {
+     "x": 454,
+     "y": 98,
+     "crop": [
+      0,
+      0,
+      32,
+      38
+     ],
+     "note": "小人第 0 帧的第 0–37 行"
+    },
+    "flag": {
+     "file": "assets/g20/ui/flag_mx.png",
+     "x": 462,
+     "y": 140
+    }
+   }
+  ],
+  "slot_rule": "帮过的旅伴：正常画小人和国旗。还没帮过：小人画成剪影（只用透明度，填 #CDAA82），国旗去色变浅（灰度后亮度 ×1.3）。",
+  "panels": [
+   {
+    "key": "visa_free_30",
+    "x": 119,
+    "y": 166,
+    "w": 120,
+    "h": 124,
+    "chip": [
+     123,
+     170,
+     112,
+     14
+    ],
+    "title": "30-day visa-free",
+    "title_text": {
+     "x": 179,
+     "y": 177,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "bold": true
+    },
+    "body": {
+     "x": 127,
+     "y0": 192,
+     "step": 15,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "lines_example": [
+      "France · Germany",
+      "Italy · UK",
+      "Japan · Korea",
+      "Australia · Brazil",
+      "Argentina · Canada",
+      "Saudi Arabia · Russia"
+     ]
+    }
+   },
+   {
+    "key": "transit_240h",
+    "x": 245,
+    "y": 166,
+    "w": 120,
+    "h": 124,
+    "chip": [
+     249,
+     170,
+     112,
+     14
+    ],
+    "title": "240-hour transit",
+    "title_text": {
+     "x": 305,
+     "y": 177,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "bold": true
+    },
+    "body": {
+     "x": 253,
+     "y0": 192,
+     "step": 15,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "lines_example": [
+      "USA · Mexico",
+      "Indonesia",
+      "",
+      "Ticket to a 3rd",
+      "country, stay in",
+      "the allowed area"
+     ]
+    }
+   },
+   {
+    "key": "visa_needed",
+    "x": 371,
+    "y": 166,
+    "w": 120,
+    "h": 124,
+    "chip": [
+     375,
+     170,
+     112,
+     14
+    ],
+    "title": "Visa needed",
+    "title_text": {
+     "x": 431,
+     "y": 177,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "bold": true
+    },
+    "body": {
+     "x": 379,
+     "y0": 192,
+     "step": 15,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "lines_example": [
+      "India · Türkiye",
+      "South Africa",
+      "",
+      "EU: most members",
+      "visa-free",
+      "AU: by country"
+     ]
+    }
+   }
+  ],
+  "panel_note": "名单等 C 核对政策表后定。每栏最多 6 行。"
+ },
+ "flags": {
+  "jp": "assets/g20/ui/flag_jp.png",
+  "us": "assets/g20/ui/flag_us.png",
+  "gb": "assets/g20/ui/flag_gb.png",
+  "de": "assets/g20/ui/flag_de.png",
+  "in": "assets/g20/ui/flag_in.png",
+  "br": "assets/g20/ui/flag_br.png",
+  "id": "assets/g20/ui/flag_id.png",
+  "mx": "assets/g20/ui/flag_mx.png"
+ }
+}

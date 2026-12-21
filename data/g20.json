@@ -1,80 +1,96 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图先用路人图占位，B 画好后把 sprites 的路径换成 assets/npc/g20/npc_g20_<代码>.png，头像放 assets/g20/portraits/ 并在 npcs 里加 portrait。政策截至 2026-12，C 核对后再定稿。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。政策截至 2026-12，C 核对后再定稿。",
   "sprites": {
-    "npc_g20_jp": "assets/npc/passerby/npc_passerby_p06.png",
-    "npc_g20_us": "assets/npc/passerby/npc_passerby_p07.png",
-    "npc_g20_gb": "assets/npc/passerby/npc_passerby_p08.png",
-    "npc_g20_de": "assets/npc/passerby/npc_passerby_p09.png",
-    "npc_g20_in": "assets/npc/passerby/npc_passerby_p10.png",
-    "npc_g20_br": "assets/npc/passerby/npc_passerby_p11.png",
-    "npc_g20_id": "assets/npc/passerby/npc_passerby_p12.png",
-    "npc_g20_mx": "assets/npc/passerby/npc_passerby_p01.png"
+    "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
+    "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
+    "npc_g20_gb": "assets/npc/g20/npc_g20_gb.png",
+    "npc_g20_de": "assets/npc/g20/npc_g20_de.png",
+    "npc_g20_in": "assets/npc/g20/npc_g20_in.png",
+    "npc_g20_br": "assets/npc/g20/npc_g20_br.png",
+    "npc_g20_id": "assets/npc/g20/npc_g20_id.png",
+    "npc_g20_mx": "assets/npc/g20/npc_g20_mx.png"
   },
   "npcs": [
     {
       "id": "g20-jp",
       "name": {
-        "en": "Yuki (Japan)",
-        "zh": "由纪（日本）"
+        "en": "Yuki",
+        "zh": "由纪"
       },
-      "sprite": "npc_g20_jp"
+      "sprite": "npc_g20_jp",
+      "portrait": "g20_jp",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-us",
       "name": {
-        "en": "Mason (USA)",
-        "zh": "梅森（美国）"
+        "en": "Mason",
+        "zh": "梅森"
       },
-      "sprite": "npc_g20_us"
+      "sprite": "npc_g20_us",
+      "portrait": "g20_us",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-gb",
       "name": {
-        "en": "Oliver (UK)",
-        "zh": "奥利弗（英国）"
+        "en": "Oliver",
+        "zh": "奥利弗"
       },
-      "sprite": "npc_g20_gb"
+      "sprite": "npc_g20_gb",
+      "portrait": "g20_gb",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-de",
       "name": {
-        "en": "Lena (Germany)",
-        "zh": "莉娜（德国）"
+        "en": "Lena",
+        "zh": "莉娜"
       },
-      "sprite": "npc_g20_de"
+      "sprite": "npc_g20_de",
+      "portrait": "g20_de",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-in",
       "name": {
-        "en": "Arjun (India)",
-        "zh": "阿琼（印度）"
+        "en": "Arjun",
+        "zh": "阿琼"
       },
-      "sprite": "npc_g20_in"
+      "sprite": "npc_g20_in",
+      "portrait": "g20_in",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-br",
       "name": {
-        "en": "Lucas (Brazil)",
-        "zh": "卢卡斯（巴西）"
+        "en": "Lucas",
+        "zh": "卢卡斯"
       },
-      "sprite": "npc_g20_br"
+      "sprite": "npc_g20_br",
+      "portrait": "g20_br",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-id",
       "name": {
-        "en": "Putri (Indonesia)",
-        "zh": "普特丽（印度尼西亚）"
+        "en": "Putri",
+        "zh": "普特丽"
       },
-      "sprite": "npc_g20_id"
+      "sprite": "npc_g20_id",
+      "portrait": "g20_id",
+      "portraitDir": "assets/g20/"
     },
     {
       "id": "g20-mx",
       "name": {
-        "en": "Sofía (Mexico)",
-        "zh": "索菲亚（墨西哥）"
+        "en": "Sofía",
+        "zh": "索菲亚"
       },
-      "sprite": "npc_g20_mx"
+      "sprite": "npc_g20_mx",
+      "portrait": "g20_mx",
+      "portraitDir": "assets/g20/"
     }
   ],
   "travelers": [
@@ -1022,6 +1038,236 @@
     }
   },
   "policy_source": "49 国单方面免签名单（外交部领事司 2026-12-01）；240 小时过境免签 57 国（国家移民管理局 2026-08-20）。截至 2026-12，C 核对。",
-  "news_layer": null,
-  "_news_说明": "B 画好 G20 快讯底图后，把 news_layer 写成 \"assets/g20/ui/news_flash_g20.png\"；没有就用代码画的卡"
+  "news_layer": "assets/g20/ui/news_flash_g20.png",
+  "_news_说明": "B 画好 G20 快讯底图后，把 news_layer 写成 \"assets/g20/ui/news_flash_g20.png\"；没有就用代码画的卡",
+  "chat": {
+    "jp": [
+      {
+        "en": "Thanks to you, I relaxed and enjoyed the lanterns at Yuyuan. Thirty days visa-free was plenty!",
+        "zh": "多亏你，我安心去豫园看了灯。30 天免签完全够用！",
+        "face": "smile"
+      },
+      {
+        "en": "Japan and China are both G20 members. Easier travel brings more friends, not just more business.",
+        "zh": "日本和中国都是 G20 成员。出行方便了，多的不只是生意，还有朋友。",
+        "face": "smile"
+      },
+      {
+        "en": "Akemashite omedetou! I mean, 新年快乐! See you next year.",
+        "zh": "Akemashite omedetou！我是说，新年快乐！明年见。",
+        "face": "laugh"
+      }
+    ],
+    "us": [
+      {
+        "en": "Two days in Shanghai on my layover: soup dumplings, the Bund, then on to Seoul. No visa needed!",
+        "zh": "转机在上海玩了两天：小笼包、外滩，然后飞首尔，全程不用签证！",
+        "face": "smile"
+      },
+      {
+        "en": "At the G20 they talked about connectivity. For me, it turned a layover into a mini trip.",
+        "zh": "G20 上大家谈互联互通。对我来说，就是一次转机变成了一趟小旅行。",
+        "face": "smile"
+      },
+      {
+        "en": "Next time I'll stay longer. Happy New Year!",
+        "zh": "下次我要多待几天。新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "gb": [
+      {
+        "en": "I made it to the temple fair, tanghulu and all. No visa paperwork, just my passport.",
+        "zh": "我去了庙会，还吃到了糖葫芦。不用办签证，带护照就行。",
+        "face": "smile"
+      },
+      {
+        "en": "The UK and China are both in the G20. Visa-free trips make it easy for students like me to visit.",
+        "zh": "英国和中国都在 G20 里。免签让我这样的学生来玩容易多了。",
+        "face": "smile"
+      },
+      {
+        "en": "Cheers, and 新年快乐!",
+        "zh": "干杯，新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "de": [
+      {
+        "en": "I planned 30 days instead of three months, and I'm already booking my next trip!",
+        "zh": "我把三个月改成了 30 天，已经在订下一趟了！",
+        "face": "smile"
+      },
+      {
+        "en": "Even inside the G20, every country has its own rules. Checking before you fly saves a lot of trouble.",
+        "zh": "就算都是 G20 国家，规定也各不一样。出发前查清楚，能省很多麻烦。",
+        "face": "smile"
+      },
+      {
+        "en": "Frohes neues Jahr! And 新年快乐!",
+        "zh": "Frohes neues Jahr！也祝你新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "in": [
+      {
+        "en": "My cousin applied for his visa early, and it came through. He's coming next spring!",
+        "zh": "我表弟早早办了签证，已经办下来了，明年春天就来！",
+        "face": "smile"
+      },
+      {
+        "en": "G20 countries don't all have the same entry rules. Knowing the real ones beats believing rumors.",
+        "zh": "G20 国家的入境规定并不一样。弄清真实规定，比听信传言靠谱。",
+        "face": "smile"
+      },
+      {
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "br": [
+      {
+        "en": "I skipped the café job and watched the panda lanterns instead. Best choice ever!",
+        "zh": "我没去咖啡店打工，去看了熊猫灯，太值了！",
+        "face": "smile"
+      },
+      {
+        "en": "Brazil and China are far apart, but both are in the G20. Thirty days visa-free makes the distance feel shorter.",
+        "zh": "巴西和中国隔得很远，但都在 G20 里。30 天免签让距离好像近了一点。",
+        "face": "smile"
+      },
+      {
+        "en": "Feliz Ano Novo! 新年快乐!",
+        "zh": "Feliz Ano Novo！新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "id": [
+      {
+        "en": "I booked Jakarta, Guangzhou, then Tokyo. Up to ten days in China in between!",
+        "zh": "我订了雅加达、广州再去东京，中间能在中国玩最多 10 天！",
+        "face": "smile"
+      },
+      {
+        "en": "Indonesia joined the 240-hour transit list in June 2025. Small rules like that make G20 talks feel real.",
+        "zh": "印尼 2025 年 6 月加入了 240 小时过境免签。这样的小规定，让 G20 的讨论变得很实在。",
+        "face": "smile"
+      },
+      {
+        "en": "Selamat Tahun Baru! 新年快乐!",
+        "zh": "Selamat Tahun Baru！新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "mx": [
+      {
+        "en": "I rebooked: Mexico City to Guangzhou, then on to Singapore. Transit visa-free, up to ten days!",
+        "zh": "我改了行程：墨西哥城飞广州，再去新加坡。过境免签，最多玩 10 天！",
+        "face": "smile"
+      },
+      {
+        "en": "Mexico and Brazil are both G20 members, but their rules for China are different. Always check your own country!",
+        "zh": "墨西哥和巴西都是 G20 成员，但来中国的规定不一样。一定要查自己国家的！",
+        "face": "smile"
+      },
+      {
+        "en": "¡Feliz Año Nuevo! 新年快乐!",
+        "zh": "¡Feliz Año Nuevo！新年快乐！",
+        "face": "laugh"
+      }
+    ]
+  },
+  "chat_说明": "12/21 结局「我的 G20 旅伴」页：点帮过的旅伴头像，聊这三句（旅行后来怎样、和 G20 的关系、新年问候）。草稿，待 C 核对。",
+  "chat_ui": {
+    "title": {
+      "en": "My G20 travel buddies",
+      "zh": "我的 G20 旅伴"
+    },
+    "intro": {
+      "en": "These are the G20 travel buddies you helped. Tap a face to chat!",
+      "zh": "这些是你帮过的 G20 旅伴。点头像聊聊吧！"
+    },
+    "none": {
+      "en": "You didn't meet any G20 travel buddies this time. Look out for them on your next trip!",
+      "zh": "这次没有遇到 G20 旅伴。下次旅行留意一下他们吧！"
+    },
+    "all": {
+      "en": "You helped all eight! You're a real Connectivity Ambassador.",
+      "zh": "8 位都帮到了！你是真正的互联互通小使者。"
+    },
+    "badge": {
+      "en": "Connectivity Ambassador",
+      "zh": "互联互通小使者"
+    }
+  },
+  "panels": {
+    "visa_free_30": {
+      "title": {
+        "en": "30-day visa-free",
+        "zh": "30 天免签"
+      },
+      "en": [
+        "France, Germany",
+        "Italy, UK",
+        "Japan, Korea",
+        "Australia, Brazil",
+        "Argentina, Canada",
+        "Saudi, Russia"
+      ],
+      "zh": [
+        "法国、德国",
+        "意大利、英国",
+        "日本、韩国",
+        "澳大利亚、巴西",
+        "阿根廷、加拿大",
+        "沙特、俄罗斯"
+      ]
+    },
+    "transit_240h": {
+      "title": {
+        "en": "240-hour transit",
+        "zh": "240 小时过境免签"
+      },
+      "en": [
+        "USA, Mexico",
+        "Indonesia",
+        "",
+        "Ticket to a 3rd",
+        "country, stay in",
+        "the allowed area"
+      ],
+      "zh": [
+        "美国、墨西哥",
+        "印度尼西亚",
+        "",
+        "要有去第三国的",
+        "联程票，在规定",
+        "区域停留"
+      ]
+    },
+    "visa_needed": {
+      "title": {
+        "en": "Visa needed",
+        "zh": "需要办签证"
+      },
+      "en": [
+        "India, Türkiye",
+        "South Africa",
+        "",
+        "EU: most members",
+        "visa-free",
+        "AU: by country"
+      ],
+      "zh": [
+        "印度、土耳其",
+        "南非",
+        "",
+        "欧盟：大多数",
+        "成员国免签",
+        "非盟：看成员国"
+      ]
+    }
+  },
+  "panels_说明": "手册 G20 页下面三栏（B g20_v1 的版式，每栏最多 6 行）。名单待 C 核对政策表后定。游戏里不用间隔号。"
 }
