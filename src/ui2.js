@@ -1255,6 +1255,99 @@ export const Ui2Mixin = {
     });
   },
 
+  // 捶牛肉丸（B 12/13 chaoshan_v1.2 的 beefball；12/21 vv 接进剧情）：入住后、年夜饭前，厨房桌面特写。
+  //   跟着节拍点 8 下（空格或点画面）：锤子落下 110 ms（带火花）→ 再停 90 ms → 举起；肉 1–2 下是块、3–5 下是碎、6–8 下是浆。
+  //   节拍每 600 ms 一下，上面的小圆圈跟着闪；点得准跳「Nice!」，不准也算一下（只是小互动，不会失败）。
+  //   坐标、帧时长、抛物线照 chaoshan_v1.2_layout.json 的 beefball。
+  //   捶完：老板的手挤出丸子，停 700 ms → 抛物线飞进汤锅 → 水花 → 换成「手打潮汕牛肉丸！」，再点一下继续。
+  showBeefball() {
+    const K = n => 'bb_' + n;
+    if (!this.textures.exists(K('bg'))) return this.next();   // 图没载到：跳过，不卡剧情
+    this.clearUI();
+    this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    if (this.mimi) this.mimi.setVisible(false);
+    const ZH = !!window.__NH_ZH;
+    const L = t => (ZH ? toZh(t) : t);
+    const add = o => { this.ui.add(o); return o; };
+    add(this.add.image(0, 0, K('bg')).setOrigin(0));
+    const meat = add(this.add.image(320, 262, K('beef_chunk')));
+    const mallets = add(this.add.image(0, 0, K('mallets_up')).setOrigin(0));
+    const sparkL = add(this.add.image(214, 228, K('spark_L')).setOrigin(0).setVisible(false));
+    const sparkR = add(this.add.image(399, 228, K('spark_R')).setOrigin(0).setVisible(false));
+    const style = (size) => ({ fontFamily: this.FONT, fontSize: size + 'px', color: '#FCEBC8', stroke: '#3B1E14', strokeThickness: 2, resolution: this.res() });
+    const title = add(this.add.text(320, 24, L('Tap on the beat!'), style(16)).setOrigin(0.5));
+    const count = add(this.add.text(320, 44, '0 / 8', style(12)).setOrigin(0.5));
+    // 节拍圈：数字右边一个小圆，每拍放大一下
+    const beat = add(this.add.circle(356, 44, 4, 0xF3CF7A).setStrokeStyle(1, 0x3B1E14));
+    const PERIOD = 600, t0 = this.time.now;
+    const pulse = this.time.addEvent({ delay: PERIOD, loop: true, callback: () => {
+      beat.setScale(1.8); this.tweens.add({ targets: beat, scale: 1, duration: 220 });
+    } });
+    let n = 0, busy = false, done = false;
+    const stageOf = k => (k <= 2 ? 'beef_chunk' : k <= 5 ? 'beef_mince' : 'beef_paste');
+    const nice = () => {
+      const t = add(this.add.text(320, 70, 'Nice!', style(12)).setOrigin(0.5));
+      this.tweens.add({ targets: t, y: 58, alpha: 0, duration: 500, onComplete: () => t.destroy() });
+    };
+    const finish = () => {
+      done = true;
+      pulse.remove(false);
+      beat.setVisible(false);
+      count.setVisible(false);
+      // 老板的手挤出丸子
+      const hb = this.textures.get(K('hand_ball')).getSourceImage();
+      const hand = add(this.add.image(320 - hb.width / 2 + 10, 168, K('hand_ball')).setOrigin(0));
+      mallets.setVisible(false);
+      this.time.delayedCall(700, () => {
+        hand.destroy();
+        const ball = add(this.add.image(330 - 13, 230 - 12, K('ball')).setOrigin(0));
+        let f = 0;
+        this.time.addEvent({ delay: 70, repeat: 5, callback: () => {
+          f += 1;
+          const t = f / 6;
+          const x = 330 + (546 - 330) * t, y = 230 + (172 - 230) * t - 70 * Math.sin(Math.PI * t);
+          ball.setPosition(x - 13, y - 12);
+          if (f === 6) {
+            ball.destroy();
+            sfx(this, 'sfx_nian_flee');   // 「扑通」：借用吓跑年兽的「嗖」声当入锅
+            const seq = ['splash_s', 'splash_m', 'splash_l', 'splash_m'];
+            const sp = add(this.add.image(546, 176, K(seq[0])).setOrigin(0.5, 1));
+            seq.forEach((k, i) => this.time.delayedCall(i * 90, () => sp.setTexture(K(k))));
+            this.time.delayedCall(seq.length * 90, () => {
+              sp.destroy();
+              title.setText(L('Hand-beaten Chaoshan beef balls!'));
+              count.setText(L('Tap to continue')).setVisible(true);
+              this.tweens.add({ targets: count, alpha: 0.4, duration: 500, yoyo: true, repeat: -1 });
+              sfx(this, 'sfx_clear');
+              this.primary = () => this.next();   // 再点一下 / 空格继续
+            });
+          }
+        } });
+      });
+    };
+    const hit = () => {
+      if (busy || done) return;
+      busy = true;
+      n += 1;
+      const off = (this.time.now - t0) % PERIOD;
+      if (Math.min(off, PERIOD - off) < 140) nice();
+      sfx(this, 'sfx_nian_hit');
+      mallets.setTexture(K('mallets_down'));
+      sparkL.setVisible(true); sparkR.setVisible(true);
+      meat.setTexture(K(stageOf(n)));
+      this.cameras.main.shake(60, 0.002);
+      count.setText(n + ' / 8');
+      this.time.delayedCall(110, () => { sparkL.setVisible(false); sparkR.setVisible(false); });
+      this.time.delayedCall(200, () => {
+        mallets.setTexture(K('mallets_up'));
+        busy = false;
+        if (n >= 8) this.time.delayedCall(260, finish);
+      });
+    };
+    this.primary = hit;
+  },
+
   // 机场服务台开钱包：左边手机 → 右边手机，没轮到的那部压暗
   showWallet2(s) {
     const dimPhone = i => {
