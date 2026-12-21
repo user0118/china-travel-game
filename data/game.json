@@ -6,7 +6,8 @@
     "data/shanghai.json",
     "data/beijing.json",
     "data/chengdu.json",
-    "data/chaoshan.json"
+    "data/chaoshan.json",
+    "data/g20.json"
   ],
   "stages": [
     "assets/scenes/scenes_v1_layout.json",

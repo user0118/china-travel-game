@@ -1348,6 +1348,48 @@ export const Ui2Mixin = {
     this.primary = hit;
   },
 
+  // G20 快讯（12/21，课程原选题三）：机舱里刷到一条 G20 峰会的新闻。只写事实，不评价。
+  //   B 画好 assets/g20/ui/news_flash_g20.png 就用它（版式照北京 news_flash）；没有就用代码画一张同色系的卡
+  showG20News() {
+    this.clearUI();
+    this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    const ZH = !!window.__NH_ZH;
+    const L1 = 'G20 leaders met in Miami, Dec 14–15, 2026.';
+    const L2 = 'China called for openness and connectivity.';
+    const SRC = 'Source: Xinhua, Dec 14, 2026';
+    const items = [this.add.rectangle(0, 0, 640, 360, 0x000000, 0.36).setOrigin(0)];
+    const txt = (t, x, y, size, color, bold) => this.t2({ text: t, x, y, size, color, anchor: 'mm', bold });
+    if (this.textures.exists('g20_news')) {
+      items.push(this.add.image(0, 0, 'g20_news').setOrigin(0));
+    } else {
+      const g = this.add.graphics();
+      g.fillStyle(0x5A1A12, 1).fillRoundedRect(140, 92, 360, 196, 10);
+      g.fillStyle(0xFCEBC8, 1).fillRoundedRect(144, 96, 352, 188, 8);
+      g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(150, 102, 340, 176, 6);
+      g.fillStyle(0xA0461F, 1).fillRoundedRect(166, 112, 78, 24, 5);   // NEWS 角标
+      g.fillStyle(0x3F6B55, 1).fillRoundedRect(252, 112, 50, 24, 5);   // G20 角标
+      g.fillStyle(0xC8963C, 1).fillRoundedRect(402, 251, 84, 22, 6);   // Got it
+      g.fillStyle(0xA0461F, 1).fillRoundedRect(402, 249, 84, 20, 6);
+      items.push(g);
+      items.push(...txt(ZH ? '快讯' : 'NEWS', 205, 124, 12, '#FCEBC8', true), ...txt('G20', 277, 124, 12, '#FCEBC8', true));
+    }
+    items.push(...txt(L1, 320, 178, 16, '#4A2414', false), ...txt(L2, 320, 198, 16, '#4A2414', false), ...txt(SRC, 320, 238, 12, '#7A5A42', false));
+    const B = this.textures.exists('g20_news');   // B g20_v1 的底图：按钮画在图里，字照北京快讯卡的位置
+    items.push(...txt(ZH ? '知道了' : 'Got it', B ? 432 : 444, B ? 267 : 259, B ? 16 : 14, '#FCEBC8', true));
+    this.ui.add(items);
+    sfx(this, 'sfx_news', { delay: 150 });
+    this.primary2(B ? [398, 254, 92, 28] : [402, 249, 84, 22], () => this.next());
+  },
+
+  // 帮完一位 G20 旅伴：右上角的手册按钮长出提示条「G20 旅伴 3 / 8」，接着下一步
+  showG20Tally() {
+    const T = (this.W.g20 && this.W.g20.travelers) || [];
+    const n = T.filter(t => this.S.flags[t.id]).length;
+    if (this.journalNote) this.journalNote('G20', `${n} / ${T.length}`);
+    return this.next();
+  },
+
   // 机场服务台开钱包：左边手机 → 右边手机，没轮到的那部压暗
   showWallet2(s) {
     const dimPhone = i => {

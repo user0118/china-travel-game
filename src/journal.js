@@ -10,6 +10,7 @@ import { sfx } from './audio.js';
 const J = 'assets/journal_v1/';
 const HUD = 'assets/main_patch_1213/hud/';
 const BADGE_DIR = 'assets/beijing_v2.2/badges/';
+const G5 = 'assets/g20/';   // B g20_v1（12/21）：手册改成 5 个分页，底图和选中分页换成 journal5/，第 5 页是 G20
 const PEEK = 'assets/beijing_v2.2/mimi_peek/';
 const CITIES = ['shanghai', 'beijing', 'chengdu', 'chaoshan'];
 
@@ -62,7 +63,12 @@ export function verdictOf(id, q) {
   return 'FALSE';
 }
 export const tipTitle = (id, W) => (TIP_SHORT[id] ? L(TIP_SHORT[id]) : L(((W && W.cards) || {})[id] && W.cards[id].title));
-export const claimTitle = (id, W) => (CLAIM_SHORT[id] ? L(CLAIM_SHORT[id]) : cut(L(((W && W.quizzes) || {})[id] && W.quizzes[id].question), 34));
+export const claimTitle = (id, W) => {
+  const q = ((W && W.quizzes) || {})[id];
+  if (CLAIM_SHORT[id]) return L(CLAIM_SHORT[id]);
+  if (q && q.short) return L(q.short);   // G20 旅伴的题目自带短问句
+  return cut(L(q && q.question), 34);
+};
 
 // 记下学过的一句中文；新的才返回 true（要弹提示条）
 export function notePhrase(S, p) {
@@ -121,7 +127,7 @@ export function journalToast(scene, hudRef, tab, title) {
     const im = scene.add.image(632, 10, 'jh_toast_open_0').setOrigin(1, 0);
     if (parent) parent.add(im);
     const texts = [];
-    const tabZh = { Tips: '服务卡', Phrases: '学过的中文', 'Fact-check': '核查' };
+    const tabZh = { Tips: '服务卡', Phrases: '学过的中文', 'Fact-check': '核查', G20: 'G20 旅伴' };
     const line1 = window.__NH_ZH ? '已存进手册' : 'Added to Journal';
     const line2 = `${window.__NH_ZH ? tabZh[item[0]] : item[0]}  ${cut(item[1], 22)}`;
     const { font, R } = scene.registry.get('cfg');
@@ -167,9 +173,12 @@ export class JournalScene extends Phaser.Scene {
   preload() {
     if (!this.cache.json.exists('journal_layout')) this.load.json('journal_layout', J + 'journal_v1_layout.json');
     const img = (k, p) => { if (!this.textures.exists(k)) this.load.image(k, p); };
-    img('jr_badges_page', J + 'ui/journal_badges_page.png');
-    img('jr_list_page', J + 'ui/journal_list_page.png');
-    [0, 1, 2, 3].forEach(i => img('jr_tab' + i, J + `ui/layers/tab_selected_${i}.png`));
+    if (!this.cache.json.exists('g20_layout')) this.load.json('g20_layout', G5 + 'g20_v1_layout.json');
+    img('jr_badges_page', G5 + 'ui/journal5/journal_badges_page.png');
+    img('jr_list_page', G5 + 'ui/journal5/journal_list_page.png');
+    img('jr_g20_page', G5 + 'ui/g20_page.png');
+    [0, 1, 2, 3, 4].forEach(i => img('jr_tab' + i, G5 + `ui/journal5/tab_selected_${i}.png`));
+    ['jp', 'us', 'gb', 'de', 'in', 'br', 'id', 'mx'].forEach(c => { img('jr_flag_' + c, G5 + `ui/flag_${c}.png`); img('jr_g20_' + c, `assets/npc/g20/npc_g20_${c}.png`); });
     ['row_frame', 'icon_tips', 'icon_phrases', 'icon_fact', 'arrow_prev', 'arrow_next'].forEach(n => img('jr_' + n, J + 'ui/layers/' + n + '.png'));
     CITIES.forEach(c => { img('jr_badge_' + c, BADGE_DIR + `badge_${c}.png`); img('jr_badge_' + c + '_locked', BADGE_DIR + `badge_${c}_locked.png`); });
     img('jr_peek_body', PEEK + 'mimi_peekR_wink_body.png');
@@ -180,7 +189,10 @@ export class JournalScene extends Phaser.Scene {
     const cfg = this.registry.get('cfg');
     this.R = cfg.R; this.FONT = cfg.font;
     this.cameras.main.setZoom(this.R).centerOn(320, 180);
-    this.L = this.cache.json.get('journal_layout');
+    this.L = { ...this.cache.json.get('journal_layout') };
+    this.G5 = this.cache.json.get('g20_layout');
+    if (this.G5 && this.G5.journal5) this.L.tabs = this.G5.journal5.tabs;   // 5 个分页：每个宽 72，间隔 2
+    this.grayFlags();
     this.S = this.registry.get('state') || { badges: [], cards: [], guesses: {}, phrases: [] };
     this.S.journalNew = false;   // 打开过就算看过了
     this.W = this.registry.get('world') || {};
@@ -194,8 +206,9 @@ export class JournalScene extends Phaser.Scene {
     ['J', 'ESC'].forEach(n => k.on('keydown-' + n, () => this.close()));
     k.on('keydown-LEFT', () => this.flip(-1));
     k.on('keydown-RIGHT', () => this.flip(1));
-    k.on('keydown-TAB', e => { if (e.preventDefault) e.preventDefault(); this.setTab((this.tab + 1) % 4); });
-    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((n, i) => k.on('keydown-' + n, () => this.setTab(i)));
+    const nTabs = this.L.tabs.length;
+    k.on('keydown-TAB', e => { if (e.preventDefault) e.preventDefault(); this.setTab((this.tab + 1) % nTabs); });
+    ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].slice(0, nTabs).forEach((n, i) => k.on('keydown-' + n, () => this.setTab(i)));
   }
 
   // 一行字：bold = 画两次，第二次 x + 1
@@ -228,15 +241,15 @@ export class JournalScene extends Phaser.Scene {
     this.pages = 1;
     const L = this.L;
     this.img('jr_peek_body', L.mimi.x, L.mimi.y);
-    this.img(this.tab === 0 ? 'jr_badges_page' : 'jr_list_page', 0, 0);
+    this.img(this.tab === 0 ? 'jr_badges_page' : this.tab === 4 ? 'jr_g20_page' : 'jr_list_page', 0, 0);
     const tb = L.tabs[this.tab];
     this.img('jr_tab' + this.tab, tb.x, tb.y);
     const later = [];
-    if (this.tab === 0) this.badges(later); else this.list(later);
+    if (this.tab === 4) this.g20Page(later); else if (this.tab === 0) this.badges(later); else this.list(later);
     this.img('jr_peek_hooves', L.mimi.x, L.mimi.y);
     // 字
     this.T(L.title, { text: window.__NH_ZH ? '我的旅行手册' : L.title.text });
-    const tabZh = ['徽章', '服务卡', '学过的中文', '核查'];
+    const tabZh = ['徽章', '服务卡', '学过的中文', '核查', 'G20'];
     L.tabs.forEach((t, i) => {
       this.T(t.text, { text: window.__NH_ZH ? tabZh[i] : t.text.text, color: i === this.tab ? t.text.color_on : t.text.color_off });
       this.hit([t.x, t.y, t.w, 33], () => this.setTab(i));
@@ -281,6 +294,54 @@ export class JournalScene extends Phaser.Scene {
         a.x = rows[2].x - (a.width + b.width) / 2;
         b.x = a.x + a.width;
       }
+    });
+  }
+
+  // 没帮过的旅伴：国旗去色、变浅（灰度后亮度 × 1.3），各做一张小图
+  grayFlags() {
+    ['jp', 'us', 'gb', 'de', 'in', 'br', 'id', 'mx'].forEach(c => {
+      const k = 'jr_flag_' + c, k2 = k + '_off';
+      if (!this.textures.exists(k) || this.textures.exists(k2)) return;
+      const src = this.textures.get(k).getSourceImage();
+      const cv = this.textures.createCanvas(k2, src.width, src.height);
+      const ctx = cv.getContext();
+      ctx.drawImage(src, 0, 0);
+      const d = ctx.getImageData(0, 0, src.width, src.height);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const y = Math.min(255, (0.299 * d.data[i] + 0.587 * d.data[i + 1] + 0.114 * d.data[i + 2]) * 1.3);
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = y;
+      }
+      ctx.putImageData(d, 0, 0);
+      cv.refresh();
+    });
+  }
+
+  // ---------- G20 页（B g20_v1 的 g20_page）：上排 8 个旅伴格子，下排 3 栏来华入境政策 ----------
+  //   帮过的旅伴：小人、国旗正常画；还没帮过：小人画成剪影（#CDAA82），国旗去色变浅
+  g20Page(later) {
+    const ZH = window.__NH_ZH;
+    const G = this.W.g20 || { travelers: [], panels: {} };
+    const P = this.G5 && this.G5.g20_page;
+    if (!P) return;
+    const flags = this.S.flags || {};
+    const met = new Set(G.travelers.filter(t => flags[t.id]).map(t => t.code));
+    P.slots.forEach(sl => {
+      const on = met.has(sl.code);
+      const d = sl.sprite_draw;
+      if (this.textures.exists('jr_g20_' + sl.code)) {
+        const im = this.img('jr_g20_' + sl.code, d.x, d.y).setCrop(d.crop[0], d.crop[1], d.crop[2], d.crop[3]);
+        if (!on) im.setTintFill(0xCDAA82);
+      }
+      const fk = 'jr_flag_' + sl.code + (on ? '' : '_off');
+      if (this.textures.exists(fk)) this.img(fk, sl.flag.x, sl.flag.y);
+    });
+    (P.panels || []).forEach(pn => {
+      const data = (G.panels || {})[pn.key] || {};
+      later.push(() => {
+        this.T({ ...pn.title_text, text: L(data.title) || pn.title });
+        const lines = (ZH ? data.zh : data.en) || pn.body.lines_example || [];
+        lines.slice(0, 6).forEach((ln, i) => { if (ln) this.T({ ...pn.body, text: ln, y: pn.body.y0 + i * pn.body.step }); });
+      });
     });
   }
 

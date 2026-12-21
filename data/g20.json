@@ -1,0 +1,1243 @@
+{
+  "city": "g20",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。",
+  "sprites": {
+    "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
+    "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
+    "npc_g20_gb": "assets/npc/g20/npc_g20_gb.png",
+    "npc_g20_de": "assets/npc/g20/npc_g20_de.png",
+    "npc_g20_in": "assets/npc/g20/npc_g20_in.png",
+    "npc_g20_br": "assets/npc/g20/npc_g20_br.png",
+    "npc_g20_id": "assets/npc/g20/npc_g20_id.png",
+    "npc_g20_mx": "assets/npc/g20/npc_g20_mx.png"
+  },
+  "npcs": [
+    {
+      "id": "g20-jp",
+      "name": {
+        "en": "Yuki",
+        "zh": "由纪"
+      },
+      "sprite": "npc_g20_jp",
+      "portrait": "g20_jp",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-us",
+      "name": {
+        "en": "James",
+        "zh": "詹姆斯"
+      },
+      "sprite": "npc_g20_us",
+      "portrait": "g20_us",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-gb",
+      "name": {
+        "en": "Oliver",
+        "zh": "奥利弗"
+      },
+      "sprite": "npc_g20_gb",
+      "portrait": "g20_gb",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-de",
+      "name": {
+        "en": "Lena",
+        "zh": "莉娜"
+      },
+      "sprite": "npc_g20_de",
+      "portrait": "g20_de",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-in",
+      "name": {
+        "en": "Arjun",
+        "zh": "阿琼"
+      },
+      "sprite": "npc_g20_in",
+      "portrait": "g20_in",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-br",
+      "name": {
+        "en": "Lucas",
+        "zh": "卢卡斯"
+      },
+      "sprite": "npc_g20_br",
+      "portrait": "g20_br",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-id",
+      "name": {
+        "en": "Putri",
+        "zh": "普特丽"
+      },
+      "sprite": "npc_g20_id",
+      "portrait": "g20_id",
+      "portraitDir": "assets/g20/"
+    },
+    {
+      "id": "g20-mx",
+      "name": {
+        "en": "Sofía",
+        "zh": "索菲亚"
+      },
+      "sprite": "npc_g20_mx",
+      "portrait": "g20_mx",
+      "portraitDir": "assets/g20/"
+    }
+  ],
+  "travelers": [
+    {
+      "id": "g20-jp",
+      "code": "jp",
+      "zone": "sh-airport",
+      "stage": "sh1_airport",
+      "x": 120,
+      "feet": 318,
+      "side": "right",
+      "quiz": "g20-q-jp"
+    },
+    {
+      "id": "g20-us",
+      "code": "us",
+      "zone": "sh-airport",
+      "stage": "sh1_airport",
+      "x": 590,
+      "feet": 318,
+      "side": "left",
+      "quiz": "g20-q-us"
+    },
+    {
+      "id": "g20-gb",
+      "code": "gb",
+      "zone": "bj-street",
+      "stage": "bj2_street",
+      "x": 560,
+      "feet": 300,
+      "side": "left",
+      "quiz": "g20-q-gb"
+    },
+    {
+      "id": "g20-de",
+      "code": "de",
+      "zone": "bj-street",
+      "stage": "bj2_street",
+      "x": 80,
+      "feet": 340,
+      "side": "right",
+      "quiz": "g20-q-de"
+    },
+    {
+      "id": "g20-in",
+      "code": "in",
+      "zone": "cd-fair",
+      "stage": "CD1_temple_fair",
+      "x": 450,
+      "feet": 300,
+      "side": "left",
+      "quiz": "g20-q-in"
+    },
+    {
+      "id": "g20-mx",
+      "code": "mx",
+      "zone": "cd-lantern",
+      "stage": "CD2_lantern_festival",
+      "x": 200,
+      "feet": 340,
+      "side": "right",
+      "quiz": "g20-q-mx"
+    },
+    {
+      "id": "g20-id",
+      "code": "id",
+      "zone": "cs-street",
+      "stage": "CS1_street",
+      "x": 180,
+      "feet": 330,
+      "side": "right",
+      "quiz": "g20-q-id"
+    },
+    {
+      "id": "g20-br",
+      "code": "br",
+      "zone": "cs-street",
+      "stage": "CS1_street",
+      "x": 600,
+      "feet": 335,
+      "side": "left",
+      "quiz": "g20-q-br"
+    }
+  ],
+  "dialogues": {
+    "g20-jp": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Excuse me! A post says Japan's main New Year is Spring Festival, like in China. Can you check?",
+          "zh": "不好意思！有帖子说，日本也像中国一样，主要过春节。能帮我查查吗？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-jp"
+      },
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-jp"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-jp-again": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "I'll visit Yokohama Chinatown next Spring Festival. Happy New Year!",
+          "zh": "下次春节我去横滨中华街看看。新年快乐！"
+        }
+      }
+    ],
+    "g20-us": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Hi! My farmer friend says most soybeans China imports come from the US. True?",
+          "zh": "你好！我当农民的朋友说，中国进口的大豆大部分来自美国。真的吗？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-us"
+      },
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-us"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-us-again": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Brazil, huh? I'll tell my friend. Happy New Year!",
+          "zh": "原来是巴西！我回去告诉朋友。新年快乐！"
+        }
+      }
+    ],
+    "g20-gb": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Hi! I say London has one of the biggest Spring Festivals outside Asia. Right?",
+          "zh": "你好！我说伦敦的春节庆祝是亚洲以外最大的之一。对吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-gb"
+      },
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-gb"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-gb-again": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Told you so! Happy New Year!",
+          "zh": "我就说吧！新年快乐！"
+        }
+      }
+    ],
+    "g20-de": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Hallo! Germany hosted the G20 in Hamburg. I bet China has never hosted one, right?",
+          "zh": "你好！德国在汉堡办过 G20。我猜中国从来没办过，对吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-de"
+      },
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-de"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-de-again": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Hangzhou first, then Hamburg. Happy New Year!",
+          "zh": "先杭州，再汉堡。新年快乐！"
+        }
+      }
+    ],
+    "g20-in": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "Namaste! A friend says nobody in India celebrates Spring Festival. Is that so?",
+          "zh": "你好！朋友说印度没有人过春节。是这样吗？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-in"
+      },
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-in"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-in-again": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "I'll visit Tangra next Spring Festival. Happy New Year!",
+          "zh": "下次春节我要去 Tangra 看看。新年快乐！"
+        }
+      }
+    ],
+    "g20-br": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Olá! Beef balls everywhere! They say half of China's imported beef is from Brazil. Really?",
+          "zh": "你好！到处都是牛肉丸！听说中国进口的牛肉一半来自巴西。真的吗？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-br"
+      },
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-br"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-br-again": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Off to try the beef balls. Feliz Ano Novo!",
+          "zh": "我去尝尝牛肉丸。新年快乐！"
+        }
+      }
+    ],
+    "g20-id": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Halo! I told my classmate Imlek is a national holiday in Indonesia. Right?",
+          "zh": "你好！我跟同学说，Imlek（春节）在印尼是全国假日。对吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-id"
+      },
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-id"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-id-again": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Selamat Tahun Baru Imlek!",
+          "zh": "Selamat Tahun Baru Imlek！新年快乐！"
+        }
+      }
+    ],
+    "g20-mx": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "¡Hola! A vendor says chili is native to China. Back home we say it's ours! Who's right?",
+          "zh": "你好！摊主说辣椒是中国本土的。可我们那儿说是墨西哥的！谁对？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-mx"
+      },
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "Thanks! Now I have a story to tell back home.",
+          "zh": "谢谢！回去又有故事可以讲了。"
+        }
+      },
+      {
+        "set": "g20-mx"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-mx-again": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "So chili came all the way from Mexico to Chengdu! Happy New Year!",
+          "zh": "原来辣椒是从墨西哥一路来到成都的！新年快乐！"
+        }
+      }
+    ]
+  },
+  "quizzes": {
+    "g20-q-jp": {
+      "question": {
+        "en": "Japan celebrates Spring Festival as its main New Year.",
+        "zh": "日本也把春节当作主要的新年。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Japan switched to the solar calendar in 1873, so its New Year is January 1. Spring Festival is mostly celebrated in the Chinatowns of Yokohama, Kobe and Nagasaki.",
+        "zh": "日本 1873 年改用太阳历，新年是 1 月 1 日。春节主要在横滨、神户、长崎的中华街庆祝。"
+      },
+      "source": {
+        "name": "National Diet Library (Japan): Japanese calendar",
+        "url": "https://www.ndl.go.jp/koyomi/chapter1/s2.html",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "Japan's main New Year?",
+        "zh": "日本主要过春节？"
+      },
+      "g20": "jp",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Yuki from Japan asks",
+          "\"Train tickets?": "\"Japan's main New",
+          "Station window only.\"": "Year: Spring Festival.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Yuki saw: Japan celebrates Spring",
+          "open before New Year.": "Festival as its main New Year."
+        }
+      }
+    },
+    "g20-q-us": {
+      "question": {
+        "en": "Most of China's imported soybeans come from the US.",
+        "zh": "中国进口的大豆大部分来自美国。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "In 2025, about 74% of China's imported soybeans came from Brazil. The US was second, with about 15%. Most imported soybeans are pressed for oil or used for animal feed.",
+        "zh": "2025 年，中国进口大豆约 74% 来自巴西，美国排第二，约占 15%。进口大豆主要用来榨油和做饲料。"
+      },
+      "source": {
+        "name": "China customs data, Jan 2026 (via Sina Finance)",
+        "url": "https://finance.sina.com.cn/money/future/2026-02-06/doc-inhkvvnp5225118.shtml",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "Soybeans from the US?",
+        "zh": "进口大豆来自美国？"
+      },
+      "g20": "us",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "James from USA asks",
+          "\"Train tickets?": "\"Most imported soybeans",
+          "Station window only.\"": "come from the US.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "James heard: most of China's imported",
+          "open before New Year.": "soybeans come from the US."
+        }
+      }
+    },
+    "g20-q-gb": {
+      "question": {
+        "en": "London has one of the biggest Spring Festival events outside Asia.",
+        "zh": "伦敦的春节庆祝是亚洲以外最大的之一。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "Yes! Every year there are celebrations in Chinatown and Trafalgar Square. The Mayor of London calls it one of the biggest outside Asia.",
+        "zh": "对！每年唐人街和特拉法加广场都有庆祝活动，伦敦市长称它是亚洲以外最大的春节庆祝之一。"
+      },
+      "source": {
+        "name": "Mayor of London press release",
+        "url": "https://www.london.gov.uk/press-releases/mayoral/londons-chinese-new-year-celebrations",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "London's big Spring Festival?",
+        "zh": "伦敦春节很热闹？"
+      },
+      "g20": "gb",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Oliver from UK asks",
+          "\"Train tickets?": "\"London: one of the",
+          "Station window only.\"": "biggest outside Asia.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Oliver: London has one of the biggest",
+          "on 12306 with a passport.": "Spring Festival events outside Asia."
+        }
+      }
+    },
+    "g20-q-de": {
+      "question": {
+        "en": "China has never hosted a G20 summit.",
+        "zh": "中国从来没办过 G20 峰会。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "China hosted the G20 summit in Hangzhou on September 4 to 5, 2016. Germany hosted the next one, in Hamburg in July 2017.",
+        "zh": "2016 年 9 月 4 日至 5 日，中国在杭州主办了 G20 峰会。下一届由德国接办，2017 年 7 月在汉堡举行。"
+      },
+      "source": {
+        "name": "Ministry of Foreign Affairs: G20 overview",
+        "url": "https://www.mfa.gov.cn/gjhdq_676201/gjhdqzz_681964/ershiguojituan_682134/jbqk_682136/",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "China never hosted G20?",
+        "zh": "中国没办过 G20？"
+      },
+      "g20": "de",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Lena from Germany asks",
+          "\"Train tickets?": "\"China has never",
+          "Station window only.\"": "hosted a G20 summit.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Lena thought: China has never",
+          "open before New Year.": "hosted a G20 summit."
+        }
+      }
+    },
+    "g20-q-in": {
+      "question": {
+        "en": "Nobody in India celebrates Spring Festival.",
+        "zh": "印度没有人过春节。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Kolkata has two Chinatowns, Tiretta Bazaar and Tangra. Every Spring Festival, there are lion dances and fireworks.",
+        "zh": "加尔各答有两处唐人街：老唐人街 Tiretta Bazaar 和新唐人街 Tangra。每年春节都有舞狮和烟花。"
+      },
+      "source": {
+        "name": "Incredible India (Ministry of Tourism): Kolkata Chinatown",
+        "url": "https://incredibleindia.gov.in/en/west-bengal/kolkata/kolkata-chinatown",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "No Spring Festival in India?",
+        "zh": "印度没人过春节？"
+      },
+      "g20": "in",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Arjun from India asks",
+          "\"Train tickets?": "\"Nobody in India",
+          "Station window only.\"": "celebrates Spring Festival.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Arjun heard: nobody in India",
+          "open before New Year.": "celebrates Spring Festival."
+        }
+      }
+    },
+    "g20-q-br": {
+      "question": {
+        "en": "In 2025, about half of China's imported beef came from Brazil.",
+        "zh": "2025 年，中国进口的牛肉大约一半来自巴西。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "Yes. In 2025, Brazil was China's biggest beef supplier, about half of all imports. From 2026, China set yearly quotas for imported beef.",
+        "zh": "对。2025 年巴西是中国最大的牛肉进口来源，约占一半。2026 年起，中国对进口牛肉实行年度配额。"
+      },
+      "source": {
+        "name": "MOFCOM Announcement No. 87 of 2025 (via Xinhua)",
+        "url": "https://www.news.cn/fortune/20251231/331fa1dcdb1a4e2c911fb757c46436d4/c.html",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "Half of beef from Brazil?",
+        "zh": "进口牛肉一半来自巴西？"
+      },
+      "g20": "br",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Lucas from Brazil asks",
+          "\"Train tickets?": "\"About half of imported",
+          "Station window only.\"": "beef is from Brazil.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Lucas heard: in 2025, about half of",
+          "on 12306 with a passport.": "China's imported beef came from Brazil."
+        }
+      }
+    },
+    "g20-q-id": {
+      "question": {
+        "en": "Imlek (Spring Festival) is a national holiday in Indonesia.",
+        "zh": "Imlek（春节）在印尼是全国假日。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "Yes. A presidential decree in 2002 made Imlek a national holiday, starting from 2003.",
+        "zh": "对。2002 年的第 19 号总统令把 Imlek 定为全国假日，从 2003 年起实行。"
+      },
+      "source": {
+        "name": "Cabinet Secretariat of Indonesia",
+        "url": "https://setkab.go.id/?p=152930",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "Imlek a holiday?",
+        "zh": "Imlek 是假日？"
+      },
+      "g20": "id",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Putri from Indonesia asks",
+          "\"Train tickets?": "\"Imlek is a national",
+          "Station window only.\"": "holiday in Indonesia.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Putri said: Imlek (Spring Festival) is",
+          "on 12306 with a passport.": "a national holiday in Indonesia."
+        }
+      }
+    },
+    "g20-q-mx": {
+      "question": {
+        "en": "Chili peppers are native to China.",
+        "zh": "辣椒是中国本土的作物。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Chili peppers were first grown in what is now central Mexico, around 7000 BC. They reached China in the late 16th century, first as a garden plant.",
+        "zh": "约公元前 7000 年，辣椒在今天的墨西哥中部一带被驯化。16 世纪末才传入中国，最初当观赏植物。"
+      },
+      "source": {
+        "name": "Beijing News: how chili came to China",
+        "url": "https://www.bjnews.com.cn/detail/1794296593031088.html",
+        "checked": "C 2026-12-21"
+      },
+      "short": {
+        "en": "Chili native to China?",
+        "zh": "辣椒是中国本土的？"
+      },
+      "g20": "mx",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Sofía from Mexico asks",
+          "\"Train tickets?": "\"Chili peppers are",
+          "Station window only.\"": "native to China.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Sofía heard: chili peppers are",
+          "open before New Year.": "native to China."
+        }
+      }
+    }
+  },
+  "zh": {
+    "G20 leaders met in Miami, Dec 14–15, 2026.": "G20 峰会 12 月 14–15 日在迈阿密举行。",
+    "China called for openness and connectivity.": "中方呼吁开放合作、加强互联互通。",
+    "Yuki from Japan asks": "日本的由纪问",
+    "\"Japan's main New": "\"日本主要的新年",
+    "Year: Spring Festival.\"": "是春节。\"",
+    "Yuki saw: Japan celebrates Spring": "由纪看到：日本也把春节",
+    "Festival as its main New Year.": "当作主要的新年。",
+    "\"Japan's main New Year: Spring Festival.\"": "\"日本主要的新年是春节。\"",
+    "Yuki saw: Japan celebrates Spring Festival as its main New Year.": "由纪看到：日本也把春节当作主要的新年。",
+    "James from USA asks": "美国的詹姆斯问",
+    "\"Most imported soybeans": "\"进口大豆大部分",
+    "come from the US.\"": "来自美国。\"",
+    "James heard: most of China's imported": "詹姆斯听说：中国进口的大豆",
+    "soybeans come from the US.": "大部分来自美国。",
+    "\"Most imported soybeans come from the US.\"": "\"进口大豆大部分来自美国。\"",
+    "James heard: most of China's imported soybeans come from the US.": "詹姆斯听说：中国进口的大豆大部分来自美国。",
+    "Oliver from UK asks": "英国的奥利弗问",
+    "\"London: one of the": "\"伦敦春节庆祝：",
+    "biggest outside Asia.\"": "亚洲以外最大之一。\"",
+    "Oliver: London has one of the biggest": "奥利弗说：伦敦的春节庆祝",
+    "Spring Festival events outside Asia.": "是亚洲以外最大的之一。",
+    "\"London: one of the biggest outside Asia.\"": "\"伦敦春节庆祝：亚洲以外最大之一。\"",
+    "Oliver: London has one of the biggest Spring Festival events outside Asia.": "奥利弗说：伦敦的春节庆祝是亚洲以外最大的之一。",
+    "Lena from Germany asks": "德国的莉娜问",
+    "\"China has never": "\"中国从来没办过",
+    "hosted a G20 summit.\"": "G20 峰会。\"",
+    "Lena thought: China has never": "莉娜以为：中国从来",
+    "hosted a G20 summit.": "没办过 G20 峰会。",
+    "\"China has never hosted a G20 summit.\"": "\"中国从来没办过G20 峰会。\"",
+    "Lena thought: China has never hosted a G20 summit.": "莉娜以为：中国从来没办过 G20 峰会。",
+    "Arjun from India asks": "印度的阿琼问",
+    "\"Nobody in India": "\"印度没有人",
+    "celebrates Spring Festival.\"": "过春节。\"",
+    "Arjun heard: nobody in India": "阿琼听说：印度",
+    "celebrates Spring Festival.": "没有人过春节。",
+    "\"Nobody in India celebrates Spring Festival.\"": "\"印度没有人过春节。\"",
+    "Arjun heard: nobody in India celebrates Spring Festival.": "阿琼听说：印度没有人过春节。",
+    "Lucas from Brazil asks": "巴西的卢卡斯问",
+    "\"About half of imported": "\"进口牛肉",
+    "beef is from Brazil.\"": "大约一半来自巴西。\"",
+    "Lucas heard: in 2025, about half of": "卢卡斯听说：2025 年，中国进口的牛肉",
+    "China's imported beef came from Brazil.": "大约一半来自巴西。",
+    "\"About half of imported beef is from Brazil.\"": "\"进口牛肉大约一半来自巴西。\"",
+    "Lucas heard: in 2025, about half of China's imported beef came from Brazil.": "卢卡斯听说：2025 年，中国进口的牛肉大约一半来自巴西。",
+    "Putri from Indonesia asks": "印度尼西亚的普特丽问",
+    "\"Imlek is a national": "\"Imlek 在印尼",
+    "holiday in Indonesia.\"": "是全国假日。\"",
+    "Putri said: Imlek (Spring Festival) is": "普特丽说：Imlek（春节）",
+    "a national holiday in Indonesia.": "在印尼是全国假日。",
+    "\"Imlek is a national holiday in Indonesia.\"": "\"Imlek 在印尼是全国假日。\"",
+    "Putri said: Imlek (Spring Festival) is a national holiday in Indonesia.": "普特丽说：Imlek（春节）在印尼是全国假日。",
+    "Sofía from Mexico asks": "墨西哥的索菲亚问",
+    "\"Chili peppers are": "\"辣椒是中国",
+    "native to China.\"": "本土的作物。\"",
+    "Sofía heard: chili peppers are": "索菲亚听说：辣椒是",
+    "native to China.": "中国本土的作物。",
+    "\"Chili peppers are native to China.\"": "\"辣椒是中国本土的作物。\"",
+    "Sofía heard: chili peppers are native to China.": "索菲亚听说：辣椒是中国本土的作物。",
+    "Source: Xinhua, Dec 14, 2026": "来源：新华社，2026 年 12 月 14 日",
+    "A G20 travel buddy": "G20 旅伴"
+  },
+  "members": [
+    {
+      "code": "ar",
+      "en": "Argentina",
+      "zh": "阿根廷",
+      "policy": "visa_free"
+    },
+    {
+      "code": "au",
+      "en": "Australia",
+      "zh": "澳大利亚",
+      "policy": "visa_free"
+    },
+    {
+      "code": "br",
+      "en": "Brazil",
+      "zh": "巴西",
+      "policy": "visa_free"
+    },
+    {
+      "code": "ca",
+      "en": "Canada",
+      "zh": "加拿大",
+      "policy": "visa_free"
+    },
+    {
+      "code": "cn",
+      "en": "China",
+      "zh": "中国",
+      "policy": "host"
+    },
+    {
+      "code": "fr",
+      "en": "France",
+      "zh": "法国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "de",
+      "en": "Germany",
+      "zh": "德国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "in",
+      "en": "India",
+      "zh": "印度",
+      "policy": "visa"
+    },
+    {
+      "code": "id",
+      "en": "Indonesia",
+      "zh": "印度尼西亚",
+      "policy": "transit"
+    },
+    {
+      "code": "it",
+      "en": "Italy",
+      "zh": "意大利",
+      "policy": "visa_free"
+    },
+    {
+      "code": "jp",
+      "en": "Japan",
+      "zh": "日本",
+      "policy": "visa_free"
+    },
+    {
+      "code": "kr",
+      "en": "South Korea",
+      "zh": "韩国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "mx",
+      "en": "Mexico",
+      "zh": "墨西哥",
+      "policy": "transit"
+    },
+    {
+      "code": "ru",
+      "en": "Russia",
+      "zh": "俄罗斯",
+      "policy": "visa_free"
+    },
+    {
+      "code": "sa",
+      "en": "Saudi Arabia",
+      "zh": "沙特",
+      "policy": "visa_free"
+    },
+    {
+      "code": "za",
+      "en": "South Africa",
+      "zh": "南非",
+      "policy": "visa"
+    },
+    {
+      "code": "tr",
+      "en": "Türkiye",
+      "zh": "土耳其",
+      "policy": "visa"
+    },
+    {
+      "code": "gb",
+      "en": "UK",
+      "zh": "英国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "us",
+      "en": "USA",
+      "zh": "美国",
+      "policy": "transit"
+    },
+    {
+      "code": "eu",
+      "en": "EU",
+      "zh": "欧盟",
+      "policy": "varies"
+    },
+    {
+      "code": "afu",
+      "en": "African Union",
+      "zh": "非盟",
+      "policy": "varies"
+    }
+  ],
+  "policy_text": {
+    "visa_free": {
+      "en": "30-day visa-free",
+      "zh": "30 天免签"
+    },
+    "transit": {
+      "en": "240-hour transit",
+      "zh": "240 小时过境免签"
+    },
+    "visa": {
+      "en": "Visa needed",
+      "zh": "需要签证"
+    },
+    "host": {
+      "en": "Host country",
+      "zh": "东道国"
+    },
+    "varies": {
+      "en": "Depends on member",
+      "zh": "看成员国"
+    }
+  },
+  "policy_source": "49 国单方面免签名单（外交部领事司 2026-12-01）；240 小时过境免签 57 国（国家移民管理局 2026-08-20）。截至 2026-12，C 核对。",
+  "news_layer": "assets/g20/ui/news_flash_g20.png",
+  "_news_说明": "B 画好 G20 快讯底图后，把 news_layer 写成 \"assets/g20/ui/news_flash_g20.png\"；没有就用代码画的卡",
+  "chat": {
+    "jp": [
+      {
+        "en": "Back home, I went to Yokohama Chinatown for Spring Festival. The lion dance was amazing!",
+        "zh": "回国后，我春节去了横滨中华街。舞狮太精彩了！",
+        "face": "smile"
+      },
+      {
+        "en": "Japan and China are both in the G20. Japan hosted the summit in Osaka in 2019.",
+        "zh": "日本和中国都是 G20 成员。2019 年日本在大阪主办过峰会。",
+        "face": "smile"
+      },
+      {
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "us": [
+      {
+        "en": "I told my farmer friend about Brazil. He was surprised!",
+        "zh": "我把巴西的事告诉了当农民的朋友，他很惊讶！",
+        "face": "smile"
+      },
+      {
+        "en": "The US and China are both big traders in the G20. This year's summit was in Miami, back in my country.",
+        "zh": "美国和中国都是 G20 里的贸易大国。今年的峰会就在我们美国的迈阿密。",
+        "face": "smile"
+      },
+      {
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "gb": [
+      {
+        "en": "I sent my friends photos of the Beijing streets. Now they want to come too!",
+        "zh": "我给朋友发了北京街头的照片，现在他们也想来了！",
+        "face": "smile"
+      },
+      {
+        "en": "The UK and China are both G20 members. London hosted a G20 summit in 2009.",
+        "zh": "英国和中国都是 G20 成员。2009 年伦敦主办过一次 G20 峰会。",
+        "face": "smile"
+      },
+      {
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "de": [
+      {
+        "en": "Next time, I want to visit Hangzhou and see West Lake.",
+        "zh": "下次我想去杭州看看西湖。",
+        "face": "smile"
+      },
+      {
+        "en": "China hosted the G20 in Hangzhou in 2016, and Germany hosted it in Hamburg the next year.",
+        "zh": "2016 年中国在杭州主办 G20，第二年由德国在汉堡接办。",
+        "face": "smile"
+      },
+      {
+        "en": "Frohes neues Jahr! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "in": [
+      {
+        "en": "My cousin in Kolkata sent me videos of the Tangra lion dance!",
+        "zh": "我在加尔各答的表哥给我发了 Tangra 舞狮的视频！",
+        "face": "smile"
+      },
+      {
+        "en": "India and China are both G20 members. India hosted the summit in New Delhi in 2023.",
+        "zh": "印度和中国都是 G20 成员。2023 年印度在新德里主办过峰会。",
+        "face": "smile"
+      },
+      {
+        "en": "Happy New Year! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "br": [
+      {
+        "en": "The beef balls were amazing. So bouncy!",
+        "zh": "牛肉丸太好吃了，好弹！",
+        "face": "smile"
+      },
+      {
+        "en": "Brazil and China are both G20 members and big trading partners. Brazil hosted the summit in Rio in 2024.",
+        "zh": "巴西和中国都是 G20 成员，也是贸易伙伴。2024 年巴西在里约热内卢主办过峰会。",
+        "face": "smile"
+      },
+      {
+        "en": "Feliz Ano Novo! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "id": [
+      {
+        "en": "Back in Jakarta, my family has an Imlek dinner too.",
+        "zh": "回到雅加达，我家也吃 Imlek 团圆饭。",
+        "face": "smile"
+      },
+      {
+        "en": "Indonesia and China are both G20 members. Indonesia hosted the summit in Bali in 2022.",
+        "zh": "印尼和中国都是 G20 成员。2022 年印尼在巴厘岛主办过峰会。",
+        "face": "smile"
+      },
+      {
+        "en": "Selamat Tahun Baru Imlek! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ],
+    "mx": [
+      {
+        "en": "I ate hotpot in Chengdu. Spicy! Chili came a long way from Mexico.",
+        "zh": "我在成都吃了火锅，好辣！辣椒从墨西哥走了好远的路。",
+        "face": "smile"
+      },
+      {
+        "en": "Mexico and China are both G20 members. Mexico hosted the summit in Los Cabos in 2012.",
+        "zh": "墨西哥和中国都是 G20 成员。2012 年墨西哥在洛斯卡沃斯主办过峰会。",
+        "face": "smile"
+      },
+      {
+        "en": "¡Feliz Año Nuevo! 新年快乐!",
+        "zh": "新年快乐！",
+        "face": "laugh"
+      }
+    ]
+  },
+  "chat_说明": "12/21 结局「我的 G20 旅伴」页：点帮过的旅伴头像，聊这三句（旅行后来怎样、和 G20 的关系、新年问候）。第二句写各国主办 G20 峰会的年份城市，待 C 核对。",
+  "chat_ui": {
+    "title": {
+      "en": "My G20 travel buddies",
+      "zh": "我的 G20 旅伴"
+    },
+    "intro": {
+      "en": "These are the G20 travel buddies you helped. Tap a face to chat!",
+      "zh": "这些是你帮过的 G20 旅伴。点头像聊聊吧！"
+    },
+    "none": {
+      "en": "You didn't meet any G20 travel buddies this time. Look out for them on your next trip!",
+      "zh": "这次没有遇到 G20 旅伴。下次旅行留意一下他们吧！"
+    },
+    "all": {
+      "en": "You helped all eight! You're a real Connectivity Ambassador.",
+      "zh": "8 位都帮到了！你是真正的互联互通小使者。"
+    },
+    "badge": {
+      "en": "Connectivity Ambassador",
+      "zh": "互联互通小使者"
+    }
+  },
+  "panels": {
+    "visa_free_30": {
+      "title": {
+        "en": "30-day visa-free",
+        "zh": "30 天免签"
+      },
+      "en": [
+        "France, Germany",
+        "Italy, UK",
+        "Japan, Korea",
+        "Australia, Brazil",
+        "Argentina, Canada",
+        "Saudi, Russia"
+      ],
+      "zh": [
+        "法国、德国",
+        "意大利、英国",
+        "日本、韩国",
+        "澳大利亚、巴西",
+        "阿根廷、加拿大",
+        "沙特、俄罗斯"
+      ]
+    },
+    "transit_240h": {
+      "title": {
+        "en": "240-hour transit",
+        "zh": "240 小时过境免签"
+      },
+      "en": [
+        "USA, Mexico",
+        "Indonesia",
+        "",
+        "Ticket to a 3rd",
+        "country, stay in",
+        "the allowed area"
+      ],
+      "zh": [
+        "美国、墨西哥",
+        "印度尼西亚",
+        "",
+        "要有去第三国的",
+        "联程票，在规定",
+        "区域停留"
+      ]
+    },
+    "visa_needed": {
+      "title": {
+        "en": "Visa needed",
+        "zh": "需要办签证"
+      },
+      "en": [
+        "India, Türkiye",
+        "South Africa",
+        "",
+        "EU: most members",
+        "visa-free",
+        "AU: by country"
+      ],
+      "zh": [
+        "印度、土耳其",
+        "南非",
+        "",
+        "欧盟：大多数",
+        "成员国免签",
+        "非盟：看成员国"
+      ]
+    }
+  },
+  "panels_说明": "手册 G20 页下面三栏（B g20_v1 的版式，每栏最多 6 行）。名单待 C 核对政策表后定。游戏里不用间隔号。"
+}

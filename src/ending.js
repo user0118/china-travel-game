@@ -104,8 +104,96 @@ export const EndingMixin = {
     });
     const items = this.screen2('fact_check_report', { text, extra, mimi: false });
     this.drawSkills(spec, n);
+    // G20 旅伴（12/21）：技能图标下面、分隔线上面一个小按钮「我的 G20 旅伴 x / 8 ▸」→ 头像墙，点头像聊天
+    const G = (this.W.g20 && this.W.g20.travelers) || [];
+    if (G.length) {
+      const met = G.filter(t => this.S.flags[t.id]).length;
+      const label = window.__NH_ZH ? `我的 G20 旅伴  ${met} / ${G.length}  ▸` : `My G20 buddies  ${met} / ${G.length}  ▸`;
+      const g = this.add.graphics();
+      g.fillStyle(0x2E4F3C, 1).fillRoundedRect(334, 266, 180, 21, 6);
+      g.fillStyle(0x3F6B55, 1).fillRoundedRect(334, 266, 180, 19, 6);
+      this.ui.add(g);
+      this.ui.add(this.t2({ text: label, x: 424, y: 275, size: 12, color: '#FCEBC8', anchor: 'mm', bold: true }));
+      this.hot([334, 266, 180, 21], () => this.showG20Buddies(), 0);
+    }
     this.endButton(items, 'Open data story', () => this.showDataStory(0), true);
     this.endButton(items, 'Make my card', () => this.showShareCard());
+  },
+
+  // ---------- 我的 G20 旅伴（12/21 vv）：结局里的头像墙。帮过的旅伴显示头像、名字、国旗，点一下聊三句（旅行后来怎样、和 G20 的关系、新年问候）；
+  //   没遇到的画成剪影，写在哪座城市还没遇到。8 位都帮过：咩咩说你是「互联互通小使者」
+  showG20Buddies() {
+    this.clearUI();
+    this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    if (this.mimi) this.mimi.setVisible(false);
+    const ZH = !!window.__NH_ZH;
+    const L = v => (v ? (ZH ? v.zh || v.en : v.en) : '');
+    const G = this.W.g20 || { travelers: [], chat: {}, chatUi: {} };
+    const U = G.chatUi || {};
+    const CITY = { 'sh-airport': ['Shanghai', '上海'], 'bj-street': ['Beijing', '北京'], 'cd-fair': ['Chengdu', '成都'], 'cd-lantern': ['Chengdu', '成都'], 'cs-street': ['Chaoshan', '潮汕'] };
+    const met = G.travelers.filter(t => this.S.flags[t.id]);
+    const add = o => { this.ui.add(o); return o; };
+    add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.6).setOrigin(0));
+    const g = add(this.add.graphics());
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(44, 14, 552, 332, 10);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(48, 18, 544, 324, 8);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(54, 24, 532, 312, 6);
+    this.ui.add(this.t2({ text: L(U.title) || 'My G20 travel buddies', x: 320, y: 40, size: 16, color: '#5A1A12', anchor: 'mm', bold: true }));
+    const all = met.length === G.travelers.length && met.length > 0;
+    if (all) {   // 互联互通小使者：标题右边一枚小徽章
+      g.fillStyle(0xC8963C, 1).fillRoundedRect(442, 30, 132, 20, 6);
+      g.fillStyle(0xF3CF7A, 1).fillRoundedRect(442, 30, 132, 18, 6);
+      this.ui.add(this.t2({ text: '★ ' + L(U.badge), x: 508, y: 39, size: 10, color: '#5A1A12', anchor: 'mm', bold: true }));
+    }
+    const FW = 116, FH = 118, X0 = 72, Y0 = 58, GX = 8, GY = 8;
+    const chatting = () => this.mode === 'subline';
+    G.travelers.forEach((t, i) => {
+      const x = X0 + (i % 4) * (FW + GX), y = Y0 + Math.floor(i / 4) * (FH + GY);
+      const on = !!this.S.flags[t.id];
+      g.fillStyle(on ? 0xF6E3C8 : 0xEAD7BA, 1).fillRoundedRect(x, y, FW, FH, 6);
+      g.lineStyle(1, on ? 0xC8963C : 0xCDAA82, 1).strokeRoundedRect(x, y, FW, FH, 6);
+      const info = this.W.npcs[t.id] || {};
+      const pk = 'u2:' + `assets/g20/portraits/portrait_g20_${t.code}_smile.png`;
+      if (this.textures.exists(pk)) {
+        // 头像只露上半身：底边对齐格子里名字上面一点
+        const im = add(this.add.image(x + FW / 2, y + 6, pk).setOrigin(0.5, 0));
+        im.setCrop(0, 0, im.width, Math.min(im.height, 78));
+        if (!on) im.setTintFill(0xCDAA82);
+      }
+      const fk = 'jr_flag_' + t.code;
+      if (on) {
+        const nm = L(info.name);
+        this.ui.add(this.t2({ text: nm, x: x + FW / 2 + 9, y: y + 96, size: 12, color: '#4A2414', anchor: 'mm', bold: true }));
+        if (this.textures.exists(fk)) add(this.add.image(x + FW / 2 - 9 - nm.length * 3.5, y + 96, fk).setOrigin(1, 0.5));
+        this.ui.add(this.t2({ text: ZH ? '点我聊天' : 'Tap to chat', x: x + FW / 2, y: y + 110, size: 10, color: '#7A4224', anchor: 'mm' }));
+        this.hot([x, y, FW, FH], () => { if (chatting()) return; this.g20Chat(t); }, 0);
+      } else {
+        this.ui.add(this.t2({ text: '?', x: x + FW / 2, y: y + 46, size: 16, color: '#FCEBC8', anchor: 'mm', bold: true }));
+        const c = CITY[t.zone] || ['', ''];
+        this.ui.add(this.t2({ text: ZH ? `在${c[1]}还没遇到` : `Not met in ${c[0]}`, x: x + FW / 2, y: y + 100, size: 10, color: '#7A4224', anchor: 'mm' }));
+      }
+    });
+    // 底下一句咩咩的话 + 返回
+    const line = all ? U.all : met.length ? U.intro : U.none;
+    this.ui.add(this.t2({ text: L(line), x: 336, y: 318, size: 12, color: '#4A2414', anchor: 'mm' }));
+    const b = add(this.add.graphics());
+    b.fillStyle(0x7A3A1C, 1).fillRoundedRect(62, 307, 76, 22, 6);
+    b.fillStyle(0xA0461F, 1).fillRoundedRect(62, 307, 76, 20, 6);
+    this.ui.add(this.t2({ text: ZH ? '◂ 返回' : '◂ Back', x: 100, y: 317, size: 12, color: '#FCEBC8', anchor: 'mm', bold: true }));
+    this.hot([62, 307, 76, 22], () => { if (chatting()) return; this.showEnding(); }, 0);
+    this.needButton = () => {};   // 点空白处不动
+  },
+
+  // 和一位旅伴聊天：三句轮流（空格或点画面翻），聊完回到头像墙
+  g20Chat(t) {
+    const lines = ((this.W.g20 && this.W.g20.chat) || {})[t.code] || [];
+    const queue = lines.map(l => ({ speaker: t.id, face: l.face, text: { en: l.en, zh: l.zh } }));
+    const nextLine = () => {
+      if (!queue.length) return this.showG20Buddies();
+      this.say2(queue.shift(), nextLine);
+    };
+    nextLine();
   },
 
   // ---------- 数据新闻页（B 12/14：5 页。前 4 页是 A、C 的 YouTube 评论编码，第 5 页「In their words」是 C 的采访引语）
