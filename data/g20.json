@@ -1,0 +1,1027 @@
+{
+  "city": "g20",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图先用路人图占位，B 画好后把 sprites 的路径换成 assets/npc/g20/npc_g20_<代码>.png，头像放 assets/g20/portraits/ 并在 npcs 里加 portrait。政策截至 2026-12，C 核对后再定稿。",
+  "sprites": {
+    "npc_g20_jp": "assets/npc/passerby/npc_passerby_p06.png",
+    "npc_g20_us": "assets/npc/passerby/npc_passerby_p07.png",
+    "npc_g20_gb": "assets/npc/passerby/npc_passerby_p08.png",
+    "npc_g20_de": "assets/npc/passerby/npc_passerby_p09.png",
+    "npc_g20_in": "assets/npc/passerby/npc_passerby_p10.png",
+    "npc_g20_br": "assets/npc/passerby/npc_passerby_p11.png",
+    "npc_g20_id": "assets/npc/passerby/npc_passerby_p12.png",
+    "npc_g20_mx": "assets/npc/passerby/npc_passerby_p01.png"
+  },
+  "npcs": [
+    {
+      "id": "g20-jp",
+      "name": {
+        "en": "Yuki (Japan)",
+        "zh": "由纪（日本）"
+      },
+      "sprite": "npc_g20_jp"
+    },
+    {
+      "id": "g20-us",
+      "name": {
+        "en": "Mason (USA)",
+        "zh": "梅森（美国）"
+      },
+      "sprite": "npc_g20_us"
+    },
+    {
+      "id": "g20-gb",
+      "name": {
+        "en": "Oliver (UK)",
+        "zh": "奥利弗（英国）"
+      },
+      "sprite": "npc_g20_gb"
+    },
+    {
+      "id": "g20-de",
+      "name": {
+        "en": "Lena (Germany)",
+        "zh": "莉娜（德国）"
+      },
+      "sprite": "npc_g20_de"
+    },
+    {
+      "id": "g20-in",
+      "name": {
+        "en": "Arjun (India)",
+        "zh": "阿琼（印度）"
+      },
+      "sprite": "npc_g20_in"
+    },
+    {
+      "id": "g20-br",
+      "name": {
+        "en": "Lucas (Brazil)",
+        "zh": "卢卡斯（巴西）"
+      },
+      "sprite": "npc_g20_br"
+    },
+    {
+      "id": "g20-id",
+      "name": {
+        "en": "Putri (Indonesia)",
+        "zh": "普特丽（印度尼西亚）"
+      },
+      "sprite": "npc_g20_id"
+    },
+    {
+      "id": "g20-mx",
+      "name": {
+        "en": "Sofía (Mexico)",
+        "zh": "索菲亚（墨西哥）"
+      },
+      "sprite": "npc_g20_mx"
+    }
+  ],
+  "travelers": [
+    {
+      "id": "g20-jp",
+      "code": "jp",
+      "zone": "sh-airport",
+      "stage": "sh1_airport",
+      "x": 120,
+      "feet": 318,
+      "side": "right",
+      "quiz": "g20-q-jp"
+    },
+    {
+      "id": "g20-us",
+      "code": "us",
+      "zone": "sh-airport",
+      "stage": "sh1_airport",
+      "x": 590,
+      "feet": 318,
+      "side": "left",
+      "quiz": "g20-q-us"
+    },
+    {
+      "id": "g20-gb",
+      "code": "gb",
+      "zone": "bj-street",
+      "stage": "bj2_street",
+      "x": 560,
+      "feet": 300,
+      "side": "left",
+      "quiz": "g20-q-gb"
+    },
+    {
+      "id": "g20-de",
+      "code": "de",
+      "zone": "bj-street",
+      "stage": "bj2_street",
+      "x": 80,
+      "feet": 340,
+      "side": "right",
+      "quiz": "g20-q-de"
+    },
+    {
+      "id": "g20-in",
+      "code": "in",
+      "zone": "cd-fair",
+      "stage": "CD1_temple_fair",
+      "x": 450,
+      "feet": 300,
+      "side": "left",
+      "quiz": "g20-q-in"
+    },
+    {
+      "id": "g20-br",
+      "code": "br",
+      "zone": "cd-lantern",
+      "stage": "CD2_lantern_festival",
+      "x": 200,
+      "feet": 340,
+      "side": "right",
+      "quiz": "g20-q-br"
+    },
+    {
+      "id": "g20-id",
+      "code": "id",
+      "zone": "cs-street",
+      "stage": "CS1_street",
+      "x": 180,
+      "feet": 330,
+      "side": "right",
+      "quiz": "g20-q-id"
+    },
+    {
+      "id": "g20-mx",
+      "code": "mx",
+      "zone": "cs-street",
+      "stage": "CS1_street",
+      "x": 600,
+      "feet": 335,
+      "side": "left",
+      "quiz": "g20-q-mx"
+    }
+  ],
+  "dialogues": {
+    "g20-jp": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Excuse me! Someone told me Japanese visitors need a visa for China. I came without one… Is that okay?",
+          "zh": "不好意思！有人跟我说日本游客来中国要办签证。我没办……没问题吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-jp"
+      },
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-jp"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-jp-again": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "I'm off to Yuyuan for the lanterns. Happy New Year!",
+          "zh": "我要去豫园看灯啦。新年快乐！"
+        }
+      }
+    ],
+    "g20-us": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Hi! I'm flying from Los Angeles to Seoul with a stop in Shanghai. Can I go out and see the city?",
+          "zh": "你好！我从洛杉矶飞首尔，在上海转机。我能出去逛逛吗？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-us"
+      },
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-us"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-us-again": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Two days in Shanghai, then Seoul. Perfect!",
+          "zh": "在上海玩两天，再去首尔。完美！"
+        }
+      }
+    ],
+    "g20-gb": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Hello! My friend says Brits can come to China visa-free now. Sounds too good to be true?",
+          "zh": "你好！我朋友说英国人现在可以免签来中国。是不是好得不像真的？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-gb"
+      },
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-gb"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-gb-again": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Next stop: the temple fair. Wish me luck with the tanghulu!",
+          "zh": "下一站：庙会。祝我糖葫芦吃得顺利！"
+        }
+      }
+    ],
+    "g20-de": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Hallo! I love it here. I'm thinking of staying three months, visa-free. That's fine, right?",
+          "zh": "你好！我太喜欢这里了，打算免签待三个月。没问题吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-de"
+      },
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-de"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-de-again": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Thirty days it is. I'll plan the next trip already!",
+          "zh": "那就 30 天。我已经开始计划下一趟了！"
+        }
+      }
+    ],
+    "g20-in": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "Hi! I read that all G20 countries can now visit China visa-free. My cousin wants to come too!",
+          "zh": "你好！我看到说 G20 国家现在都能免签来中国。我表弟也想来！"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-in"
+      },
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-in"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-in-again": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "I'll tell my cousin to apply for a visa early.",
+          "zh": "我会让表弟早点去办签证。"
+        }
+      }
+    ],
+    "g20-br": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Olá! I came visa-free. A café here needs help for the holiday. I can work a few days, right?",
+          "zh": "你好！我是免签来的。这里一家咖啡店过节缺人手，我可以打几天工吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-br"
+      },
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-br"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-br-again": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "I'll just enjoy the lanterns instead. Happy New Year!",
+          "zh": "那我就好好看灯吧。新年快乐！"
+        }
+      }
+    ],
+    "g20-id": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Halo! Next year I want to use visa-free transit: fly in from Jakarta, then fly back to Jakarta.",
+          "zh": "你好！明年我想用过境免签：从雅加达飞来，再飞回雅加达。"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-id"
+      },
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-id"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-id-again": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Jakarta, Guangzhou, then Tokyo. That works!",
+          "zh": "雅加达、广州，再去东京。这样就行！"
+        }
+      }
+    ],
+    "g20-mx": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "¡Hola! My Brazilian friend came visa-free for 30 days. Mexicans can do the same, can't we?",
+          "zh": "你好！我的巴西朋友免签来玩了 30 天。墨西哥人也一样吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-mx"
+      },
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "Thanks! That really helps my trip.",
+          "zh": "谢谢！帮了我大忙。"
+        }
+      },
+      {
+        "set": "g20-mx"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-mx-again": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "Good to know. I'll check my flights again!",
+          "zh": "知道了。我再看看我的航班！"
+        }
+      }
+    ]
+  },
+  "quizzes": {
+    "g20-q-jp": {
+      "question": {
+        "en": "Japanese visitors need a visa for China.",
+        "zh": "日本游客来中国要办签证。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Japan is on China's 30-day visa-free list for ordinary passports, now extended to December 31, 2028. Business, tourism, family visits, exchanges and transit all count.",
+        "zh": "日本在中国对普通护照 30 天免签的名单上，已经延期到 2028 年 12 月 31 日。经商、旅游、探亲访友、交流访问、过境都可以。"
+      },
+      "tip": {
+        "en": "Staying longer than 30 days? Apply for a visa first.",
+        "zh": "要待超过 30 天，就先办签证。"
+      },
+      "source": {
+        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
+        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "Japanese visitors need a visa?",
+        "zh": "日本游客要签证？"
+      },
+      "g20": "jp",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Yuki from Japan asks",
+          "\"Train tickets?": "\"Japanese visitors",
+          "Station window only.\"": "need a visa.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Yuki heard: Japanese visitors",
+          "open before New Year.": "need a visa for China."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-us": {
+      "question": {
+        "en": "On a layover in China, you can leave the airport without a visa.",
+        "zh": "在中国转机，不办签证也能出机场。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "Americans can use 240-hour visa-free transit: fly in, stay up to 10 days in the permitted areas, then fly on to a third country or region.",
+        "zh": "美国公民可以用 240 小时过境免签：入境后在规定区域停留最多 10 天，再前往第三国或地区。"
+      },
+      "source": {
+        "name": "NIA via gov.cn: visa-free transit extended to 240 hours, 2024-12-17",
+        "url": "https://www.gov.cn/lianbo/bumen/202412/content_6993129.htm",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "Layover: leave the airport?",
+        "zh": "转机能出机场？"
+      },
+      "g20": "us",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_but",
+        "claimText": {
+          "From your check list": "Mason from USA asks",
+          "\"Train tickets?": "\"Layover in China?",
+          "Station window only.\"": "Go out and explore!\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: foreigners can only buy train": "Mason heard: on a layover in China,",
+          "tickets at the station window.": "you can leave the airport without a visa.",
+          "Foreigners can buy train tickets online with a passport": "Yes, with 240-hour visa-free transit: up to 10 days,",
+          "(e.g. on 12306), or at the station window.": "in permitted areas, flying on to a third country.",
+          "Tip: verify your passport on 12306": "Tip: have a confirmed onward ticket",
+          "at least 3 days ahead.": "to another country or region.",
+          "Source:*": "Source: National Immigration Administration"
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-gb": {
+      "question": {
+        "en": "The UK is on China's visa-free list now.",
+        "zh": "英国现在在中国的免签名单上。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "True! The UK is on China's 30-day visa-free list. The notice of December 1, 2026 extends it to December 31, 2028.",
+        "zh": "没错！英国在中国 30 天免签的名单上。2026 年 12 月 1 日的通知把它延期到 2028 年 12 月 31 日。"
+      },
+      "source": {
+        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
+        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "UK on the visa-free list?",
+        "zh": "英国能免签？"
+      },
+      "g20": "gb",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Oliver from UK asks",
+          "\"Train tickets?": "\"The UK is on",
+          "Station window only.\"": "the visa-free list.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Oliver heard: the UK is on China's",
+          "on 12306 with a passport.": "visa-free list now."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-de": {
+      "question": {
+        "en": "Visa-free means you can stay in China as long as you like.",
+        "zh": "免签就是想在中国待多久都行。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Visa-free entry lets you stay up to 30 days each time. For a longer stay, apply for a visa before you go.",
+        "zh": "免签每次最多停留 30 天。想待更久，出发前先办签证。"
+      },
+      "source": {
+        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
+        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "Visa-free: stay as long as you like?",
+        "zh": "免签想待多久都行？"
+      },
+      "g20": "de",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Lena from Germany asks",
+          "\"Train tickets?": "\"Visa-free? Stay",
+          "Station window only.\"": "as long as you like.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Lena heard: visa-free means you can stay",
+          "open before New Year.": "in China as long as you like."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-in": {
+      "question": {
+        "en": "Everyone from G20 countries can now visit China visa-free.",
+        "zh": "现在 G20 国家的人都能免签来中国。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Not yet. 12 G20 countries get 30-day visa-free entry, and the US, Mexico and Indonesia get 240-hour visa-free transit. India, Türkiye and South Africa still need a visa.",
+        "zh": "还没有。12 个 G20 国家可以 30 天免签，美国、墨西哥、印尼可以 240 小时过境免签。印度、土耳其、南非还需要办签证。"
+      },
+      "tip": {
+        "en": "Apply for a visa at a Chinese visa center before you fly.",
+        "zh": "出发前到中国签证中心办好签证。"
+      },
+      "source": {
+        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
+        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "All G20 countries visa-free?",
+        "zh": "G20 国家都免签？"
+      },
+      "g20": "in",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Arjun from India asks",
+          "\"Train tickets?": "\"Every G20 country",
+          "Station window only.\"": "can come visa-free.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Arjun heard: everyone from G20 countries",
+          "open before New Year.": "can visit China visa-free."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-br": {
+      "question": {
+        "en": "On a visa-free entry, you can do some part-time work in China.",
+        "zh": "免签入境，在中国打点零工也可以。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Visa-free entry is for business, tourism, family visits, exchanges and transit. Work, study or reporting needs the right visa first.",
+        "zh": "免签只适用于经商、旅游、探亲访友、交流访问和过境。工作、学习、新闻采访要先办好相应签证。"
+      },
+      "source": {
+        "name": "MFA Consular Dept: visa-free policy for 49 countries extended to Dec 31, 2028 (via gmw.cn, 2026-12-01)",
+        "url": "https://m.gmw.cn/2026-12/01/content_1304591135.htm",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "Part-time work on visa-free?",
+        "zh": "免签能打零工？"
+      },
+      "g20": "br",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Lucas from Brazil asks",
+          "\"Train tickets?": "\"Visa-free? I can",
+          "Station window only.\"": "do part-time work.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Lucas heard: on a visa-free entry,",
+          "open before New Year.": "you can do some part-time work."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-id": {
+      "question": {
+        "en": "With visa-free transit, you can fly in from Jakarta and fly back to Jakarta.",
+        "zh": "用过境免签，可以从雅加达飞来，再飞回雅加达。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Transit means going on to a third country or region. Jakarta to China to Jakarta doesn't count. Jakarta to China to Tokyo does.",
+        "zh": "过境是指前往第三国或地区。雅加达到中国再回雅加达不算过境；雅加达到中国再去东京才算。"
+      },
+      "tip": {
+        "en": "Keep your onward ticket handy at immigration.",
+        "zh": "过边检时把联程票准备好。"
+      },
+      "source": {
+        "name": "National Immigration Administration: 240-hour visa-free transit, 2025-06-12",
+        "url": "https://www.nia.gov.cn/n794014/n794021/c1722989/content.html",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "Transit: fly back the same way?",
+        "zh": "过境免签能原路返回？"
+      },
+      "g20": "id",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Putri from Indonesia asks",
+          "\"Train tickets?": "\"Transit visa-free:",
+          "Station window only.\"": "fly back the same way.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Putri heard: with visa-free transit, you can",
+          "open before New Year.": "fly in from Jakarta and back to Jakarta."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    },
+    "g20-q-mx": {
+      "question": {
+        "en": "Mexicans get 30 days visa-free in China, just like Brazilians.",
+        "zh": "墨西哥人和巴西人一样，可以免签在中国待 30 天。"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "Brazil is on the 30-day visa-free list, but Mexico isn't. Mexicans can use 240-hour visa-free transit when flying on to a third country.",
+        "zh": "巴西在 30 天免签名单上，墨西哥不在。墨西哥人前往第三国时，可以用 240 小时过境免签。"
+      },
+      "source": {
+        "name": "National Immigration Administration: 240-hour visa-free transit, 2025-06-12",
+        "url": "https://www.nia.gov.cn/n794014/n794021/c1722989/content.html",
+        "checked": "2026-12-21"
+      },
+      "short": {
+        "en": "Mexico visa-free like Brazil?",
+        "zh": "墨西哥像巴西一样免签？"
+      },
+      "g20": "mx",
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Sofía from Mexico asks",
+          "\"Train tickets?": "\"Mexico gets 30 days",
+          "Station window only.\"": "visa-free, like Brazil.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Sofía heard: Mexicans get 30 days",
+          "open before New Year.": "visa-free, just like Brazilians."
+        }
+      },
+      "_待核对": "C 核对政策和措辞"
+    }
+  },
+  "zh": {
+    "Yuki from Japan asks": "日本的由纪问",
+    "\"Japanese visitors": "\"日本游客",
+    "need a visa.\"": "要办签证。\"",
+    "Yuki heard: Japanese visitors": "由纪听说：日本游客",
+    "need a visa for China.": "来中国要办签证。",
+    "\"Japanese visitors need a visa.\"": "\"日本游客要办签证。\"",
+    "Yuki heard: Japanese visitors need a visa for China.": "由纪听说：日本游客来中国要办签证。",
+    "Yes, with 240-hour visa-free transit: up to 10 days,": "可以，用 240 小时过境免签：最多 10 天，",
+    "in permitted areas, flying on to a third country.": "在规定区域活动，之后飞往第三国。",
+    "Tip: have a confirmed onward ticket": "小提示：要有确定日期和座位的",
+    "to another country or region.": "去第三国或地区的联程票。",
+    "Mason from USA asks": "美国的梅森问",
+    "\"Layover in China?": "\"在中国转机？",
+    "Go out and explore!\"": "可以出去逛！\"",
+    "Mason heard: on a layover in China,": "梅森听说：在中国转机，",
+    "you can leave the airport without a visa.": "不办签证也能出机场。",
+    "\"Layover in China? Go out and explore!\"": "\"在中国转机？可以出去逛！\"",
+    "Mason heard: on a layover in China, you can leave the airport without a visa.": "梅森听说：在中国转机，不办签证也能出机场。",
+    "Oliver from UK asks": "英国的奥利弗问",
+    "\"The UK is on": "\"英国在中国的",
+    "the visa-free list.\"": "免签名单上。\"",
+    "Oliver heard: the UK is on China's": "奥利弗听说：英国在中国的",
+    "visa-free list now.": "免签名单上了。",
+    "\"The UK is on the visa-free list.\"": "\"英国在中国的免签名单上。\"",
+    "Oliver heard: the UK is on China's visa-free list now.": "奥利弗听说：英国在中国的免签名单上了。",
+    "Lena from Germany asks": "德国的莉娜问",
+    "\"Visa-free? Stay": "\"免签？想待多久",
+    "as long as you like.\"": "就待多久。\"",
+    "Lena heard: visa-free means you can stay": "莉娜听说：免签就是",
+    "in China as long as you like.": "想在中国待多久都行。",
+    "\"Visa-free? Stay as long as you like.\"": "\"免签？想待多久就待多久。\"",
+    "Lena heard: visa-free means you can stay in China as long as you like.": "莉娜听说：免签就是想在中国待多久都行。",
+    "Arjun from India asks": "印度的阿琼问",
+    "\"Every G20 country": "\"G20 国家的人",
+    "can come visa-free.\"": "都能免签来。\"",
+    "Arjun heard: everyone from G20 countries": "阿琼听说：G20 国家的人",
+    "can visit China visa-free.": "都能免签来中国。",
+    "\"Every G20 country can come visa-free.\"": "\"G20 国家的人都能免签来。\"",
+    "Arjun heard: everyone from G20 countries can visit China visa-free.": "阿琼听说：G20 国家的人都能免签来中国。",
+    "Lucas from Brazil asks": "巴西的卢卡斯问",
+    "\"Visa-free? I can": "\"免签入境？",
+    "do part-time work.\"": "可以打零工。\"",
+    "Lucas heard: on a visa-free entry,": "卢卡斯听说：免签入境，",
+    "you can do some part-time work.": "也可以打点零工。",
+    "\"Visa-free? I can do part-time work.\"": "\"免签入境？可以打零工。\"",
+    "Lucas heard: on a visa-free entry, you can do some part-time work.": "卢卡斯听说：免签入境，也可以打点零工。",
+    "Putri from Indonesia asks": "印度尼西亚的普特丽问",
+    "\"Transit visa-free:": "\"过境免签：",
+    "fly back the same way.\"": "原路飞回去。\"",
+    "Putri heard: with visa-free transit, you can": "普特丽听说：用过境免签，",
+    "fly in from Jakarta and back to Jakarta.": "可以雅加达来回。",
+    "\"Transit visa-free: fly back the same way.\"": "\"过境免签：原路飞回去。\"",
+    "Putri heard: with visa-free transit, you can fly in from Jakarta and back to Jakarta.": "普特丽听说：用过境免签，可以雅加达来回。",
+    "Sofía from Mexico asks": "墨西哥的索菲亚问",
+    "\"Mexico gets 30 days": "\"墨西哥也能",
+    "visa-free, like Brazil.\"": "像巴西一样免签。\"",
+    "Sofía heard: Mexicans get 30 days": "索菲亚听说：墨西哥人和巴西人",
+    "visa-free, just like Brazilians.": "一样，可以免签 30 天。",
+    "\"Mexico gets 30 days visa-free, like Brazil.\"": "\"墨西哥也能像巴西一样免签。\"",
+    "Sofía heard: Mexicans get 30 days visa-free, just like Brazilians.": "索菲亚听说：墨西哥人和巴西人一样，可以免签 30 天。",
+    "A G20 travel buddy": "一位 G20 旅伴",
+    "Source: National Immigration Administration": "来源：国家移民管理局",
+    "G20 leaders met in Miami, Dec 14–15, 2026.": "G20 峰会 12 月 14–15 日在迈阿密举行。",
+    "China called for openness and connectivity.": "中方呼吁开放合作、加强互联互通。",
+    "Source: Ministry of Foreign Affairs, Dec 15, 2026": "来源：外交部，2026 年 12 月 15 日"
+  },
+  "members": [
+    {
+      "code": "ar",
+      "en": "Argentina",
+      "zh": "阿根廷",
+      "policy": "visa_free"
+    },
+    {
+      "code": "au",
+      "en": "Australia",
+      "zh": "澳大利亚",
+      "policy": "visa_free"
+    },
+    {
+      "code": "br",
+      "en": "Brazil",
+      "zh": "巴西",
+      "policy": "visa_free"
+    },
+    {
+      "code": "ca",
+      "en": "Canada",
+      "zh": "加拿大",
+      "policy": "visa_free"
+    },
+    {
+      "code": "cn",
+      "en": "China",
+      "zh": "中国",
+      "policy": "host"
+    },
+    {
+      "code": "fr",
+      "en": "France",
+      "zh": "法国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "de",
+      "en": "Germany",
+      "zh": "德国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "in",
+      "en": "India",
+      "zh": "印度",
+      "policy": "visa"
+    },
+    {
+      "code": "id",
+      "en": "Indonesia",
+      "zh": "印度尼西亚",
+      "policy": "transit"
+    },
+    {
+      "code": "it",
+      "en": "Italy",
+      "zh": "意大利",
+      "policy": "visa_free"
+    },
+    {
+      "code": "jp",
+      "en": "Japan",
+      "zh": "日本",
+      "policy": "visa_free"
+    },
+    {
+      "code": "kr",
+      "en": "South Korea",
+      "zh": "韩国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "mx",
+      "en": "Mexico",
+      "zh": "墨西哥",
+      "policy": "transit"
+    },
+    {
+      "code": "ru",
+      "en": "Russia",
+      "zh": "俄罗斯",
+      "policy": "visa_free"
+    },
+    {
+      "code": "sa",
+      "en": "Saudi Arabia",
+      "zh": "沙特",
+      "policy": "visa_free"
+    },
+    {
+      "code": "za",
+      "en": "South Africa",
+      "zh": "南非",
+      "policy": "visa"
+    },
+    {
+      "code": "tr",
+      "en": "Türkiye",
+      "zh": "土耳其",
+      "policy": "visa"
+    },
+    {
+      "code": "gb",
+      "en": "UK",
+      "zh": "英国",
+      "policy": "visa_free"
+    },
+    {
+      "code": "us",
+      "en": "USA",
+      "zh": "美国",
+      "policy": "transit"
+    },
+    {
+      "code": "eu",
+      "en": "EU",
+      "zh": "欧盟",
+      "policy": "varies"
+    },
+    {
+      "code": "afu",
+      "en": "African Union",
+      "zh": "非盟",
+      "policy": "varies"
+    }
+  ],
+  "policy_text": {
+    "visa_free": {
+      "en": "30-day visa-free",
+      "zh": "30 天免签"
+    },
+    "transit": {
+      "en": "240-hour transit",
+      "zh": "240 小时过境免签"
+    },
+    "visa": {
+      "en": "Visa needed",
+      "zh": "需要签证"
+    },
+    "host": {
+      "en": "Host country",
+      "zh": "东道国"
+    },
+    "varies": {
+      "en": "Depends on member",
+      "zh": "看成员国"
+    }
+  },
+  "policy_source": "49 国单方面免签名单（外交部领事司 2026-12-01）；240 小时过境免签 57 国（国家移民管理局 2026-08-20）。截至 2026-12，C 核对。",
+  "news_layer": null,
+  "_news_说明": "B 画好 G20 快讯底图后，把 news_layer 写成 \"assets/g20/ui/news_flash_g20.png\"；没有就用代码画的卡"
+}

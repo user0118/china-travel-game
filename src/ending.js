@@ -104,6 +104,13 @@ export const EndingMixin = {
     });
     const items = this.screen2('fact_check_report', { text, extra, mimi: false });
     this.drawSkills(spec, n);
+    // G20 旅伴（12/21）：技能图标下面、分隔线上面写一行「帮了几位」
+    const G = (this.W.g20 && this.W.g20.travelers) || [];
+    if (G.length) {
+      const met = G.filter(t => this.S.flags[t.id]).length;
+      const label = window.__NH_ZH ? `帮助的 G20 旅伴：${met} / ${G.length}` : `G20 travel buddies helped: ${met} / ${G.length}`;
+      this.ui.add(this.t2({ text: label, x: 424, y: 276, size: 12, color: '#3F6B55', anchor: 'mm', bold: true }));
+    }
     this.endButton(items, 'Open data story', () => this.showDataStory(0), true);
     this.endButton(items, 'Make my card', () => this.showShareCard());
   },

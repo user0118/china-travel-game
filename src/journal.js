@@ -62,7 +62,12 @@ export function verdictOf(id, q) {
   return 'FALSE';
 }
 export const tipTitle = (id, W) => (TIP_SHORT[id] ? L(TIP_SHORT[id]) : L(((W && W.cards) || {})[id] && W.cards[id].title));
-export const claimTitle = (id, W) => (CLAIM_SHORT[id] ? L(CLAIM_SHORT[id]) : cut(L(((W && W.quizzes) || {})[id] && W.quizzes[id].question), 34));
+export const claimTitle = (id, W) => {
+  const q = ((W && W.quizzes) || {})[id];
+  if (CLAIM_SHORT[id]) return L(CLAIM_SHORT[id]);
+  if (q && q.short) return L(q.short);   // G20 旅伴的题目自带短问句
+  return cut(L(q && q.question), 34);
+};
 
 // 记下学过的一句中文；新的才返回 true（要弹提示条）
 export function notePhrase(S, p) {
@@ -121,7 +126,7 @@ export function journalToast(scene, hudRef, tab, title) {
     const im = scene.add.image(632, 10, 'jh_toast_open_0').setOrigin(1, 0);
     if (parent) parent.add(im);
     const texts = [];
-    const tabZh = { Tips: '服务卡', Phrases: '学过的中文', 'Fact-check': '核查' };
+    const tabZh = { Tips: '服务卡', Phrases: '学过的中文', 'Fact-check': '核查', G20: 'G20 旅伴' };
     const line1 = window.__NH_ZH ? '已存进手册' : 'Added to Journal';
     const line2 = `${window.__NH_ZH ? tabZh[item[0]] : item[0]}  ${cut(item[1], 22)}`;
     const { font, R } = scene.registry.get('cfg');
@@ -216,7 +221,7 @@ export class JournalScene extends Phaser.Scene {
     return z;
   }
 
-  setTab(i) { if (i === this.tab) return; this.tab = i; this.page = 0; this.render(); }
+  setTab(i) { if (i === this.tab && !this.view) return; this.tab = i; this.page = 0; this.view = null; this.render(); }
   flip(d) {
     const p = Phaser.Math.Clamp(this.page + d, 0, (this.pages || 1) - 1);
     if (p !== this.page) { this.page = p; this.render(); }
@@ -228,11 +233,12 @@ export class JournalScene extends Phaser.Scene {
     this.pages = 1;
     const L = this.L;
     this.img('jr_peek_body', L.mimi.x, L.mimi.y);
-    this.img(this.tab === 0 ? 'jr_badges_page' : 'jr_list_page', 0, 0);
+    const g20 = this.tab === 0 && this.view === 'g20';
+    this.img(this.tab === 0 && !g20 ? 'jr_badges_page' : 'jr_list_page', 0, 0);
     const tb = L.tabs[this.tab];
     this.img('jr_tab' + this.tab, tb.x, tb.y);
     const later = [];
-    if (this.tab === 0) this.badges(later); else this.list(later);
+    if (g20) this.g20Page(later); else if (this.tab === 0) this.badges(later); else this.list(later);
     this.img('jr_peek_hooves', L.mimi.x, L.mimi.y);
     // 字
     this.T(L.title, { text: window.__NH_ZH ? '我的旅行手册' : L.title.text });
@@ -265,6 +271,17 @@ export class JournalScene extends Phaser.Scene {
       verdict = verdictOf(c, this.W.quizzes[c]);
       lastCheck = `${ZH ? '核查：' : 'Checked: '}${claimTitle(c, this.W)}`;
     }
+    // G20 旅伴（12/21）：左下角一个按钮，点开一页 21 个成员的来华入境政策，帮过的旅伴亮起来
+    const G = (this.W.g20 && this.W.g20.travelers) || [];
+    if (G.length) {
+      const met = G.filter(t => (this.S.flags || {})[t.id]).length;
+      const g = this.add.graphics();
+      g.fillStyle(0x2E4F3C, 1).fillRoundedRect(150, 300, 196, 24, 6);
+      g.fillStyle(0x3F6B55, 1).fillRoundedRect(150, 300, 196, 21, 6);
+      this.layer.add(g);
+      this.hit([150, 300, 196, 24], () => { sfx(this, 'sfx_click'); this.view = 'g20'; this.render(); });
+      later.push(() => this.T({ text: `${ZH ? 'G20 旅伴' : 'G20 travel buddies'}  ${met} / ${G.length}  ▸`, x: 248, y: 311, size: 12, color: '#FCEBC8', anchor: 'mm', bold: true }));
+    }
     later.push(() => {
       this.T(B.count, { text: `${n} / 4` });
       const rows = B.latest_rows;
@@ -282,6 +299,44 @@ export class JournalScene extends Phaser.Scene {
         b.x = a.x + a.width;
       }
     });
+  }
+
+  // ---------- G20 旅伴页（12/21）：21 个成员（19 国 + 欧盟 + 非盟），圆点颜色 = 来华入境政策，帮过的旅伴加金底 ----------
+  g20Page(later) {
+    const ZH = window.__NH_ZH;
+    const G = this.W.g20 || { members: [], travelers: [], policy: {} };
+    const flags = this.S.flags || {};
+    const metCodes = new Set(G.travelers.filter(t => flags[t.id]).map(t => t.code));
+    const COLOR = { visa_free: 0x3A5E38, transit: 0x8A5A12, visa: 0xA0461F, host: 0x6A4C9C, varies: 0x9A8470 };
+    const g = this.add.graphics();
+    this.layer.add(g);
+    const cols = [140, 258, 376], y0 = 128, dy = 20;
+    G.members.forEach((m, i) => {
+      const x = cols[Math.floor(i / 7)], y = y0 + (i % 7) * dy;
+      if (metCodes.has(m.code)) g.fillStyle(0xF3CF7A, 1).fillRoundedRect(x - 4, y - 9, 112, 18, 5);
+      g.fillStyle(COLOR[m.policy] || 0x9A8470, 1).fillCircle(x + 5, y, 4);
+      later.push(() => this.T({ text: (ZH ? m.zh : m.en) + (metCodes.has(m.code) ? ' ★' : ''), x: x + 14, y, size: 12, color: '#4A2414', anchor: 'lm', bold: metCodes.has(m.code) }));
+    });
+    // 图例：两行
+    const legend = ['visa_free', 'transit', 'visa', 'host', 'varies'];
+    const pos = [[140, 274], [262, 274], [384, 274], [140, 290], [262, 290]];
+    legend.forEach((k, i) => {
+      const [x, y] = pos[i];
+      g.fillStyle(COLOR[k], 1).fillCircle(x + 5, y, 4);
+      const t = G.policy[k] || {};
+      later.push(() => this.T({ text: L(t), x: x + 13, y, size: 10, color: '#7A4224', anchor: 'lm' }));
+    });
+    const met = metCodes.size;
+    later.push(() => {
+      this.T({ text: ZH ? `G20 旅伴：帮了 ${met} / ${G.travelers.length} 位    来华入境政策（截至 2026 年 12 月）` : `G20 buddies helped: ${met} / ${G.travelers.length}    Entry to China, Dec 2026`, x: 312, y: 104, size: 12, color: '#4A2414', anchor: 'mm', bold: true });
+    });
+    // 返回徽章页
+    const b = this.add.graphics();
+    b.fillStyle(0x2E4F3C, 1).fillRoundedRect(150, 300, 96, 24, 6);
+    b.fillStyle(0x3F6B55, 1).fillRoundedRect(150, 300, 96, 21, 6);
+    this.layer.add(b);
+    this.hit([150, 300, 96, 24], () => { sfx(this, 'sfx_click'); this.view = null; this.render(); });
+    later.push(() => this.T({ text: ZH ? '◂ 返回' : '◂ Back', x: 198, y: 311, size: 12, color: '#FCEBC8', anchor: 'mm', bold: true }));
   }
 
   // 核查过的说法：揭晓过的（S.checked）；旧存档没有这个，就用猜过的

@@ -25,7 +25,7 @@ import { YinggeScene } from './minigames/yingge.js';
 import { MahjongScene } from './minigames/mahjong.js';
 import { EndingMixin } from './ending.js';
 import { TitleScene } from './title.js';
-import { toZh } from './zh_ui.js';
+import { toZh, addZh } from './zh_ui.js';
 import { JournalScene, notePhrase, phraseFromStep, loadJournalHud, journalButton, journalToast, tipTitle, claimTitle } from './journal.js';
 import { loadSave, writeSave, loadSettings, saveSettings } from './save.js';
 import { App12306Mixin, load12306 } from './app12306.js';
@@ -188,6 +188,10 @@ class BootScene extends Phaser.Scene {
       if (pack.b32_v2) world.b32 = pack.b32_v2;   // 北京 → 成都动卧的坐标
       if (pack.ui && pack.ui.arrival_card) world.arrivalCard = pack.ui.arrival_card;   // 12/14 起在上海包
     });
+    // G20 旅伴（12/21）：data/g20.json 的 8 位游客放进各自的透视场景和区域
+    const g20 = this.cache.json.get('data/g20.json');
+    if (g20) injectG20(world, g20);
+    if (g20 && g20.news_layer && !this.textures.exists('g20_news')) this.load.image('g20_news', g20.news_layer);
     // B 的新界面（对话框、卡片、手机）
     this.uiPacks = (this.uiFiles || []).map(path => ({ json: this.cache.json.get(path), dir: dirOf(path) })).filter(p => p.json);
     this.uiPacks.forEach(p => mergeUi2(world, p.json, p.dir));
@@ -977,6 +981,8 @@ class ZoneScene extends Phaser.Scene {
       if (s.phone === 'signup') return this.phoneSignup(s);
       if (s.border) return this.showBorder2();
       if (s.beefball) return this.showBeefball();
+      if (s.g20news) return this.showG20News();
+      if (s.g20tally) return this.showG20Tally();
       if (s.sleep) return this.cabinSleep();
       if (s.wake) return this.cabinWake();
       if (s.announce) return this.showAnnounce(s);
@@ -1515,6 +1521,30 @@ class ZoneScene extends Phaser.Scene {
 Object.assign(ZoneScene.prototype, FactsMixin, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, App12306Mixin, TitlesMixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
+
+// ---------- G20 旅伴（12/21）----------
+// 每位旅伴：精灵图（B 画好前先用路人图）、站位（场景坐标）、走过去停在哪（旅伴左边或右边）、区域里说什么
+function injectG20(world, g) {
+  Object.assign(world.sprites, g.sprites || {});
+  addZh(g.zh);
+  world.g20 = { members: g.members || [], travelers: g.travelers || [], policy: g.policy_text || {}, source: g.policy_source || '' };
+  (g.travelers || []).forEach(t => {
+    const st = world.stages[t.stage], z = world.zones[t.zone];
+    if (!st || !z) return;
+    const h = st.horizon || 186;
+    const s = Math.max(1, Math.round(3 * (t.feet - h) / (356 - h)));
+    const key = (world.npcs[t.id] || {}).sprite;
+    const stop = 'g20_' + t.code;
+    const npc = { sprite: key, x: t.x, feet: t.feet, bubble: true, stop,
+      click: [Math.round(t.x - 14 * s), Math.round(t.feet - 44 * s), Math.round(28 * s), Math.round(46 * s)] };
+    if (!st.scale_rule) npc.scale = s;   // 成都、潮汕包换算过来的场景每个人都写倍数；北京包的按脚的位置自己算
+    st.npcs = [...(st.npcs || []), npc];
+    const dx = t.side === 'right' ? 46 : -46;
+    st.stops = { ...(st.stops || {}), [stop]: { player: [t.x + dx, t.feet + 4], player_face: dx > 0 ? 5 : 9, mimi: [t.x + dx * 2, t.feet + 8], mimi_face: 0 } };
+    if (st.keep_clear) st.keep_clear.push({ x: t.x + dx, feet: t.feet + 4, r: 30 });
+    z.npcs = [...(z.npcs || []), { id: t.id, talk: [{ unless: t.id, dialogue: t.id }, { dialogue: t.id + '-again' }] }];
+  });
+}
 
 // 序章结束：按玩家捏好的外观读入人物图，再进第一个区域
 // ---------- 成都、潮汕包的场景格式 → 北京包的格式（stage.js 只认后者） ----------

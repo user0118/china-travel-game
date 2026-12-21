@@ -698,6 +698,9 @@ export const ZH = {
   'Space': '空格'
 };
 
+// 数据文件自带的中文（12/21 G20 旅伴的卡片字）：读进来时并进 ZH，已有的不覆盖
+export function addZh(map) { Object.entries(map || {}).forEach(([k, v]) => { if (!(k in ZH)) ZH[k] = v; }); }
+
 // 带数字的字：按规则换
 export const ZH_RE = [
   [/^Chapter (\d)$/, (m, n) => `第${'零一二三四'[+n]}章`],
