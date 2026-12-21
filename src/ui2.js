@@ -622,6 +622,9 @@ export const Ui2Mixin = {
     const truth = q.answer === true || q.answer === 'true';
     const guessed = id in this.S.guesses;
     const right = guessed && this.S.guesses[id] === truth;
+    // 核查过的说法记进手册 Fact-check 页（12/21：G20 旅伴的题走这张通用卡，以前没记）
+    this.S.checked = this.S.checked || [];
+    if (!this.S.checked.includes(id)) { this.S.checked.push(id); if (this.journalNote) this.journalNote('Fact-check', claimTitle(id, this.W)); }
     const over = { ...(q.card.revealText || {}) };
     spec.text.forEach((t, i) => {
       if (t.text === 'You guessed right!' || t.text === 'Not quite!') {
