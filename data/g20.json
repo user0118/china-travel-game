@@ -1,6 +1,6 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。",
   "sprites": {
     "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
     "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
@@ -107,11 +107,11 @@
     {
       "id": "g20-us",
       "code": "us",
-      "zone": "sh-airport",
-      "stage": "sh1_airport",
-      "x": 590,
+      "zone": "sh-yuyuan",
+      "stage": "sh2_yuyuan",
+      "x": 62,
       "feet": 318,
-      "side": "left",
+      "side": "right",
       "quiz": "g20-q-us"
     },
     {
@@ -127,11 +127,11 @@
     {
       "id": "g20-de",
       "code": "de",
-      "zone": "bj-street",
-      "stage": "bj2_street",
-      "x": 80,
-      "feet": 340,
-      "side": "right",
+      "zone": "bj-gate",
+      "stage": "bj1_temple_gate",
+      "x": 570,
+      "feet": 325,
+      "side": "left",
       "quiz": "g20-q-de"
     },
     {
@@ -167,11 +167,11 @@
     {
       "id": "g20-br",
       "code": "br",
-      "zone": "cs-street",
-      "stage": "CS1_street",
-      "x": 600,
-      "feet": 335,
-      "side": "left",
+      "zone": "cs-guesthouse",
+      "stage": "CS2_guesthouse",
+      "x": 200,
+      "feet": 320,
+      "side": "right",
       "quiz": "g20-q-br"
     }
   ],
@@ -198,8 +198,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Thanks! I'll tell my friends about Yokohama.",
+          "zh": "谢谢！我回去跟朋友讲讲横滨。"
         }
       },
       {
@@ -240,8 +240,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Thanks! My friend will be so surprised.",
+          "zh": "谢谢！我朋友肯定很惊讶。"
         }
       },
       {
@@ -282,8 +282,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Ha! Wait till my friends hear this.",
+          "zh": "哈！等我告诉朋友们。"
         }
       },
       {
@@ -324,8 +324,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Danke! I didn't know Hangzhou came first.",
+          "zh": "谢谢！我都不知道杭州在汉堡前面。"
         }
       },
       {
@@ -366,8 +366,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Thanks! I must see Kolkata at Spring Festival.",
+          "zh": "谢谢！春节我一定要去加尔各答看看。"
         }
       },
       {
@@ -390,8 +390,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Olá! Beef balls everywhere! They say half of China's imported beef is from Brazil. Really?",
-          "zh": "你好！到处都是牛肉丸！听说中国进口的牛肉一半来自巴西。真的吗？"
+          "en": "Olá! I'm staying here too! They say half of China's imported beef is from Brazil. Really?",
+          "zh": "你好！我也住这家民宿！听说中国进口的牛肉一半来自巴西。真的吗？"
         }
       },
       {
@@ -408,8 +408,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Obrigado! Now I'm hungry for beef balls.",
+          "zh": "谢谢！说得我都想吃牛肉丸了。"
         }
       },
       {
@@ -450,8 +450,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "Terima kasih! I knew it!",
+          "zh": "谢谢！我就知道！"
         }
       },
       {
@@ -492,8 +492,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Thanks! Now I have a story to tell back home.",
-          "zh": "谢谢！回去又有故事可以讲了。"
+          "en": "¡Gracias! So chili came from my home.",
+          "zh": "谢谢！原来辣椒是从我家乡来的。"
         }
       },
       {

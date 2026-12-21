@@ -529,6 +529,8 @@ export const ZH = {
   'Riddle Master': '灯谜达人',
   'Yingge Star': '英歌之星',
   'Tile Master': '配牌大师',
+  'Guandan Table': '掼蛋桌',
+  'Card Partner': '牌桌搭档',
 
   // ---------- 开始界面、设置、手册 ----------
   'Start Journey': '开始旅程',

@@ -131,7 +131,7 @@ export const EndingMixin = {
     const L = v => (v ? (ZH ? v.zh || v.en : v.en) : '');
     const G = this.W.g20 || { travelers: [], chat: {}, chatUi: {} };
     const U = G.chatUi || {};
-    const CITY = { 'sh-airport': ['Shanghai', '上海'], 'bj-street': ['Beijing', '北京'], 'cd-fair': ['Chengdu', '成都'], 'cd-lantern': ['Chengdu', '成都'], 'cs-street': ['Chaoshan', '潮汕'] };
+    const CITY = new Proxy({ sh: ['Shanghai', '上海'], bj: ['Beijing', '北京'], cd: ['Chengdu', '成都'], cs: ['Chaoshan', '潮汕'] }, { get: (o, z) => o[String(z).slice(0, 2)] });   // 按区域名前两个字母认城市
     const met = G.travelers.filter(t => this.S.flags[t.id]);
     const add = o => { this.ui.add(o); return o; };
     add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.6).setOrigin(0));

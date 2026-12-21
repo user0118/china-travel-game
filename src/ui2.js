@@ -16,7 +16,7 @@
 // 服务卡：ui 里有 service_<卡片 id> 就用 B 的图。
 import { toZh } from './zh_ui.js';
 import { tipTitle, claimTitle } from './journal.js';
-import { sfx, voFor, masterVolume, setMasterVolume, lineSound } from './audio.js';
+import { sfx, voFor, voiceVolume, setVoiceVolume, lineSound } from './audio.js';
 import { playerPortraitFile } from './create.js';
 import { logEvent } from './playlog.js';
 
@@ -622,6 +622,9 @@ export const Ui2Mixin = {
     const truth = q.answer === true || q.answer === 'true';
     const guessed = id in this.S.guesses;
     const right = guessed && this.S.guesses[id] === truth;
+    // 核查过的说法记进手册 Fact-check 页（12/21：G20 旅伴的题走这张通用卡，以前没记）
+    this.S.checked = this.S.checked || [];
+    if (!this.S.checked.includes(id)) { this.S.checked.push(id); if (this.journalNote) this.journalNote('Fact-check', claimTitle(id, this.W)); }
     const over = { ...(q.card.revealText || {}) };
     spec.text.forEach((t, i) => {
       if (t.text === 'You guessed right!' || t.text === 'Not quite!') {
@@ -866,9 +869,9 @@ export const Ui2Mixin = {
   phraseAudio(key, zh) {
     const tts = !key && zh && window.speechSynthesis && window.SpeechSynthesisUtterance;
     const speak = () => {
-      if (key) return sfx(this, key);
+      if (key) return sfx(this, key, { vol: voiceVolume() });
       if (!tts || this.sound.mute) return;
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(zh); u.lang = 'zh-CN'; u.rate = 0.8; u.volume = masterVolume(); speechSynthesis.speak(u); } catch (e) { /* 没有中文语音就算了 */ }
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(zh); u.lang = 'zh-CN'; u.rate = 0.8; u.volume = voiceVolume(); speechSynthesis.speak(u); } catch (e) { /* 没有中文语音就算了 */ }
     };
     if (key || tts) setTimeout(speak, 350);
     this.hot(BTN.phrase_xiexie.Play, () => { speak(); logEvent('phrase', { id: key || zh }); });
@@ -876,11 +879,12 @@ export const Ui2Mixin = {
   },
 
   // 短语卡右边的金色喇叭（画在卡上，四张卡位置一样）：点开一条五格音量，− / + 或直接点格子，调完念一遍试听（12/19 vv）
+  //   只调念词的音量（12/21：以前调全局，调到 0 开始界面的歌就没了）
   volumeKnob(preview) {
     const SPK = [474, 131, 52, 52], cx = 500, cy = 157;
     const slash = this.add.graphics();
     this.ui.add(slash);
-    const drawSlash = () => { slash.clear(); if (masterVolume() === 0) slash.lineStyle(3, 0xC0392B, 1).lineBetween(cx - 14, cy - 14, cx + 14, cy + 14); };
+    const drawSlash = () => { slash.clear(); if (voiceVolume() === 0) slash.lineStyle(3, 0xC0392B, 1).lineBetween(cx - 14, cy - 14, cx + 14, cy + 14); };
     drawSlash();
     let pop = null;
     const close = () => { if (pop) { pop.forEach(o => o.destroy()); pop = null; } };
@@ -889,7 +893,7 @@ export const Ui2Mixin = {
       const g = this.add.graphics();
       const items = [g];
       const draw = () => {
-        const lv = Math.round(masterVolume() * 5);
+        const lv = Math.round(voiceVolume() * 5);
         g.clear();
         g.fillStyle(0x7A3A1C, 1).fillRoundedRect(X, Y, W, H, 6);
         g.fillStyle(0xFCEBC8, 1).fillRoundedRect(X + 2, Y + 2, W - 4, H - 4, 5);
@@ -901,10 +905,10 @@ export const Ui2Mixin = {
           g.lineStyle(1, 0x7A3A1C, 1).strokeRect(bx, Y + H - 6 - bh, 9, bh);
         }
       };
-      const set = v => { setMasterVolume(this.game, v); draw(); drawSlash(); if (preview) preview(); };
+      const set = v => { setVoiceVolume(v); draw(); drawSlash(); if (preview) preview(); };
       draw();
-      items.push(this.hot([X + 2, Y + 2, 24, H - 4], () => set(masterVolume() - 0.2), 0));
-      items.push(this.hot([X + W - 26, Y + 2, 24, H - 4], () => set(masterVolume() + 0.2), 0));
+      items.push(this.hot([X + 2, Y + 2, 24, H - 4], () => set(voiceVolume() - 0.2), 0));
+      items.push(this.hot([X + W - 26, Y + 2, 24, H - 4], () => set(voiceVolume() + 0.2), 0));
       for (let i = 0; i < 5; i++) items.push(this.hot([X + 28 + i * 13, Y + 2, 13, H - 4], () => set((i + 1) / 5), 0));
       this.ui.add(g);
       pop = items;

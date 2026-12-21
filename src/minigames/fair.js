@@ -1,9 +1,20 @@
 import { music, FAIR_BGM } from '../audio.js';
-// 小游戏大厅「New Year Fair」（B 的 hub/）：庙会街景、四块摊位木牌、横批、玩家和咩咩背对镜头
+// 小游戏大厅「New Year Fair」（B 的 hub/）：庙会街景、五块摊位木牌（12/21 加掼蛋桌）、横批、玩家和咩咩背对镜头
 //   ← → 选摊位，Space / 点木牌进去；木牌上写游戏名、最高分 ★，拿到印章就盖在圆槽里
-//   集齐 4 枚印章：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
+//   集齐 5 枚印章（12/21 从 4 枚改成 5 枚；已经换过新年装的老存档不收回）：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
 
 import { MG, GAMES, MiniScene, loadRec, saveRec, fmtTime } from './common.js';
+import { GuandanScene } from './guandan.js';
+
+// 12/21：五个摊位（加了掼蛋桌）。木牌宽 127，五块排满 640 宽；B 的第 5 块木牌、印章交了以后照这个位置放
+const STALLS = [
+  { key: 'nian', name: 'Chase Away Nian', cx: 64 },
+  { key: 'lantern', name: 'Lantern Riddles', cx: 192 },
+  { key: 'guandan', name: 'Guandan Table', cx: 320 },
+  { key: 'yingge', name: 'Yingge Beats', cx: 448 },
+  { key: 'mahjong', name: 'Mahjong Match', cx: 576 }
+];
+const N = STALLS.length;
 import { loadJournalHud, journalButton } from '../journal.js';
 
 export class FairScene extends MiniScene {
@@ -32,8 +43,9 @@ export class FairScene extends MiniScene {
     this.add.image(H.banner.xy[0], H.banner.xy[1], 'fair_banner_red_150x34').setOrigin(0);
     this.bannerT = this.T({ ...H.banner.text, anchor: 'mm', color: H.banner.text.color });
 
-    // 四块木牌
-    this.signs = H.stalls.map((s, i) => {
+    // 五块木牌
+    GuandanScene.prototype.stampTextures.call(this);   // 掼蛋印章：B 的图交来前用代码画的
+    this.signs = STALLS.map((s, i) => {
       const w = 127, left = s.cx - w / 2, top = H.sign_y;
       const ropes = this.add.graphics();
       [17, 108].forEach(dx => { ropes.fillStyle(0x784A28, 1).fillRect(left + dx, 0, 2, top + 4); ropes.fillStyle(0xA06838, 1).fillRect(left + dx, 0, 1, top + 4); });
@@ -60,11 +72,11 @@ export class FairScene extends MiniScene {
     jh.btn.setDepth(4000); jh.dot.setDepth(4001);
     this.journalHud = jh;
     this.key('J', () => this.openJournal());
-    this.sel = H.stalls.findIndex(s => GAMES[s.key].scene === (data && data.from));
+    this.sel = STALLS.findIndex(s => GAMES[s.key].scene === (data && data.from));
     if (this.sel < 0) this.sel = 1;   // 默认选猜灯谜
     this.select(this.sel);
-    this.key('LEFT', () => this.select((this.sel + 3) % 4));
-    this.key('RIGHT', () => this.select((this.sel + 1) % 4));
+    this.key('LEFT', () => this.select((this.sel + N - 1) % N));
+    this.key('RIGHT', () => this.select((this.sel + 1) % N));
     this.key('SPACE', () => this.enter(this.sel));
     this.key('ENTER', () => this.enter(this.sel));
     this.clickButton(560, 6);   // 旅行手册左边：「嗒」开关
@@ -83,9 +95,9 @@ export class FairScene extends MiniScene {
       this.key('ESC', () => this.toTitle());
     }
 
-    const n = Object.keys(rec.stamps).filter(k => rec.stamps[k]).length;
-    if (n >= 4 && !rec.outfit) this.later(400, () => this.allFour());
-    else this.say(n >= 4 ? ['Happy New Year!', 'Play again any time. Baa.'] : ['Pick a stall!', 'Win a stamp at each. Baa.']);
+    const n = STALLS.filter(s => rec.stamps[s.key]).length;
+    if (n >= N && !rec.outfit) this.later(400, () => this.allFour());
+    else this.say(n >= N || rec.outfit ? ['Happy New Year!', 'Play again any time. Baa.'] : ['Pick a stall!', 'Win a stamp at each. Baa.']);
   }
 
   toTitle() {

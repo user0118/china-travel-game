@@ -74,7 +74,7 @@ export function sfx(scene, key, opts = {}) {
   if (key === 'sfx_click' && MINI_SCENES.has(scene.sys.settings.key) && miniClickOff()) return null;
   let snd = null;
   const go = () => {
-    try { snd = scene.sound.add(key, { volume: (VOL[key] || 1) * (opts.vol || 1) }); snd.once('complete', () => snd.destroy()); snd.play(); } catch (e) { /* 浏览器还没允许播放 */ }
+    try { snd = scene.sound.add(key, { volume: (VOL[key] || 1) * (opts.vol == null ? 1 : opts.vol) }); snd.once('complete', () => snd.destroy()); snd.play(); } catch (e) { /* 浏览器还没允许播放 */ }
   };
   if (opts.delay) setTimeout(() => ensure(scene, key, go), opts.delay); else ensure(scene, key, go);
   return { stop: () => { if (snd) { try { snd.stop(); snd.destroy(); } catch (e) { /* 已经播完 */ } } } };
@@ -169,22 +169,24 @@ const CLICK_OFF_KEY = 'nianhao_mini_click_off';
 export function miniClickOff() { try { return localStorage.getItem(CLICK_OFF_KEY) === '1'; } catch (e) { return false; } }
 export function setMiniClickOff(off) { try { localStorage.setItem(CLICK_OFF_KEY, off ? '1' : '0'); } catch (e) { /* 存不了就算了 */ } }
 
-// 总音量（短语卡右边的喇叭键调，0–1，五格）：全局声音管理器的音量，记在浏览器里
-const VOLUME_KEY = 'nianhao_volume';
-export function masterVolume() {
-  try { const v = parseFloat(localStorage.getItem(VOLUME_KEY)); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; } catch (e) { return 1; }
+// 念词音量（短语卡右边的喇叭键调，0–1，五格）：只管拜年话卡上念的那句（配音和浏览器朗读），不管背景音乐和其他声音。
+// 12/21：以前这个键调的是全局音量，调到 0 以后开始界面等所有声音都没了，还记在浏览器里，所以改成只管念词。
+const VOICE_KEY = 'nianhao_voice_volume';
+const OLD_VOLUME_KEY = 'nianhao_volume';   // 旧的全局音量：不再用，开机时删掉
+export function voiceVolume() {
+  try { const v = parseFloat(localStorage.getItem(VOICE_KEY)); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; } catch (e) { return 1; }
 }
-export function setMasterVolume(game, v) {
+export function setVoiceVolume(v) {
   v = Math.max(0, Math.min(1, Math.round(v * 5) / 5));
-  try { localStorage.setItem(VOLUME_KEY, String(v)); } catch (e) { /* 存不了就只管这一次 */ }
-  if (game && game.sound) game.sound.volume = v;
+  try { localStorage.setItem(VOICE_KEY, String(v)); } catch (e) { /* 存不了就只管这一次 */ }
   return v;
 }
 
 // 按钮的「嗒」：所有带手形光标的按钮（main.js 给每个场景挂上）。节奏、打地鼠小游戏自己点得很密，不放
 const NO_CLICK = new Set(['Yingge', 'Nian']);   // 打年兽在 nian.js 里自己放（打中「嗒」、打错「错」）
 export function hookClicks(game) {
-  if (game.sound) game.sound.volume = masterVolume();
+  if (game.sound) game.sound.volume = 1;
+  try { localStorage.removeItem(OLD_VOLUME_KEY); } catch (e) { /* 没有就算了 */ }
   // 场景是游戏开起来以后才建的、换场景时输入的监听会被清掉：每帧看一眼，正在跑的场景没挂上就挂上
   const fns = new Map();
   game.events.on('step', () => {
