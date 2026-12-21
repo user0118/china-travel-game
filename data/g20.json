@@ -145,14 +145,14 @@
       "quiz": "g20-q-in"
     },
     {
-      "id": "g20-br",
-      "code": "br",
-      "zone": "cs-street",
-      "stage": "CS1_street",
-      "x": 600,
-      "feet": 335,
-      "side": "left",
-      "quiz": "g20-q-br"
+      "id": "g20-mx",
+      "code": "mx",
+      "zone": "cd-lantern",
+      "stage": "CD2_lantern_festival",
+      "x": 200,
+      "feet": 340,
+      "side": "right",
+      "quiz": "g20-q-mx"
     },
     {
       "id": "g20-id",
@@ -165,14 +165,14 @@
       "quiz": "g20-q-id"
     },
     {
-      "id": "g20-mx",
-      "code": "mx",
-      "zone": "cd-lantern",
-      "stage": "CD2_lantern_festival",
-      "x": 200,
-      "feet": 340,
-      "side": "right",
-      "quiz": "g20-q-mx"
+      "id": "g20-br",
+      "code": "br",
+      "zone": "cs-street",
+      "stage": "CS1_street",
+      "x": 600,
+      "feet": 335,
+      "side": "left",
+      "quiz": "g20-q-br"
     }
   ],
   "dialogues": {
