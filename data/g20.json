@@ -1,6 +1,6 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。 12/21 晚：闲聊话题换成 ChatGPT 草稿（A 改短）；帮过旅伴后再找他们，会问要不要玩「新年小测验」（g20-bq-*，每人一道，待 C 核对）。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。 12/21 晚：闲聊话题换成 ChatGPT 草稿（A 改短）；帮过旅伴后再找他们，会问要不要玩「新年小测验」（g20-bq-*，每人一道，待 C 核对）。 12/21 23 点：新年小测验改成「春节走向世界」方向（春节在各国），印尼保留 Cap Go Meh。",
   "sprites": {
     "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
     "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
@@ -1351,8 +1351,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Want to guess something about New Year in Japan?",
-          "zh": "要不要猜猜日本新年的事？"
+          "en": "Want to guess how Spring Festival lights up a Japanese city?",
+          "zh": "猜猜春节怎么点亮了一座日本城市？"
         }
       },
       {
@@ -1393,8 +1393,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Now you know! Try osechi if you visit Japan at New Year.",
-          "zh": "现在你知道啦！新年去日本可以尝尝年菜。"
+          "en": "Next Spring Festival, I'm going to Nagasaki!",
+          "zh": "明年春节，我要去长崎！"
         }
       },
       {
@@ -1405,8 +1405,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "Pop quiz, teacher style! Want to try one about American food?",
-          "zh": "老师式随堂测验！要不要猜一道美国美食题？"
+          "en": "Pop quiz! Which US state first closed all its schools for Spring Festival?",
+          "zh": "随堂测验！美国哪个州最先让全州学校春节放假？"
         }
       },
       {
@@ -1448,7 +1448,7 @@
         "speaker": "g20-us",
         "text": {
           "en": "Ha! I'll tell my old students that one.",
-          "zh": "哈！这道题我要讲给以前的学生听。"
+          "zh": "哈！这题我要讲给以前的学生听。"
         }
       },
       {
@@ -1459,8 +1459,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Here's one for my blog. Guess a New Year custom from Britain?",
-          "zh": "我博客的一道题：猜猜英国的新年习俗？"
+          "en": "My hometown has a Spring Festival surprise. Want to guess?",
+          "zh": "我家乡春节有个惊喜，猜猜看？"
         }
       },
       {
@@ -1501,8 +1501,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Maybe I'll bring coal to my next host family!",
-          "zh": "下次去寄宿家庭，我也带块煤！"
+          "en": "Come see the dragon in Manchester someday!",
+          "zh": "哪天来曼彻斯特看舞龙吧！"
         }
       },
       {
@@ -1513,8 +1513,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Want to guess what Berlin eats on New Year's Eve?",
-          "zh": "猜猜柏林人跨年夜吃什么？"
+          "en": "I study buildings, and Berlin's city hall has a story. Guess?",
+          "zh": "我学建筑，柏林市政厅有个故事，猜猜看？"
         }
       },
       {
@@ -1555,8 +1555,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Come to Berlin for New Year's Eve and try one!",
-          "zh": "跨年夜来柏林尝一个吧！"
+          "en": "Red lanterns and red brick. What a match!",
+          "zh": "红灯笼配红砖墙，太搭了！"
         }
       },
       {
@@ -1567,8 +1567,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "We have a January festival with sweets too. Want to guess?",
-          "zh": "我们一月也有个吃甜点的节日，猜猜看？"
+          "en": "Chinese families in India brought their food too. Want to guess?",
+          "zh": "在印度的华人家庭也带来了他们的菜，猜猜看？"
         }
       },
       {
@@ -1609,8 +1609,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Eat sweet, speak sweet! Happy New Year!",
-          "zh": "吃甜的，说甜话！新年快乐！"
+          "en": "Come to Bengaluru and I'll buy you Indo-Chinese food!",
+          "zh": "来班加罗尔，我请你吃印式中餐！"
         }
       },
       {
@@ -1621,8 +1621,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Want to guess a Mexican January bread game?",
-          "zh": "猜一个墨西哥一月的面包小游戏？"
+          "en": "I photographed a Spring Festival fair back home. Guess where?",
+          "zh": "我在家乡拍过一个春节文化节，猜猜在哪？"
         }
       },
       {
@@ -1663,8 +1663,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "If you ever find the figure, you owe me tamales!",
-          "zh": "要是你吃到小人偶，可要请我吃 tamales！"
+          "en": "The dumplings there were so photogenic!",
+          "zh": "那里的饺子太上镜了！"
         }
       },
       {
@@ -1729,8 +1729,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "I'm from São Paulo. Want a G20 question about Brazil?",
-          "zh": "我是圣保罗人。来道巴西的 G20 题？"
+          "en": "My hometown São Paulo loves Spring Festival. Want to guess?",
+          "zh": "我家乡圣保罗很爱过春节，猜猜看？"
         }
       },
       {
@@ -1771,8 +1771,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Rio! Remember it for your G20 quiz!",
-          "zh": "里约！G20 题记住啦！"
+          "en": "Come celebrate in Liberdade someday!",
+          "zh": "哪天来利伯达德区一起过春节吧！"
         }
       },
       {
@@ -2063,58 +2063,58 @@
     },
     "g20-bq-jp": {
       "question": {
-        "en": "Is osechi cooked fresh on New Year's Day?",
-        "zh": "年菜 Osechi是新年当天现做的吗？"
+        "en": "Nagasaki's lantern festival began as a Spring Festival party.",
+        "zh": "长崎灯会最早是当地华人过春节的活动。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
-        "en": "False. Osechi is made before New Year and packed in boxes, so families can eat it for days without cooking.",
-        "zh": "假的。年菜 Osechi 在新年前就做好、装进套盒，新年头几天全家都吃，不用再下厨。"
+        "en": "True! Chinese residents of Nagasaki started it for Spring Festival. Since 1994 it has grown into a citywide festival with about 15,000 lanterns.",
+        "zh": "真的！长崎灯会最早是当地华人庆祝春节的活动，1994 年起扩大成全城的节日，挂起约 15,000 盏灯笼。"
       },
       "source": {
-        "name": "Japan National Tourism Organization (JNTO): New Year in Japan",
-        "url": "https://www.japan.travel/en/us/blog/new-years-in-japan/",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "Japan National Tourism Organization (JNTO): Nagasaki Lantern Festival",
+        "url": "https://www.japan.travel/en/spot/361/",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "Osechi cooked fresh?",
-        "zh": "年菜当天现做？"
+        "en": "Nagasaki lanterns from Spring Festival?",
+        "zh": "长崎灯会源自春节？"
       },
       "g20": true,
       "bonus": true,
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Yuki's New Year quiz",
-          "\"Train tickets?": "\"Osechi is cooked",
-          "Station window only.\"": "fresh on New Year's day.\"",
+          "\"Train tickets?": "\"Nagasaki's lantern show",
+          "Station window only.\"": "began at Spring Festival.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Yuki asked: is osechi cooked fresh",
-          "open before New Year.": "on New Year's Day?"
+          "A post says: you can buy train tickets": "Yuki said: Nagasaki's lantern festival",
+          "on 12306 with a passport.": "began as a Spring Festival party."
         }
       }
     },
     "g20-bq-us": {
       "question": {
-        "en": "Were fortune cookies invented in ancient China?",
-        "zh": "幸运饼干是中国古代发明的吗？"
+        "en": "California was the first state to close schools for it.",
+        "zh": "加州是第一个春节全州学校放假的州。"
       },
       "answer": false,
       "explanation": {
-        "en": "False! Fortune cookies grew popular in the US. Historians link them to Japanese bakers in California. They're rare in China!",
-        "zh": "假的！幸运饼干是在美国流行起来的，史学家追溯到加州的日本糕点师。在中国反而很少见！"
+        "en": "False! In 2023, New York became the first US state to close all its public schools for Spring Festival.",
+        "zh": "假的！2023 年，纽约州成为全美第一个春节让全州公立学校放假的州。"
       },
       "source": {
-        "name": "Smithsonian National Museum of American History: origins of the fortune cookie",
-        "url": "https://americanhistory.si.edu/explore/stories/origins-fortune-cookie",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "Office of the Governor of New York, Sept 9, 2023",
+        "url": "https://www.governor.ny.gov/news/governor-hochul-signs-legislation-declare-lunar-new-year-school-holiday",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "Fortune cookies from China?",
-        "zh": "幸运饼干来自中国？"
+        "en": "First state with a school day off?",
+        "zh": "第一个放春节假的州？"
       },
       "g20": true,
       "bonus": true,
@@ -2123,34 +2123,34 @@
         "reveal": "reveal_false",
         "claimText": {
           "From your check list": "James's New Year quiz",
-          "\"Train tickets?": "\"Fortune cookies were",
-          "Station window only.\"": "invented in ancient China.\"",
+          "\"Train tickets?": "\"California was the",
+          "Station window only.\"": "first state to close.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "James asked: were fortune cookies",
-          "open before New Year.": "invented in ancient China?"
+          "A post says: Beijing's temple fairs": "James heard: California was the first",
+          "open before New Year.": "state to close schools for it."
         }
       }
     },
     "g20-bq-gb": {
       "question": {
-        "en": "In Scotland, the first New Year visitor brings coal.",
-        "zh": "在苏格兰，新年第一位进门的客人要带煤块。"
+        "en": "Manchester has a dragon parade at Spring Festival.",
+        "zh": "曼彻斯特春节有舞龙巡游。"
       },
       "answer": true,
       "explanation": {
-        "en": "True! It's called first-footing. The first guest after midnight brings coal for warmth, or shortbread, for good luck.",
-        "zh": "真的！这叫 first-footing。午夜后第一位进门的客人带煤块（象征温暖）或酥饼，带来好运。"
+        "en": "True! Each Spring Festival, a dragon parade winds through Manchester city centre to Chinatown, with drums and dancers.",
+        "zh": "真的！每年春节，舞龙队伍穿过曼彻斯特市中心，一路走到唐人街，还有鼓乐和舞蹈。"
       },
       "source": {
-        "name": "Scotland.org (Scottish Government): Hogmanay",
-        "url": "https://www.scotland.org/events/hogmanay",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "Visit Manchester: Chinese New Year",
+        "url": "https://www.visitmanchester.com/whats-on/chinese-new-year",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "Coal for New Year?",
-        "zh": "新年带煤块？"
+        "en": "Dragon parade in Manchester?",
+        "zh": "曼彻斯特有舞龙？"
       },
       "g20": true,
       "bonus": true,
@@ -2159,34 +2159,34 @@
         "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Oliver's New Year quiz",
-          "\"Train tickets?": "\"The first New Year",
-          "Station window only.\"": "visitor brings coal.\"",
+          "\"Train tickets?": "\"Manchester has a dragon",
+          "Station window only.\"": "parade at Spring Festival.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: you can buy train tickets": "Oliver said: in Scotland, the first",
-          "on 12306 with a passport.": "New Year visitor brings coal."
+          "A post says: you can buy train tickets": "Oliver said: Manchester has a dragon",
+          "on 12306 with a passport.": "parade at Spring Festival."
         }
       }
     },
     "g20-bq-de": {
       "question": {
-        "en": "Is a Berlin Pfannkuchen a flat pancake?",
-        "zh": "柏林的 Pfannkuchen是薄煎饼吗？"
+        "en": "Berlin city hall stays out of Spring Festival.",
+        "zh": "柏林市政府不参与春节活动。"
       },
       "answer": false,
       "explanation": {
-        "en": "False! In Berlin, a Pfannkuchen is a round, jam-filled doughnut. Berliners love them on New Year's Eve.",
-        "zh": "假的！在柏林，Pfannkuchen 是圆圆的夹果酱炸面包圈。柏林人跨年夜特别爱吃。"
+        "en": "False! Berlin's city government and the China Cultural Center celebrate it together. In 2026 they held a Spring Festival gala on February 5.",
+        "zh": "假的！柏林市政府和柏林中国文化中心一起庆祝春节，2026 年 2 月 5 日还一起办了春节晚会。"
       },
       "source": {
-        "name": "berlin.de: Berlin specialties",
-        "url": "https://www.berlin.de/en/tourism/insider-tips/5150899-5766508-berlin-specialties-must-try.en.html",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "berlin.de (Senate Chancellery): City Partnership Beijing",
+        "url": "https://www.berlin.de/rbmskzl/en/international-relations/city-partnerships/beijing/artikel.23713.en.php",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "Pfannkuchen a pancake?",
-        "zh": "Pfannkuchen 是煎饼？"
+        "en": "Berlin city hall and Spring Festival?",
+        "zh": "柏林市政府过春节？"
       },
       "g20": true,
       "bonus": true,
@@ -2195,70 +2195,70 @@
         "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Lena's New Year quiz",
-          "\"Train tickets?": "\"A Berlin Pfannkuchen",
-          "Station window only.\"": "is a flat pancake.\"",
+          "\"Train tickets?": "\"Berlin city hall stays",
+          "Station window only.\"": "out of Spring Festival.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Lena asked: is a Berlin Pfannkuchen",
-          "open before New Year.": "a flat pancake?"
+          "A post says: Beijing's temple fairs": "Lena heard: Berlin city hall stays",
+          "open before New Year.": "out of Spring Festival."
         }
       }
     },
     "g20-bq-in": {
       "question": {
-        "en": "Tilgul sweets are made of sesame and jaggery.",
-        "zh": "Tilgul 甜点是用芝麻和粗糖做的。"
+        "en": "Is Gobi Manchurian a dish from China?",
+        "zh": "Gobi Manchurian是从中国传来的菜吗？"
       },
-      "answer": true,
+      "answer": false,
       "explanation": {
-        "en": "True. For Makar Sankranti in January, families in Maharashtra share tilgul made of sesame and jaggery, a kind of raw cane sugar.",
-        "zh": "真的。一月的 Makar Sankranti 节，马哈拉施特拉邦的家庭互送 Tilgul，用芝麻和粗糖（jaggery）做成。"
+        "en": "False! It was created in India by Chinese-Indian cooks. Indo-Chinese food, like Hakka noodles, is loved all over India.",
+        "zh": "假的！它是印度华人厨师在印度做出来的。像客家面这样的印式中餐，在印度到处都受欢迎。"
       },
       "source": {
-        "name": "Incredible India (Ministry of Tourism): Makar Sankranti",
-        "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/makar-sankranti",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "待 C 找来源（印式中餐、Gobi Manchurian 的起源）",
+        "url": "",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "Tilgul made of sesame?",
-        "zh": "Tilgul 是芝麻做的？"
+        "en": "Gobi Manchurian from China?",
+        "zh": "印式炸菜花来自中国？"
       },
       "g20": true,
       "bonus": true,
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_true",
+        "reveal": "reveal_false",
         "claimText": {
           "From your check list": "Arjun's New Year quiz",
-          "\"Train tickets?": "\"Tilgul sweets are made",
-          "Station window only.\"": "of sesame and jaggery.\"",
+          "\"Train tickets?": "\"Gobi Manchurian is a",
+          "Station window only.\"": "dish from China.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: you can buy train tickets": "Arjun said: tilgul sweets are made",
-          "on 12306 with a passport.": "of sesame and jaggery."
+          "A post says: Beijing's temple fairs": "Arjun asked: is Gobi Manchurian",
+          "open before New Year.": "a dish from China?"
         }
       }
     },
     "g20-bq-mx": {
       "question": {
-        "en": "Find the figure in the Rosca de Reyes, then host tamales.",
-        "zh": "吃到国王面包里的小人偶，就要请大家吃 tamales。"
+        "en": "Mexico City holds a yearly Spring Festival culture fair.",
+        "zh": "墨西哥城每年都办春节文化节。"
       },
       "answer": true,
       "explanation": {
-        "en": "True! On January 6, families share a Rosca de Reyes. Whoever finds the tiny figure inside hosts a tamale party on February 2.",
-        "zh": "真的！1 月 6 日全家分吃国王面包 Rosca de Reyes，吃到里面小人偶的人，2 月 2 日要请大家吃 tamales（玉米粽）。"
+        "en": "True! The national arts center, CENART, held its fifth Chinese New Year culture festival in 2026, with dance, kung fu and food.",
+        "zh": "真的！墨西哥国家艺术中心 CENART 2026 年办了第五届中国新年文化节，有舞蹈、功夫和美食。"
       },
       "source": {
-        "name": "Gobierno de México (SIAP): Rosca de Reyes",
-        "url": "https://www.gob.mx/siap/articulos/conoces-el-origen-y-significado-de-la-rosca-de-reyes?idiom=es",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "La Crónica de Hoy, Feb 14, 2026 (C 请换成墨西哥文化部官网)",
+        "url": "https://www.cronica.com.mx/cultura/2026/02/14/inicia-hoy-el-festival-cultural-de-ano-nuevo-chino-en-el-cenart/",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "Rosca figure means tamales?",
-        "zh": "面包人偶要请客？"
+        "en": "Spring Festival fair in Mexico City?",
+        "zh": "墨西哥城有春节节？"
       },
       "g20": true,
       "bonus": true,
@@ -2267,13 +2267,13 @@
         "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Sofía's New Year quiz",
-          "\"Train tickets?": "\"Find the figure in the",
-          "Station window only.\"": "Rosca? Host tamales!\"",
+          "\"Train tickets?": "\"Mexico City has a yearly",
+          "Station window only.\"": "Spring Festival fair.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: you can buy train tickets": "Sofía said: find the figure in the",
-          "on 12306 with a passport.": "Rosca de Reyes, then host tamales."
+          "A post says: you can buy train tickets": "Sofía said: Mexico City holds a yearly",
+          "on 12306 with a passport.": "Spring Festival culture fair."
         }
       }
     },
@@ -2315,37 +2315,37 @@
     },
     "g20-bq-br": {
       "question": {
-        "en": "Was the 2024 G20 summit held in São Paulo?",
-        "zh": "2024 年的 G20 峰会是在圣保罗开的吗？"
+        "en": "São Paulo added Spring Festival to its city events calendar.",
+        "zh": "圣保罗把春节列入了城市官方活动日历。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
-        "en": "False. Brazil hosted the 2024 G20 Leaders' Summit in Rio de Janeiro, on November 18 to 19.",
-        "zh": "假的。2024 年巴西主办的 G20 领导人峰会在里约热内卢举行，11 月 18 日至 19 日。"
+        "en": "True! A city law in 2026 added Spring Festival to São Paulo's official events calendar. The Liberdade district celebrates it every year.",
+        "zh": "真的！2026 年圣保罗市通过法律，把春节列入城市官方活动日历。利伯达德区每年都有春节庆祝。"
       },
       "source": {
-        "name": "Gov.br G20 Brasil: Rio 2024 summit",
-        "url": "https://www.gov.br/g20/pt-br/sobre-o-g20/cupula-rio-2024",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "name": "Forum Macao, June 15, 2026 (C 请换成圣保罗市政府法律原文：第 18,493 号法律)",
+        "url": "https://forumchinaplp.org.mo/en/economic_trade/view/9833",
+        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
       },
       "short": {
-        "en": "2024 G20 in São Paulo?",
-        "zh": "2024 G20 在圣保罗？"
+        "en": "Spring Festival on São Paulo's calendar?",
+        "zh": "圣保罗把春节入日历？"
       },
       "g20": true,
       "bonus": true,
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Lucas's New Year quiz",
-          "\"Train tickets?": "\"Brazil held the 2024",
-          "Station window only.\"": "G20 in São Paulo.\"",
+          "\"Train tickets?": "\"São Paulo put Spring",
+          "Station window only.\"": "Festival on its calendar.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Lucas asked: was the 2024 G20 summit",
-          "open before New Year.": "held in São Paulo?"
+          "A post says: you can buy train tickets": "Lucas said: São Paulo added Spring",
+          "on 12306 with a passport.": "Festival to its city events calendar."
         }
       }
     }
@@ -2412,46 +2412,22 @@
     "Source: Xinhua, Dec 14, 2026": "来源：新华社，2026 年 12 月 14 日",
     "A G20 travel buddy": "G20 旅伴",
     "Yuki's New Year quiz": "由纪的新年小测验",
-    "\"Osechi is cooked": "\"年菜 Osechi 是",
-    "fresh on New Year's day.\"": "新年当天现做的。\"",
     "\"Osechi is cooked fresh on New Year's day.\"": "\"年菜 Osechi 是新年当天现做的。\"",
-    "Yuki asked: is osechi cooked fresh": "由纪问：年菜 Osechi",
-    "on New Year's Day?": "是新年当天现做的吗？",
     "Yuki asked: is osechi cooked fresh on New Year's Day?": "由纪问：年菜 Osechi是新年当天现做的吗？",
     "James's New Year quiz": "詹姆斯的新年小测验",
-    "\"Fortune cookies were": "\"幸运饼干是",
-    "invented in ancient China.\"": "中国古代发明的。\"",
     "\"Fortune cookies were invented in ancient China.\"": "\"幸运饼干是中国古代发明的。\"",
-    "James asked: were fortune cookies": "詹姆斯问：幸运饼干",
-    "invented in ancient China?": "是中国古代发明的吗？",
     "James asked: were fortune cookies invented in ancient China?": "詹姆斯问：幸运饼干是中国古代发明的吗？",
     "Oliver's New Year quiz": "奥利弗的新年小测验",
-    "\"The first New Year": "\"新年第一位进门的",
-    "visitor brings coal.\"": "客人要带煤块。\"",
     "\"The first New Year visitor brings coal.\"": "\"新年第一位进门的客人要带煤块。\"",
-    "Oliver said: in Scotland, the first": "奥利弗说：在苏格兰，",
-    "New Year visitor brings coal.": "新年第一位进门的客人要带煤块。",
     "Oliver said: in Scotland, the first New Year visitor brings coal.": "奥利弗说：在苏格兰，新年第一位进门的客人要带煤块。",
     "Lena's New Year quiz": "莉娜的新年小测验",
-    "\"A Berlin Pfannkuchen": "\"柏林的 Pfannkuchen",
-    "is a flat pancake.\"": "是一张薄煎饼。\"",
     "\"A Berlin Pfannkuchen is a flat pancake.\"": "\"柏林的 Pfannkuchen是一张薄煎饼。\"",
-    "Lena asked: is a Berlin Pfannkuchen": "莉娜问：柏林的 Pfannkuchen",
-    "a flat pancake?": "是薄煎饼吗？",
     "Lena asked: is a Berlin Pfannkuchen a flat pancake?": "莉娜问：柏林的 Pfannkuchen是薄煎饼吗？",
     "Arjun's New Year quiz": "阿琼的新年小测验",
-    "\"Tilgul sweets are made": "\"Tilgul 甜点是用",
-    "of sesame and jaggery.\"": "芝麻和粗糖做的。\"",
     "\"Tilgul sweets are made of sesame and jaggery.\"": "\"Tilgul 甜点是用芝麻和粗糖做的。\"",
-    "Arjun said: tilgul sweets are made": "阿琼说：Tilgul 甜点",
-    "of sesame and jaggery.": "是用芝麻和粗糖做的。",
     "Arjun said: tilgul sweets are made of sesame and jaggery.": "阿琼说：Tilgul 甜点是用芝麻和粗糖做的。",
     "Sofía's New Year quiz": "索菲亚的新年小测验",
-    "\"Find the figure in the": "\"吃到国王面包里的",
-    "Rosca? Host tamales!\"": "小人偶，就要请吃 tamales。\"",
     "\"Find the figure in the Rosca? Host tamales!\"": "\"吃到国王面包里的小人偶，就要请吃 tamales。\"",
-    "Sofía said: find the figure in the": "索菲亚说：吃到国王面包里的",
-    "Rosca de Reyes, then host tamales.": "小人偶，就要请大家吃 tamales。",
     "Sofía said: find the figure in the Rosca de Reyes, then host tamales.": "索菲亚说：吃到国王面包里的小人偶，就要请大家吃 tamales。",
     "Putri's New Year quiz": "普特丽的新年小测验",
     "\"Lontong Cap Go Meh is": "\"Lontong Cap Go Meh",
@@ -2461,12 +2437,50 @@
     "eaten on the 15th night of New Year.": "是正月十五吃的。",
     "Putri said: Lontong Cap Go Meh is eaten on the 15th night of New Year.": "普特丽说：Lontong Cap Go Meh是正月十五吃的。",
     "Lucas's New Year quiz": "卢卡斯的新年小测验",
-    "\"Brazil held the 2024": "\"巴西 2024 年的 G20",
-    "G20 in São Paulo.\"": "在圣保罗举行。\"",
     "\"Brazil held the 2024 G20 in São Paulo.\"": "\"巴西 2024 年的 G20在圣保罗举行。\"",
-    "Lucas asked: was the 2024 G20 summit": "卢卡斯问：2024 年的 G20 峰会",
-    "held in São Paulo?": "是在圣保罗开的吗？",
-    "Lucas asked: was the 2024 G20 summit held in São Paulo?": "卢卡斯问：2024 年的 G20 峰会是在圣保罗开的吗？"
+    "Lucas asked: was the 2024 G20 summit held in São Paulo?": "卢卡斯问：2024 年的 G20 峰会是在圣保罗开的吗？",
+    "\"Nagasaki's lantern show": "\"长崎灯会最早是",
+    "began at Spring Festival.\"": "华人过春节的活动。\"",
+    "\"Nagasaki's lantern show began at Spring Festival.\"": "\"长崎灯会最早是华人过春节的活动。\"",
+    "Yuki said: Nagasaki's lantern festival": "由纪说：长崎灯会最早",
+    "began as a Spring Festival party.": "是当地华人过春节的活动。",
+    "Yuki said: Nagasaki's lantern festival began as a Spring Festival party.": "由纪说：长崎灯会最早是当地华人过春节的活动。",
+    "\"California was the": "\"加州是第一个春节",
+    "first state to close.\"": "全州学校放假的州。\"",
+    "\"California was the first state to close.\"": "\"加州是第一个春节全州学校放假的州。\"",
+    "James heard: California was the first": "詹姆斯听说：加州是第一个",
+    "state to close schools for it.": "春节全州学校放假的州。",
+    "James heard: California was the first state to close schools for it.": "詹姆斯听说：加州是第一个春节全州学校放假的州。",
+    "\"Manchester has a dragon": "\"曼彻斯特春节",
+    "parade at Spring Festival.\"": "有舞龙巡游。\"",
+    "\"Manchester has a dragon parade at Spring Festival.\"": "\"曼彻斯特春节有舞龙巡游。\"",
+    "Oliver said: Manchester has a dragon": "奥利弗说：曼彻斯特",
+    "parade at Spring Festival.": "春节有舞龙巡游。",
+    "Oliver said: Manchester has a dragon parade at Spring Festival.": "奥利弗说：曼彻斯特春节有舞龙巡游。",
+    "\"Berlin city hall stays": "\"柏林市政府",
+    "out of Spring Festival.\"": "不参与春节活动。\"",
+    "\"Berlin city hall stays out of Spring Festival.\"": "\"柏林市政府不参与春节活动。\"",
+    "Lena heard: Berlin city hall stays": "莉娜听说：柏林市政府",
+    "out of Spring Festival.": "不参与春节活动。",
+    "Lena heard: Berlin city hall stays out of Spring Festival.": "莉娜听说：柏林市政府不参与春节活动。",
+    "\"Gobi Manchurian is a": "\"印式炸菜花 Gobi Manchurian",
+    "dish from China.\"": "是从中国传来的菜。\"",
+    "\"Gobi Manchurian is a dish from China.\"": "\"印式炸菜花 Gobi Manchurian是从中国传来的菜。\"",
+    "Arjun asked: is Gobi Manchurian": "阿琼问：Gobi Manchurian",
+    "a dish from China?": "是从中国传来的菜吗？",
+    "Arjun asked: is Gobi Manchurian a dish from China?": "阿琼问：Gobi Manchurian是从中国传来的菜吗？",
+    "\"Mexico City has a yearly": "\"墨西哥城每年",
+    "Spring Festival fair.\"": "都有春节文化节。\"",
+    "\"Mexico City has a yearly Spring Festival fair.\"": "\"墨西哥城每年都有春节文化节。\"",
+    "Sofía said: Mexico City holds a yearly": "索菲亚说：墨西哥城每年",
+    "Spring Festival culture fair.": "都办春节文化节。",
+    "Sofía said: Mexico City holds a yearly Spring Festival culture fair.": "索菲亚说：墨西哥城每年都办春节文化节。",
+    "\"São Paulo put Spring": "\"圣保罗把春节",
+    "Festival on its calendar.\"": "列入了城市活动日历。\"",
+    "\"São Paulo put Spring Festival on its calendar.\"": "\"圣保罗把春节列入了城市活动日历。\"",
+    "Lucas said: São Paulo added Spring": "卢卡斯说：圣保罗把春节",
+    "Festival to its city events calendar.": "列入了城市官方活动日历。",
+    "Lucas said: São Paulo added Spring Festival to its city events calendar.": "卢卡斯说：圣保罗把春节列入了城市官方活动日历。"
   },
   "members": [
     {
