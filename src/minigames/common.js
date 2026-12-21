@@ -77,7 +77,7 @@ export class MiniScene extends Phaser.Scene {
     if (!scene.cache.json.exists('mg_layout')) scene.load.json('mg_layout', MG + 'minigames_v2.2_layout.json');
     ['card_howto', 'card_pause', 'card_result', 'grade_medal', 'new_record_ribbon', 'stamp_ring', 'stamp_handle'].forEach(n => im('mg_' + n, `common/cards/${n}.png`));
     GRADES.forEach(g => im('mg_grade_' + g, `common/cards/grade_${g}.png`));
-    ['nian', 'lantern', 'yingge', 'mahjong', 'locked'].forEach(n => { im('mg_stamp_' + n, `common/stamps/stamp_${n}.png`); im('mg_stampt_' + n, `common/stamps/stamp_${n}_tilt.png`); });
+    ['nian', 'lantern', 'yingge', 'mahjong', 'guandan', 'locked'].forEach(n => { im('mg_stamp_' + n, `common/stamps/stamp_${n}.png`); im('mg_stampt_' + n, `common/stamps/stamp_${n}_tilt.png`); });
     ['score_plate_112', 'combo_ribbon_big', 'pause_btn', 'timer_plate', 'stage_plate_30', 'life_on', 'life_off', 'tool_slot', 'tool_slot_selected'].forEach(n => im('mg_' + n, `common/hud/${n}.png`));
   }
 
@@ -307,7 +307,17 @@ export class MiniScene extends Phaser.Scene {
       st.setScale(2.2).setAlpha(0);
       this.tweens.add({ targets: st, scale: 1, alpha: 1, duration: 260, delay: 400, ease: 'Back.easeIn',
         onComplete: () => { this.cameras.main.shake(120, 0.004); } });
-      c.add(this.T({ text: `New stamp: ${GAMES[game].stamp}!`, x: 400, y: 305, size: 10, color: '#A0461F', anchor: 'mm', bold: true })[0]);
+      // 12/21 vv：「新印章」原来压在「回到庙会」按钮下面，改成标题「Result」下面的一条小红横幅
+      //   （破纪录时右上角有 New record 彩带，横幅就往左挪）
+      const lx = saved.newRecord ? 230 : 320, ly = 94;
+      const label = this.T({ text: `New stamp: ${GAMES[game].stamp}!`, x: lx, y: ly, size: 10, color: '#FCEBC8', anchor: 'mm', bold: true })[0];
+      const bw = Math.ceil(label.width) + 20;
+      const band = this.add.graphics();
+      band.fillStyle(0x7A1E14, 1).fillRoundedRect(lx - bw / 2, ly - 9, bw, 18, 5);
+      band.fillStyle(0xB8322A, 1).fillRoundedRect(lx - bw / 2 + 1, ly - 8, bw - 2, 16, 4);
+      band.setAlpha(0); label.setAlpha(0);
+      this.tweens.add({ targets: [band, label], alpha: 1, duration: 200, delay: 700 });
+      c.add(band); c.add(label);
     }
     const again = () => { this.closeCard(); this.scene.restart(); };
     const back = () => this.toFair();

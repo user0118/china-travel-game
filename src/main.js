@@ -572,7 +572,7 @@ class ZoneScene extends Phaser.Scene {
     [this.markerLabel, this.edgeLabel].forEach(t => { if (t && t.active) t.setText('HERE'); });
     if (!this.busy && this.idleHintOn) this.showIdleHint();
     if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
-    else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose);
+    else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose.filter(o => this.ok(o)), this.steps[this.stepIndex].prompt);
   }
 
   // 放进地图层 / 界面层
@@ -870,6 +870,14 @@ class ZoneScene extends Phaser.Scene {
 
   goto(zoneId) {
     if (this.leaving) return;
+    // 12/21 vv：这个场景的 G20 旅伴还没聊过就要走了 → 咩咩提醒一次（选「先继续走」就不再提）
+    const G = this.W.g20;
+    const t = G && zoneId !== this.zoneId && G.travelers.find(x => x.zone === this.zoneId);
+    if (t && !this.S.flags[t.id] && !this.S.flags['g20-reminded-' + t.code] && this.W.dialogues['g20-remind-' + t.code]) {
+      this.S.flags['g20-reminded-' + t.code] = true;
+      if (this.busy && this.steps) this.endDialogue();
+      return this.play('g20-remind-' + t.code, () => this.goto(zoneId));
+    }
     this.leaving = true;
     this.busy = true;
     this.cameras.main.fadeOut(300, 64, 51, 46);
@@ -1017,7 +1025,8 @@ class ZoneScene extends Phaser.Scene {
       if (s.teach) return this.showTeach2(s.teach);
       if (s.badge) return this.showBadge2(s.badge);
     }
-    if (s.choose) return this.showChoose(s.choose);
+    // 选项可以写 if / unless：问过的话题就不再列出来（12/21 G20 旅伴的聊天选项）；prompt 换掉「你要怎么做？」
+    if (s.choose) return this.showChoose(s.choose.filter(o => this.ok(o)), s.prompt);
     if (s.phrase) return this.showPhrase(s.phrase);
     if (s.subtitle) return this.titlesReady && this.titlesReady() ? this.showLocation(s.subtitle) : this.showSubtitle(s.subtitle);
     if (s.notice) return this.showNotice(s.notice);
@@ -1326,8 +1335,8 @@ class ZoneScene extends Phaser.Scene {
   }
 
   // ---------- 选择（分支） ----------
-  showChoose(options) {
-    if (this.W.dialog2) return this.showChoose2(options);
+  showChoose(options, prompt) {
+    if (this.W.dialog2) return this.showChoose2(options, prompt);
     this.clearUI();
     this.mode = 'choice';
     this.choiceGo = [];   // 键盘 1 / 2 / 3 也能选

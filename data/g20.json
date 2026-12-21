@@ -1,6 +1,6 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。",
   "sprites": {
     "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
     "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
@@ -152,16 +152,17 @@
       "x": 200,
       "feet": 340,
       "side": "right",
-      "quiz": "g20-q-mx"
+      "quiz": "g20-q-mx",
+      "portrait_top": 12
     },
     {
       "id": "g20-id",
       "code": "id",
       "zone": "cs-street",
       "stage": "CS1_street",
-      "x": 180,
-      "feet": 330,
-      "side": "right",
+      "x": 592,
+      "feet": 338,
+      "side": "left",
       "quiz": "g20-q-id"
     },
     {
@@ -180,8 +181,235 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Excuse me! A post says Japan's main New Year is Spring Festival, like in China. Can you check?",
-          "zh": "不好意思！有帖子说，日本也像中国一样，主要过春节。能帮我查查吗？"
+          "en": "Hi! I'm Yuki, a nursing student from Osaka. This is my first trip abroad!",
+          "zh": "你好！我是由纪，大阪的护理系学生。这是我第一次出国！"
+        }
+      },
+      {
+        "run": "g20-jp-menu"
+      }
+    ],
+    "g20-jp-again": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "I'll visit Yokohama Chinatown next Spring Festival. Happy New Year!",
+          "zh": "下次春节我去横滨中华街看看。新年快乐！"
+        }
+      }
+    ],
+    "g20-us": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Hey there! James, from Iowa. Retired teacher. Now I just travel!",
+          "zh": "你好！我叫詹姆斯，从艾奥瓦州来。退休老师，现在就到处旅行！"
+        }
+      },
+      {
+        "run": "g20-us-menu"
+      }
+    ],
+    "g20-us-again": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Brazil, huh? I'll tell my friend. Happy New Year!",
+          "zh": "原来是巴西！我回去告诉朋友。新年快乐！"
+        }
+      }
+    ],
+    "g20-gb": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Hello! I'm Oliver from Manchester. I write a travel blog.",
+          "zh": "你好！我是奥利弗，从曼彻斯特来，写旅行博客。"
+        }
+      },
+      {
+        "run": "g20-gb-menu"
+      }
+    ],
+    "g20-gb-again": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Told you so! Happy New Year!",
+          "zh": "我就说吧！新年快乐！"
+        }
+      }
+    ],
+    "g20-de": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Hallo! I'm Lena from Hamburg. I study architecture.",
+          "zh": "你好！我是莉娜，从汉堡来，学建筑的。"
+        }
+      },
+      {
+        "run": "g20-de-menu"
+      }
+    ],
+    "g20-de-again": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Hangzhou first, then Hamburg. Happy New Year!",
+          "zh": "先杭州，再汉堡。新年快乐！"
+        }
+      }
+    ],
+    "g20-in": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "Namaste! I'm Arjun, a software engineer from Bengaluru.",
+          "zh": "你好！我是阿琼，班加罗尔的软件工程师。"
+        }
+      },
+      {
+        "run": "g20-in-menu"
+      }
+    ],
+    "g20-in-again": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "I'll visit Tangra next Spring Festival. Happy New Year!",
+          "zh": "下次春节我要去 Tangra 看看。新年快乐！"
+        }
+      }
+    ],
+    "g20-br": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Olá! I'm Lucas from São Paulo. I'm a cook, and I'm staying here too!",
+          "zh": "你好！我是卢卡斯，从圣保罗来。我是厨师，也住这家民宿！"
+        }
+      },
+      {
+        "run": "g20-br-menu"
+      }
+    ],
+    "g20-br-again": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Off to try the beef balls. Feliz Ano Novo!",
+          "zh": "我去尝尝牛肉丸。新年快乐！"
+        }
+      }
+    ],
+    "g20-id": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Halo! I'm Putri from Jakarta. I'm visiting my classmate here.",
+          "zh": "你好！我是普特丽，从雅加达来，来这儿找同学玩。"
+        }
+      },
+      {
+        "run": "g20-id-menu"
+      }
+    ],
+    "g20-id-again": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Selamat Tahun Baru Imlek!",
+          "zh": "Selamat Tahun Baru Imlek！新年快乐！"
+        }
+      }
+    ],
+    "g20-mx": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "¡Hola! I'm Sofía from Guadalajara. I take food photos!",
+          "zh": "你好！我是索菲亚，从瓜达拉哈拉来，拍美食照片的！"
+        }
+      },
+      {
+        "run": "g20-mx-menu"
+      }
+    ],
+    "g20-mx-again": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "So chili came all the way from Mexico to Chengdu! Happy New Year!",
+          "zh": "原来辣椒是从墨西哥一路来到成都的！新年快乐！"
+        }
+      }
+    ],
+    "g20-jp-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask Yuki?",
+          "zh": "想问由纪什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-jp-t1",
+            "set": "g20-jp-t1",
+            "run": "g20-jp-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-jp-t2",
+            "set": "g20-jp-t2",
+            "run": "g20-jp-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-jp-ask"
+          }
+        ]
+      }
+    ],
+    "g20-jp-t1": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Yes! I landed an hour ago. Everything here is so big!",
+          "zh": "对！一小时前刚落地。这里什么都好大！"
+        }
+      },
+      {
+        "run": "g20-jp-menu"
+      }
+    ],
+    "g20-jp-t2": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Only the airport coffee so far. Tomorrow: soup dumplings!",
+          "zh": "目前只喝了机场的咖啡。明天要吃小笼包！"
+        }
+      },
+      {
+        "run": "g20-jp-menu"
+      }
+    ],
+    "g20-jp-ask": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Oh! I saw a post saying Japan's main New Year is Spring Festival, like China. Can you check?",
+          "zh": "对了！我看到帖子说，日本也像中国一样主要过春节。能帮我查查吗？"
         }
       },
       {
@@ -209,21 +437,103 @@
         "g20tally": true
       }
     ],
-    "g20-jp-again": [
+    "g20-remind-jp": [
       {
-        "speaker": "g20-jp",
+        "speaker": "mimi",
+        "face": "curious",
         "text": {
-          "en": "I'll visit Yokohama Chinatown next Spring Festival. Happy New Year!",
-          "zh": "下次春节我去横滨中华街看看。新年快乐！"
+          "en": "Wait! Yuki over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的由纪好像有问题想问。走之前去打个招呼？"
         }
+      },
+      {
+        "prompt": {
+          "en": "Talk to Yuki?",
+          "zh": "和由纪聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-jp"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
       }
     ],
-    "g20-us": [
+    "g20-us-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask James?",
+          "zh": "想问詹姆斯什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-us-t1",
+            "set": "g20-us-t1",
+            "run": "g20-us-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-us-t2",
+            "set": "g20-us-t2",
+            "run": "g20-us-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-us-ask"
+          }
+        ]
+      }
+    ],
+    "g20-us-t1": [
       {
         "speaker": "g20-us",
         "text": {
-          "en": "Hi! My farmer friend says most soybeans China imports come from the US. True?",
-          "zh": "你好！我当农民的朋友说，中国进口的大豆大部分来自美国。真的吗？"
+          "en": "My third time! But my first Spring Festival here.",
+          "zh": "第三次了！不过是第一次在这儿过春节。"
+        }
+      },
+      {
+        "run": "g20-us-menu"
+      }
+    ],
+    "g20-us-t2": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "These lanterns! I took 200 photos already.",
+          "zh": "这些灯！我已经拍了 200 张照片。"
+        }
+      },
+      {
+        "run": "g20-us-menu"
+      }
+    ],
+    "g20-us-ask": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Say, my farmer friend says most soybeans China imports come from the US. True?",
+          "zh": "对了，我当农民的朋友说，中国进口的大豆大部分来自美国。真的吗？"
         }
       },
       {
@@ -251,21 +561,103 @@
         "g20tally": true
       }
     ],
-    "g20-us-again": [
+    "g20-remind-us": [
       {
-        "speaker": "g20-us",
+        "speaker": "mimi",
+        "face": "curious",
         "text": {
-          "en": "Brazil, huh? I'll tell my friend. Happy New Year!",
-          "zh": "原来是巴西！我回去告诉朋友。新年快乐！"
+          "en": "Wait! James over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的詹姆斯好像有问题想问。走之前去打个招呼？"
         }
+      },
+      {
+        "prompt": {
+          "en": "Talk to James?",
+          "zh": "和詹姆斯聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-us"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
       }
     ],
-    "g20-gb": [
+    "g20-gb-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask Oliver?",
+          "zh": "想问奥利弗什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-gb-t1",
+            "set": "g20-gb-t1",
+            "run": "g20-gb-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-gb-t2",
+            "set": "g20-gb-t2",
+            "run": "g20-gb-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-gb-ask"
+          }
+        ]
+      }
+    ],
+    "g20-gb-t1": [
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Hi! I say London has one of the biggest Spring Festivals outside Asia. Right?",
-          "zh": "你好！我说伦敦的春节庆祝是亚洲以外最大的之一。对吧？"
+          "en": "First time! My blog readers told me to come at New Year.",
+          "zh": "第一次！博客读者叫我过年来。"
+        }
+      },
+      {
+        "run": "g20-gb-menu"
+      }
+    ],
+    "g20-gb-t2": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Candied hawthorn! Sweet, sour, and very sticky.",
+          "zh": "糖葫芦！又甜又酸，还特别粘。"
+        }
+      },
+      {
+        "run": "g20-gb-menu"
+      }
+    ],
+    "g20-gb-ask": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "I told friends London has one of the biggest Spring Festivals outside Asia. Right?",
+          "zh": "我跟朋友说，伦敦的春节庆祝是亚洲以外最大的之一。对吧？"
         }
       },
       {
@@ -293,21 +685,103 @@
         "g20tally": true
       }
     ],
-    "g20-gb-again": [
+    "g20-remind-gb": [
       {
-        "speaker": "g20-gb",
+        "speaker": "mimi",
+        "face": "curious",
         "text": {
-          "en": "Told you so! Happy New Year!",
-          "zh": "我就说吧！新年快乐！"
+          "en": "Wait! Oliver over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的奥利弗好像有问题想问。走之前去打个招呼？"
         }
+      },
+      {
+        "prompt": {
+          "en": "Talk to Oliver?",
+          "zh": "和奥利弗聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-gb"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
       }
     ],
-    "g20-de": [
+    "g20-de-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask Lena?",
+          "zh": "想问莉娜什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-de-t1",
+            "set": "g20-de-t1",
+            "run": "g20-de-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-de-t2",
+            "set": "g20-de-t2",
+            "run": "g20-de-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-de-ask"
+          }
+        ]
+      }
+    ],
+    "g20-de-t1": [
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Hallo! Germany hosted the G20 in Hamburg. I bet China has never hosted one, right?",
-          "zh": "你好！德国在汉堡办过 G20。我猜中国从来没办过，对吧？"
+          "en": "Yes! I came to see old gates and courtyards.",
+          "zh": "对！我来看老城门和四合院。"
+        }
+      },
+      {
+        "run": "g20-de-menu"
+      }
+    ],
+    "g20-de-t2": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "I sketched this gate for an hour. Look at that roof!",
+          "zh": "我对着这座门画了一个小时。你看那屋顶！"
+        }
+      },
+      {
+        "run": "g20-de-menu"
+      }
+    ],
+    "g20-de-ask": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Germany hosted the G20 in Hamburg. I bet China has never hosted one, right?",
+          "zh": "德国在汉堡办过 G20。我猜中国从来没办过，对吧？"
         }
       },
       {
@@ -335,21 +809,103 @@
         "g20tally": true
       }
     ],
-    "g20-de-again": [
+    "g20-remind-de": [
       {
-        "speaker": "g20-de",
+        "speaker": "mimi",
+        "face": "curious",
         "text": {
-          "en": "Hangzhou first, then Hamburg. Happy New Year!",
-          "zh": "先杭州，再汉堡。新年快乐！"
+          "en": "Wait! Lena over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的莉娜好像有问题想问。走之前去打个招呼？"
         }
+      },
+      {
+        "prompt": {
+          "en": "Talk to Lena?",
+          "zh": "和莉娜聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-de"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
       }
     ],
-    "g20-in": [
+    "g20-in-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask Arjun?",
+          "zh": "想问阿琼什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-in-t1",
+            "set": "g20-in-t1",
+            "run": "g20-in-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-in-t2",
+            "set": "g20-in-t2",
+            "run": "g20-in-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-in-ask"
+          }
+        ]
+      }
+    ],
+    "g20-in-t1": [
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Namaste! A friend says nobody in India celebrates Spring Festival. Is that so?",
-          "zh": "你好！朋友说印度没有人过春节。是这样吗？"
+          "en": "Second time. Last time was work. This time, just fun!",
+          "zh": "第二次了。上次是出差，这次纯玩！"
+        }
+      },
+      {
+        "run": "g20-in-menu"
+      }
+    ],
+    "g20-in-t2": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "A sugar painting of a dragon! I almost didn't eat it.",
+          "zh": "一个画成龙的糖画！我都舍不得吃。"
+        }
+      },
+      {
+        "run": "g20-in-menu"
+      }
+    ],
+    "g20-in-ask": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "A friend says nobody in India celebrates Spring Festival. Is that so?",
+          "zh": "朋友说印度没有人过春节。是这样吗？"
         }
       },
       {
@@ -377,105 +933,103 @@
         "g20tally": true
       }
     ],
-    "g20-in-again": [
-      {
-        "speaker": "g20-in",
-        "text": {
-          "en": "I'll visit Tangra next Spring Festival. Happy New Year!",
-          "zh": "下次春节我要去 Tangra 看看。新年快乐！"
-        }
-      }
-    ],
-    "g20-br": [
-      {
-        "speaker": "g20-br",
-        "text": {
-          "en": "Olá! I'm staying here too! They say half of China's imported beef is from Brazil. Really?",
-          "zh": "你好！我也住这家民宿！听说中国进口的牛肉一半来自巴西。真的吗？"
-        }
-      },
+    "g20-remind-in": [
       {
         "speaker": "mimi",
         "face": "curious",
         "text": {
-          "en": "Hmm, let's check that together!",
-          "zh": "嗯，我们一起查查看！"
+          "en": "Wait! Arjun over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的阿琼好像有问题想问。走之前去打个招呼？"
         }
       },
       {
-        "quiz": "g20-q-br"
-      },
-      {
-        "speaker": "g20-br",
-        "text": {
-          "en": "Obrigado! Now I'm hungry for beef balls.",
-          "zh": "谢谢！说得我都想吃牛肉丸了。"
-        }
-      },
-      {
-        "set": "g20-br"
-      },
-      {
-        "g20tally": true
+        "prompt": {
+          "en": "Talk to Arjun?",
+          "zh": "和阿琼聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-in"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
       }
     ],
-    "g20-br-again": [
+    "g20-mx-menu": [
       {
-        "speaker": "g20-br",
-        "text": {
-          "en": "Off to try the beef balls. Feliz Ano Novo!",
-          "zh": "我去尝尝牛肉丸。新年快乐！"
-        }
+        "prompt": {
+          "en": "What do you want to ask Sofía?",
+          "zh": "想问索菲亚什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-mx-t1",
+            "set": "g20-mx-t1",
+            "run": "g20-mx-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-mx-t2",
+            "set": "g20-mx-t2",
+            "run": "g20-mx-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-mx-ask"
+          }
+        ]
       }
     ],
-    "g20-id": [
-      {
-        "speaker": "g20-id",
-        "text": {
-          "en": "Halo! I told my classmate Imlek is a national holiday in Indonesia. Right?",
-          "zh": "你好！我跟同学说，Imlek（春节）在印尼是全国假日。对吧？"
-        }
-      },
-      {
-        "speaker": "mimi",
-        "face": "curious",
-        "text": {
-          "en": "Hmm, let's check that together!",
-          "zh": "嗯，我们一起查查看！"
-        }
-      },
-      {
-        "quiz": "g20-q-id"
-      },
-      {
-        "speaker": "g20-id",
-        "text": {
-          "en": "Terima kasih! I knew it!",
-          "zh": "谢谢！我就知道！"
-        }
-      },
-      {
-        "set": "g20-id"
-      },
-      {
-        "g20tally": true
-      }
-    ],
-    "g20-id-again": [
-      {
-        "speaker": "g20-id",
-        "text": {
-          "en": "Selamat Tahun Baru Imlek!",
-          "zh": "Selamat Tahun Baru Imlek！新年快乐！"
-        }
-      }
-    ],
-    "g20-mx": [
+    "g20-mx-t1": [
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "¡Hola! A vendor says chili is native to China. Back home we say it's ours! Who's right?",
-          "zh": "你好！摊主说辣椒是中国本土的。可我们那儿说是墨西哥的！谁对？"
+          "en": "Yes! I'm shooting food photos for a magazine.",
+          "zh": "对！我在给杂志拍美食照片。"
+        }
+      },
+      {
+        "run": "g20-mx-menu"
+      }
+    ],
+    "g20-mx-t2": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "Hotpot! My camera lens is still foggy.",
+          "zh": "火锅！我的镜头到现在还是雾的。"
+        }
+      },
+      {
+        "run": "g20-mx-menu"
+      }
+    ],
+    "g20-mx-ask": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "A vendor says chili is native to China. Back home we say it's ours! Who's right?",
+          "zh": "摊主说辣椒是中国本土的。可我们那儿说是墨西哥的！谁对？"
         }
       },
       {
@@ -503,12 +1057,293 @@
         "g20tally": true
       }
     ],
-    "g20-mx-again": [
+    "g20-remind-mx": [
       {
-        "speaker": "g20-mx",
+        "speaker": "mimi",
+        "face": "curious",
         "text": {
-          "en": "So chili came all the way from Mexico to Chengdu! Happy New Year!",
-          "zh": "原来辣椒是从墨西哥一路来到成都的！新年快乐！"
+          "en": "Wait! Sofía over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的索菲亚好像有问题想问。走之前去打个招呼？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Talk to Sofía?",
+          "zh": "和索菲亚聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-mx"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
+      }
+    ],
+    "g20-id-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask Putri?",
+          "zh": "想问普特丽什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-id-t1",
+            "set": "g20-id-t1",
+            "run": "g20-id-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-id-t2",
+            "set": "g20-id-t2",
+            "run": "g20-id-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-id-ask"
+          }
+        ]
+      }
+    ],
+    "g20-id-t1": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "First time! My classmate invited me for Spring Festival.",
+          "zh": "第一次！同学请我来过春节。"
+        }
+      },
+      {
+        "run": "g20-id-menu"
+      }
+    ],
+    "g20-id-t2": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Beef ball soup! It reminds me of bakso back home.",
+          "zh": "牛肉丸汤！让我想起家乡的 bakso 肉丸汤。"
+        }
+      },
+      {
+        "run": "g20-id-menu"
+      }
+    ],
+    "g20-id-ask": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "I told my classmate Imlek is a national holiday in Indonesia. Right?",
+          "zh": "我跟同学说，Imlek（春节）在印尼是全国假日。对吧？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-id"
+      },
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Terima kasih! I knew it!",
+          "zh": "谢谢！我就知道！"
+        }
+      },
+      {
+        "set": "g20-id"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-remind-id": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Wait! Putri over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的普特丽好像有问题想问。走之前去打个招呼？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Talk to Putri?",
+          "zh": "和普特丽聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-id"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
+      }
+    ],
+    "g20-br-menu": [
+      {
+        "prompt": {
+          "en": "What do you want to ask Lucas?",
+          "zh": "想问卢卡斯什么？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "First time in China?",
+              "zh": "第一次来中国吗？"
+            },
+            "unless": "g20-br-t1",
+            "set": "g20-br-t1",
+            "run": "g20-br-t1"
+          },
+          {
+            "label": {
+              "en": "Tried anything fun here?",
+              "zh": "在这儿玩到什么了？"
+            },
+            "unless": "g20-br-t2",
+            "set": "g20-br-t2",
+            "run": "g20-br-t2"
+          },
+          {
+            "label": {
+              "en": "You look puzzled. What's up?",
+              "zh": "你好像有点疑惑？"
+            },
+            "run": "g20-br-ask"
+          }
+        ]
+      }
+    ],
+    "g20-br-t1": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Yes! I came to learn Chaoshan cooking.",
+          "zh": "对！我来学潮汕菜。"
+        }
+      },
+      {
+        "run": "g20-br-menu"
+      }
+    ],
+    "g20-br-t2": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "I watched the owner beat beef by hand. What rhythm!",
+          "zh": "我看老板用手捶牛肉，节奏感好强！"
+        }
+      },
+      {
+        "run": "g20-br-menu"
+      }
+    ],
+    "g20-br-ask": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "They say half of China's imported beef is from Brazil. Really?",
+          "zh": "听说中国进口的牛肉一半来自巴西。真的吗？"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Hmm, let's check that together!",
+          "zh": "嗯，我们一起查查看！"
+        }
+      },
+      {
+        "quiz": "g20-q-br"
+      },
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Obrigado! Now I'm hungry for beef balls.",
+          "zh": "谢谢！说得我都想吃牛肉丸了。"
+        }
+      },
+      {
+        "set": "g20-br"
+      },
+      {
+        "g20tally": true
+      }
+    ],
+    "g20-remind-br": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Wait! Lucas over there seems to have a question. Say hi before we go?",
+          "zh": "等等！那边的卢卡斯好像有问题想问。走之前去打个招呼？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Talk to Lucas?",
+          "zh": "和卢卡斯聊聊？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, let's say hi!",
+              "zh": "好，去打招呼！"
+            },
+            "run": "g20-br"
+          },
+          {
+            "label": {
+              "en": "Let's keep going.",
+              "zh": "先继续走吧。"
+            },
+            "run": "g20-remind-skip"
+          }
+        ]
+      }
+    ],
+    "g20-remind-skip": [
+      {
+        "speaker": "mimi",
+        "face": "smile",
+        "text": {
+          "en": "Okay! Off we go.",
+          "zh": "好！我们走吧。"
         }
       }
     ]

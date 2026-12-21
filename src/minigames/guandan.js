@@ -2,7 +2,7 @@
 //   座位：你在下（0），老板娘在右（1），搭档在上（2），老板在左（3）；按 0 → 1 → 2 → 3 轮流（逆时针）
 //   搭档只能选主线里帮过的 G20 旅伴；一个都没帮过就是咩咩。对手是潮汕民宿的老板和老板娘
 //   规则在 guandan_rules.js；台词在 data/guandan.json（C 核对）
-//   B 的桌子、扑克牌、木牌、印章还没交：桌子先借麻将桌底图，牌和印章用代码画，交了换文件就行
+//   B 的桌子、扑克牌、木牌还没交：桌子先借麻将桌底图，牌用代码画；印章是照 B 的风格画的占位图（common/stamps/stamp_guandan*.png、hub/stamps/stamp_guandan_24.png），B 交了直接覆盖
 
 import { MG, MiniScene, loadRec, saveRec } from './common.js';
 import { sfx } from '../audio.js';
@@ -43,8 +43,9 @@ export class GuandanScene extends MiniScene {
 
   create(data) {
     this.setup();
+    this.time.paused = false;
+    this.rulesOpen = false;
     this.TX = this.cache.json.get('gd_text');
-    this.stampTextures();
     this.add.image(0, 0, 'gd_table').setOrigin(0);
     this.pauseButton();
     this.layer = this.add.container(0, 0);
@@ -53,27 +54,6 @@ export class GuandanScene extends MiniScene {
     this.levels = ((this.rec.games[GAME] || {}).levels) || {};
     if (data && data.level) return this.pickPartner(data.level, data.partner);
     this.menu();
-  }
-
-  // ---------- 印章：B 还没画，先用代码画一枚（圆圈 + 「牌」字），交了图就不用这段 ----------
-  stampTextures() {
-    const make = (key, size, tilt) => {
-      if (this.textures.exists(key)) return;
-      const tex = this.textures.createCanvas(key, size, size);
-      const x = tex.getContext();
-      x.strokeStyle = '#B8322A';
-      x.lineWidth = Math.max(2, size / 16);
-      x.beginPath(); x.arc(size / 2, size / 2, size / 2 - 3, 0, Math.PI * 2); x.stroke();
-      x.lineWidth = 1;
-      x.beginPath(); x.arc(size / 2, size / 2, size / 2 - 7, 0, Math.PI * 2); x.stroke();
-      x.save(); x.translate(size / 2, size / 2); if (tilt) x.rotate(-0.2);
-      x.fillStyle = '#B8322A'; x.font = `${Math.round(size * 0.45)}px "${this.FONT}", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText('牌', 0, 1); x.restore();
-      tex.refresh();
-    };
-    make('mg_stamp_guandan', 64, false);
-    make('mg_stampt_guandan', 64, true);
-    make('fair_st24_guandan', 24, false);
   }
 
   helped() {
@@ -171,8 +151,11 @@ export class GuandanScene extends MiniScene {
     if (!this.textures.exists(key)) return c;
     const src = this.textures.get(key).getSourceImage();
     const side = Math.min(src.width, who === 'mimi' ? src.height : Math.round(src.width * 0.9));
-    const im = this.add.image(0, 0, key).setOrigin(0.5, 0).setCrop((src.width - side) / 2, 0, side, side);
-    im.setScale(size / side).setPosition(0, -size / 2);
+    const g20 = this.cache.json.get('data/g20.json') || {};
+    const tr = (g20.travelers || []).find(t => t.code === who);
+    const top = (tr && tr.portrait_top) || 0;   // 头上有发髻的（索菲亚）往下裁一点
+    const im = this.add.image(0, 0, key).setOrigin(0.5, 0).setCrop((src.width - side) / 2, top, side, side);
+    im.setScale(size / side).setPosition(0, -size / 2 - top * size / side);
     c.add(im);
     return c;
   }
@@ -215,7 +198,21 @@ export class GuandanScene extends MiniScene {
     this.drawButtons();
     this.T({ text: (ZH() ? `第 ${level} 关  ` : `Level ${level}  `) + L(this.TX.levels[level - 1]), x: 12, y: 18, size: 12, color: '#FCEBC8', anchor: 'lm', bold: true }).forEach(o => this.ui.add(o));
     sfx(this, 'sfx_card_flip');
-    // 开场白
+    this.hintsLeft = 2;   // 12/21 vv：提示每关只能用 2 次，不然会一直想按
+    const qb = this.add.container(0, 0).setDepth(900);   // 左上角「?」：随时再看规则卡
+    this.button(qb, [10, 32, 22, 20], '?', () => this.rulesCard(level, null), { color: 0x3F6B55, top: 0x5C8A6E });
+    this.ui.add(qb);
+    // 第一次玩这一关：先看规则卡（12/21 vv：没有教学）
+    const key = 'guandan_rules_' + level;
+    if (!this.rec.tutorial[key]) {
+      this.rec.tutorial[key] = true;
+      const r = loadRec(); r.tutorial[key] = true; saveRec(r);
+      this.rulesCard(level, () => this.begin(level));
+    } else this.begin(level);
+  }
+
+  // 开场白，然后开打
+  begin(level) {
     const hi = this.partner === 'mimi' ? this.TX.lines.mimi_hi : this.TX.lines.partner_hi;
     if (level === 3) {
       this.say(3, this.TX.lines.challenge, 2200);
@@ -232,6 +229,49 @@ export class GuandanScene extends MiniScene {
         this.later(800, () => this.nextTurn(0));
       });
     }
+  }
+
+  // ---------- 规则卡：每关第一次玩先看；左上角「?」随时再看（看的时候牌局暂停） ----------
+  rulesCard(level, then) {
+    if (this.rulesOpen) return;
+    this.rulesOpen = true;
+    this.time.paused = true;
+    const RC = this.TX.rules[level - 1];
+    const box = this.add.container(0, 0).setDepth(9000);
+    box.add(this.add.rectangle(0, 0, 640, 360, 0x2A120C, 0.55).setOrigin(0).setInteractive());
+    // 高度照内容算；放在右上角三个按钮下面，不挡它们
+    const nLines = (ZH() ? RC.zh : RC.en).length;
+    const w = 460, h = 44 + nLines * 16 + ((RC.examples || []).length ? 56 : 0) + 46;
+    const x = 300 - w / 2, y = Math.max(96, 196 - h / 2);
+    const g = this.add.graphics();
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 10);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(x, y, w, h, 8);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(x + 6, y + 6, w - 12, h - 12, 6);
+    box.add(g);
+    this.T({ text: (ZH() ? '怎么玩：' : 'How to play: ') + L(this.TX.levels[level - 1]), x: 300, y: y + 22, size: 14, color: '#5A1A12', anchor: 'mm', bold: true }).forEach(o => box.add(o));
+    const lines = ZH() ? RC.zh : RC.en;
+    let ty = y + 44;
+    lines.forEach(t => { this.T({ text: t, x: x + 24, y: ty, size: 10, color: '#4A2414', anchor: 'lm', wrap: w - 48 }).forEach(o => box.add(o)); ty += 16; });
+    // 例子：一排牌型，每个下面写名字
+    const ex = RC.examples || [];
+    const totalW = ex.reduce((a, e) => a + (R.parse(e.cards).length - 1) * SSTEP + SW + 18, -18);
+    let ex0 = Math.round(300 - totalW / 2);
+    ex.forEach(e => {
+      const cs = R.parse(e.cards, 9000);
+      const ww = (cs.length - 1) * SSTEP + SW;
+      cs.forEach((card, i) => box.add(this.cardFace(card, ex0 + i * SSTEP, ty + 6, SW, SH, true)));
+      this.T({ text: L(e.name), x: ex0 + ww / 2, y: ty + 6 + SH + 10, size: 10, color: '#A0461F', anchor: 'mm', bold: true }).forEach(o => box.add(o));
+      ex0 += ww + 18;
+    });
+    const close = () => {
+      if (!this.rulesOpen) return;
+      this.rulesOpen = false;
+      this.time.paused = false;
+      box.destroy();
+      if (then) then();
+    };
+    this.button(box, [300 - 60, y + h - 38, 120, 28], ZH() ? '开始！' : "Let's play!", close);
+    this.input.keyboard.once('keydown-SPACE', close);
   }
 
   count(seat) {
@@ -315,7 +355,7 @@ export class GuandanScene extends MiniScene {
     if (this.out.includes(0)) this.handUi.push(...this.T({ text: this.place(0), x: 320, y: HAND_Y + 20, size: 14, color: '#FFD86A', anchor: 'mm', bold: true }));
   }
   toggle(card) {
-    if (this.turn !== 0 || this.state !== 'PLAYING') return;
+    if (this.turn !== 0 || this.state !== 'PLAYING' || this.rulesOpen) return;
     if (this.selected.has(card.id)) this.selected.delete(card.id); else this.selected.add(card.id);
     sfx(this, 'sfx_click');
     this.drawHand();
@@ -333,7 +373,7 @@ export class GuandanScene extends MiniScene {
     // 第 3 关：不合法、压不过时 Play 是灰的；残局：可以按，按了冒泡泡提示（玩法说明第 1 节）
     const canPlay = this.level === 3 ? !!h : sel.length > 0;
     const canPass = !!this.trick.last;
-    this.button(c, BTN.hint, ZH() ? '提示' : 'Hint', () => this.hint(), { color: 0x3F6B55, top: 0x5C8A6E });
+    this.button(c, BTN.hint, (ZH() ? '提示 ' : 'Hint ') + this.hintsLeft, () => this.hint(), { color: 0x3F6B55, top: 0x5C8A6E, enabled: this.hintsLeft > 0 });
     this.button(c, BTN.sort, ZH() ? '排序' : 'Sort', () => this.resort(), { color: 0x3F6B55, top: 0x5C8A6E });
     this.button(c, BTN.pass, ZH() ? '不出' : 'Pass', () => this.humanPass(), { enabled: canPass });
     this.button(c, BTN.play, ZH() ? '出牌' : 'Play', () => this.humanPlay(), { enabled: canPlay });
@@ -346,6 +386,7 @@ export class GuandanScene extends MiniScene {
     this.drawHand();
   }
   hint() {
+    if (this.hintsLeft <= 0) return;
     const all = R.plays(this.hands[0], this.trick.last);
     let pick = null;
     if (this.trick.last) pick = all.filter(c => !R.isBomb(c.h)).sort((a, b) => a.h.v - b.h.v)[0] || all.sort((a, b) => R.power(a.h) - R.power(b.h))[0];
@@ -355,6 +396,7 @@ export class GuandanScene extends MiniScene {
       pick = all.filter(c => !R.isBomb(c.h)).sort((a, b) => b.cards.length - a.cards.length || (a.cards.some(R.isWild) - b.cards.some(R.isWild)))[0] || pick;
     }
     if (!pick) { this.say(2, { en: 'Nothing beats it. Pass!', zh: '压不过，不出吧！' }, 1600); return; }
+    this.hintsLeft--;
     this.selected = new Set(pick.cards.map(c => c.id));
     this.drawHand();
     this.drawButtons();

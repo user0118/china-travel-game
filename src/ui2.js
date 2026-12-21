@@ -500,13 +500,13 @@ export const Ui2Mixin = {
   },
 
   // 选项：按钮叠在对话框右上方
-  showChoose2(options) {
+  showChoose2(options, prompt) {
     this.clearUI();
     this.mode = 'choice';
     this.choiceGo = [];
     const D = this.W.dialog2, C2 = D.choices;
     const [bx, by] = D.bottom_box.rect;
-    const { items } = this.drawLine2({ speaker: 'mimi', face: 'curious', text: { en: 'What will you do?', zh: '你要怎么做？' } }, 0, false);
+    const { items } = this.drawLine2({ speaker: 'mimi', face: 'curious', text: prompt || { en: 'What will you do?', zh: '你要怎么做？' } }, 0, false);
     this.ui.add(items);
     const n = options.length;
     options.forEach((o, i) => {
