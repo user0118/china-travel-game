@@ -61,6 +61,7 @@
   ],
   "zones": {
     "sh-border": {
+      "exit": { "x": 320, "feet": 262, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
       "_说明": "SH-0 边检大厅（shanghai_v1）。点中间柜台的边检民警 → 边检界面（交护照 → 盖章）→ 免签揭晓 → 机场。 B 的布局里没有 floor_polygon，能走的地面先写在 floor（A 按背景图画的，B 可以改）。",
       "stage": "sh0_border_hall",
       "enter": "sh-arrive",
@@ -119,6 +120,7 @@
       ]
     },
     "sh-airport": {
+      "exit": { "x": 310, "feet": 246, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
       "_说明": "SH-1 浦东到达厅（scenes_v1 的 sh1_airport）。服务台开钱包 → 服务卡 sh-c1 → 便利店扫码付款 → 往右走出去坐地铁。",
       "stage": "sh1_airport",
       "enter": "sh-airport-arrive",
@@ -160,6 +162,7 @@
       "enter": "sh-metro-1"
     },
     "sh-yuyuan": {
+      "exit": { "x": 300, "feet": 228, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
       "_说明": "SH-2 豫园（scenes_v1 的 sh2_yuyuan）。年货摊买东西 → 小票 → 大殿前（原湖心亭）揭晓 + 拜年话 → 去地铁站退税。天上的羊灯笼可以点。",
       "stage": "sh2_yuyuan",
       "enter": "sh-yuyuan",
@@ -202,6 +205,7 @@
       ]
     },
     "sh-taxrefund": {
+      "exit": { "x": 330, "feet": 246, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
       "_说明": "SH-3 地铁站退税点（shanghai_v1）。点右边柜台的工作人员 → 退税单（现金 / 刷卡）→ 揭晓 sh-q7 → 徽章 → 北京。退税地点和金额等 C 核实。 B 的布局里没有 floor_polygon，能走的地面先写在 floor（A 按背景图画的，B 可以改）。",
       "stage": "sh3_metro_taxrefund",
       "enter": "sh-taxrefund-arrive",

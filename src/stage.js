@@ -313,6 +313,14 @@ export const StageMixin = {
     const p = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     const n = this.npcAtPoint(p.x, p.y);
     if (n) return this.approach(n);
+    // 点出口光圈：直接走过去（不被路人挡住），到了就进下一段（12/21 出口）
+    const e = this.exitTo && this.zone.exit;
+    if (e && Math.hypot(p.x - e.x, p.y - e.feet) < 30) {
+      this.pA.goal = { x: e.x, feet: e.feet };
+      this.pA.onArrive = () => this.leaveByExit();
+      this.flashClick(e.x, e.feet);
+      return;
+    }
     if (this.onFloor(p.x, p.y)) {
       this.pA.goal = { x: p.x, feet: p.y };
       this.pA.onArrive = null;

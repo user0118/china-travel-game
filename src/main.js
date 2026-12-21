@@ -845,7 +845,32 @@ class ZoneScene extends Phaser.Scene {
     if (dir) this.checkSpots();
   }
 
+  // 出口亮起来：HUD 写「逛够了就往前走」，地上的 HERE 光圈指着出口
+  openExit(to) {
+    this.exitTo = to;
+    const e = this.zone.exit;
+    this.S.hud.goal = "Look around, then walk on ▶";
+    this.S.hud.target = { x: e.x, y: e.feet };
+    this.drawHud();
+    this.placeMarker();
+  }
+
+  leaveByExit() {
+    if (!this.exitTo) return;
+    const to = this.exitTo;
+    this.exitTo = null;
+    this.goto(to);
+    // 选了「先跟旅伴聊」：聊完 goto 会再走一次；选「继续走」就直接换场景。万一没走成，出口留着
+    if (!this.leaving) this.exitTo = to;
+  }
+
   checkSpots() {
+    // 走到出口光圈 → 进下一段
+    if (this.exitTo && this.zone.exit) {
+      const e = this.zone.exit;
+      const px = this.pA ? this.pA.x : this.player.x, pf = this.pA ? this.pA.feet : this.player.y;
+      if (Math.hypot(px - e.x, pf - e.feet) < 26) return this.leaveByExit();
+    }
     const { x, y } = this.player;
     // 触发点：走进去自动播放对话
     const spots = this.zone.spots || [];
@@ -980,7 +1005,11 @@ class ZoneScene extends Phaser.Scene {
       this.placeMarker();
       return this.next();
     }
-    if (s.goto) { this.endDialogue(); return this.goto(s.goto); }
+    if (s.goto) {
+      // 12/21 vv：舞台场景剧情走完先不换场景 —— 出口亮起来，玩家可以继续逛、再跟人聊，走到出口才进下一段
+      if (this.stage && this.zone.exit && !this.stage.fixed && !s.now) { this.endDialogue(); return this.openExit(s.goto); }
+      this.endDialogue(); return this.goto(s.goto);
+    }
     if (s.run) return this.play(s.run, this.onDialogueDone);
     // B 的新界面（src/ui2.js）
     if (this.W.ui2) {
@@ -1554,7 +1583,9 @@ function injectG20(world, g) {
     const dx = t.side === 'right' ? 46 : -46;
     st.stops = { ...(st.stops || {}), [stop]: { player: [t.x + dx, t.feet + 4], player_face: dx > 0 ? 5 : 9, mimi: [t.x + dx * 2, t.feet + 8], mimi_face: 0 } };
     if (st.keep_clear) st.keep_clear.push({ x: t.x + dx, feet: t.feet + 4, r: 30 });
-    z.npcs = [...(z.npcs || []), { id: t.id, talk: [{ unless: t.id, dialogue: t.id }, { dialogue: t.id + '-again' }] }];
+    // 第一次：自我介绍 → 选话题 → 出题；帮过以后再找：新年小测验（每人一道，12/21）；都玩过了：一句新年问候
+    const bonus = ((g.dialogues || {})[t.id + '-offer'] || (world.dialogues || {})[t.id + '-offer']) ? [{ if: t.id, unless: t.id + '-bonus', dialogue: t.id + '-offer' }] : [];
+    z.npcs = [...(z.npcs || []), { id: t.id, talk: [{ unless: t.id, dialogue: t.id }, ...bonus, { dialogue: t.id + '-again' }] }];
   });
 }
 

@@ -1,6 +1,6 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。 12/21 晚：闲聊话题换成 ChatGPT 草稿（A 改短）；帮过旅伴后再找他们，会问要不要玩「新年小测验」（g20-bq-*，每人一道，待 C 核对）。",
   "sprites": {
     "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
     "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
@@ -354,8 +354,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "Nervous after landing?",
+              "zh": "落地紧张吗？"
             },
             "unless": "g20-jp-t1",
             "set": "g20-jp-t1",
@@ -363,8 +363,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "What's in your first aid kit?",
+              "zh": "你的急救包里有什么？"
             },
             "unless": "g20-jp-t2",
             "set": "g20-jp-t2",
@@ -384,8 +384,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Yes! I landed an hour ago. Everything here is so big!",
-          "zh": "对！一小时前刚落地。这里什么都好大！"
+          "en": "I checked my pulse after landing. The baggage belt looked calmer than me!",
+          "zh": "我落地后还测了一下脉搏。行李转盘都比我淡定！"
         }
       },
       {
@@ -396,8 +396,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Only the airport coffee so far. Tomorrow: soup dumplings!",
-          "zh": "目前只喝了机场的咖啡。明天要吃小笼包！"
+          "en": "Water, a snack, and a quiet corner. Even nursing students need a reboot.",
+          "zh": "水、零食，再加一个安静的角落。护理系学生也需要重启一下。"
         }
       },
       {
@@ -478,8 +478,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "Any lantern riddles yet?",
+              "zh": "猜灯谜了吗？"
             },
             "unless": "g20-us-t1",
             "set": "g20-us-t1",
@@ -487,8 +487,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "Talking to the koi?",
+              "zh": "你在跟锦鲤说话？"
             },
             "unless": "g20-us-t2",
             "set": "g20-us-t2",
@@ -508,8 +508,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "My third time! But my first Spring Festival here.",
-          "zh": "第三次了！不过是第一次在这儿过春节。"
+          "en": "I taught riddles for years. Now these lanterns are giving me homework!",
+          "zh": "我教了好多年谜语，这下灯笼给我布置作业了！"
         }
       },
       {
@@ -520,8 +520,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "These lanterns! I took 200 photos already.",
-          "zh": "这些灯！我已经拍了 200 张照片。"
+          "en": "That koi ignored my lecture on patience. I may have lost my best student.",
+          "zh": "那条锦鲤完全不听我讲耐心。我可能失去了最好的学生。"
         }
       },
       {
@@ -602,8 +602,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "What are you recording?",
+              "zh": "你在录什么？"
             },
             "unless": "g20-gb-t1",
             "set": "g20-gb-t1",
@@ -611,8 +611,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "Got a good photo?",
+              "zh": "拍到好照片了吗？"
             },
             "unless": "g20-gb-t2",
             "set": "g20-gb-t2",
@@ -632,8 +632,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "First time! My blog readers told me to come at New Year.",
-          "zh": "第一次！博客读者叫我过年来。"
+          "en": "My mic caught drums, street sellers, and my stomach asking for a speaking role.",
+          "zh": "我的麦克风录到了鼓声、叫卖声，还有我的肚子想加戏。"
         }
       },
       {
@@ -644,8 +644,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "Candied hawthorn! Sweet, sour, and very sticky.",
-          "zh": "糖葫芦！又甜又酸，还特别粘。"
+          "en": "The red couplets framed my shot. A candied haw made a perfect tiny sun.",
+          "zh": "红春联正好当画框，一串糖葫芦像个小太阳。"
         }
       },
       {
@@ -726,8 +726,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "What are you sketching?",
+              "zh": "你在画什么？"
             },
             "unless": "g20-de-t1",
             "set": "g20-de-t1",
@@ -735,8 +735,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "Would you change anything?",
+              "zh": "你会改哪里吗？"
             },
             "unless": "g20-de-t2",
             "set": "g20-de-t2",
@@ -756,8 +756,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Yes! I came to see old gates and courtyards.",
-          "zh": "对！我来看老城门和四合院。"
+          "en": "This gate! Its roof has more layers than my design notes.",
+          "zh": "这座门！它的屋顶比我的设计笔记还多层。"
         }
       },
       {
@@ -768,8 +768,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "I sketched this gate for an hour. Look at that roof!",
-          "zh": "我对着这座门画了一个小时。你看那屋顶！"
+          "en": "Not a thing. This gate keeps my proportions honest. I need a bigger ruler!",
+          "zh": "一点都不改。这座门让我的比例老实了。我得换把更长的尺子！"
         }
       },
       {
@@ -850,8 +850,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "Found a pattern yet?",
+              "zh": "找到规律了吗？"
             },
             "unless": "g20-in-t1",
             "set": "g20-in-t1",
@@ -859,8 +859,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "Why join the longest line?",
+              "zh": "为什么排最长的队？"
             },
             "unless": "g20-in-t2",
             "set": "g20-in-t2",
@@ -880,8 +880,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Second time. Last time was work. This time, just fun!",
-          "zh": "第二次了。上次是出差，这次纯玩！"
+          "en": "I searched the lights for a pattern. The only bug was my phone battery.",
+          "zh": "我想从灯里找规律，结果唯一的 Bug 是手机没电了。"
         }
       },
       {
@@ -892,8 +892,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "A sugar painting of a dragon! I almost didn't eat it.",
-          "zh": "一个画成龙的糖画！我都舍不得吃。"
+          "en": "I followed the longest line and found a snack, not a software error.",
+          "zh": "我跟着最长的队排，找到的是小吃，不是软件错误。"
         }
       },
       {
@@ -974,8 +974,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "Any photo tricks?",
+              "zh": "有什么拍照技巧？"
             },
             "unless": "g20-mx-t1",
             "set": "g20-mx-t1",
@@ -983,8 +983,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "Best food shot today?",
+              "zh": "今天最上镜的是什么？"
             },
             "unless": "g20-mx-t2",
             "set": "g20-mx-t2",
@@ -1004,8 +1004,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Yes! I'm shooting food photos for a magazine.",
-          "zh": "对！我在给杂志拍美食照片。"
+          "en": "I use a lantern as a softbox. One tangyuan rolled into my shot uninvited!",
+          "zh": "我拿灯笼当柔光箱。结果一颗汤圆不请自来，滚进了镜头！"
         }
       },
       {
@@ -1016,8 +1016,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Hotpot! My camera lens is still foggy.",
-          "zh": "火锅！我的镜头到现在还是雾的。"
+          "en": "Chili oil! It caught the light so well, my camera almost asked for a taste.",
+          "zh": "辣椒油！反光太漂亮了，我的相机都想尝一口。"
         }
       },
       {
@@ -1098,8 +1098,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "Anything feel familiar?",
+              "zh": "有没有觉得眼熟的？"
             },
             "unless": "g20-id-t1",
             "set": "g20-id-t1",
@@ -1107,8 +1107,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "What are you photographing?",
+              "zh": "你在拍什么？"
             },
             "unless": "g20-id-t2",
             "set": "g20-id-t2",
@@ -1128,8 +1128,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "First time! My classmate invited me for Spring Festival.",
-          "zh": "第一次！同学请我来过春节。"
+          "en": "Sticky rice cake! At home we call it kue keranjang. Same happy chew.",
+          "zh": "年糕！在我们那儿叫 kue keranjang，一样软糯开心。"
         }
       },
       {
@@ -1140,8 +1140,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "Beef ball soup! It reminds me of bakso back home.",
-          "zh": "牛肉丸汤！让我想起家乡的 bakso 肉丸汤。"
+          "en": "These carved shop signs. They look like tiny comics! My classmate will love them.",
+          "zh": "这些雕花招牌，像一幅幅迷你漫画！我同学肯定喜欢。"
         }
       },
       {
@@ -1222,8 +1222,8 @@
         "choose": [
           {
             "label": {
-              "en": "First time in China?",
-              "zh": "第一次来中国吗？"
+              "en": "Smell anything good?",
+              "zh": "闻到什么好东西？"
             },
             "unless": "g20-br-t1",
             "set": "g20-br-t1",
@@ -1231,8 +1231,8 @@
           },
           {
             "label": {
-              "en": "Tried anything fun here?",
-              "zh": "在这儿玩到什么了？"
+              "en": "Cooking anything new?",
+              "zh": "想做什么新菜？"
             },
             "unless": "g20-br-t2",
             "set": "g20-br-t2",
@@ -1252,8 +1252,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Yes! I came to learn Chaoshan cooking.",
-          "zh": "对！我来学潮汕菜。"
+          "en": "Dried citrus peel. It smells like a dessert idea hiding in plain sight.",
+          "zh": "陈皮！闻起来像一个藏在眼前的甜品点子。"
         }
       },
       {
@@ -1264,8 +1264,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "I watched the owner beat beef by hand. What rhythm!",
-          "zh": "我看老板用手捶牛肉，节奏感好强！"
+          "en": "Chaoshan rice rolls with Brazilian herbs. Silky meets fresh!",
+          "zh": "潮汕肠粉配巴西香草，嫩滑遇上清香！"
         }
       },
       {
@@ -1345,6 +1345,438 @@
           "en": "Okay! Off we go.",
           "zh": "好！我们走吧。"
         }
+      }
+    ],
+    "g20-jp-offer": [
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Want to guess something about New Year in Japan?",
+          "zh": "要不要猜猜日本新年的事？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Yuki's quiz?",
+          "zh": "玩由纪的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-jp-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-jp-again"
+          }
+        ]
+      }
+    ],
+    "g20-jp-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-jp"
+      },
+      {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "Now you know! Try osechi if you visit Japan at New Year.",
+          "zh": "现在你知道啦！新年去日本可以尝尝年菜。"
+        }
+      },
+      {
+        "set": "g20-jp-bonus"
+      }
+    ],
+    "g20-us-offer": [
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Pop quiz, teacher style! Want to try one about American food?",
+          "zh": "老师式随堂测验！要不要猜一道美国美食题？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play James's quiz?",
+          "zh": "玩詹姆斯的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-us-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-us-again"
+          }
+        ]
+      }
+    ],
+    "g20-us-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-us"
+      },
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "Ha! I'll tell my old students that one.",
+          "zh": "哈！这道题我要讲给以前的学生听。"
+        }
+      },
+      {
+        "set": "g20-us-bonus"
+      }
+    ],
+    "g20-gb-offer": [
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Here's one for my blog. Guess a New Year custom from Britain?",
+          "zh": "我博客的一道题：猜猜英国的新年习俗？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Oliver's quiz?",
+          "zh": "玩奥利弗的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-gb-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-gb-again"
+          }
+        ]
+      }
+    ],
+    "g20-gb-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-gb"
+      },
+      {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "Maybe I'll bring coal to my next host family!",
+          "zh": "下次去寄宿家庭，我也带块煤！"
+        }
+      },
+      {
+        "set": "g20-gb-bonus"
+      }
+    ],
+    "g20-de-offer": [
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Want to guess what Berlin eats on New Year's Eve?",
+          "zh": "猜猜柏林人跨年夜吃什么？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Lena's quiz?",
+          "zh": "玩莉娜的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-de-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-de-again"
+          }
+        ]
+      }
+    ],
+    "g20-de-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-de"
+      },
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "Come to Berlin for New Year's Eve and try one!",
+          "zh": "跨年夜来柏林尝一个吧！"
+        }
+      },
+      {
+        "set": "g20-de-bonus"
+      }
+    ],
+    "g20-in-offer": [
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "We have a January festival with sweets too. Want to guess?",
+          "zh": "我们一月也有个吃甜点的节日，猜猜看？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Arjun's quiz?",
+          "zh": "玩阿琼的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-in-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-in-again"
+          }
+        ]
+      }
+    ],
+    "g20-in-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-in"
+      },
+      {
+        "speaker": "g20-in",
+        "text": {
+          "en": "Eat sweet, speak sweet! Happy New Year!",
+          "zh": "吃甜的，说甜话！新年快乐！"
+        }
+      },
+      {
+        "set": "g20-in-bonus"
+      }
+    ],
+    "g20-mx-offer": [
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "Want to guess a Mexican January bread game?",
+          "zh": "猜一个墨西哥一月的面包小游戏？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Sofía's quiz?",
+          "zh": "玩索菲亚的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-mx-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-mx-again"
+          }
+        ]
+      }
+    ],
+    "g20-mx-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-mx"
+      },
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "If you ever find the figure, you owe me tamales!",
+          "zh": "要是你吃到小人偶，可要请我吃 tamales！"
+        }
+      },
+      {
+        "set": "g20-mx-bonus"
+      }
+    ],
+    "g20-id-offer": [
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "In Indonesia, New Year has a special last dish. Want to guess?",
+          "zh": "印尼过年最后还有一道特别的菜，猜猜看？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Putri's quiz?",
+          "zh": "玩普特丽的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-id-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-id-again"
+          }
+        ]
+      }
+    ],
+    "g20-id-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-id"
+      },
+      {
+        "speaker": "g20-id",
+        "text": {
+          "en": "Come to Indonesia for Cap Go Meh someday!",
+          "zh": "哪天来印尼过 Cap Go Meh 吧！"
+        }
+      },
+      {
+        "set": "g20-id-bonus"
+      }
+    ],
+    "g20-br-offer": [
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "I'm from São Paulo. Want a G20 question about Brazil?",
+          "zh": "我是圣保罗人。来道巴西的 G20 题？"
+        }
+      },
+      {
+        "prompt": {
+          "en": "Play Lucas's quiz?",
+          "zh": "玩卢卡斯的小测验？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Sure, quiz me!",
+              "zh": "好，考考我！"
+            },
+            "run": "g20-br-bonus"
+          },
+          {
+            "label": {
+              "en": "Maybe later.",
+              "zh": "下次吧。"
+            },
+            "run": "g20-br-again"
+          }
+        ]
+      }
+    ],
+    "g20-br-bonus": [
+      {
+        "speaker": "mimi",
+        "face": "curious",
+        "text": {
+          "en": "Ooh, a quiz! Let's think.",
+          "zh": "哦，小测验！想一想。"
+        }
+      },
+      {
+        "quiz": "g20-bq-br"
+      },
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Rio! Remember it for your G20 quiz!",
+          "zh": "里约！G20 题记住啦！"
+        }
+      },
+      {
+        "set": "g20-br-bonus"
       }
     ]
   },
@@ -1628,6 +2060,294 @@
           "open before New Year.": "native to China."
         }
       }
+    },
+    "g20-bq-jp": {
+      "question": {
+        "en": "Is osechi cooked fresh on New Year's Day?",
+        "zh": "年菜 Osechi是新年当天现做的吗？"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "False. Osechi is made before New Year and packed in boxes, so families can eat it for days without cooking.",
+        "zh": "假的。年菜 Osechi 在新年前就做好、装进套盒，新年头几天全家都吃，不用再下厨。"
+      },
+      "source": {
+        "name": "Japan National Tourism Organization (JNTO): New Year in Japan",
+        "url": "https://www.japan.travel/en/us/blog/new-years-in-japan/",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Osechi cooked fresh?",
+        "zh": "年菜当天现做？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Yuki's New Year quiz",
+          "\"Train tickets?": "\"Osechi is cooked",
+          "Station window only.\"": "fresh on New Year's day.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Yuki asked: is osechi cooked fresh",
+          "open before New Year.": "on New Year's Day?"
+        }
+      }
+    },
+    "g20-bq-us": {
+      "question": {
+        "en": "Were fortune cookies invented in ancient China?",
+        "zh": "幸运饼干是中国古代发明的吗？"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "False! Fortune cookies grew popular in the US. Historians link them to Japanese bakers in California. They're rare in China!",
+        "zh": "假的！幸运饼干是在美国流行起来的，史学家追溯到加州的日本糕点师。在中国反而很少见！"
+      },
+      "source": {
+        "name": "Smithsonian National Museum of American History: origins of the fortune cookie",
+        "url": "https://americanhistory.si.edu/explore/stories/origins-fortune-cookie",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Fortune cookies from China?",
+        "zh": "幸运饼干来自中国？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "James's New Year quiz",
+          "\"Train tickets?": "\"Fortune cookies were",
+          "Station window only.\"": "invented in ancient China.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "James asked: were fortune cookies",
+          "open before New Year.": "invented in ancient China?"
+        }
+      }
+    },
+    "g20-bq-gb": {
+      "question": {
+        "en": "In Scotland, the first New Year visitor brings coal.",
+        "zh": "在苏格兰，新年第一位进门的客人要带煤块。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "True! It's called first-footing. The first guest after midnight brings coal for warmth, or shortbread, for good luck.",
+        "zh": "真的！这叫 first-footing。午夜后第一位进门的客人带煤块（象征温暖）或酥饼，带来好运。"
+      },
+      "source": {
+        "name": "Scotland.org (Scottish Government): Hogmanay",
+        "url": "https://www.scotland.org/events/hogmanay",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Coal for New Year?",
+        "zh": "新年带煤块？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Oliver's New Year quiz",
+          "\"Train tickets?": "\"The first New Year",
+          "Station window only.\"": "visitor brings coal.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Oliver said: in Scotland, the first",
+          "on 12306 with a passport.": "New Year visitor brings coal."
+        }
+      }
+    },
+    "g20-bq-de": {
+      "question": {
+        "en": "Is a Berlin Pfannkuchen a flat pancake?",
+        "zh": "柏林的 Pfannkuchen是薄煎饼吗？"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "False! In Berlin, a Pfannkuchen is a round, jam-filled doughnut. Berliners love them on New Year's Eve.",
+        "zh": "假的！在柏林，Pfannkuchen 是圆圆的夹果酱炸面包圈。柏林人跨年夜特别爱吃。"
+      },
+      "source": {
+        "name": "berlin.de: Berlin specialties",
+        "url": "https://www.berlin.de/en/tourism/insider-tips/5150899-5766508-berlin-specialties-must-try.en.html",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Pfannkuchen a pancake?",
+        "zh": "Pfannkuchen 是煎饼？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Lena's New Year quiz",
+          "\"Train tickets?": "\"A Berlin Pfannkuchen",
+          "Station window only.\"": "is a flat pancake.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Lena asked: is a Berlin Pfannkuchen",
+          "open before New Year.": "a flat pancake?"
+        }
+      }
+    },
+    "g20-bq-in": {
+      "question": {
+        "en": "Tilgul sweets are made of sesame and jaggery.",
+        "zh": "Tilgul 甜点是用芝麻和粗糖做的。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "True. For Makar Sankranti in January, families in Maharashtra share tilgul made of sesame and jaggery, a kind of raw cane sugar.",
+        "zh": "真的。一月的 Makar Sankranti 节，马哈拉施特拉邦的家庭互送 Tilgul，用芝麻和粗糖（jaggery）做成。"
+      },
+      "source": {
+        "name": "Incredible India (Ministry of Tourism): Makar Sankranti",
+        "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/makar-sankranti",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Tilgul made of sesame?",
+        "zh": "Tilgul 是芝麻做的？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Arjun's New Year quiz",
+          "\"Train tickets?": "\"Tilgul sweets are made",
+          "Station window only.\"": "of sesame and jaggery.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Arjun said: tilgul sweets are made",
+          "on 12306 with a passport.": "of sesame and jaggery."
+        }
+      }
+    },
+    "g20-bq-mx": {
+      "question": {
+        "en": "Find the figure in the Rosca de Reyes, then host tamales.",
+        "zh": "吃到国王面包里的小人偶，就要请大家吃 tamales。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "True! On January 6, families share a Rosca de Reyes. Whoever finds the tiny figure inside hosts a tamale party on February 2.",
+        "zh": "真的！1 月 6 日全家分吃国王面包 Rosca de Reyes，吃到里面小人偶的人，2 月 2 日要请大家吃 tamales（玉米粽）。"
+      },
+      "source": {
+        "name": "Gobierno de México (SIAP): Rosca de Reyes",
+        "url": "https://www.gob.mx/siap/articulos/conoces-el-origen-y-significado-de-la-rosca-de-reyes?idiom=es",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Rosca figure means tamales?",
+        "zh": "面包人偶要请客？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Sofía's New Year quiz",
+          "\"Train tickets?": "\"Find the figure in the",
+          "Station window only.\"": "Rosca? Host tamales!\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Sofía said: find the figure in the",
+          "on 12306 with a passport.": "Rosca de Reyes, then host tamales."
+        }
+      }
+    },
+    "g20-bq-id": {
+      "question": {
+        "en": "Lontong Cap Go Meh is eaten on the 15th night of New Year.",
+        "zh": "Lontong Cap Go Meh是正月十五吃的。"
+      },
+      "answer": true,
+      "explanation": {
+        "en": "True! Cap Go Meh means the 15th night in Hokkien. Chinese-Indonesian families eat rice cakes with Javanese-style dishes.",
+        "zh": "真的！Cap Go Meh 就是闽南话的「十五暝」，正月十五。印尼华人把米糕配上爪哇风味的菜一起吃。"
+      },
+      "source": {
+        "name": "Indonesia Travel (Ministry of Tourism): Lontong Cap Go Meh",
+        "url": "https://www.indonesia.travel/id/id/travel-ideas/gastronomy/the-scrumptious-story-of-lontong-cap-go-meh",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "Cap Go Meh on day 15?",
+        "zh": "Cap Go Meh 是十五？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_true",
+        "claimText": {
+          "From your check list": "Putri's New Year quiz",
+          "\"Train tickets?": "\"Lontong Cap Go Meh is",
+          "Station window only.\"": "for the 15th night.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: you can buy train tickets": "Putri said: Lontong Cap Go Meh is",
+          "on 12306 with a passport.": "eaten on the 15th night of New Year."
+        }
+      }
+    },
+    "g20-bq-br": {
+      "question": {
+        "en": "Was the 2024 G20 summit held in São Paulo?",
+        "zh": "2024 年的 G20 峰会是在圣保罗开的吗？"
+      },
+      "answer": false,
+      "explanation": {
+        "en": "False. Brazil hosted the 2024 G20 Leaders' Summit in Rio de Janeiro, on November 18 to 19.",
+        "zh": "假的。2024 年巴西主办的 G20 领导人峰会在里约热内卢举行，11 月 18 日至 19 日。"
+      },
+      "source": {
+        "name": "Gov.br G20 Brasil: Rio 2024 summit",
+        "url": "https://www.gov.br/g20/pt-br/sobre-o-g20/cupula-rio-2024",
+        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+      },
+      "short": {
+        "en": "2024 G20 in São Paulo?",
+        "zh": "2024 G20 在圣保罗？"
+      },
+      "g20": true,
+      "bonus": true,
+      "card": {
+        "claim": "claim_train",
+        "reveal": "reveal_false",
+        "claimText": {
+          "From your check list": "Lucas's New Year quiz",
+          "\"Train tickets?": "\"Brazil held the 2024",
+          "Station window only.\"": "G20 in São Paulo.\"",
+          "Seen on #ChinaTravel": "A G20 travel buddy"
+        },
+        "revealText": {
+          "A post says: Beijing's temple fairs": "Lucas asked: was the 2024 G20 summit",
+          "open before New Year.": "held in São Paulo?"
+        }
+      }
     }
   },
   "zh": {
@@ -1690,7 +2410,63 @@
     "\"Chili peppers are native to China.\"": "\"辣椒是中国本土的作物。\"",
     "Sofía heard: chili peppers are native to China.": "索菲亚听说：辣椒是中国本土的作物。",
     "Source: Xinhua, Dec 14, 2026": "来源：新华社，2026 年 12 月 14 日",
-    "A G20 travel buddy": "G20 旅伴"
+    "A G20 travel buddy": "G20 旅伴",
+    "Yuki's New Year quiz": "由纪的新年小测验",
+    "\"Osechi is cooked": "\"年菜 Osechi 是",
+    "fresh on New Year's day.\"": "新年当天现做的。\"",
+    "\"Osechi is cooked fresh on New Year's day.\"": "\"年菜 Osechi 是新年当天现做的。\"",
+    "Yuki asked: is osechi cooked fresh": "由纪问：年菜 Osechi",
+    "on New Year's Day?": "是新年当天现做的吗？",
+    "Yuki asked: is osechi cooked fresh on New Year's Day?": "由纪问：年菜 Osechi是新年当天现做的吗？",
+    "James's New Year quiz": "詹姆斯的新年小测验",
+    "\"Fortune cookies were": "\"幸运饼干是",
+    "invented in ancient China.\"": "中国古代发明的。\"",
+    "\"Fortune cookies were invented in ancient China.\"": "\"幸运饼干是中国古代发明的。\"",
+    "James asked: were fortune cookies": "詹姆斯问：幸运饼干",
+    "invented in ancient China?": "是中国古代发明的吗？",
+    "James asked: were fortune cookies invented in ancient China?": "詹姆斯问：幸运饼干是中国古代发明的吗？",
+    "Oliver's New Year quiz": "奥利弗的新年小测验",
+    "\"The first New Year": "\"新年第一位进门的",
+    "visitor brings coal.\"": "客人要带煤块。\"",
+    "\"The first New Year visitor brings coal.\"": "\"新年第一位进门的客人要带煤块。\"",
+    "Oliver said: in Scotland, the first": "奥利弗说：在苏格兰，",
+    "New Year visitor brings coal.": "新年第一位进门的客人要带煤块。",
+    "Oliver said: in Scotland, the first New Year visitor brings coal.": "奥利弗说：在苏格兰，新年第一位进门的客人要带煤块。",
+    "Lena's New Year quiz": "莉娜的新年小测验",
+    "\"A Berlin Pfannkuchen": "\"柏林的 Pfannkuchen",
+    "is a flat pancake.\"": "是一张薄煎饼。\"",
+    "\"A Berlin Pfannkuchen is a flat pancake.\"": "\"柏林的 Pfannkuchen是一张薄煎饼。\"",
+    "Lena asked: is a Berlin Pfannkuchen": "莉娜问：柏林的 Pfannkuchen",
+    "a flat pancake?": "是薄煎饼吗？",
+    "Lena asked: is a Berlin Pfannkuchen a flat pancake?": "莉娜问：柏林的 Pfannkuchen是薄煎饼吗？",
+    "Arjun's New Year quiz": "阿琼的新年小测验",
+    "\"Tilgul sweets are made": "\"Tilgul 甜点是用",
+    "of sesame and jaggery.\"": "芝麻和粗糖做的。\"",
+    "\"Tilgul sweets are made of sesame and jaggery.\"": "\"Tilgul 甜点是用芝麻和粗糖做的。\"",
+    "Arjun said: tilgul sweets are made": "阿琼说：Tilgul 甜点",
+    "of sesame and jaggery.": "是用芝麻和粗糖做的。",
+    "Arjun said: tilgul sweets are made of sesame and jaggery.": "阿琼说：Tilgul 甜点是用芝麻和粗糖做的。",
+    "Sofía's New Year quiz": "索菲亚的新年小测验",
+    "\"Find the figure in the": "\"吃到国王面包里的",
+    "Rosca? Host tamales!\"": "小人偶，就要请吃 tamales。\"",
+    "\"Find the figure in the Rosca? Host tamales!\"": "\"吃到国王面包里的小人偶，就要请吃 tamales。\"",
+    "Sofía said: find the figure in the": "索菲亚说：吃到国王面包里的",
+    "Rosca de Reyes, then host tamales.": "小人偶，就要请大家吃 tamales。",
+    "Sofía said: find the figure in the Rosca de Reyes, then host tamales.": "索菲亚说：吃到国王面包里的小人偶，就要请大家吃 tamales。",
+    "Putri's New Year quiz": "普特丽的新年小测验",
+    "\"Lontong Cap Go Meh is": "\"Lontong Cap Go Meh",
+    "for the 15th night.\"": "是正月十五吃的。\"",
+    "\"Lontong Cap Go Meh is for the 15th night.\"": "\"Lontong Cap Go Meh是正月十五吃的。\"",
+    "Putri said: Lontong Cap Go Meh is": "普特丽说：Lontong Cap Go Meh",
+    "eaten on the 15th night of New Year.": "是正月十五吃的。",
+    "Putri said: Lontong Cap Go Meh is eaten on the 15th night of New Year.": "普特丽说：Lontong Cap Go Meh是正月十五吃的。",
+    "Lucas's New Year quiz": "卢卡斯的新年小测验",
+    "\"Brazil held the 2024": "\"巴西 2024 年的 G20",
+    "G20 in São Paulo.\"": "在圣保罗举行。\"",
+    "\"Brazil held the 2024 G20 in São Paulo.\"": "\"巴西 2024 年的 G20在圣保罗举行。\"",
+    "Lucas asked: was the 2024 G20 summit": "卢卡斯问：2024 年的 G20 峰会",
+    "held in São Paulo?": "是在圣保罗开的吗？",
+    "Lucas asked: was the 2024 G20 summit held in São Paulo?": "卢卡斯问：2024 年的 G20 峰会是在圣保罗开的吗？"
   },
   "members": [
     {

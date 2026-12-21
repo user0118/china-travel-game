@@ -689,6 +689,7 @@ export const ZH = {
   // ---------- 地图上的提示 ----------
   'Arrow keys or click: walk   Click someone: talk': '方向键或点地面：走路   点人：说话',
   'HERE': '这里',
+  'Look around, then walk on ▶': '逛一逛，再往前走 ▶',
   'Got it ▶': '知道了 ▶',
   'Next ▶': '下一步 ▶',
   'Continue ▶': '继续 ▶',
