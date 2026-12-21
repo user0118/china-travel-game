@@ -1,6 +1,6 @@
 import { logEvent } from '../playlog.js';
 import { isKeep, sfx, fairMusicOff, setFairMusicOff, miniClickOff, setMiniClickOff } from '../audio.js';
-// 《年好！》年货庙会小游戏：四个游戏共用的东西
+// 《年好！》年货庙会小游戏：五个游戏共用的东西（12/21 加了掼蛋）
 //   素材：assets/minigames_v2.2/（B 12/13 整包），坐标都在 minigames_v2.2_layout.json
 //   规则：Project 里的 小游戏_玩法说明_v2.md；和 README 不一样的地方以 README 为准
 //
@@ -16,7 +16,8 @@ export const GAMES = {
   nian: { name: 'Chase Away Nian', stamp: 'Nian Chaser', scene: 'Nian' },
   lantern: { name: 'Lantern Riddles', stamp: 'Riddle Master', scene: 'Riddle' },
   yingge: { name: 'Yingge Beats', stamp: 'Yingge Star', scene: 'Yingge' },
-  mahjong: { name: 'Mahjong Match', stamp: 'Tile Master', scene: 'Mahjong' }
+  mahjong: { name: 'Mahjong Match', stamp: 'Tile Master', scene: 'Mahjong' },
+  guandan: { name: 'Guandan Table', stamp: 'Card Partner', scene: 'Guandan' }   // 12/21 小游戏 5（掼蛋）
 };
 const GRADES = ['C', 'B', 'A', 'S'];
 

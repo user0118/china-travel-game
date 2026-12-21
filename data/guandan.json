@@ -1,0 +1,54 @@
+{
+  "_说明": "小游戏 5「掼蛋桌」的台词（玩法说明 v1 12/21，B 定方向）。英文 / 中文；改台词只改这个文件。要 C 核对：规则说明、各国牌戏（hometown）、咩咩那句掼蛋流行程度。",
+  "title": { "en": "Guandan Table", "zh": "掼蛋桌" },
+  "intro": {
+    "en": ["Guandan is a team card game: you and your partner sit face to face.", "Play cards of the same type, but higher. Bombs beat everything.", "First to empty your hand wins!"],
+    "zh": ["掼蛋是两两搭档的牌戏：你和搭档面对面坐。", "跟牌要出同样的牌型、更大的牌；炸弹能压所有牌。", "先出完手牌的一方赢！"]
+  },
+  "levels": [
+    { "en": "Learn the Hands", "zh": "学出牌" },
+    { "en": "Bombs Away!", "zh": "炸弹来了" },
+    { "en": "Play a Round", "zh": "打一局" }
+  ],
+  "opponents": {
+    "left": { "en": "Owner", "zh": "老板", "portrait": "assets/chaoshan_v1.2/portraits/portrait_cs_owner_smile.png" },
+    "right": { "en": "Owner's Wife", "zh": "老板娘", "portrait": "assets/chaoshan_v1.2/portraits/portrait_cs_owner_wife_smile.png" }
+  },
+  "lines": {
+    "challenge": { "en": "You helped so many travelers. Now let's see your card skills!", "zh": "你帮了那么多旅客，现在看看你打牌的本事！" },
+    "partner_hi": { "en": "I'm your partner tonight. We sit face to face. Let's win this!", "zh": "今晚我是你的搭档，我们面对面坐。一起赢！" },
+    "mimi_hi": { "en": "Baa! I'll do my best. Don't bomb me!", "zh": "咩！我会加油的。别炸我哦！" },
+    "l1_straight": { "en": "Five in a row is a straight!", "zh": "五张连着的是顺子！" },
+    "l1_full": { "en": "Three of a kind plus a pair: that's a full house.", "zh": "三张一样的加一对：这是三带二。" },
+    "l1_pair": { "en": "Last one: a pair!", "zh": "最后一手：对子！" },
+    "not_hand": { "en": "That's not a hand. Try again!", "zh": "这不是一手牌，再试试！" },
+    "too_small": { "en": "That can't beat it. Try again!", "zh": "压不过哦，再试试！" },
+    "l2_bomb": { "en": "Can't beat three Kings? Bomb it!", "zh": "压不过三个 K？用炸弹！" },
+    "l2_wild": { "en": "The red 2 can be any card. Fill the gap!", "zh": "红桃 2 可以当任何牌，把空缺补上！" },
+    "l2_pass": { "en": "Don't give up! Look for a bomb.", "zh": "别放弃！找找炸弹。" },
+    "partner_bomb": { "en": "Boom! Did you see that?", "zh": "砰！看到没？" },
+    "you_bomb": { "en": "Nice bomb, partner!", "zh": "炸得好，搭档！" },
+    "beat_partner": { "en": "Hey, we're on the same team!", "zh": "喂，我们是一队的！" },
+    "wife_out": { "en": "Sorry, I've been playing this every New Year!", "zh": "不好意思，我每年过年都打！" },
+    "you_out": { "en": "You're out! Let's watch the rest.", "zh": "你出完了！看看剩下的怎么打。" },
+    "jiefeng": { "en": "My partner is out, so I lead now.", "zh": "搭档出完了，接风由我先出。" }
+  },
+  "hometown": {
+    "_说明": "第 3 关结算前，搭档说一句自己国家的牌戏，和掼蛋比一比。待 C 核对：是否真的常见、会不会变成刻板印象；查不到出处的改成「第一次玩掼蛋」那种说法。",
+    "jp": { "en": "At home we play hanafuda, flower cards, at New Year. Guandan is a lot louder!", "zh": "我们过年玩花札，就是花牌。掼蛋热闹多了！" },
+    "us": { "en": "Back home it's poker night. Here, you need a partner. I like that.", "zh": "在家我们玩扑克之夜。这里要有搭档，我喜欢。" },
+    "gb": { "en": "This reminds me of bridge: two teams, partners sitting face to face.", "zh": "这让我想起桥牌：两队，搭档也是面对面坐。" },
+    "de": { "en": "In Germany we play Skat with three people. Four players is more fun!", "zh": "在德国我们玩 Skat，三个人打。四个人更好玩！" },
+    "in": { "en": "We play teen patti at festivals. Guandan has so many more hands to learn!", "zh": "我们过节玩 teen patti。掼蛋要学的牌型多多了！" },
+    "br": { "en": "Truco is a partner game too, but we shout a lot more!", "zh": "Truco 也是搭档打的，不过我们喊得更大声！" },
+    "id": { "en": "We play remi at family gatherings. Bombs are new to me!", "zh": "家里聚会时我们玩 remi。炸弹对我来说可是新鲜事！" },
+    "mx": { "en": "At home we play lotería with the whole family. Cards bring people together.", "zh": "在家我们全家一起玩 lotería。牌让一家人聚在一起。" },
+    "mimi": { "en": "Many families in China love guandan. Baa!", "zh": "中国很多家庭都爱打掼蛋。咩！" }
+  },
+  "results": {
+    "double": { "en": "Double win! You and your partner finished first and second.", "zh": "双上！你和搭档拿了头游、二游。" },
+    "first_third": { "en": "Your team finished first and third.", "zh": "你们队拿了头游和三游。" },
+    "first_last": { "en": "Your team finished first and last.", "zh": "你们队拿了头游和末游。" },
+    "no_first": { "en": "The owners finished first this time. Next time!", "zh": "这次主人家先出完了。下次再来！" }
+  }
+}
