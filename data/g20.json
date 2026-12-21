@@ -1567,8 +1567,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Chinese families in India brought their food too. Want to guess?",
-          "zh": "在印度的华人家庭也带来了他们的菜，猜猜看？"
+          "en": "Remember my friend's story about Kolkata? Guess how they celebrate!",
+          "zh": "还记得我说的加尔各答吗？猜猜他们怎么过春节！"
         }
       },
       {
@@ -1609,8 +1609,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "Come to Bengaluru and I'll buy you Indo-Chinese food!",
-          "zh": "来班加罗尔，我请你吃印式中餐！"
+          "en": "Next Spring Festival, I'm going to Kolkata!",
+          "zh": "明年春节，我要去加尔各答！"
         }
       },
       {
@@ -1928,8 +1928,8 @@
       },
       "answer": false,
       "explanation": {
-        "en": "Kolkata has two Chinatowns, Tiretta Bazaar and Tangra. Every Spring Festival, there are lion dances and fireworks.",
-        "zh": "加尔各答有两处唐人街：老唐人街 Tiretta Bazaar 和新唐人街 Tangra。每年春节都有舞狮和烟花。"
+        "en": "Kolkata has two Chinatowns, Tiretta Bazaar and Tangra. Chinese families there celebrate Spring Festival every year.",
+        "zh": "加尔各答有两处唐人街：老唐人街 Tiretta Bazaar 和新唐人街 Tangra。当地华人每年都过春节。"
       },
       "source": {
         "name": "Incredible India (Ministry of Tourism): Kolkata Chinatown",
@@ -2207,37 +2207,37 @@
     },
     "g20-bq-in": {
       "question": {
-        "en": "Is Gobi Manchurian a dish from China?",
-        "zh": "Gobi Manchurian是从中国传来的菜吗？"
+        "en": "Kolkata's Chinatown has dragon dances at Spring Festival.",
+        "zh": "加尔各答唐人街春节有舞龙。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
-        "en": "False! It was created in India by Chinese-Indian cooks. Indo-Chinese food, like Hakka noodles, is loved all over India.",
-        "zh": "假的！它是印度华人厨师在印度做出来的。像客家面这样的印式中餐，在印度到处都受欢迎。"
+        "en": "True! At Spring Festival, Tiretta Bazaar fills with lanterns, firecrackers, and dragon and lion dances.",
+        "zh": "真的！每到春节，Tiretta Bazaar 挂满灯笼，放鞭炮，还有舞龙舞狮。"
       },
       "source": {
-        "name": "待 C 找来源（印式中餐、Gobi Manchurian 的起源）",
-        "url": "",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "name": "Incredible India (Ministry of Tourism): Kolkata Chinatown",
+        "url": "https://incredibleindia.gov.in/en/west-bengal/kolkata/kolkata-chinatown",
+        "checked": "12/21 vv 选的方向；待 C 核对页面里有舞龙"
       },
       "short": {
-        "en": "Gobi Manchurian from China?",
-        "zh": "印式炸菜花来自中国？"
+        "en": "Dragon dance in Kolkata?",
+        "zh": "加尔各答有舞龙？"
       },
       "g20": true,
       "bonus": true,
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Arjun's New Year quiz",
-          "\"Train tickets?": "\"Gobi Manchurian is a",
-          "Station window only.\"": "dish from China.\"",
+          "\"Train tickets?": "\"Kolkata has dragon dances",
+          "Station window only.\"": "at Spring Festival.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Arjun asked: is Gobi Manchurian",
-          "open before New Year.": "a dish from China?"
+          "A post says: you can buy train tickets": "Arjun said: Kolkata's Chinatown has",
+          "on 12306 with a passport.": "dragon dances at Spring Festival."
         }
       }
     },
@@ -2463,11 +2463,7 @@
     "Lena heard: Berlin city hall stays": "莉娜听说：柏林市政府",
     "out of Spring Festival.": "不参与春节活动。",
     "Lena heard: Berlin city hall stays out of Spring Festival.": "莉娜听说：柏林市政府不参与春节活动。",
-    "\"Gobi Manchurian is a": "\"印式炸菜花 Gobi Manchurian",
-    "dish from China.\"": "是从中国传来的菜。\"",
     "\"Gobi Manchurian is a dish from China.\"": "\"印式炸菜花 Gobi Manchurian是从中国传来的菜。\"",
-    "Arjun asked: is Gobi Manchurian": "阿琼问：Gobi Manchurian",
-    "a dish from China?": "是从中国传来的菜吗？",
     "Arjun asked: is Gobi Manchurian a dish from China?": "阿琼问：Gobi Manchurian是从中国传来的菜吗？",
     "\"Mexico City has a yearly": "\"墨西哥城每年",
     "Spring Festival fair.\"": "都有春节文化节。\"",
@@ -2480,7 +2476,13 @@
     "\"São Paulo put Spring Festival on its calendar.\"": "\"圣保罗把春节列入了城市活动日历。\"",
     "Lucas said: São Paulo added Spring": "卢卡斯说：圣保罗把春节",
     "Festival to its city events calendar.": "列入了城市官方活动日历。",
-    "Lucas said: São Paulo added Spring Festival to its city events calendar.": "卢卡斯说：圣保罗把春节列入了城市官方活动日历。"
+    "Lucas said: São Paulo added Spring Festival to its city events calendar.": "卢卡斯说：圣保罗把春节列入了城市官方活动日历。",
+    "\"Kolkata has dragon dances": "\"加尔各答春节",
+    "at Spring Festival.\"": "有舞龙。\"",
+    "\"Kolkata has dragon dances at Spring Festival.\"": "\"加尔各答春节有舞龙。\"",
+    "Arjun said: Kolkata's Chinatown has": "阿琼说：加尔各答唐人街",
+    "dragon dances at Spring Festival.": "春节有舞龙。",
+    "Arjun said: Kolkata's Chinatown has dragon dances at Spring Festival.": "阿琼说：加尔各答唐人街春节有舞龙。"
   },
   "members": [
     {
