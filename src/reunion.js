@@ -12,7 +12,7 @@ export const REUNION_CODES = ['jp', 'us', 'gb', 'de', 'in', 'mx', 'id', 'br'];
 
 export function preloadReunion(scene) {
   const im = (k, f) => { if (!scene.textures.exists(k)) scene.load.image(k, f); };
-  ['scene_round_table', 'round_table_front', 'scene_fair_next_year'].forEach(k => im('re_' + k, `assets/reunion/${k}.png`));   // vv 12/22 生成
+  ['scene_round_table', 'round_table_front', 'scene_fair_next_year', 'stall'].forEach(k => im('re_' + k, `assets/reunion/${k}.png`));   // vv 12/22 生成
   im('re_p_mimi', 'assets/beijing_v2.2/portraits/portrait_mimi_smile.png');
   REUNION_CODES.forEach(c => {
     im('re_p_' + c, `assets/g20/portraits/portrait_g20_${c}_smile.png`);
@@ -200,26 +200,22 @@ export const ReunionMixin = {
     g.fillStyle(0x7A1E14, 1).fillRect(0, 0, 640, 52).fillStyle(0xC23A2E, 1).fillRect(0, 0, 640, 48).fillStyle(0xF0C04A, 1).fillRect(0, 48, 640, 2);
     T(L(aim.title), 320, 17, 16, '#FCE9B0', 'mm', true);
     T(L(D.result), 320, 37, 12, '#FCEBC8', 'mm');
-    const W = 168, front = [];
-    P.forEach((c, i) => {
-      const cx = 320 + (i - (n - 1) / 2) * 202, x = cx - W / 2, I = D.ideas[c];
-      const b = add(this.add.graphics());
-      b.fillStyle(0x3A1A10, 0.35).fillEllipse(cx, 252, W + 16, 14).fillStyle(0x6E3A20, 1).fillRect(x + 6, 80, 6, 170).fillRect(x + W - 12, 80, 6, 170);
-      const s = add(this.add.image(cx - 30, 214, 're_p_' + c).setOrigin(0.5, 1)); hops.push(s);
-      const f = add(this.add.graphics());
-      f.fillStyle(0x5A2A18, 1).fillRect(x, 208, W, 44).fillStyle(0x8A4A2A, 1).fillRect(x, 208, W, 40).fillStyle(0xB06A3C, 1).fillRect(x - 3, 206, W + 6, 6).fillStyle(0x3A5E38, 1).fillRoundedRect(cx - 56, 219, 112, 20, 5);
-      for (let k = 0; k < 8; k++) { const ax = x - 4 + k * 22; f.fillStyle(k % 2 ? 0xFCEBC8 : 0xB8322A, 1).fillRect(ax, 66, 22, 20).fillCircle(ax + 11, 86, 11); }
-      f.fillStyle(0x7A1E14, 1).fillRect(x - 6, 62, W + 12, 5);
-      add(this.add.image(cx + 44, 209, 're_prop_' + c).setOrigin(0.5, 1));
-      T(L(I.topic), cx, 229, 10, '#FCEBC8', 'mm', true);
-      front.push([cx, x, I]);
+    const front = [];
+    P.forEach((c, i) => {   // 从后往前：影子、人、摊子（柜台挡住身体下半截）、柜台上的小物件
+      const cx = 320 + (i - (n - 1) / 2) * 212, I = D.ideas[c];
+      add(this.add.ellipse(cx, 254, 176, 12, 0x3A1A10, 0.35));
+      hops.push(add(this.add.image(cx - 28, 207, 're_p_' + c).setOrigin(0.5, 1)));
+      add(this.add.image(cx, 52, 're_stall').setOrigin(0.5, 0));
+      add(this.add.image(cx + 35, 207, 're_prop_' + c).setOrigin(0.5, 1));
+      T(L(I.topic), cx, 230, 10, '#FCEBC8', 'mm', true);
+      front.push([cx, I]);
     });
     // 玩家和咩咩来逛
     const walk = (key, x) => { add(this.add.ellipse(x, 256, 44, 8, 0x1E0E0A, 0.32)); hops.push(add(this.add.image(x, 258, key, 0).setOrigin(0.5, 1).setScale(2))); };
-    if (n === 3) { walk('player', 219); walk('mimi', 421); } else if (n === 2) { walk('player', 296); walk('mimi', 344); } else { walk('player', 176); walk('mimi', 464); }
+    if (n === 3) { walk('player', 214); walk('mimi', 426); } else if (n === 2) { walk('player', 60); walk('mimi', 320); } else { walk('player', 176); walk('mimi', 464); }
     const d = add(this.add.graphics());
     d.fillStyle(0x7A3A1C, 1).fillRect(0, 262, 640, 98).fillStyle(0xFCEBC8, 1).fillRect(0, 264, 640, 96);
-    front.forEach(([cx, , I]) => {
+    front.forEach(([cx, I]) => {
       T(L(I.name), cx, 276, 12, '#B8322A', 'mm', true);
       L(I.result).split('\n').forEach((ln, k) => T(ln, cx, 292 + k * 14, 10, '#4A2414'));
     });
