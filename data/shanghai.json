@@ -120,7 +120,10 @@
       ]
     },
     "sh-airport": {
-      "exit": { "x": 310, "feet": 246, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": { "x": 606,
+        "feet": 312,
+        "sign": "To metro",
+        "goal": "Look around, then take the metro ▶", "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
       "_说明": "SH-1 浦东到达厅（scenes_v1 的 sh1_airport）。服务台开钱包 → 服务卡 sh-c1 → 便利店扫码付款 → 往右走出去坐地铁。",
       "stage": "sh1_airport",
       "enter": "sh-airport-arrive",
@@ -597,9 +600,6 @@
         "goal": ""
       },
       {
-        "walkTo": "exit_right"
-      },
-      {
         "goto": "sh-metro-1"
       }
     ],
@@ -683,7 +683,7 @@
         "face": "curious"
       },
       {
-        "raise": "sh-q3"
+        "quiz": "sh-q3"
       },
       {
         "id": "sh-16",
@@ -823,22 +823,10 @@
     ],
     "sh-pavilion": [
       {
-        "id": "sh-17",
         "speaker": "mimi",
         "text": {
-          "en": "Checked!",
-          "zh": "核查完毕！"
-        },
-        "face": "wink"
-      },
-      {
-        "reveal": "sh-q3"
-      },
-      {
-        "speaker": "mimi",
-        "text": {
-          "en": "Checked again! Look around: the shops are open. Most big stores stay open over New Year.",
-          "zh": "再核查一条！你看，店都开着。大部分大商店春节照常营业。"
+          "en": "Checked! Look around: the shops are open. Most big stores stay open over New Year.",
+          "zh": "核查完毕！你看，店都开着。大部分大商店春节照常营业。"
         },
         "face": "wink",
         "id": "sh-17a"

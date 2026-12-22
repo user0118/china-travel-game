@@ -134,7 +134,10 @@
       "enter": "bj-metro-2"
     },
     "bj-fengtai": {
-      "exit": { "x": 320, "feet": 220, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": { "x": 425,
+        "feet": 268,
+        "sign": "Ticket gate",
+        "goal": "Look around, then go to the gate ▶", "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
       "_说明": "BJ-3 北京丰台站（夜）。路线 B（去窗口）先找窗口工作人员买票；两条路线都在检票员这里进站。",
       "stage": "bj3_fengtai",
       "enter": "bj-fengtai-arrive",

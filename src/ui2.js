@@ -603,12 +603,27 @@ export const Ui2Mixin = {
       this.S.guesses[id] = guess;
       logEvent('guess', { id, guess, right: guess === (q.answer === true || q.answer === 'true') });
       if (revealNow) return this.showReveal2(id, q);
+      this.guessNote();
       this.next();
     };
     this.keyChoice = pick;
     this.hot(BTN.claim.True, () => pick(true));
     this.hot(BTN.claim.False, () => pick(false));
     // 12/15：中文模式卡上的字已经整张换成中文（zh_ui.js），下面不再加一行翻译
+  },
+
+  // 先猜、后面才揭晓的题：猜完上面出一条「记下了，稍后揭晓」，不然猜错了像是没有下文（12/22 vv）
+  guessNote() {
+    if (this.guessTip) this.guessTip.destroy();
+    const c = this.u(this.add.container(0, 0).setDepth(100000));
+    const t = this.t2({ text: "Guess saved! We'll find the answer soon.", x: 320, y: 62, size: 12, color: '#FCEBC8', anchor: 'mm', bold: true });
+    const w = Math.ceil(t[0].width) + 28;
+    const g = this.add.graphics();
+    g.fillStyle(0xE9B95E, 1).fillRoundedRect(320 - w / 2 - 1, 48, w + 2, 28, 7);
+    g.fillStyle(0x3F6B55, 1).fillRoundedRect(320 - w / 2, 49, w, 26, 6);
+    c.add([g, ...t]);
+    this.guessTip = c;
+    this.tweens.add({ targets: c, alpha: 0, delay: 2600, duration: 400, onComplete: () => { c.destroy(); if (this.guessTip === c) this.guessTip = null; } });
   },
 
   // 揭晓卡：TRUE / FALSE / 有坑（officially true, but…）；✓ / ✗ 按玩家猜的对错换
