@@ -12,10 +12,11 @@ export const REUNION_CODES = ['jp', 'us', 'gb', 'de', 'in', 'mx', 'id', 'br'];
 
 export function preloadReunion(scene) {
   const im = (k, f) => { if (!scene.textures.exists(k)) scene.load.image(k, f); };
-  im('re_bg', 'assets/chaoshan_v1.2/scenes/scene_ep1_street_bg.png');
+  ['scene_round_table', 'round_table_front', 'scene_fair_next_year'].forEach(k => im('re_' + k, `assets/reunion/${k}.png`));   // vv 12/22 生成
   im('re_p_mimi', 'assets/beijing_v2.2/portraits/portrait_mimi_smile.png');
   REUNION_CODES.forEach(c => {
     im('re_p_' + c, `assets/g20/portraits/portrait_g20_${c}_smile.png`);
+    im('re_prop_' + c, `assets/reunion/prop_${c}.png`);
     im('re_h_' + c, `assets/minigames_v2.2/guandan/heads/head_g20_${c}.png`);
   });
 }
@@ -48,19 +49,16 @@ export const ReunionMixin = {
     if (this.hud) this.hud.setVisible(false);   // 语言按钮、手册按钮会挡住画面
     if (this.mimi) this.mimi.setVisible(false);
     const add = o => { this.ui.add(o); return o; };
-    add(this.add.image(0, 0, 're_bg').setOrigin(0));
-    add(this.add.rectangle(0, 0, 640, 360, 0x2A120C, 0.28).setOrigin(0));
+    add(this.add.image(0, 0, 're_scene_round_table').setOrigin(0));
     const half = Math.ceil(met.length / 2), row = [...met.slice(0, half), 'mimi', ...met.slice(half)];
-    const step = Math.min(92, 536 / Math.max(1, row.length - 1)), at = this.reunionAt = {};
-    const seats = row.map((who, i) => { const dx = (i - (row.length - 1) / 2) * step; return { who, x: Math.round(320 + dx), feet: Math.round(212 + (dx / 268) ** 2 * 44) }; });
+    const step = Math.min(92, 484 / Math.max(1, row.length - 1)), at = this.reunionAt = {};
+    // 身体下缘跟着桌子后面那条弧线走，旁边的人也不会露出裁平的底
+    const seats = row.map((who, i) => { const dx = (i - (row.length - 1) / 2) * step, k = Math.min(1, (Math.abs(dx) + 34) / 295); return { who, x: Math.round(320 + dx), feet: Math.round(259 - 46 * Math.sqrt(1 - k * k)) + 3 }; });
     seats.sort((a, b) => a.feet - b.feet).forEach(({ who, x, feet }) => {
       const s = add(this.add.image(x, feet, who === 'mimi' ? 're_p_mimi' : 're_p_' + who).setOrigin(0.5, 1));
       at[who] = { x, feet, s };
     });
-    const g = add(this.add.graphics());
-    // 圆桌：桌布、桌面、转盘
-    g.fillStyle(0x4A120C, 1).fillEllipse(320, 318, 664, 236).fillStyle(0x8E2A1E, 1).fillEllipse(320, 312, 660, 230);
-    g.fillStyle(0xC23A2E, 1).fillEllipse(320, 307, 652, 222).lineStyle(2, 0xF0C04A, 1).strokeEllipse(320, 307, 626, 206);
+    add(this.add.image(0, 0, 're_round_table_front').setOrigin(0));
   },
 
   hop(who, h = 8) {
@@ -146,18 +144,18 @@ export const ReunionMixin = {
         T(ZH() ? `点一位朋友，听听想法。把 ${max} 个想法放到桌上。` : `Tap a friend to hear an idea. Put ${max} idea${max > 1 ? 's' : ''} on the table.`, 320, 54, 12, '#4A2414');
       }
       // 桌上的卡片
-      const w = 168;
+      const w = 156;
       for (let i = 0; i < max; i++) {
-        const x = 320 + (i - (max - 1) / 2) * (w + 10) - w / 2, c = picked[i];
-        if (!c) { g.fillStyle(0x8E2A1E, 1).fillRoundedRect(x, 262, w, 46, 6).lineStyle(1, 0xF0C04A, 0.7).strokeRoundedRect(x, 262, w, 46, 6); T(String(i + 1), x + w / 2, 285, 16, '#E0897A', 'mm', true); continue; }
+        const x = 320 + (i - (max - 1) / 2) * (w + 8) - w / 2, c = picked[i];
+        if (!c) { g.fillStyle(0x8E2A1E, 1).fillRoundedRect(x, 232, w, 46, 6).lineStyle(1, 0xF0C04A, 0.7).strokeRoundedRect(x, 232, w, 46, 6); T(String(i + 1), x + w / 2, 255, 16, '#E0897A', 'mm', true); continue; }
         const I = D.ideas[c];
-        g.fillStyle(0x4A120C, 1).fillRoundedRect(x + 1, 265, w, 46, 6).fillStyle(0xFCEBC8, 1).fillRoundedRect(x, 262, w, 46, 6);
-        add(this.add.image(x + 5, 265, 're_h_' + c).setOrigin(0));
-        T(L(I.topic), x + 50, 276, 10, '#3A5E38', 'lm', true);
-        T(L(I.name), x + 50, 293, 10, '#4A2414', 'lm', true);
+        g.fillStyle(0x4A120C, 1).fillRoundedRect(x + 1, 235, w, 46, 6).fillStyle(0xFCEBC8, 1).fillRoundedRect(x, 232, w, 46, 6);
+        add(this.add.image(x + 5, 235, 're_h_' + c).setOrigin(0));
+        T(L(I.topic), x + 50, 246, 10, '#3A5E38', 'lm', true);
+        T(L(I.name), x + 50, 263, 10, '#4A2414', 'lm', true);
       }
       const ok = picked.length === max;
-      btn([240, 320, 160, 26], ok ? (ZH() ? '大家同意！' : 'We all agree!') : `${picked.length} / ${max}`, () => {
+      btn([240, 312, 160, 26], ok ? (ZH() ? '大家同意！' : 'We all agree!') : `${picked.length} / ${max}`, () => {
         if (!ok) return;
         this.S.plan = picked.slice();
         logEvent('plan', { detail: picked.join(' ') });
@@ -180,9 +178,9 @@ export const ReunionMixin = {
       g.fillStyle(0x7A3A1C, 1).fillRoundedRect(140, 14, 360, 40, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(142, 16, 356, 36, 7);
       T(ZH() ? '什么最重要？选一个，没有标准答案。' : 'What matters most? There is no wrong answer.', 320, 34, 12, '#4A2414', true);
       D.aims.forEach((a, i) => {
-        const r = [32 + i * 196, 262, 184, 44];
+        const r = [82 + i * 161, 236, 154, 38];
         g.fillStyle(0x4A120C, 1).fillRoundedRect(r[0], r[1] + 3, r[2], r[3], 7).fillStyle(0xF0C04A, 1).fillRoundedRect(...r, 7);
-        T(L(a.label), r[0] + 92, 284, 12, '#5A1A12', true);
+        T(L(a.label), r[0] + 77, 254, 12, '#5A1A12', true);
         this.hot(r, () => { this.S.planAim = a.id; logEvent('plan-aim', { detail: a.id }); this.planResult(met, D, a); }, 0);
       });
       this.needButton = () => {};
@@ -197,7 +195,7 @@ export const ReunionMixin = {
     if (this.mimi) this.mimi.setVisible(false);
     const add = o => { this.ui.add(o); return o; };
     const T = (text, x, y, size, color, anchor = 'mm', bold = false) => add(this.t2({ text, x, y, size, color, anchor, bold }));
-    add(this.add.image(0, -20, 're_bg').setOrigin(0));
+    add(this.add.image(0, -56, 're_scene_fair_next_year').setOrigin(0));
     const P = this.S.plan, n = P.length, g = add(this.add.graphics()), top = add(this.add.container(0, 0)), hops = [];
     g.fillStyle(0x7A1E14, 1).fillRect(0, 0, 640, 52).fillStyle(0xC23A2E, 1).fillRect(0, 0, 640, 48).fillStyle(0xF0C04A, 1).fillRect(0, 48, 640, 2);
     T(L(aim.title), 320, 17, 16, '#FCE9B0', 'mm', true);
@@ -207,11 +205,12 @@ export const ReunionMixin = {
       const cx = 320 + (i - (n - 1) / 2) * 202, x = cx - W / 2, I = D.ideas[c];
       const b = add(this.add.graphics());
       b.fillStyle(0x3A1A10, 0.35).fillEllipse(cx, 252, W + 16, 14).fillStyle(0x6E3A20, 1).fillRect(x + 6, 80, 6, 170).fillRect(x + W - 12, 80, 6, 170);
-      const s = add(this.add.image(cx, 214, 're_p_' + c).setOrigin(0.5, 1)); hops.push(s);
+      const s = add(this.add.image(cx - 30, 214, 're_p_' + c).setOrigin(0.5, 1)); hops.push(s);
       const f = add(this.add.graphics());
       f.fillStyle(0x5A2A18, 1).fillRect(x, 208, W, 44).fillStyle(0x8A4A2A, 1).fillRect(x, 208, W, 40).fillStyle(0xB06A3C, 1).fillRect(x - 3, 206, W + 6, 6).fillStyle(0x3A5E38, 1).fillRoundedRect(cx - 56, 219, 112, 20, 5);
       for (let k = 0; k < 8; k++) { const ax = x - 4 + k * 22; f.fillStyle(k % 2 ? 0xFCEBC8 : 0xB8322A, 1).fillRect(ax, 66, 22, 20).fillCircle(ax + 11, 86, 11); }
       f.fillStyle(0x7A1E14, 1).fillRect(x - 6, 62, W + 12, 5);
+      add(this.add.image(cx + 44, 209, 're_prop_' + c).setOrigin(0.5, 1));
       T(L(I.topic), cx, 229, 10, '#FCEBC8', 'mm', true);
       front.push([cx, x, I]);
     });
