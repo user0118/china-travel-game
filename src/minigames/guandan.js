@@ -2,7 +2,7 @@
 //   座位：你在下（0），老板娘在右（1），搭档在上（2），老板在左（3）；按 0 → 1 → 2 → 3 轮流（逆时针）
 //   搭档只能选主线里帮过的 G20 旅伴；一个都没帮过就是咩咩。对手是潮汕民宿的老板和老板娘
 //   规则在 guandan_rules.js；台词在 data/guandan.json（C 核对）
-//   B 的桌子、扑克牌、木牌还没交：桌子先借麻将桌底图，牌用代码画；印章是照 B 的风格画的占位图（common/stamps/stamp_guandan*.png、hub/stamps/stamp_guandan_24.png），B 交了直接覆盖
+//   素材：B 12/22 guandan_v1（assets/minigames_v2.2/guandan/），坐标照 guandan_v1_layout.json
 
 import { MG, MiniScene, loadRec, saveRec } from './common.js';
 import { sfx } from '../audio.js';
@@ -19,26 +19,41 @@ const PUZZLES = {
   2: { hand: '7♠ 7♥ 7♣ 7♦ 9♣ 10♦ J♠ Q♥ 2♥ 5♠ 5♦', lead: { seat: 3, cards: 'K♠ K♥ K♦ 6♣ 6♦' } }
 };
 
-// 画面位置
+// 画面位置：照 B 的 guandan_v1_layout.json
 const CW = 28, CH = 40, STEP = 18;          // 手牌：一张 28×40，每张露出 18
-const SW = 20, SH = 28, SSTEP = 12;         // 桌上出的牌（小一号）
-const HAND_Y = 304, RAISE = 6;
-const PLATE = { 1: [528, 118], 2: [268, 8], 3: [8, 118] };   // 三个电脑座位的名牌左上角（宽 104 高 54）
-const PILE = { 0: [320, 236], 1: [452, 150], 2: [320, 104], 3: [188, 150] };  // 每家最近一手的中心
-const BTN = { hint: [150, 262, 64, 24], sort: [220, 262, 64, 24], pass: [356, 262, 64, 24], play: [426, 262, 64, 24] };
+const SSTEP = 12;                           // 桌上出的牌：同样大小，每张露出 12
+const HAND_Y = 316, RAISE = 6;
+const SEAT = {
+  1: { frame: [586, 112], plate: [522, 116], name: [552, 127], badge: [564, 140] },   // 老板娘：名牌在头像左边
+  2: { frame: [268, 4], plate: [318, 8], name: [348, 19], badge: [318, 32] },         // 搭档
+  3: { frame: [8, 112], plate: [58, 116], name: [88, 127], badge: [58, 140] }         // 老板
+};
+const PILE = { 0: [320, 232], 1: [430, 170], 2: [320, 116], 3: [210, 170] };  // 每家最近一手的中心
+const BTN = { hint: [72, 276], pass: [252, 276], play: [328, 276], sort: [508, 276] };
+const FX = {   // [图, 一帧多大, 几帧, 每帧毫秒, 抖几像素, 抖多久]
+  s: ['fx_bomb_s_6x64', 64, 6, 70, 2, 150], m: ['fx_bomb_m_6x96', 96, 6, 70, 3, 200],
+  l: ['fx_bomb_l_6x128', 128, 6, 80, 4, 260], king: ['fx_kingbomb_8x160', 160, 8, 90, 6, 400]
+};
+const cardKey = c => (c.r === R.SMALL_JOKER ? 'gd_card_joker_small' : c.r === R.BIG_JOKER ? 'gd_card_joker_big' : `gd_card_${c.s}${R.RANK_TXT(c.r)}`);
 
 export class GuandanScene extends MiniScene {
   constructor() { super('Guandan'); }
 
   preload() {
     MiniScene.loadCommon(this);
-    this.img('gd_table', 'mahjong/scene_mahjong_table_bg.png');   // B 的掼蛋桌交了以后换成 guandan/ 的图
+    this.img('gd_table', 'guandan/scene/scene_guandan_table_bg.png');
+    R.SUITS.forEach(s => { for (let r = 2; r <= 14; r++) { const k = `card_${s}${R.RANK_TXT(r)}`; this.img('gd_' + k, `guandan/cards/${k}.png`); } });
+    ['card_joker_small', 'card_joker_big', 'overlay_wild', 'overlay_hint', 'overlay_dim'].forEach(k => this.img('gd_' + k, `guandan/cards/${k}.png`));
+    ['seat_frame', 'count_badge', 'count_badge_low', 'pass_plaque', 'btn_small_on', 'btn_small_off'].forEach(k => this.img('gd_' + k, `guandan/ui/${k}.png`));
+    CODES.forEach(c => this.img('gd_h_' + c, `guandan/heads/head_g20_${c}.png`));
+    this.img('gd_h_mimi', 'guandan/heads/head_mimi.png');
+    this.img('gd_h_left', 'guandan/heads/head_cs_owner.png');
+    this.img('gd_h_right', 'guandan/heads/head_cs_owner_wife.png');
+    [1, 2, 3].forEach(i => this.img('mg_howto_guandan' + (i - 1), `guandan/howto/howto_guandan_step${i}.png`));
+    Object.values(FX).forEach(([f, size]) => { if (!this.textures.exists('gd_' + f)) this.load.spritesheet('gd_' + f, `${MG}guandan/fx/${f}.png`, { frameWidth: size, frameHeight: size }); });
+    if (!this.textures.exists('gd_plate')) this.load.image('gd_plate', 'assets/beijing_v2.2/ui/layers/name_plate_9slice.png');
     if (!this.cache.json.exists('gd_text')) this.load.json('gd_text', 'data/guandan.json');
     if (!this.cache.json.exists('data/g20.json')) this.load.json('data/g20.json', 'data/g20.json');
-    CODES.forEach(c => { if (!this.textures.exists('gd_p_' + c)) this.load.image('gd_p_' + c, `assets/g20/portraits/portrait_g20_${c}_smile.png`); });
-    if (!this.textures.exists('gd_p_mimi')) this.load.image('gd_p_mimi', 'assets/mimi/portrait/mimi_portrait_smile.png');
-    if (!this.textures.exists('gd_p_left')) this.load.image('gd_p_left', 'assets/chaoshan_v1.2/portraits/portrait_cs_owner_smile.png');
-    if (!this.textures.exists('gd_p_right')) this.load.image('gd_p_right', 'assets/chaoshan_v1.2/portraits/portrait_cs_owner_wife_smile.png');
   }
 
   create(data) {
@@ -53,7 +68,9 @@ export class GuandanScene extends MiniScene {
     this.rec = loadRec();
     this.levels = ((this.rec.games[GAME] || {}).levels) || {};
     if (data && data.level) return this.pickPartner(data.level, data.partner);
-    this.menu();
+    // 规则卡（B 的三格小图）：和其他四个小游戏一样，进来先看，勾了「不再显示」就跳过
+    if (loadRec().tutorial[GAME] || (data && data.skipHowto)) return this.menu();
+    this.howto(GAME, { steps: [0, 1, 2], texts: ZH() ? this.TX.howto.zh : this.TX.howto.en }, () => this.menu());
   }
 
   helped() {
@@ -125,7 +142,7 @@ export class GuandanScene extends MiniScene {
     const list = this.helped();
     if (partner || !list.length) return this.startLevel(level, partner || 'mimi');
     if (list.length === 1) return this.startLevel(level, list[0]);
-    const P = this.panel(440, 230);
+    const P = this.panel(440, 256);
     const { c, y } = P;
     this.T({ text: ZH() ? '选一位搭档' : 'Choose your partner', x: 320, y: y + 22, size: 14, color: '#5A1A12', anchor: 'mm', bold: true }).forEach(o => c.add(o));
     this.T({ text: ZH() ? '只有你在旅途中帮过的 G20 旅伴才会来' : 'Only the G20 buddies you helped on your trip can join', x: 320, y: y + 42, size: 10, color: '#7A4224', anchor: 'mm' }).forEach(o => c.add(o));
@@ -136,27 +153,19 @@ export class GuandanScene extends MiniScene {
       g.fillStyle(0xF6E3C8, 1).fillRoundedRect(fx, fy, fw, fh, 6);
       g.lineStyle(2, 0xA0461F, 1).strokeRoundedRect(fx, fy, fw, fh, 6);
       c.add(g);
-      c.add(this.face(code, fx + fw / 2, fy + 28, 44));
+      c.add(this.face(code, fx + fw / 2, fy + 30));
       this.T({ text: this.nameOf(code), x: fx + fw / 2, y: fy + fh - 10, size: 10, color: '#4A2414', anchor: 'mm', bold: true }).forEach(o => c.add(o));
       c.add(this.hit([fx, fy, fw, fh], () => this.startLevel(level, code)));
     });
-    this.button(c, [320 - 50, y + 196, 100, 24], ZH() ? '返回' : 'Back', () => this.menu());
+    this.button(c, [320 - 50, y + 216, 100, 24], ZH() ? '返回' : 'Back', () => this.menu());
     this.cardKey('ESC', () => this.menu());
   }
 
-  // 头像：取大头像上半截（脸），缩成 size × size
-  face(who, cx, cy, size) {
-    const key = { left: 'gd_p_left', right: 'gd_p_right', mimi: 'gd_p_mimi' }[who] || 'gd_p_' + who;
-    const c = this.add.container(cx, cy);
-    if (!this.textures.exists(key)) return c;
-    const src = this.textures.get(key).getSourceImage();
-    const side = Math.min(src.width, who === 'mimi' ? src.height : Math.round(src.width * 0.9));
-    const g20 = this.cache.json.get('data/g20.json') || {};
-    const tr = (g20.travelers || []).find(t => t.code === who);
-    const top = (tr && tr.portrait_top) || 0;   // 头上有发髻的（索菲亚）往下裁一点
-    const im = this.add.image(0, 0, key).setOrigin(0.5, 0).setCrop((src.width - side) / 2, top, side, side);
-    im.setScale(size / side).setPosition(0, -size / 2 - top * size / side);
-    c.add(im);
+  // 座位头像：46×46 的框 + 40×40 的头（B 已经裁好）；cx、cy 是中心
+  face(who, cx, cy) {
+    const c = this.add.container(Math.round(cx), Math.round(cy));
+    c.add(this.add.image(-23, -23, 'gd_seat_frame').setOrigin(0));
+    c.add(this.add.image(-20, -20, 'gd_h_' + who).setOrigin(0));
     return c;
   }
 
@@ -241,7 +250,7 @@ export class GuandanScene extends MiniScene {
     box.add(this.add.rectangle(0, 0, 640, 360, 0x2A120C, 0.55).setOrigin(0).setInteractive());
     // 高度照内容算；放在右上角三个按钮下面，不挡它们
     const nLines = (ZH() ? RC.zh : RC.en).length;
-    const w = 460, h = 44 + nLines * 16 + ((RC.examples || []).length ? 56 : 0) + 46;
+    const w = 460, h = 44 + nLines * 16 + ((RC.examples || []).length ? 68 : 0) + 46;
     const x = 300 - w / 2, y = Math.max(96, 196 - h / 2);
     const g = this.add.graphics();
     g.fillStyle(0x5A1A12, 1).fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 10);
@@ -254,13 +263,13 @@ export class GuandanScene extends MiniScene {
     lines.forEach(t => { this.T({ text: t, x: x + 24, y: ty, size: 10, color: '#4A2414', anchor: 'lm', wrap: w - 48 }).forEach(o => box.add(o)); ty += 16; });
     // 例子：一排牌型，每个下面写名字
     const ex = RC.examples || [];
-    const totalW = ex.reduce((a, e) => a + (R.parse(e.cards).length - 1) * SSTEP + SW + 18, -18);
+    const totalW = ex.reduce((a, e) => a + (R.parse(e.cards).length - 1) * SSTEP + CW + 18, -18);
     let ex0 = Math.round(300 - totalW / 2);
     ex.forEach(e => {
       const cs = R.parse(e.cards, 9000);
-      const ww = (cs.length - 1) * SSTEP + SW;
-      cs.forEach((card, i) => box.add(this.cardFace(card, ex0 + i * SSTEP, ty + 6, SW, SH, true)));
-      this.T({ text: L(e.name), x: ex0 + ww / 2, y: ty + 6 + SH + 10, size: 10, color: '#A0461F', anchor: 'mm', bold: true }).forEach(o => box.add(o));
+      const ww = (cs.length - 1) * SSTEP + CW;
+      cs.forEach((card, i) => box.add(this.cardFace(card, ex0 + i * SSTEP, ty + 6)));
+      this.T({ text: L(e.name), x: ex0 + ww / 2, y: ty + 6 + CH + 10, size: 10, color: '#A0461F', anchor: 'mm', bold: true }).forEach(o => box.add(o));
       ex0 += ww + 18;
     });
     const close = () => {
@@ -287,24 +296,22 @@ export class GuandanScene extends MiniScene {
     const who = { 1: 'right', 2: this.partner, 3: 'left' };
     const nm = { 1: L(this.TX.opponents.right), 2: this.nameOf(this.partner), 3: L(this.TX.opponents.left) };
     [1, 2, 3].forEach(s => {
-      const [x, y] = PLATE[s];
-      const g = this.add.graphics();
-      const mine = s === 2;
-      g.fillStyle(0x5A1A12, 0.92).fillRoundedRect(x, y, 104, 54, 7);
-      g.fillStyle(mine ? 0x3F6B55 : 0x7A3A1C, 1).fillRoundedRect(x + 3, y + 3, 98, 48, 5);
-      g.fillStyle(0xFCEBC8, 1).fillRoundedRect(x + 5, y + 5, 42, 44, 4);
-      this.seatUi.push(g);
-      this.seatUi.push(this.face(who[s], x + 26, y + 27, 40));
-      this.seatUi.push(...this.T({ text: nm[s], x: x + 52, y: y + 15, size: 10, color: '#FCEBC8', anchor: 'lm', bold: true }));
-      const n = this.count(s);
-      const done = this.out.includes(s);
-      const label = done ? this.place(s) : (ZH() ? `剩 ${n} 张` : `${n} left`);
-      this.seatUi.push(...this.T({ text: label, x: x + 52, y: y + 37, size: 10, color: !done && n <= 10 ? '#FF9A7A' : '#F6E3C8', anchor: 'lm' }));
-      if (!done && n <= 10 && this.level === 3) this.seatUi.push(...this.T({ text: '!', x: x + 98, y: y + 37, size: 12, color: '#FFD86A', anchor: 'rm', bold: true }));
-      if (this.turn === s && this.state === 'PLAYING') {
+      const P = SEAT[s], [x, y] = P.frame;
+      if (this.turn === s && this.state === 'PLAYING') {   // 轮到谁：头像外面一圈亮金色
         const r = this.add.graphics();
-        r.lineStyle(2, 0xFFD86A, 1).strokeRoundedRect(x - 2, y - 2, 108, 58, 8);
+        r.lineStyle(2, 0xFFE27A, 1).strokeRect(x - 2, y - 2, 50, 50);
         this.seatUi.push(r);
+      }
+      this.seatUi.push(this.face(who[s], x + 23, y + 23));
+      this.seatUi.push(this.plate(P.plate[0], P.plate[1], 60));
+      this.seatUi.push(...this.T({ text: nm[s], x: P.name[0], y: P.name[1], size: 12, color: '#FCEBC8', anchor: 'mm', bold: true }));
+      const bx = P.badge[0], by = P.badge[1];
+      if (this.out.includes(s)) {
+        this.seatUi.push(...this.T({ text: this.place(s), x: s === 1 ? bx + 18 : bx, y: by + 7, size: 12, color: '#FFD86A', anchor: s === 1 ? 'rm' : 'lm', bold: true }));
+      } else {
+        const n = this.count(s), low = n <= 10 && this.level === 3;   // 剩 10 张以下换红色徽章
+        this.seatUi.push(this.add.image(bx, by, low ? 'gd_count_badge_low' : 'gd_count_badge').setOrigin(0));
+        this.seatUi.push(...this.T({ text: String(n), x: bx + 9, y: by + 7, size: 10, color: low ? '#FCEBC8' : '#4A2414', anchor: 'mm', bold: true }));
       }
     });
     this.seatUi.forEach(o => { o.setDepth && o.setDepth(500); this.layer.add(o); });
@@ -314,25 +321,27 @@ export class GuandanScene extends MiniScene {
     return [ZH() ? '头游' : '1st', ZH() ? '二游' : '2nd', ZH() ? '三游' : '3rd', ZH() ? '末游' : '4th'][i] || '';
   }
 
-  cardFace(card, x, y, w, h, small) {
+  // 名牌：横向三段拉长（左右各 6 px 不变形）
+  plate(x, y, w) {
+    const src = this.textures.get('gd_plate').getSourceImage();
     const c = this.add.container(x, y);
-    const g = this.add.graphics();
-    const wild = R.isWild(card);
-    g.fillStyle(0x5A1A12, 0.35).fillRoundedRect(1, 2, w, h, 3);
-    g.fillStyle(0xFFFDF6, 1).fillRoundedRect(0, 0, w, h, 3);
-    g.lineStyle(1, wild ? 0xE9A23B : 0x7A4224, 1).strokeRoundedRect(0, 0, w, h, 3);
-    if (wild) g.lineStyle(1, 0xE9A23B, 1).strokeRoundedRect(2, 2, w - 4, h - 4, 2);
-    c.add(g);
-    const red = card.s === 'H' || card.s === 'D' || card.r === R.BIG_JOKER;
-    const col = red ? '#C0392B' : '#2B2B2B';
-    if (R.isJoker(card)) {
-      this.T({ text: '王', x: (small ? 6 : 9), y: small ? 10 : 11, size: small ? 12 : 12, color: col, anchor: 'mm', bold: true }).forEach(o => c.add(o));
-      if (!small) this.T({ text: card.r === R.BIG_JOKER ? '★' : '☆', x: 9, y: 26, size: 10, color: col, anchor: 'mm' }).forEach(o => c.add(o));
-    } else {
-      const rt = R.RANK_TXT(card.r);
-      // 小牌只露出左边 12 px：点数和花色都写在左边
-      this.T({ text: rt, x: small ? (rt.length > 1 ? 7 : 6) : (rt.length > 1 ? 10 : 8), y: small ? 8 : 10, size: small ? 10 : 12, color: col, anchor: 'mm', bold: !small || rt.length < 2 }).forEach(o => c.add(o));
-      this.T({ text: R.SUIT_TXT[card.s], x: small ? 6 : 8, y: small ? 19 : 25, size: small ? 10 : 12, color: col, anchor: 'mm' }).forEach(o => c.add(o));
+    const part = (sx, sw, dx, dw) => c.add(this.add.image(dx - sx * (dw / sw), 0, 'gd_plate').setOrigin(0).setCrop(sx, 0, sw, src.height).setScale(dw / sw, 1));
+    part(0, 6, 0, 6);
+    part(6, src.width - 12, 6, w - 12);
+    part(src.width - 6, 6, w - 6, 6);
+    return c;
+  }
+
+  // 一张牌；红桃 2（逢人配）叠金框；over：'hint' 提示框、'dim' 暂时不能出
+  cardFace(card, x, y, over) {
+    const c = this.add.container(x, y);
+    c.add(this.add.image(0, 0, cardKey(card)).setOrigin(0));
+    if (R.isWild(card)) c.add(this.add.image(-2, -2, 'gd_overlay_wild').setOrigin(0));
+    if (over === 'dim') c.add(this.add.image(0, 0, 'gd_overlay_dim').setOrigin(0));
+    if (over === 'hint') {
+      const h = this.add.image(-2, -2, 'gd_overlay_hint').setOrigin(0);
+      c.add(h);
+      this.tweens.add({ targets: h, alpha: 0, duration: 1, delay: 400, hold: 400, repeatDelay: 400, yoyo: true, repeat: -1 });
     }
     return c;
   }
@@ -343,9 +352,12 @@ export class GuandanScene extends MiniScene {
     const hand = this.hands[0];
     const width = hand.length ? (hand.length - 1) * STEP + CW : 0;
     const x0 = Math.round(320 - width / 2);
+    // 教学关：这一手怎么都用不上的牌变暗
+    let usable = null;
+    if (this.level !== 3 && this.turn === 0 && this.trick.last && this.trick.seat !== 0) { usable = new Set(); R.plays(hand, this.trick.last).forEach(p => p.cards.forEach(k => usable.add(k.id))); }
     hand.forEach((card, i) => {
       const up = this.selected.has(card.id);
-      const f = this.cardFace(card, x0 + i * STEP, HAND_Y - (up ? RAISE : 0), CW, CH);
+      const f = this.cardFace(card, x0 + i * STEP, HAND_Y - (up ? RAISE : 0), usable && !usable.has(card.id) ? 'dim' : up && this.hinted && this.hinted.has(card.id) ? 'hint' : null);
       f.setDepth(600 + i);
       const w = i === hand.length - 1 ? CW : STEP;
       const z = this.add.rectangle(x0 + i * STEP, HAND_Y - RAISE, w, CH + RAISE, 0, 0).setOrigin(0).setInteractive({ useHandCursor: true }).setDepth(700 + i);
@@ -356,6 +368,7 @@ export class GuandanScene extends MiniScene {
   }
   toggle(card) {
     if (this.turn !== 0 || this.state !== 'PLAYING' || this.rulesOpen) return;
+    this.hinted = null;
     if (this.selected.has(card.id)) this.selected.delete(card.id); else this.selected.add(card.id);
     sfx(this, 'sfx_click');
     this.drawHand();
@@ -373,11 +386,16 @@ export class GuandanScene extends MiniScene {
     // 第 3 关：不合法、压不过时 Play 是灰的；残局：可以按，按了冒泡泡提示（玩法说明第 1 节）
     const canPlay = this.level === 3 ? !!h : sel.length > 0;
     const canPass = !!this.trick.last;
-    this.button(c, BTN.hint, (ZH() ? '提示 ' : 'Hint ') + this.hintsLeft, () => this.hint(), { color: 0x3F6B55, top: 0x5C8A6E, enabled: this.hintsLeft > 0 });
-    this.button(c, BTN.sort, ZH() ? '排序' : 'Sort', () => this.resort(), { color: 0x3F6B55, top: 0x5C8A6E });
-    this.button(c, BTN.pass, ZH() ? '不出' : 'Pass', () => this.humanPass(), { enabled: canPass });
-    this.button(c, BTN.play, ZH() ? '出牌' : 'Play', () => this.humanPlay(), { enabled: canPlay });
-    if (h) this.T({ text: L({ en: R.TYPE_NAME[h.type][0], zh: R.TYPE_NAME[h.type][1] }), x: 320, y: 274, size: 10, color: '#FFD86A', anchor: 'mm', bold: true }).forEach(o => c.add(o));
+    const mk = (xy, label, fn, enabled, gold) => {
+      c.add(this.add.image(xy[0], xy[1], gold ? 'gd_btn_small_on' : 'gd_btn_small_off').setOrigin(0).setAlpha(enabled ? 1 : 0.5));
+      this.T({ text: label, x: xy[0] + 28, y: xy[1] + 14.5, size: 12, color: '#4A2414', anchor: 'mm', bold: true }).forEach(o => { o.setAlpha(enabled ? 1 : 0.6); c.add(o); });
+      if (enabled) c.add(this.hit([xy[0], xy[1], 56, 30], fn));
+    };
+    mk(BTN.hint, (ZH() ? '提示 ' : 'Hint ') + this.hintsLeft, () => this.hint(), this.hintsLeft > 0);
+    mk(BTN.pass, ZH() ? '不出' : 'Pass', () => this.humanPass(), canPass);
+    mk(BTN.play, ZH() ? '出牌' : 'Play', () => this.humanPlay(), canPlay, canPlay);
+    mk(BTN.sort, ZH() ? '排序' : 'Sort', () => this.resort(), true);
+    if (h) this.T({ text: L({ en: R.TYPE_NAME[h.type][0], zh: R.TYPE_NAME[h.type][1] }), x: 446, y: 291, size: 10, color: '#FFD86A', anchor: 'mm', bold: true }).forEach(o => c.add(o));
   }
 
   resort() {
@@ -398,6 +416,7 @@ export class GuandanScene extends MiniScene {
     if (!pick) { this.say(2, { en: 'Nothing beats it. Pass!', zh: '压不过，不出吧！' }, 1600); return; }
     this.hintsLeft--;
     this.selected = new Set(pick.cards.map(c => c.id));
+    this.hinted = new Set(this.selected);
     this.drawHand();
     this.drawButtons();
   }
@@ -411,6 +430,7 @@ export class GuandanScene extends MiniScene {
     this.drawSeats();
     this.drawButtons();
     if (seat === 0) {
+      if (this.level !== 3) this.drawHand();
       if (this.out.includes(0)) return this.later(300, () => this.advance());
       this.tutorialTip();
       return;
@@ -498,31 +518,31 @@ export class GuandanScene extends MiniScene {
     const c = this.add.container(0, 0).setDepth(400);
     const [cx, cy] = PILE[seat];
     if (!cards) {
-      const g = this.add.graphics();
-      g.fillStyle(0x5A1A12, 0.85).fillRoundedRect(cx - 24, cy - 10, 48, 20, 6);
-      c.add(g);
-      this.T({ text: ZH() ? '不出' : 'Pass', x: cx, y: cy - 1, size: 10, color: '#FCEBC8', anchor: 'mm', bold: true }).forEach(o => c.add(o));
+      c.add(this.add.image(cx - 20, cy - 9, 'gd_pass_plaque').setOrigin(0));
+      this.T({ text: ZH() ? '不出' : 'Pass', x: cx, y: cy, size: 10, color: '#FCEBC8', anchor: 'mm', bold: true }).forEach(o => c.add(o));
     } else {
       const sorted = R.sortHand(cards);
-      const w = (sorted.length - 1) * SSTEP + SW;
-      sorted.forEach((card, i) => c.add(this.cardFace(card, Math.round(cx - w / 2 + i * SSTEP), cy - SH / 2, SW, SH, true)));
-      if (h) this.T({ text: L({ en: R.TYPE_NAME[h.type][0], zh: R.TYPE_NAME[h.type][1] }), x: cx, y: cy + SH / 2 + 8, size: 10, color: '#FFD86A', anchor: 'mm', bold: true }).forEach(o => c.add(o));
+      const w = (sorted.length - 1) * SSTEP + CW;
+      sorted.forEach((card, i) => c.add(this.cardFace(card, Math.round(cx - w / 2) + i * SSTEP, cy - CH / 2)));
+      if (h) this.T({ text: L({ en: R.TYPE_NAME[h.type][0], zh: R.TYPE_NAME[h.type][1] }), x: cx, y: cy + CH / 2 + 8, size: 10, color: '#FFD86A', anchor: 'mm', bold: true }).forEach(o => c.add(o));
     }
     this.layer.add(c);
     this.piles[seat] = c;
   }
 
-  // 炸弹：全桌震一下、放鞭炮（天王炸更响）
+  // 炸弹：B 的特效，越大越响；天王炸另外把 4 张王放大两倍、扇形展开
   boom(seat, h) {
     if (seat === 0) { this.bombs.n++; this.bombs.bonus += h.type === 'kings' ? 200 : h.type === 'sflush' ? 80 : 50; }
-    this.cameras.main.shake(h.type === 'kings' ? 420 : 220, h.type === 'kings' ? 0.012 : 0.006);
+    const [f, , n, ms, px, dur] = FX[h.type === 'kings' ? 'king' : h.type === 'sflush' || h.n === 5 ? 'm' : h.n >= 6 ? 'l' : 's'];
+    this.cameras.main.shake(dur, px / this.cameras.main.width);
     sfx(this, 'sfx_firecracker');
     const [cx, cy] = PILE[seat];
-    const cols = [0xFFD86A, 0xF06A4A, 0xFCEBC8];
-    for (let k = 0; k < (h.type === 'kings' ? 28 : 16); k++) {
-      const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 30;
-      const dot = this.add.rectangle(cx, cy, 3, 3, cols[k % 3]).setDepth(900);
-      this.tweens.add({ targets: dot, x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, alpha: 0, duration: 520 + Math.random() * 300, onComplete: () => dot.destroy() });
+    const fx = this.add.image(cx, cy, 'gd_' + f, 0).setDepth(900);
+    for (let i = 1; i < n; i++) this.later(ms * i, () => fx.active && fx.setFrame(i));
+    this.later(ms * n, () => fx.destroy());
+    if (h.type === 'kings') {
+      const ks = ['small', 'small', 'big', 'big'].map((k, i) => this.add.image(320, 200, 'gd_card_joker_' + k).setOrigin(0.5, 1).setScale(2).setDepth(950).setAngle([-30, -10, 10, 30][i]));
+      this.later(900, () => ks.forEach(k => k.destroy()));
     }
     if (this.level === 3) {
       if (seat === 2) this.later(400, () => this.say(2, this.TX.lines.partner_bomb, 1800, true));
@@ -551,7 +571,7 @@ export class GuandanScene extends MiniScene {
         else if (lead !== 0) this.later(200, () => this.say(lead, this.TX.lines.jiefeng, 1600, true));
       }
       this.trick = { last: null, seat: -1, passed: new Set() };
-      return this.later(700, () => { [0, 1, 2, 3].forEach(s => { if (this.piles[s]) { this.piles[s].destroy(); this.piles[s] = null; } }); this.nextTurn(lead); });
+      return this.later(700, () => { [0, 1, 2, 3].forEach(s => { const p = this.piles[s]; this.piles[s] = null; if (p) this.tweens.add({ targets: p, alpha: 0, duration: 200, onComplete: () => p.destroy() }); }); this.nextTurn(lead); });
     }
     this.nextTurn(this.nextActive(this.turn));
   }
@@ -615,7 +635,7 @@ export class GuandanScene extends MiniScene {
     this.T({ text: L(this.TX.results[kind]), x: 320, y: y + 24, size: 12, color: '#5A1A12', anchor: 'mm', bold: true, wrap: 420 }).forEach(o => c.add(o));
     const places = order.map(s => `${this.place(s) || ['1st', '2nd', '3rd', '4th'][order.indexOf(s)]} ${s === 0 ? (ZH() ? '你' : 'You') : s === 2 ? this.nameOf(this.partner) : L(s === 1 ? this.TX.opponents.right : this.TX.opponents.left)}`);
     this.T({ text: places.join('   '), x: 320, y: y + 48, size: 10, color: '#7A4224', anchor: 'mm' }).forEach(o => c.add(o));
-    c.add(this.face(this.partner, 120, y + 110, 48));
+    c.add(this.face(this.partner, 120, y + 110));
     const line = this.TX.hometown[this.partner] || this.TX.hometown.mimi;
     const bg = this.add.graphics();
     bg.fillStyle(0xF6E3C8, 1).fillRoundedRect(146, y + 78, 340, 64, 8);
@@ -640,7 +660,7 @@ export class GuandanScene extends MiniScene {
     if (this.bubbles && this.bubbles[seat]) this.bubbles[seat].destroy();
     this.bubbles = this.bubbles || {};
     const text = L(line);
-    const pos = { 0: [320, 214], 1: [520, 104], 2: [320, 78], 3: [120, 104] }[seat];
+    const pos = { 0: [320, 200], 1: [530, 92], 2: [320, 70], 3: [110, 92] }[seat];
     const c = this.add.container(0, 0).setDepth(1500);
     const t = this.T({ text, x: 0, y: 0, size: 10, color: '#4A2414', anchor: 'mm', wrap: 190 });
     const b = t[0].getBounds();

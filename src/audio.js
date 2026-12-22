@@ -164,7 +164,7 @@ export function stopWalkSound(scene) {
 }
 
 // 小游戏右上角「嗒」开关：只管小游戏和庙会里的按钮点击声（12/19 vv）；打年兽打错的「错」照样响
-const MINI_SCENES = new Set(['Fair', 'Nian', 'Riddle', 'Mahjong', 'Yingge']);
+const MINI_SCENES = new Set(['Fair', 'Nian', 'Riddle', 'Mahjong', 'Yingge', 'Guandan', 'PhotoBooth']);
 const CLICK_OFF_KEY = 'nianhao_mini_click_off';
 export function miniClickOff() { try { return localStorage.getItem(CLICK_OFF_KEY) === '1'; } catch (e) { return false; } }
 export function setMiniClickOff(off) { try { localStorage.setItem(CLICK_OFF_KEY, off ? '1' : '0'); } catch (e) { /* 存不了就算了 */ } }

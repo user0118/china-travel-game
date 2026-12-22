@@ -244,6 +244,14 @@ export const EndingMixin = {
     this.ui.add(bg); goT.forEach(o => this.ui.add(o));
     this.tweens.add({ targets: [bg, ...goT], alpha: 0.75, duration: 700, yoyo: true, repeat: -1 });
     this.hot([gb.x - 8, gb.y - 4, gb.width + 16, gb.height + 8], () => this.toFair());
+    // 左下角：四宫格照相亭（12/22）
+    const pT = this.t2({ text: this.Lx({ en: '4-photo booth ▶', zh: '拍四宫格 ▶' }), x: 16, y: 346, size: 12, color: '#4A2414', anchor: 'lm', bold: true });
+    const pb = pT[0].getBounds(), pr = [pb.x - 8, pb.y - 4, pb.width + 16, pb.height + 8];
+    const pg = this.add.graphics();
+    pg.fillStyle(0xF0C04A, 1).fillRoundedRect(...pr, 4);
+    pg.lineStyle(2, 0x8A4A1C, 1).strokeRoundedRect(...pr, 4);
+    this.ui.add(pg); pT.forEach(o => this.ui.add(o));
+    this.hot(pr, () => { this.scene.pause(); this.scene.launch('PhotoBooth', { from: 'Zone' }); });
   },
 
   toFair() {

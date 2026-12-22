@@ -33,13 +33,11 @@
   "opponents": {
     "left": {
       "en": "Owner",
-      "zh": "老板",
-      "portrait": "assets/chaoshan_v1.2/portraits/portrait_cs_owner_smile.png"
+      "zh": "老板"
     },
     "right": {
-      "en": "Owner's Wife",
-      "zh": "老板娘",
-      "portrait": "assets/chaoshan_v1.2/portraits/portrait_cs_owner_wife_smile.png"
+      "en": "Auntie",
+      "zh": "老板娘"
     }
   },
   "lines": {
@@ -277,5 +275,17 @@
         }
       ]
     }
-  ]
+  ],
+  "howto": {
+    "en": [
+      "Tap to pick cards",
+      "Beat the last hand",
+      "Four alike: a bomb!"
+    ],
+    "zh": [
+      "点牌选中",
+      "出一手比上家大的",
+      "四张一样就是炸弹！"
+    ]
+  }
 }

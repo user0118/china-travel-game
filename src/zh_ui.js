@@ -493,7 +493,7 @@ export const ZH = {
   'Right!  Tap to go on': '答对了！  点一下继续',
   'Tap to go on': '点一下继续',
   'Pick a stall!': '选一个摊位！',
-  'Win a stamp at each. Baa.': '每个摊位都能赢一枚印章。咩。',
+  'Win stamps! Baa.': '赢印章吧。咩。',
   'Hint': '提示',
   'Combo': '连击',
   'New Year Fair': '新年庙会',

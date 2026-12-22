@@ -24,6 +24,7 @@ import { NianScene } from './minigames/nian.js';
 import { YinggeScene } from './minigames/yingge.js';
 import { MahjongScene } from './minigames/mahjong.js';
 import { GuandanScene } from './minigames/guandan.js';
+import { PhotoBoothScene } from './minigames/photobooth.js';
 import { EndingMixin } from './ending.js';
 import { TitleScene } from './title.js';
 import { toZh, addZh } from './zh_ui.js';
@@ -1704,7 +1705,7 @@ function startGame(profile) {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
-    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, TitleScene, FairScene, RiddleScene, NianScene, YinggeScene, MahjongScene, GuandanScene, JournalScene]
+    scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, TitleScene, FairScene, RiddleScene, NianScene, YinggeScene, MahjongScene, GuandanScene, PhotoBoothScene, JournalScene]
   });
   window.__game = game; // 方便在 Console 里调试
   hookClicks(game);     // 所有按钮点下去「嗒」一声（C 12/19 的 sfx_click）
@@ -1738,8 +1739,8 @@ async function startWithFont(profile) {
 
 // 名字和生日改到机舱里的入境卡上填（B 12-10 的序章顺序），开头不再弹网页表单
 // 有存档就带着存档里的名字和外观开（开始界面可以选 Continue 或重新开始）
-// 测试用网址：?zone=区域名 直接进那一段；?fair 进庙会大厅；?game=nian / lantern / yingge / mahjong / guandan 直接玩小游戏
-const DIRECT_GAME = { nian: 'Nian', lantern: 'Riddle', riddle: 'Riddle', yingge: 'Yingge', mahjong: 'Mahjong', guandan: 'Guandan' }[(/[?&]game=(\w+)/.exec(location.search) || [])[1]] || null;
+// 测试用网址：?zone=区域名 直接进那一段；?fair 进庙会大厅；?game=nian / lantern / yingge / mahjong / guandan / photo 直接玩小游戏
+const DIRECT_GAME = { nian: 'Nian', lantern: 'Riddle', riddle: 'Riddle', yingge: 'Yingge', mahjong: 'Mahjong', guandan: 'Guandan', photo: 'PhotoBooth' }[(/[?&]game=(\w+)/.exec(location.search) || [])[1]] || null;
 window.__NH_SAVE = /[?&](zone|fair|game)\b/.test(location.search) ? null : loadSave();
 window.__NH_ZH = loadSettings().zh;   // 中文模式：一打开就生效（庙会、开始界面也是）
 startWithFont(window.__NH_SAVE ? { ...window.__NH_SAVE.profile } : { name: '', zodiac: null, look: null });
