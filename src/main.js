@@ -570,7 +570,7 @@ class ZoneScene extends Phaser.Scene {
     window.__NH_ZH = this.S.showZh;
     this.drawHud();
     // 地上的「HERE / 这里」、底部的走路提示也跟着换语言
-    [this.markerLabel, this.edgeLabel].forEach(t => { if (t && t.active) t.setText('HERE'); });
+    this.placeMarker();
     if (!this.busy && this.idleHintOn) this.showIdleHint();
     if (this.mode === 'line' && this.lastLine) this.showLine(this.lastLine);
     else if (this.mode === 'choice' && this.steps && this.steps[this.stepIndex] && this.steps[this.stepIndex].choose) this.showChoose(this.steps[this.stepIndex].choose.filter(o => this.ok(o)), this.steps[this.stepIndex].prompt);
@@ -683,6 +683,9 @@ class ZoneScene extends Phaser.Scene {
     if (!this.marker) return;
     const pt = this.targetPoint(this.S.hud.target);
     this.marker.setVisible(!!pt && !this.busy);
+    // 出口的牌子可以写明去哪（zone.exit.sign，比如 Metro / 地铁），没写就是 HERE
+    const sign = (this.exitTo && this.zone.exit && this.zone.exit.sign) || 'HERE';
+    [this.markerLabel, this.edgeLabel].forEach(t => { if (t && t.active) t.setText(sign); });
     if (pt) this.marker.setPosition(Math.round(pt.x), Math.round(pt.y)).setDepth(pt.y - 2);   // 比站在圈上的人低一点
   }
 
@@ -850,7 +853,10 @@ class ZoneScene extends Phaser.Scene {
   openExit(to) {
     this.exitTo = to;
     const e = this.zone.exit;
-    this.S.hud.goal = "Look around, then walk on ▶";
+    // 对话完人刚好就站在出口上：先不走，等他离开过光圈再走回来（或直接点光圈）才算
+    const px = this.pA ? this.pA.x : this.player.x, pf = this.pA ? this.pA.feet : this.player.y;
+    this.exitArmed = Math.hypot(px - e.x, pf - e.feet) >= 26;
+    this.S.hud.goal = e.goal || "Look around, then walk on ▶";
     this.S.hud.target = { x: e.x, y: e.feet };
     this.drawHud();
     this.placeMarker();
@@ -870,7 +876,9 @@ class ZoneScene extends Phaser.Scene {
     if (this.exitTo && this.zone.exit) {
       const e = this.zone.exit;
       const px = this.pA ? this.pA.x : this.player.x, pf = this.pA ? this.pA.feet : this.player.y;
-      if (Math.hypot(px - e.x, pf - e.feet) < 26) return this.leaveByExit();
+      const near = Math.hypot(px - e.x, pf - e.feet) < 26;
+      if (!near) this.exitArmed = true;
+      else if (this.exitArmed) return this.leaveByExit();
     }
     const { x, y } = this.player;
     // 触发点：走进去自动播放对话
