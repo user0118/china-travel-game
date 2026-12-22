@@ -13,7 +13,7 @@ const LAYOUT_NAME = { strip4: ['4-photo strip', '竖条 4 格'], strip3: ['3-pho
 const FRAME_EN = { lantern: 'Red lantern', goat: 'Mimi', g20: 'G20 buddies', fireworks: 'Fireworks', porcelain: 'Blue and white', peach: 'Peach blossom', white: 'White', black: 'Black', maroon: 'Maroon', dots_pink: 'Pink dots', dots_red: 'Red dots', dots_navy: 'Navy dots', dots_mint: 'Mint dots', lace_pink: 'Pink lace', lace_cream: 'Cream lace', g20_hello: 'G20 hello', grid_brown: 'Brown grid', grid_pink: 'Pink grid', grid_sage: 'Sage grid', grid_cream: 'Cream grid' };
 const FRAME_ZH = { maroon: '酒红', dots_pink: '粉波点', dots_red: '红波点', dots_navy: '蓝波点', dots_mint: '绿波点', lace_pink: '粉蕾丝', lace_cream: '米蕾丝', g20_hello: '各国你好', grid_brown: '棕方格', grid_pink: '粉方格', grid_sage: '绿方格', grid_cream: '米方格' };
 const FILTER_ZH = { original: '原图', soft: '柔光', bw: '黑白', kfilm: '韩系胶片', warmfilm: '暖胶片', vintage: '复古', lantern: '灯笼红', nightfair: '夜市', peach: '桃花粉', pixel: '像素' };
-const POSE_NAME = { half: ['Make the other half of the heart!', '补上另一半的心！'], big: ['Arm up! Make a big heart!', '举起手，一起比大心！'], peace: ['Peace sign!', '比个耶！'], show: ['Ta-da! Strike a pose!', '当当！摆个姿势！'] };
+const POSE_NAME = { half: ['Big smile!', '笑一个！'], big: ['Make a heart!', '比个心！'], peace: ['Peace sign!', '比个耶！'], show: ['Surprised face!', '惊讶脸！'] };
 const STICKER_N = { lantern: 8, goat: 8, g20: 14, fireworks: 7, porcelain: 8, peach: 6 };
 
 const CSS = `
