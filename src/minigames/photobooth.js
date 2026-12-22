@@ -3,6 +3,7 @@ import { MG, MiniScene, loadRec } from './common.js';
 import { sfx } from '../audio.js';
 import { loadSave } from '../save.js';
 import { playerFile, playerPortraitFile } from '../create.js';
+import { openCameraBooth } from './camera_booth.js';
 
 // 四宫格照相亭 Photo Booth（12/22 B、vv 的想法）：四张照片，每张自己选和谁拍、什么姿势、在哪里；整张选一个相框
 //   从庙会大厅、结局的分享卡进来；盖在原来的场景上面，关掉就回去
@@ -117,7 +118,7 @@ export class PhotoBoothScene extends MiniScene {
     b.fillStyle(0xE9B95E, 1).fillRect(0, 44, 640, 2);
     this.add.rectangle(0, 0, 640, 360, 0, 0).setOrigin(0).setInteractive().setDepth(-1);   // 点击不漏到下面的场景
     this.label(tr(['Photo Booth', '四宫格照相亭']), 320, 23, 16, '#FCE9B0', 'mm', true);
-    this.btn([10, 9, 66, 26], tr(['◀ Back', '◀ 返回']), () => this.close(), 0xFCEBC8, '#4A2414');
+    this.btn([10, 9, 66, 26], tr(['◀ Back', '◀ 返回']), () => this.pickMode(), 0xFCEBC8, '#4A2414');
     // 预览
     this.tex = this.canvasTex('pb_strip', SW, SH);
     this.add.rectangle(SX + 3, SY + 4, SW, SH, 0x2A0C0A, 0.6).setOrigin(0);
@@ -125,10 +126,68 @@ export class PhotoBoothScene extends MiniScene {
     this.mark = this.add.graphics();
     this.cells = [0, 1, 2, 3].map(i => this.hit([...this.cellXY(i, true), PW, PH], () => { this.cur = i; this.refresh(); }));
     this.panel = this.add.container(0, 0);
-    this.key('ESC', () => { if (this.state === 'READY') this.close(); else if (this.state === 'DONE') this.edit(); });
+    this.key('ESC', () => { if (this.state === 'PICK') this.close(); else if (this.state === 'READY') this.pickMode(); else if (this.state === 'DONE') this.edit(); });
     this.state = 'READY';
     this.refresh();
     logEvent('photobooth', { id: 'open' });
+    this.pickMode();
+  }
+
+  // ---------- 三种玩法（12/22 vv）：真人自拍 / 和年好人物合拍 / 游戏角色拍 ----------
+  pickMode() {
+    if (this.pick) return;
+    this.state = 'PICK';
+    const c = this.pick = this.add.container(0, 0).setDepth(8000);
+    const b = this.add.graphics();
+    b.fillStyle(0x6E1F1A, 1).fillRect(0, 0, 640, 360);
+    for (let x = 0; x < 640; x += 32) { b.fillStyle(0x7E2821, 1).fillRect(x, 0, 14, 360); b.fillStyle(0x5E1814, 1).fillRect(x + 26, 0, 4, 360); }
+    b.fillStyle(0x3E100E, 1).fillRect(0, 0, 640, 46).fillStyle(0xE9B95E, 1).fillRect(0, 44, 640, 2);
+    c.add([b, this.add.rectangle(0, 0, 640, 360, 0, 0).setOrigin(0).setInteractive()]);
+    this.label(tr(['Photo Booth', '年好照相亭']), 320, 23, 16, '#FCE9B0', 'mm', true, c);
+    this.label(tr(['Pick how you want to take photos', '想怎么拍？']), 320, 66, 12, '#FCEBC8', 'mm', false, c);
+    this.btn([10, 9, 66, 26], tr(['◀ Back', '◀ 返回']), () => this.close(), 0xFCEBC8, '#4A2414', c);
+    const cards = [
+      ['self', ['Me!', '真人自拍'], ['Use your camera', 'or upload photos.'], ['打开相机，', '或者上传照片']],
+      ['friend', ['Me + Nian Hao friends', '和年好人物合拍'], ['Mimi and your buddies', 'pose right next to you.'], ['咩咩和旅伴摆好动作，', '你站在他们旁边']],
+      ['game', ['Game characters', '游戏角色拍'], ['Your traveler and', 'friends. No camera.'], ['你的旅行者和朋友们，', '不用相机']]
+    ];
+    cards.forEach(([id, n, d, dz], i) => {
+      const x = 26 + i * 200, w = 188, y = 88, h = 232;
+      const g = this.add.graphics();
+      g.fillStyle(0x3E100E, 1).fillRoundedRect(x, y + 3, w, h, 10).fillStyle(0xFCEBC8, 1).fillRoundedRect(x, y, w, h, 10).lineStyle(2, 0xC8963C, 1).strokeRoundedRect(x + 5, y + 5, w - 10, h - 10, 7);
+      g.fillStyle(0x1C1211, 1).fillRect(x + 24, y + 20, 140, 118);
+      c.add(g);
+      const cx = x + 94, base = y + 138, me = k => { const p = this.add.image(cx + k, base, this.pKey).setOrigin(0.5, 1); c.add(p); return p; };
+      const bg = this.add.graphics(); c.add(bg);
+      if (id === 'self') {
+        bg.fillStyle(0xBFD8E0, 1).fillRect(x + 27, y + 23, 134, 115).fillStyle(0x7E95A0, 1).fillCircle(cx, y + 74, 24).fillRoundedRect(cx - 38, y + 104, 76, 34, { tl: 18, tr: 18, bl: 0, br: 0 });
+        bg.lineStyle(3, 0xFFFFFF, 0.95); [[0, 0, 1, 1], [1, 0, -1, 1], [0, 1, 1, -1], [1, 1, -1, -1]].forEach(([a, e, sx, sy]) => { const px = x + 34 + a * 120, py = y + 30 + e * 100; bg.lineBetween(px, py, px + 12 * sx, py).lineBetween(px, py, px, py + 12 * sy); });
+      } else if (id === 'friend') {
+        bg.fillStyle(0xF2D9C2, 1).fillRect(x + 27, y + 23, 134, 115).fillStyle(0xA98C7C, 1).fillCircle(cx + 34, y + 78, 22).fillRoundedRect(cx + 1, y + 106, 66, 32, { tl: 16, tr: 0, bl: 0, br: 0 });
+        c.add(this.add.image(cx - 26, base, 'pb_mimi_wink').setOrigin(0.5, 1).setScale(0.9));
+      } else {
+        const s = this.src('pb_bg_yuyuan'); void s;
+        c.add(this.add.image(x + 27 - 100 * 0.5, y + 23, 'pb_bg_yuyuan').setOrigin(0).setScale(0.5).setCrop(100, 40, 268, 230).setY(y + 23 - 20));
+        me(-28); c.add(this.add.image(cx + 30, base, 'pb_mimi_smile').setOrigin(0.5, 1).setScale(0.8));
+      }
+      this.label(tr(n), cx, y + 158, 12, '#8A2E1C', 'mm', true, c);
+      (ZH() ? dz : d).forEach((t, k) => this.label(t, cx, y + 180 + k * 15, 10, '#7A4224', 'mm', false, c));
+      this.hit([x, y, w, h], () => this.choose(id), c);
+    });
+    this.label(tr(['Photos stay on your own device. Nothing is uploaded.', '照片只留在你自己的设备上，不会上传。']), 320, 342, 10, '#F6D9A8', 'mm', false, c);
+  }
+  choose(id) {
+    logEvent('photobooth', { id: 'mode', detail: id });
+    if (id === 'game') { this.pick.destroy(); this.pick = null; this.state = 'READY'; return; }
+    if (this.camOpen) return;
+    this.camOpen = true;
+    this.state = 'CAMERA';
+    // 网页层上的点击 Phaser 也收得到（它听整个窗口），会按到底下的按钮：开着的时候先关掉游戏的输入
+    const inp = this.game.input, kb = this.input.keyboard;
+    inp.enabled = false; kb.enabled = false;
+    const back = () => { this.camOpen = false; this.cam = null; this.state = 'PICK'; setTimeout(() => { inp.enabled = true; kb.enabled = true; }, 120); };
+    openCameraBooth({ mode: id, met: this.met, play: n => sfx(this, n), log: d => logEvent('photobooth', { id: d, detail: id }), onClose: back })
+      .then(h => { this.cam = h; }, () => { back(); this.toast(tr(['The booth didn\'t load. Please try again.', '照相亭没加载出来，请再试一次。'])); });
   }
 
   // ---------- 小零件 ----------

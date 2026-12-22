@@ -1,0 +1,708 @@
+{
+ "version": "photobooth_v1",
+ "export_scale": 4,
+ "unit": "native px (multiply by export_scale)",
+ "layouts": {
+  "strip4": {
+   "size": [
+    200,
+    620
+   ],
+   "windows": [
+    [
+     12,
+     12,
+     176,
+     132
+    ],
+    [
+     12,
+     152,
+     176,
+     132
+    ],
+    [
+     12,
+     292,
+     176,
+     132
+    ],
+    [
+     12,
+     432,
+     176,
+     132
+    ]
+   ],
+   "foot": [
+    0,
+    564,
+    200,
+    56
+   ],
+   "foot_mode": "stack",
+   "sticker_slots": [
+    {
+     "anchor": "window0_top_right",
+     "dx": 5,
+     "dy": -5
+    },
+    {
+     "anchor": "windowLast_bottom_left",
+     "dx": -6,
+     "dy": 6
+    }
+   ]
+  },
+  "strip3": {
+   "size": [
+    200,
+    484
+   ],
+   "windows": [
+    [
+     12,
+     12,
+     176,
+     132
+    ],
+    [
+     12,
+     152,
+     176,
+     132
+    ],
+    [
+     12,
+     292,
+     176,
+     132
+    ]
+   ],
+   "foot": [
+    0,
+    424,
+    200,
+    60
+   ],
+   "foot_mode": "stack",
+   "sticker_slots": [
+    {
+     "anchor": "window0_top_right",
+     "dx": 5,
+     "dy": -5
+    },
+    {
+     "anchor": "windowLast_bottom_left",
+     "dx": -6,
+     "dy": 6
+    }
+   ]
+  },
+  "grid2x2": {
+   "size": [
+    376,
+    330
+   ],
+   "windows": [
+    [
+     12,
+     12,
+     172,
+     129
+    ],
+    [
+     192,
+     12,
+     172,
+     129
+    ],
+    [
+     12,
+     149,
+     172,
+     129
+    ],
+    [
+     192,
+     149,
+     172,
+     129
+    ]
+   ],
+   "foot": [
+    0,
+    278,
+    376,
+    52
+   ],
+   "foot_mode": "stack",
+   "sticker_slots": [
+    {
+     "anchor": "window0_top_right",
+     "dx": 5,
+     "dy": -5
+    },
+    {
+     "anchor": "windowLast_bottom_left",
+     "dx": -6,
+     "dy": 6
+    }
+   ]
+  },
+  "row4": {
+   "size": [
+    528,
+    218
+   ],
+   "windows": [
+    [
+     12,
+     12,
+     120,
+     160
+    ],
+    [
+     140,
+     12,
+     120,
+     160
+    ],
+    [
+     268,
+     12,
+     120,
+     160
+    ],
+    [
+     396,
+     12,
+     120,
+     160
+    ]
+   ],
+   "foot": [
+    0,
+    172,
+    528,
+    46
+   ],
+   "foot_mode": "side",
+   "sticker_slots": [
+    {
+     "anchor": "window0_top_right",
+     "dx": 5,
+     "dy": -5
+    },
+    {
+     "anchor": "windowLast_bottom_left",
+     "dx": -6,
+     "dy": 6
+    }
+   ]
+  },
+  "instant": {
+   "size": [
+    216,
+    268
+   ],
+   "windows": [
+    [
+     16,
+     16,
+     184,
+     184
+    ]
+   ],
+   "foot": [
+    0,
+    200,
+    216,
+    68
+   ],
+   "foot_mode": "stack",
+   "sticker_slots": [
+    {
+     "anchor": "window0_top_right",
+     "dx": 5,
+     "dy": -5
+    },
+    {
+     "anchor": "windowLast_bottom_left",
+     "dx": -6,
+     "dy": 6
+    }
+   ]
+  }
+ },
+ "styles": {
+  "B": {
+   "name": "花体",
+   "lines": [
+    {
+     "text": "Nian Hao",
+     "font": "TeXGyreChorus-MediumItalic.otf",
+     "size": 19,
+     "tracking": 0
+    },
+    {
+     "text": "02 · 06 · 2027",
+     "font": "Poppins-Light.ttf",
+     "size": 5.4,
+     "tracking": 0.3
+    }
+   ]
+  },
+  "C": {
+   "name": "细宋",
+   "lines": [
+    {
+     "text": "年好",
+     "font": "NotoSerifSC-Light-subset.woff",
+     "size": 12,
+     "tracking": 0.5
+    },
+    {
+     "text": "happy new year '27",
+     "font": "Lora-Italic-Variable.ttf",
+     "size": 6.5,
+     "tracking": 0.04
+    }
+   ]
+  },
+  "D": {
+   "name": "手写",
+   "lines": [
+    {
+     "text": "Nian Hao!",
+     "font": "ComicRelief-Bold.ttf",
+     "size": 15,
+     "tracking": 0.12
+    }
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "lantern",
+   "name": "大红灯笼",
+   "group": "theme",
+   "paper": "#FCECE4",
+   "text_color": "#BA342C",
+   "default_style": "B",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [
+    "stickers/lantern/sticker_00.png",
+    "stickers/lantern/sticker_04.png"
+   ],
+   "bg": {
+    "strip4": "frames/lantern/bg_strip4.png",
+    "strip3": "frames/lantern/bg_strip3.png",
+    "grid2x2": "frames/lantern/bg_grid2x2.png",
+    "row4": "frames/lantern/bg_row4.png",
+    "instant": "frames/lantern/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "goat",
+   "name": "羊年咩咩",
+   "group": "theme",
+   "paper": "#FFF6EA",
+   "text_color": "#C45648",
+   "default_style": "B",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [
+    "stickers/goat/sticker_00.png",
+    "stickers/goat/sticker_02.png"
+   ],
+   "bg": {
+    "strip4": "frames/goat/bg_strip4.png",
+    "strip3": "frames/goat/bg_strip3.png",
+    "grid2x2": "frames/goat/bg_grid2x2.png",
+    "row4": "frames/goat/bg_row4.png",
+    "instant": "frames/goat/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "g20",
+   "name": "G20 旅伴",
+   "group": "theme",
+   "paper": "#FAF3E6",
+   "text_color": "#B26834",
+   "default_style": "B",
+   "text_backing": "#FAF3E6",
+   "tag": "#G20",
+   "stickers": [
+    "stickers/g20/sticker_03.png",
+    "stickers/g20/sticker_07.png"
+   ],
+   "bg": {
+    "strip4": "frames/g20/bg_strip4.png",
+    "strip3": "frames/g20/bg_strip3.png",
+    "grid2x2": "frames/g20/bg_grid2x2.png",
+    "row4": "frames/g20/bg_row4.png",
+    "instant": "frames/g20/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "fireworks",
+   "name": "烟花夜空",
+   "group": "theme",
+   "paper": "#1E2446",
+   "text_color": "#F8D48C",
+   "default_style": "B",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [
+    "stickers/fireworks/sticker_00.png",
+    "stickers/fireworks/sticker_01.png"
+   ],
+   "bg": {
+    "strip4": "frames/fireworks/bg_strip4.png",
+    "strip3": "frames/fireworks/bg_strip3.png",
+    "grid2x2": "frames/fireworks/bg_grid2x2.png",
+    "row4": "frames/fireworks/bg_row4.png",
+    "instant": "frames/fireworks/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "porcelain",
+   "name": "青花瓷",
+   "group": "theme",
+   "paper": "#F5F7FC",
+   "text_color": "#2C4AA0",
+   "default_style": "C",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [
+    "stickers/porcelain/sticker_01.png",
+    "stickers/porcelain/sticker_04.png"
+   ],
+   "bg": {
+    "strip4": "frames/porcelain/bg_strip4.png",
+    "strip3": "frames/porcelain/bg_strip3.png",
+    "grid2x2": "frames/porcelain/bg_grid2x2.png",
+    "row4": "frames/porcelain/bg_row4.png",
+    "instant": "frames/porcelain/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "peach",
+   "name": "桃花",
+   "group": "theme",
+   "paper": "#FDE9ED",
+   "text_color": "#CE5C70",
+   "default_style": "B",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [
+    "stickers/peach/sticker_00.png",
+    "stickers/peach/sticker_01.png"
+   ],
+   "bg": {
+    "strip4": "frames/peach/bg_strip4.png",
+    "strip3": "frames/peach/bg_strip3.png",
+    "grid2x2": "frames/peach/bg_grid2x2.png",
+    "row4": "frames/peach/bg_row4.png",
+    "instant": "frames/peach/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "white",
+   "name": "纯白",
+   "group": "solid",
+   "paper": "#FFFFFF",
+   "text_color": "#3C3838",
+   "default_style": "C",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/white/bg_strip4.png",
+    "strip3": "frames/white/bg_strip3.png",
+    "grid2x2": "frames/white/bg_grid2x2.png",
+    "row4": "frames/white/bg_row4.png",
+    "instant": "frames/white/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "black",
+   "name": "纯黑",
+   "group": "solid",
+   "paper": "#161416",
+   "text_color": "#F0ECE4",
+   "default_style": "B",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/black/bg_strip4.png",
+    "strip3": "frames/black/bg_strip3.png",
+    "grid2x2": "frames/black/bg_grid2x2.png",
+    "row4": "frames/black/bg_row4.png",
+    "instant": "frames/black/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "maroon",
+   "name": "Maroon",
+   "group": "solid",
+   "paper": "#701A28",
+   "text_color": "#F6E2C8",
+   "default_style": "B",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/maroon/bg_strip4.png",
+    "strip3": "frames/maroon/bg_strip3.png",
+    "grid2x2": "frames/maroon/bg_grid2x2.png",
+    "row4": "frames/maroon/bg_row4.png",
+    "instant": "frames/maroon/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "dots_pink",
+   "name": "波点 pink",
+   "group": "dots",
+   "paper": "#FFF4F0",
+   "text_color": "#D6687C",
+   "default_style": "B",
+   "text_backing": "#FFF4F0",
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/dots_pink/bg_strip4.png",
+    "strip3": "frames/dots_pink/bg_strip3.png",
+    "grid2x2": "frames/dots_pink/bg_grid2x2.png",
+    "row4": "frames/dots_pink/bg_row4.png",
+    "instant": "frames/dots_pink/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "dots_red",
+   "name": "波点 red",
+   "group": "dots",
+   "paper": "#FFFFFF",
+   "text_color": "#BE2C28",
+   "default_style": "B",
+   "text_backing": "#FFFFFF",
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/dots_red/bg_strip4.png",
+    "strip3": "frames/dots_red/bg_strip3.png",
+    "grid2x2": "frames/dots_red/bg_grid2x2.png",
+    "row4": "frames/dots_red/bg_row4.png",
+    "instant": "frames/dots_red/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "dots_navy",
+   "name": "波点 navy",
+   "group": "dots",
+   "paper": "#FAF8F2",
+   "text_color": "#2C3A6E",
+   "default_style": "B",
+   "text_backing": "#FAF8F2",
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/dots_navy/bg_strip4.png",
+    "strip3": "frames/dots_navy/bg_strip3.png",
+    "grid2x2": "frames/dots_navy/bg_grid2x2.png",
+    "row4": "frames/dots_navy/bg_row4.png",
+    "instant": "frames/dots_navy/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "dots_mint",
+   "name": "波点 mint",
+   "group": "dots",
+   "paper": "#FAFCF8",
+   "text_color": "#468C76",
+   "default_style": "B",
+   "text_backing": "#FAFCF8",
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/dots_mint/bg_strip4.png",
+    "strip3": "frames/dots_mint/bg_strip3.png",
+    "grid2x2": "frames/dots_mint/bg_grid2x2.png",
+    "row4": "frames/dots_mint/bg_row4.png",
+    "instant": "frames/dots_mint/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "lace_pink",
+   "name": "蕾丝 pink",
+   "group": "lace",
+   "paper": "#F8D6DC",
+   "text_color": "#C46074",
+   "default_style": "C",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/lace_pink/bg_strip4.png",
+    "strip3": "frames/lace_pink/bg_strip3.png",
+    "grid2x2": "frames/lace_pink/bg_grid2x2.png",
+    "row4": "frames/lace_pink/bg_row4.png",
+    "instant": "frames/lace_pink/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "lace_cream",
+   "name": "蕾丝 cream",
+   "group": "lace",
+   "paper": "#F4EAD6",
+   "text_color": "#966E50",
+   "default_style": "C",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/lace_cream/bg_strip4.png",
+    "strip3": "frames/lace_cream/bg_strip3.png",
+    "grid2x2": "frames/lace_cream/bg_grid2x2.png",
+    "row4": "frames/lace_cream/bg_row4.png",
+    "instant": "frames/lace_cream/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "g20_hello",
+   "name": "G20 hello",
+   "group": "g20",
+   "paper": "#FAF3E6",
+   "text_color": "#B26834",
+   "default_style": "C",
+   "text_backing": "#FAF3E6",
+   "tag": "#G20",
+   "stickers": [
+    "stickers/g20/sticker_03.png",
+    "stickers/g20/sticker_10.png"
+   ],
+   "bg": {
+    "strip4": "frames/g20_hello/bg_strip4.png",
+    "strip3": "frames/g20_hello/bg_strip3.png",
+    "grid2x2": "frames/g20_hello/bg_grid2x2.png",
+    "row4": "frames/g20_hello/bg_row4.png",
+    "instant": "frames/g20_hello/bg_instant.png"
+   },
+   "overlay": {
+    "strip4": "frames/g20_hello/overlay_strip4_x4.png",
+    "strip3": "frames/g20_hello/overlay_strip3_x4.png",
+    "grid2x2": "frames/g20_hello/overlay_grid2x2_x4.png",
+    "row4": "frames/g20_hello/overlay_row4_x4.png",
+    "instant": "frames/g20_hello/overlay_instant_x4.png"
+   }
+  },
+  {
+   "id": "grid_brown",
+   "name": "方格纸 brown",
+   "group": "grid",
+   "paper": "#7A4C32",
+   "text_color": "#FAF0E2",
+   "default_style": "D",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/grid_brown/bg_strip4.png",
+    "strip3": "frames/grid_brown/bg_strip3.png",
+    "grid2x2": "frames/grid_brown/bg_grid2x2.png",
+    "row4": "frames/grid_brown/bg_row4.png",
+    "instant": "frames/grid_brown/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "grid_pink",
+   "name": "方格纸 pink",
+   "group": "grid",
+   "paper": "#FADEE2",
+   "text_color": "#C46074",
+   "default_style": "D",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/grid_pink/bg_strip4.png",
+    "strip3": "frames/grid_pink/bg_strip3.png",
+    "grid2x2": "frames/grid_pink/bg_grid2x2.png",
+    "row4": "frames/grid_pink/bg_row4.png",
+    "instant": "frames/grid_pink/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "grid_sage",
+   "name": "方格纸 sage",
+   "group": "grid",
+   "paper": "#DEE8D6",
+   "text_color": "#547052",
+   "default_style": "D",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/grid_sage/bg_strip4.png",
+    "strip3": "frames/grid_sage/bg_strip3.png",
+    "grid2x2": "frames/grid_sage/bg_grid2x2.png",
+    "row4": "frames/grid_sage/bg_row4.png",
+    "instant": "frames/grid_sage/bg_instant.png"
+   },
+   "overlay": {}
+  },
+  {
+   "id": "grid_cream",
+   "name": "方格纸 cream",
+   "group": "grid",
+   "paper": "#FAF4E8",
+   "text_color": "#7A563C",
+   "default_style": "D",
+   "text_backing": null,
+   "tag": null,
+   "stickers": [],
+   "bg": {
+    "strip4": "frames/grid_cream/bg_strip4.png",
+    "strip3": "frames/grid_cream/bg_strip3.png",
+    "grid2x2": "frames/grid_cream/bg_grid2x2.png",
+    "row4": "frames/grid_cream/bg_row4.png",
+    "instant": "frames/grid_cream/bg_instant.png"
+   },
+   "overlay": {}
+  }
+ ],
+ "text_gap": 3,
+ "pill": {
+  "pad": 4,
+  "radius": 4
+ },
+ "tag": {
+  "font": "Poppins-Medium.ttf",
+  "size": 5.5,
+  "pad_x": 4,
+  "pad_y": 2,
+  "gap_above_title": 3,
+  "text_color": "#FFF8EC",
+  "shift_block_down": 6
+ }
+}
