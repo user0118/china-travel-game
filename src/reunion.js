@@ -1,8 +1,8 @@
-// 初一团聚（12/22 vv）：看完英歌舞，旅途中帮过的 G20 旅伴都来了
-//   { "reunion": true }：一个一个用自己的语言说新年好 → 每人带来一个点子（对应一个合作议题）→ 玩家选最多 3 个
-//   → 「春节连接世界」计划：大合照 + 选中的点子，可以存成图片 → 接着进结局
+// 初一圆桌会议（12/22 vv）：看完英歌舞，旅途中帮过的 G20 旅伴都来了，围着一张圆桌
+//   { "reunion": true }：一个一个用自己的语言说新年好 → 玩家当主持人，点一位听一个想法，把最多 3 个放到桌上
+//   → 主持人定什么最重要（没有对错，变成计划的名字）→ 下一个春节，想法变成庙会上的摊位，可以存成图片 → 接着进结局
 //   只有帮过的人会来；一个都没帮过：咩咩说一句就继续。议题和台词在 data/g20.json 的 reunion
-//   计划是游戏里虚构的，画面上写明不是 G20 官方活动
+//   计划是游戏里虚构的，画面上写明不代表 G20
 import { logEvent } from './playlog.js';
 import { sfx } from './audio.js';
 
@@ -13,8 +13,9 @@ export const REUNION_CODES = ['jp', 'us', 'gb', 'de', 'in', 'mx', 'id', 'br'];
 export function preloadReunion(scene) {
   const im = (k, f) => { if (!scene.textures.exists(k)) scene.load.image(k, f); };
   im('re_bg', 'assets/chaoshan_v1.2/scenes/scene_ep1_street_bg.png');
+  im('re_p_mimi', 'assets/beijing_v2.2/portraits/portrait_mimi_smile.png');
   REUNION_CODES.forEach(c => {
-    if (!scene.textures.exists('re_' + c)) scene.load.spritesheet('re_' + c, `assets/npc/g20/npc_g20_${c}.png`, { frameWidth: 32, frameHeight: 48 });
+    im('re_p_' + c, `assets/g20/portraits/portrait_g20_${c}_smile.png`);
     im('re_h_' + c, `assets/minigames_v2.2/guandan/heads/head_g20_${c}.png`);
   });
 }
@@ -31,53 +32,56 @@ export const ReunionMixin = {
     const say = (lines, done) => { const q = lines.slice(); const go = () => (q.length ? this.say2(q.shift(), go) : done()); go(); };
     if (!met.length) return say(D.none, () => this.next());
     logEvent('reunion', { detail: met.join(' ') });
+    const only = met.length === 1;
     say(D.call, () => {
-      this.reunionStage(met);
+      this.tableStage(met);
       sfx(this, 'sfx_firecracker');
-      this.reunionGreet(met, D, () => say(met.length > 1 ? D.ask : D.ask_one, () => this.reunionIdeas(met, D)));
+      this.reunionGreet(met, D, () => say(only ? D.ask_one : D.ask, () => this.tableTalk(met, D)));
     });
   },
 
-  // 街上的背景 + 两排人；返回每个人的图，合照也用它
-  reunionStage(met) {
+  // ---------- 圆桌 ----------
+  // 背景 + 旅伴的半身像坐成一圈（中间是咩咩）+ 前面的圆桌；坐标都在 this.reunionAt
+  tableStage(met) {
     this.clearUI();
     this.mode = 'anim2';
-    if (this.hud) this.hud.setVisible(false);   // 语言按钮、手册按钮会挡住标题
+    if (this.hud) this.hud.setVisible(false);   // 语言按钮、手册按钮会挡住画面
     if (this.mimi) this.mimi.setVisible(false);
-    this.ui.add(this.add.image(0, 0, 're_bg').setOrigin(0));
-    const back = met.length > 4 ? met.slice(0, Math.floor(met.length / 2)) : [], front = met.filter(c => !back.includes(c));
-    const half = Math.ceil(front.length / 2), row = [...front.slice(0, half), 'me', 'mimi', ...front.slice(half)];
-    const at = this.reunionAt = {};
-    const put = (who, x, feet) => {
-      const sh = this.add.ellipse(x, feet - 2, 50, 10, 0x1E0E0A, 0.32);
-      const key = who === 'me' ? 'player' : who === 'mimi' ? 'mimi' : 're_' + who;
-      const s = this.add.image(x, feet, key, 0).setOrigin(0.5, 1).setScale(2);
-      this.ui.add([sh, s]);
+    const add = o => { this.ui.add(o); return o; };
+    add(this.add.image(0, 0, 're_bg').setOrigin(0));
+    add(this.add.rectangle(0, 0, 640, 360, 0x2A120C, 0.28).setOrigin(0));
+    const half = Math.ceil(met.length / 2), row = [...met.slice(0, half), 'mimi', ...met.slice(half)];
+    const step = Math.min(92, 536 / Math.max(1, row.length - 1)), at = this.reunionAt = {};
+    const seats = row.map((who, i) => { const dx = (i - (row.length - 1) / 2) * step; return { who, x: Math.round(320 + dx), feet: Math.round(212 + (dx / 268) ** 2 * 44) }; });
+    seats.sort((a, b) => a.feet - b.feet).forEach(({ who, x, feet }) => {
+      const s = add(this.add.image(x, feet, who === 'mimi' ? 're_p_mimi' : 're_p_' + who).setOrigin(0.5, 1));
       at[who] = { x, feet, s };
-    };
-    back.forEach((c, i) => put(c, 320 + (i - (back.length - 1) / 2) * 104, 236));
-    const step = Math.min(92, 560 / row.length);
-    row.forEach((c, i) => put(c, 320 + (i - (row.length - 1) / 2) * step, 288));
+    });
+    const g = add(this.add.graphics());
+    // 圆桌：桌布、桌面、转盘
+    g.fillStyle(0x4A120C, 1).fillEllipse(320, 318, 664, 236).fillStyle(0x8E2A1E, 1).fillEllipse(320, 312, 660, 230);
+    g.fillStyle(0xC23A2E, 1).fillEllipse(320, 307, 652, 222).lineStyle(2, 0xF0C04A, 1).strokeEllipse(320, 307, 626, 206);
   },
 
-  hop(who, h = 12) {
+  hop(who, h = 8) {
     const a = this.reunionAt[who];
-    if (a) this.tweens.add({ targets: a.s, y: a.feet - h, duration: 130, yoyo: true, ease: 'Quad.easeOut' });
+    if (a) { this.tweens.killTweensOf(a.s); a.s.y = a.feet; this.tweens.add({ targets: a.s, y: a.feet - h, duration: 130, yoyo: true, ease: 'Quad.easeOut' }); }
   },
 
   // 一个一个说新年好；点一下快进
   reunionGreet(met, D, done) {
     let i = -1, bub = null, timer = null, over = false;
     const one = () => {
+      if (over) return;
       if (timer) timer.remove(false);
       if (bub) bub.destroy();
-      if (++i >= met.length) { if (over) return; over = true; z.destroy(); this.primary = null; return done(); }
+      if (++i >= met.length) { over = true; z.destroy(); this.primary = null; return done(); }
       const c = met[i], a = this.reunionAt[c];
       this.hop(c);
       sfx(this, 'sfx_card_flip');
       const n = this.W.npcs['g20-' + c] || {};
       const t = [this.t2({ text: D.greet[c], x: 0, y: 0, size: 12, color: '#4A2414', anchor: 'mm', bold: true }), this.t2({ text: L(n.name), x: 0, y: -15, size: 10, color: '#A0461F', anchor: 'mm' })].flat();
-      const w = Math.max(70, Math.ceil(t[0].width) + 20), x = Phaser.Math.Clamp(a.x, w / 2 + 6, 634 - w / 2), y = a.feet - 118;
+      const w = Math.max(70, Math.ceil(t[0].width) + 20), x = Phaser.Math.Clamp(a.x, w / 2 + 6, 634 - w / 2), y = a.feet - a.s.height - 24;
       const g = this.add.graphics();
       g.fillStyle(0x7A3A1C, 1).fillRoundedRect(-w / 2 - 2, -25, w + 4, 38, 8).fillTriangle(a.x - x - 7, 12, a.x - x + 7, 12, a.x - x, 22);
       g.fillStyle(0xFCEBC8, 1).fillRoundedRect(-w / 2, -23, w, 34, 7).fillTriangle(a.x - x - 5, 10, a.x - x + 5, 10, a.x - x, 18);
@@ -93,73 +97,145 @@ export const ReunionMixin = {
     one();
   },
 
-  // 点子板：每位旅伴一张，选最多 3 张
-  reunionIdeas(met, D) {
-    const max = Math.min(3, met.length), picked = [];
+  // 主持圆桌：点一位旅伴听他的想法，喜欢就放到桌上；放满就一起决定
+  tableTalk(met, D) {
+    const max = Math.min(3, met.length), picked = [], heard = new Set();
+    let cur = null;
     const draw = () => {
-      this.reunionStage(met);
+      this.tableStage(met);
       this.mode = 'screen';
       const add = o => { this.ui.add(o); return o; };
       const T = (text, x, y, size, color, anchor = 'mm', bold = false) => add(this.t2({ text, x, y, size, color, anchor, bold }));
-      add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.62).setOrigin(0).setInteractive());
       const g = add(this.add.graphics());
-      g.fillStyle(0x5A1A12, 1).fillRoundedRect(24, 10, 592, 340, 10).fillStyle(0xFCEBC8, 1).fillRoundedRect(28, 14, 584, 332, 8).lineStyle(1, 0xC8963C, 1).strokeRoundedRect(34, 20, 572, 320, 6);
-      T(L(D.board), 320, 36, 16, '#5A1A12', 'mm', true);
-      T(ZH() ? `选 ${max} 个点子，放进你们的计划（${picked.length} / ${max}）` : `Pick ${max} idea${max > 1 ? 's' : ''} for your plan (${picked.length} / ${max})`, 320, 54, 10, '#7A4224');
-      const rows = Math.ceil(met.length / 2), H = 58, y0 = 66 + (4 - rows) * 15;
-      met.forEach((c, i) => {
-        const x = 42 + (i % 2) * 282, y = y0 + Math.floor(i / 2) * (H + 4), on = picked.includes(c), I = D.ideas[c];
-        g.fillStyle(on ? 0xF7D58A : 0xF4E0BE, 1).fillRoundedRect(x, y, 274, H, 6).lineStyle(2, on ? 0xB8322A : 0xD9B988, 1).strokeRoundedRect(x, y, 274, H, 6);
-        add(this.add.image(x + 6, y + 9, 're_h_' + c).setOrigin(0));
-        const n = this.W.npcs['g20-' + c] || {};
-        T(L(n.name), x + 54, y + 13, 10, '#7A4224', 'lm');
-        const tp = T(L(I.topic), x + 262, y + 13, 10, '#3A5E38', 'rm', true); void tp;
-        L(I).split('\n').forEach((ln, k) => T(ln, x + 54, y + 30 + k * 14, 10, '#4A2414', 'lm'));
-        if (on) { g.fillStyle(0xB8322A, 1).fillCircle(x + 262, y + 44, 8); T(String(picked.indexOf(c) + 1), x + 262, y + 44, 10, '#FCEBC8', 'mm', true); }
-        this.hot([x, y, 274, H], () => { if (on) picked.splice(picked.indexOf(c), 1); else if (picked.length < max) picked.push(c); draw(); }, 0);
+      const btn = (r, label, fn, on = true, main = false) => {
+        const [x, y, w, h] = r;
+        g.fillStyle(on ? 0x7A2A1C : 0x8A7A64, 1).fillRoundedRect(x, y, w, h, 6).fillStyle(on ? (main ? 0xF0C04A : 0xB8322A) : 0xBFB09A, 1).fillRoundedRect(x, y, w, h - 3, 6);
+        T(label, x + w / 2, y + h / 2 - 1, 12, on && main ? '#5A1A12' : '#FCEBC8', 'mm', true);
+        if (main) this.primary2(r, fn); else this.hot(r, fn, 0);
+      };
+      // 旅伴：没听过的头上有「…」，已经放到桌上的头上有号码
+      met.forEach(c => {
+        const a = this.reunionAt[c];
+        const on = picked.includes(c), by = a.feet - a.s.height - 7;
+        if (c !== cur) {
+          if (on) { g.fillStyle(0x3A5E38, 1).fillCircle(a.x, by, 8); T(String(picked.indexOf(c) + 1), a.x, by, 10, '#FCEBC8', 'mm', true); }
+          else if (!heard.has(c)) { g.fillStyle(0x7A3A1C, 1).fillRoundedRect(a.x - 12, by - 8, 24, 15, 6).fillStyle(0xFCEBC8, 1).fillRoundedRect(a.x - 11, by - 7, 22, 13, 5).fillStyle(0xA0461F, 1).fillRect(a.x - 6, by - 1, 2, 2).fillRect(a.x - 1, by - 1, 2, 2).fillRect(a.x + 4, by - 1, 2, 2); }
+        }
+        this.hot([a.x - 32, a.feet - a.s.height + 4, 64, a.s.height - 6], () => { cur = c; heard.add(c); draw(); this.hop(c); }, 0);
       });
+      // 上面：正在说的话；还没点人时写怎么玩
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(20, 6, 600, 74, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(22, 8, 596, 70, 7);
+      if (cur) {
+        const I = D.ideas[cur], n = this.W.npcs['g20-' + cur] || {}, a = this.reunionAt[cur], on = picked.includes(cur), fk = 'jr_flag_' + cur;
+        g.fillStyle(0x7A3A1C, 1).fillTriangle(a.x - 8, 79, a.x + 8, 79, a.x, 92).fillStyle(0xFCEBC8, 1).fillTriangle(a.x - 6, 77, a.x + 6, 77, a.x, 88);
+        if (this.textures.exists(fk)) add(this.add.image(34, 21, fk).setOrigin(0, 0.5));
+        const nm = T(L(n.name), 56, 21, 12, '#A0461F', 'lm', true)[0];
+        const tp = L(I.topic), x0 = 56 + Math.ceil(nm.width) + 12, tt = T(tp, x0 + 7, 21, 10, '#FCEBC8', 'lm', true)[0], w = Math.ceil(tt.width) + 14;
+        const p = this.add.graphics(); p.fillStyle(0x3A5E38, 1).fillRoundedRect(x0, 13, w, 16, 5); this.ui.addAt(p, this.ui.getIndex(tt));
+        T(L(I.why), 34, 42, 12, '#4A2414', 'lm');
+        T(L(I.plan), 34, 62, 12, '#5A1A12', 'lm', true);
+        const full = !on && picked.length >= max;
+        btn([506, 12, 104, 22], on ? (ZH() ? '拿下来' : 'Take back') : full ? (ZH() ? '桌上满了' : 'Table is full') : (ZH() ? '放到桌上' : 'Put on table'), () => {
+          if (full) return;
+          if (on) picked.splice(picked.indexOf(cur), 1); else picked.push(cur);
+          sfx(this, 'sfx_stamp');
+          draw();
+        }, !full);
+      } else {
+        T(ZH() ? '圆桌会议' : 'Round Table', 320, 26, 16, '#5A1A12', 'mm', true);
+        T(ZH() ? `点一位朋友，听听想法。把 ${max} 个想法放到桌上。` : `Tap a friend to hear an idea. Put ${max} idea${max > 1 ? 's' : ''} on the table.`, 320, 54, 12, '#4A2414');
+      }
+      // 桌上的卡片
+      const w = 168;
+      for (let i = 0; i < max; i++) {
+        const x = 320 + (i - (max - 1) / 2) * (w + 10) - w / 2, c = picked[i];
+        if (!c) { g.fillStyle(0x8E2A1E, 1).fillRoundedRect(x, 262, w, 46, 6).lineStyle(1, 0xF0C04A, 0.7).strokeRoundedRect(x, 262, w, 46, 6); T(String(i + 1), x + w / 2, 285, 16, '#E0897A', 'mm', true); continue; }
+        const I = D.ideas[c];
+        g.fillStyle(0x4A120C, 1).fillRoundedRect(x + 1, 265, w, 46, 6).fillStyle(0xFCEBC8, 1).fillRoundedRect(x, 262, w, 46, 6);
+        add(this.add.image(x + 5, 265, 're_h_' + c).setOrigin(0));
+        T(L(I.topic), x + 50, 276, 10, '#3A5E38', 'lm', true);
+        T(L(I.name), x + 50, 293, 10, '#4A2414', 'lm', true);
+      }
       const ok = picked.length === max;
-      g.fillStyle(ok ? 0x7A2A1C : 0xA89A84, 1).fillRoundedRect(240, 316, 160, 24, 7).fillStyle(ok ? 0xB8322A : 0xBFB09A, 1).fillRoundedRect(240, 316, 160, 21, 7);
-      T(ZH() ? '就这么办！' : "Let's do it!", 320, 327, 12, '#FCEBC8', 'mm', true);
-      const go = () => { if (!ok) return this.shake(this.ui.list.filter(o => o.type === 'Text').slice(-2), 2); this.S.plan = picked.slice(); logEvent('plan', { detail: picked.join(' ') }); this.reunionPoster(met, D); };
-      this.primary2([240, 316, 160, 22], go);
+      btn([240, 320, 160, 26], ok ? (ZH() ? '大家同意！' : 'We all agree!') : `${picked.length} / ${max}`, () => {
+        if (!ok) return;
+        this.S.plan = picked.slice();
+        logEvent('plan', { detail: picked.join(' ') });
+        this.tableAim(met, D);
+      }, ok, true);
       this.needButton = () => {};
     };
     draw();
   },
 
-  // 计划海报：大合照 + 选中的点子
-  reunionPoster(met, D) {
-    this.reunionStage(met);
+  // 主持人定方向：没有对错，会变成计划的名字
+  tableAim(met, D) {
+    this.tableStage(met);
+    met.forEach((c, i) => this.time.delayedCall(i * 60, () => { if (this.reunionAt[c].s.scene) this.hop(c); }));
+    this.say2(D.aim_ask, () => {
+      this.tableStage(met);
+      this.mode = 'screen';
+      const g = this.add.graphics(); this.ui.add(g);
+      const T = (text, x, y, size, color, bold = false) => this.ui.add(this.t2({ text, x, y, size, color, anchor: 'mm', bold }));
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(140, 14, 360, 40, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(142, 16, 356, 36, 7);
+      T(ZH() ? '什么最重要？选一个，没有标准答案。' : 'What matters most? There is no wrong answer.', 320, 34, 12, '#4A2414', true);
+      D.aims.forEach((a, i) => {
+        const r = [32 + i * 196, 262, 184, 44];
+        g.fillStyle(0x4A120C, 1).fillRoundedRect(r[0], r[1] + 3, r[2], r[3], 7).fillStyle(0xF0C04A, 1).fillRoundedRect(...r, 7);
+        T(L(a.label), r[0] + 92, 284, 12, '#5A1A12', true);
+        this.hot(r, () => { this.S.planAim = a.id; logEvent('plan-aim', { detail: a.id }); this.planResult(met, D, a); }, 0);
+      });
+      this.needButton = () => {};
+    });
+  },
+
+  // 成果：下一个春节，三个想法变成庙会上的三个摊位
+  planResult(met, D, aim) {
+    this.clearUI();
     this.mode = 'screen';
+    if (this.hud) this.hud.setVisible(false);
+    if (this.mimi) this.mimi.setVisible(false);
     const add = o => { this.ui.add(o); return o; };
     const T = (text, x, y, size, color, anchor = 'mm', bold = false) => add(this.t2({ text, x, y, size, color, anchor, bold }));
-    // 合照往上挪一点，底下放点子
-    Object.values(this.reunionAt).forEach(a => { a.s.y -= 38; });
-    this.ui.list.filter(o => o.type === 'Ellipse').forEach(o => { o.y -= 38; });
-    const g = add(this.add.graphics());
-    g.fillStyle(0x7A1E14, 1).fillRect(0, 0, 640, 50).fillStyle(0xC23A2E, 1).fillRect(0, 0, 640, 46).fillStyle(0xF0C04A, 1).fillRect(0, 46, 640, 2);
-    T('春节连接世界', 320, 16, 16, '#FCE9B0', 'mm', true);
-    T('Spring Festival Connects the World', 320, 34, 12, '#FCEBC8', 'mm', true);
-    const COL = ['#F0C04A', '#E8483C', '#FCEBC8', '#7FC8A9'];
-    for (let i = 0; i < 60; i++) { const c = add(this.add.rectangle((i * 97) % 640, 54 + (i * 41) % 90, 3, 5, parseInt(COL[i % 4].slice(1), 16)).setAngle(i * 31)); this.tweens.add({ targets: c, y: c.y + 14, angle: c.angle + 90, duration: 1400 + (i % 5) * 200, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); }
-    g.fillStyle(0x7A3A1C, 1).fillRect(0, 254, 640, 106).fillStyle(0xFCEBC8, 1).fillRect(0, 257, 640, 103);
-    const P = this.S.plan, n = P.length, w = Math.min(204, 612 / n);
+    add(this.add.image(0, -20, 're_bg').setOrigin(0));
+    const P = this.S.plan, n = P.length, g = add(this.add.graphics()), top = add(this.add.container(0, 0)), hops = [];
+    g.fillStyle(0x7A1E14, 1).fillRect(0, 0, 640, 52).fillStyle(0xC23A2E, 1).fillRect(0, 0, 640, 48).fillStyle(0xF0C04A, 1).fillRect(0, 48, 640, 2);
+    T(L(aim.title), 320, 17, 16, '#FCE9B0', 'mm', true);
+    T(L(D.result), 320, 37, 12, '#FCEBC8', 'mm');
+    const W = 168, front = [];
     P.forEach((c, i) => {
-      const cx = 320 + (i - (n - 1) / 2) * (w + 4), I = D.ideas[c];
-      g.fillStyle(0xF4E0BE, 1).fillRoundedRect(cx - w / 2, 262, w, 56, 6).lineStyle(1, 0xC8963C, 1).strokeRoundedRect(cx - w / 2, 262, w, 56, 6);
-      T(L(I.topic), cx, 273, 10, '#3A5E38', 'mm', true);
-      L(I).split('\n').forEach((ln, k) => T(ln, cx, 289 + k * 14, 10, '#4A2414'));
+      const cx = 320 + (i - (n - 1) / 2) * 202, x = cx - W / 2, I = D.ideas[c];
+      const b = add(this.add.graphics());
+      b.fillStyle(0x3A1A10, 0.35).fillEllipse(cx, 252, W + 16, 14).fillStyle(0x6E3A20, 1).fillRect(x + 6, 80, 6, 170).fillRect(x + W - 12, 80, 6, 170);
+      const s = add(this.add.image(cx, 214, 're_p_' + c).setOrigin(0.5, 1)); hops.push(s);
+      const f = add(this.add.graphics());
+      f.fillStyle(0x5A2A18, 1).fillRect(x, 208, W, 44).fillStyle(0x8A4A2A, 1).fillRect(x, 208, W, 40).fillStyle(0xB06A3C, 1).fillRect(x - 3, 206, W + 6, 6).fillStyle(0x3A5E38, 1).fillRoundedRect(cx - 56, 219, 112, 20, 5);
+      for (let k = 0; k < 8; k++) { const ax = x - 4 + k * 22; f.fillStyle(k % 2 ? 0xFCEBC8 : 0xB8322A, 1).fillRect(ax, 66, 22, 20).fillCircle(ax + 11, 86, 11); }
+      f.fillStyle(0x7A1E14, 1).fillRect(x - 6, 62, W + 12, 5);
+      T(L(I.topic), cx, 229, 10, '#FCEBC8', 'mm', true);
+      front.push([cx, x, I]);
     });
-    T(ZH() ? '游戏里虚构的计划，不是 G20 官方活动' : 'A made-up plan in this game, not an official G20 event', 320, 351, 10, '#8A6A50');
+    // 玩家和咩咩来逛
+    const walk = (key, x) => { add(this.add.ellipse(x, 256, 44, 8, 0x1E0E0A, 0.32)); hops.push(add(this.add.image(x, 258, key, 0).setOrigin(0.5, 1).setScale(2))); };
+    if (n === 3) { walk('player', 219); walk('mimi', 421); } else if (n === 2) { walk('player', 296); walk('mimi', 344); } else { walk('player', 176); walk('mimi', 464); }
+    const d = add(this.add.graphics());
+    d.fillStyle(0x7A3A1C, 1).fillRect(0, 262, 640, 98).fillStyle(0xFCEBC8, 1).fillRect(0, 264, 640, 96);
+    front.forEach(([cx, , I]) => {
+      T(L(I.name), cx, 276, 12, '#B8322A', 'mm', true);
+      L(I.result).split('\n').forEach((ln, k) => T(ln, cx, 292 + k * 14, 10, '#4A2414'));
+    });
+    T(ZH() ? '游戏里虚构的计划，不代表 G20 或任何政府' : 'A made-up plan in this game. It does not speak for the G20 or any government.', 320, 351, 10, '#8A6A50');
+    const COL = [0xF0C04A, 0xE8483C, 0xFCEBC8, 0x7FC8A9];
+    for (let i = 0; i < 48; i++) { const c = add(this.add.rectangle((i * 97) % 640, 58 + (i * 41) % 120, 3, 5, COL[i % 4]).setAngle(i * 31)); this.tweens.add({ targets: c, y: c.y + 14, angle: c.angle + 90, duration: 1400 + (i % 5) * 200, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); }
     // 按钮：存图时先藏起来
-    const box = add(this.add.container(0, 0)), b = this.add.graphics();
+    const b = this.add.graphics();
     b.fillStyle(0x3E100E, 1).fillRoundedRect(196, 322, 116, 23, 6).fillRoundedRect(328, 322, 116, 23, 6).fillStyle(0xF6D9A8, 1).fillRoundedRect(196, 322, 116, 20, 6).fillStyle(0xF0C04A, 1).fillRoundedRect(328, 322, 116, 20, 6);
-    box.add([b, ...this.t2({ text: ZH() ? '保存合照' : 'Save photo', x: 254, y: 332, size: 12, color: '#4A2414', anchor: 'mm', bold: true }), ...this.t2({ text: ZH() ? '继续' : 'Continue', x: 386, y: 332, size: 12, color: '#5A1A12', anchor: 'mm', bold: true })]);
+    this.ui.bringToTop(top);
+    top.add([b, ...this.t2({ text: ZH() ? '保存计划' : 'Save our plan', x: 254, y: 332, size: 12, color: '#4A2414', anchor: 'mm', bold: true }), ...this.t2({ text: ZH() ? '继续' : 'Continue', x: 386, y: 332, size: 12, color: '#5A1A12', anchor: 'mm', bold: true })]);
     this.hot([196, 322, 116, 21], () => {
-      box.setVisible(false);
+      top.setVisible(false);
       this.game.renderer.snapshot(img => {
-        if (box.scene) box.setVisible(true);
+        if (top.scene) top.setVisible(true);
         const a = document.createElement('a');
         a.href = img.src; a.download = 'nianhao-spring-festival-connects-the-world.png';
         document.body.appendChild(a); a.click(); a.remove();
@@ -167,9 +243,7 @@ export const ReunionMixin = {
     }, 0);
     this.primary2([328, 322, 116, 21], () => this.next());
     this.needButton = () => {};
-    sfx(this, 'sfx_camera');
-    const f = add(this.add.rectangle(0, 0, 640, 360, 0xFFFFFF, 0.9).setOrigin(0));
-    this.tweens.add({ targets: f, alpha: 0, duration: 350, onComplete: () => f.destroy() });
-    ['me', 'mimi', ...met].forEach((c, i) => this.time.delayedCall(400 + i * 90, () => { if (this.reunionAt[c].s.scene) this.tweens.add({ targets: this.reunionAt[c].s, y: '-=12', duration: 130, yoyo: true }); }));
+    sfx(this, 'sfx_firecracker');
+    hops.forEach((s, i) => this.time.delayedCall(300 + i * 110, () => { if (s.scene) this.tweens.add({ targets: s, y: '-=8', duration: 130, yoyo: true }); }));
   }
 };
