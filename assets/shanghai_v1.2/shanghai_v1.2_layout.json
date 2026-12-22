@@ -2343,7 +2343,7 @@
       "font": "latin"
      },
      {
-      "text": "\"Shop in Shanghai, claim",
+      "text": "\"Shop in Shanghai, finish",
       "x": 320.0,
       "y": 146,
       "size": 20,
@@ -2352,7 +2352,7 @@
       "font": "latin"
      },
      {
-      "text": "the refund in Shanghai.\"",
+      "text": "the refund elsewhere.\"",
       "x": 320.0,
       "y": 170,
       "size": 20,
@@ -2390,9 +2390,9 @@
     ],
     "mimi": "beijing_v2.2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
    },
-   "verdict": "false",
+   "verdict": "true",
    "reveal": {
-    "layer": "ui/cards/reveal_sh-q7.png",
+    "layer": "ui/cards/reveal_true_tip.png",
     "card_rect": [
      51,
      30,
@@ -2400,8 +2400,8 @@
      312
     ],
     "mimi": {
-     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
-     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "body": "mimi_peek/mimi_peekR_wink_body.png",
+     "hooves": "mimi_peek/mimi_peekR_wink_hooves.png",
      "x": 474,
      "y": 189,
      "order": "body 在卡片下面，hooves 在卡片上面",
@@ -2416,7 +2416,7 @@
     },
     "texts": [
      {
-      "text": "Mimi asked: do I have to claim the tax",
+      "text": "Mimi asked: can I shop in Shanghai",
       "x": 87,
       "y": 94,
       "size": 16,
@@ -2425,7 +2425,7 @@
       "bold": true
      },
      {
-      "text": "refund in Shanghai?",
+      "text": "and finish the refund elsewhere?",
       "x": 87,
       "y": 114,
       "size": 16,
@@ -2492,7 +2492,8 @@
       "bold": true
      }
     ]
-   }
+   },
+   "_12-22": "vv：题目改成「对」，印章换成 TRUE（底图由 B 的 reveal_true 拼成）"
   }
  },
  "service_sh_c1": {

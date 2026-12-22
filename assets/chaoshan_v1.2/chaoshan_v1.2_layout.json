@@ -2786,7 +2786,7 @@
       "font": "latin"
      },
      {
-      "text": "\"Guests HAVE to give every",
+      "text": "\"New Year guests bring",
       "x": 320.0,
       "y": 146,
       "size": 20,
@@ -2795,7 +2795,7 @@
       "font": "latin"
      },
      {
-      "text": "kid a red envelope.\"",
+      "text": "mandarins in pairs.\"",
       "x": 320.0,
       "y": 170,
       "size": 20,
@@ -2833,9 +2833,9 @@
     ],
     "mimi": "beijing_v2.2 mimi_peek/mimi_peekL_curious_body / _hooves，位置同北京题目卡"
    },
-   "verdict": "false",
+   "verdict": "true",
    "reveal": {
-    "layer": "ui/cards/reveal_cs-q2.png",
+    "layer": "ui/cards/reveal_true_short.png",
     "card_rect": [
      51,
      57,
@@ -2843,8 +2843,8 @@
      258
     ],
     "mimi": {
-     "body": "mimi_peek/mimi_peekR_deadpan_body.png",
-     "hooves": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "body": "mimi_peek/mimi_peekR_wink_body.png",
+     "hooves": "mimi_peek/mimi_peekR_wink_hooves.png",
      "x": 474,
      "y": 162,
      "order": "body 在卡片下面，hooves 在卡片上面",
@@ -2859,7 +2859,7 @@
     },
     "texts": [
      {
-      "text": "A post says: guests have to give every",
+      "text": "A post says: in Chaoshan, guests bring",
       "x": 87,
       "y": 121,
       "size": 16,
@@ -2868,7 +2868,7 @@
       "bold": true
      },
      {
-      "text": "kid a red envelope.",
+      "text": "mandarins, always in pairs.",
       "x": 87,
       "y": 141,
       "size": 16,
@@ -2886,7 +2886,7 @@
       "bold": true
      },
      {
-      "text": "Elders give red envelopes to kids. Guests",
+      "text": "Yes! Good things come in pairs. And red",
       "x": 87,
       "y": 219,
       "size": 12,
@@ -2894,7 +2894,7 @@
       "anchor": "lm"
      },
      {
-      "text": "bring big mandarins, in pairs.",
+      "text": "envelopes? Elders give those to kids.",
       "x": 87,
       "y": 237,
       "size": 12,
@@ -2919,7 +2919,8 @@
       "bold": true
      }
     ]
-   }
+   },
+   "_12-22": "vv：题目改成「对」，印章换成 TRUE（底图由 B 的 reveal_true 拼成）"
   },
   "cs-q3": {
    "claim": {

@@ -46,8 +46,73 @@
   ],
   "zones": {
     "cd-fair": {
-      "exit": { "x": 318, "feet": 216, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
-      "floor": [[0, 356], [0, 345], [148, 340], [150, 262], [175, 240], [198, 221], [285, 204], [330, 200], [360, 205], [420, 240], [440, 258], [488, 262], [490, 338], [640, 345], [640, 356]],
+      "exit": {
+        "x": 318,
+        "feet": 216,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
+      "floor": [
+        [
+          0,
+          356
+        ],
+        [
+          0,
+          345
+        ],
+        [
+          148,
+          340
+        ],
+        [
+          150,
+          262
+        ],
+        [
+          175,
+          240
+        ],
+        [
+          198,
+          221
+        ],
+        [
+          285,
+          204
+        ],
+        [
+          330,
+          200
+        ],
+        [
+          360,
+          205
+        ],
+        [
+          420,
+          240
+        ],
+        [
+          440,
+          258
+        ],
+        [
+          488,
+          262
+        ],
+        [
+          490,
+          338
+        ],
+        [
+          640,
+          345
+        ],
+        [
+          640,
+          356
+        ]
+      ],
       "_说明": "CD-1 武侯祠大庙会（白天）。走到庙会工作人员面前 → 揭晓 cd-q1",
       "stage": "CD1_temple_fair",
       "enter": "cd-arrive",
@@ -67,8 +132,61 @@
       ]
     },
     "cd-lantern": {
-      "exit": { "x": 315, "feet": 214, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
-      "floor": [[0, 356], [0, 300], [100, 296], [150, 276], [205, 272], [215, 250], [240, 215], [300, 200], [330, 200], [360, 210], [395, 258], [505, 356]],
+      "exit": {
+        "x": 315,
+        "feet": 214,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
+      "floor": [
+        [
+          0,
+          356
+        ],
+        [
+          0,
+          300
+        ],
+        [
+          100,
+          296
+        ],
+        [
+          150,
+          276
+        ],
+        [
+          205,
+          272
+        ],
+        [
+          215,
+          250
+        ],
+        [
+          240,
+          215
+        ],
+        [
+          300,
+          200
+        ],
+        [
+          330,
+          200
+        ],
+        [
+          360,
+          210
+        ],
+        [
+          395,
+          258
+        ],
+        [
+          505,
+          356
+        ]
+      ],
       "_说明": "CD-2 熊猫灯会（晚上）。三国扮演者讲哪里不能拍 → 揭晓 cd-q4",
       "stage": "CD2_lantern_festival",
       "enter": "cd-lantern-arrive",
@@ -88,8 +206,61 @@
       ]
     },
     "cd-restaurant": {
-      "exit": { "x": 325, "feet": 214, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
-      "floor": [[150, 356], [160, 330], [195, 300], [200, 260], [230, 215], [290, 200], [360, 200], [420, 215], [440, 260], [450, 300], [480, 330], [490, 356]],
+      "exit": {
+        "x": 325,
+        "feet": 214,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
+      "floor": [
+        [
+          150,
+          356
+        ],
+        [
+          160,
+          330
+        ],
+        [
+          195,
+          300
+        ],
+        [
+          200,
+          260
+        ],
+        [
+          230,
+          215
+        ],
+        [
+          290,
+          200
+        ],
+        [
+          360,
+          200
+        ],
+        [
+          420,
+          215
+        ],
+        [
+          440,
+          260
+        ],
+        [
+          450,
+          300
+        ],
+        [
+          480,
+          330
+        ],
+        [
+          490,
+          356
+        ]
+      ],
       "_说明": "CD-3 川菜馆。服务员：订满了，递热水 → 揭晓 cd-q2 → 服务卡 → cd-q3 → 不辣 → 徽章",
       "stage": "CD3_restaurant",
       "enter": "cd-restaurant-arrive",
@@ -145,8 +316,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Wait. In Beijing the temple fair hadn't opened yet. Is it the same everywhere?",
-          "zh": "等等，北京的庙会还没开。是不是每个地方都一样？"
+          "en": "Wait. In Beijing the temple fair hadn't opened yet. Do some cities open earlier?",
+          "zh": "等等，北京的庙会还没开。会不会有的城市开得更早？"
         },
         "face": "curious",
         "_占位": true
@@ -271,8 +442,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Dinner time! A post says you can just walk in for New Year's Eve dinner, no booking needed. Let's check it out!",
-          "zh": "吃饭啦！有帖子说年夜饭不用订，直接去就行。我们去查查看！"
+          "en": "Dinner time! A post says you have to book New Year's Eve dinner weeks ahead. Weeks? Let's check it out!",
+          "zh": "吃饭啦！有帖子说年夜饭要提前几周订。要这么早吗？我们去查查看！"
         },
         "face": "curious",
         "id": "cd-07",
@@ -483,8 +654,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Another post says Chinese food is just restaurant dishes, not cultural heritage. Hmm. Let's check it out!",
-          "zh": "还有帖子说中餐只是饭馆里的菜，算不上非遗。嗯……我们查查看！"
+          "en": "Another post says Chinese cuisine is on UNESCO's heritage list. The whole cuisine? Let's check it out!",
+          "zh": "还有帖子说中餐列入了联合国的非遗名录。整个中餐吗？我们查查看！"
         },
         "face": "curious",
         "id": "cd-07d",
@@ -560,62 +731,75 @@
   },
   "quizzes": {
     "cd-q1": {
-      "source": {"name": "GoChengdu, Feb 2026", "url": "https://www.gochengdu.cn/article/column_167083285087556/4591", "checked": "2026-12-16"},
-      "question": {
-        "en": "Every city's temple fair opens on New Year's Day.",
-        "zh": "每座城市的庙会都是大年初一才开。"
+      "source": {
+        "name": "GoChengdu, Feb 2026",
+        "url": "https://www.gochengdu.cn/article/column_167083285087556/4591",
+        "checked": "C 2026-12-22"
       },
-      "answer": false,
+      "question": {
+        "en": "Some temple fairs open before New Year's Day.",
+        "zh": "有些庙会在大年初一之前就开了。"
+      },
+      "answer": true,
       "explanation": {
-        "en": "Not every fair waits for New Year's Day. Beijing's big fairs start on the first day, but Chengdu's fair at Wuhou Shrine usually opens a few days before. Check each fair's dates.",
-        "zh": "不是每个庙会都等到初一。北京的大庙会初一才开，成都武侯祠的庙会通常提前几天就开了。去之前查一下各自的日期。"
+        "en": "Not every fair waits for New Year's Day. Beijing's big fairs start on the first day, but in 2026 Chengdu's fair at Wuhou Shrine opened four days before it.",
+        "zh": "不是每个庙会都等到初一。北京的大庙会初一才开，成都武侯祠的庙会 2026 年提前 4 天就开了。"
       },
       "tip": {
         "en": "Look up the official fair page or city tourism account before you go.",
         "zh": "去之前看看庙会官网或城市文旅账号。"
       },
-      "_待C": "开幕日期要 C 用 2026 年成都大庙会的官方攻略核对（README：cd-q1 官方攻略链接）",
       "card": {
         "claim": "claim_q1",
         "reveal": "reveal_q1"
       }
     },
     "cd-q2": {
-      "source": {"name": "Sichuan Daily (Chuanguan News), Nov 2026", "url": "https://cbgc.scol.com.cn/news/8178926", "checked": "2026-12-16"},
-      "question": {
-        "en": "No need to book New Year's Eve dinner. Just walk in.",
-        "zh": "年夜饭不用订，直接去就行。"
+      "source": {
+        "name": "Sichuan Daily (Chuanguan News), Nov 2026",
+        "url": "https://cbgc.scol.com.cn/news/8178926",
+        "checked": "C 2026-12-22"
       },
-      "answer": false,
+      "question": {
+        "en": "You need to book New Year's Eve dinner weeks ahead.",
+        "zh": "年夜饭要提前几周订。"
+      },
+      "answer": true,
       "explanation": {
         "en": "New Year's Eve dinner is one of the busiest meals of the year. Popular restaurants are often booked weeks ahead, and some close or only serve set menus that night.",
         "zh": "年夜饭是一年里最忙的一顿。热门餐馆往往几周前就订满了，有的当晚关门或只做套餐。"
       },
-      "_待C": "出处待 C 补（README：cd-q2 的出处）",
       "card": {
         "claim": "claim_q2",
         "reveal": "reveal_q2"
       }
     },
     "cd-q3": {
-      "source": {"name": "Xinhua, 2026-12-01", "url": "https://www.news.cn/politics/20261201/c5462fe67ba04977b7459974fed2b07b/c.html", "checked": "2026-12-16"},
+      "source": {
+        "name": "Xinhua, 2026-12-01",
+        "url": "https://www.news.cn/politics/20261201/c5462fe67ba04977b7459974fed2b07b/c.html",
+        "checked": "C 2026-12-22"
+      },
       "question": {
-        "en": "Chinese food is just restaurant food, not heritage.",
-        "zh": "中餐只是馆子里的菜，算不上非遗。"
+        "en": "Chinese cuisine is on UNESCO's cultural heritage list.",
+        "zh": "中餐列入了联合国的非遗名录。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
-        "en": "Many Chinese cooking skills are listed as intangible cultural heritage. In Sichuan, the way Pixian bean paste is made, a key flavour of Sichuan food, is on the national list.",
-        "zh": "很多中国烹饪技艺都列入了非物质文化遗产。在四川，川菜的灵魂郫县豆瓣，它的传统制作技艺就在国家级名录里。"
+        "en": "On 1 December 2026, Chinese cuisine (the knowledge and practices of cooking and enjoying food) was added to UNESCO's list of the Intangible Cultural Heritage of Humanity. This is its first Spring Festival since.",
+        "zh": "2026 年 12 月 1 日，「中餐——中国人关于食物烹饪及享用的知识和实践」列入联合国教科文组织人类非物质文化遗产代表作名录。今年是它列入后的第一个春节。"
       },
-      "_待C": "例子和依据待 C 核对（README：cd-q3 的依据）",
       "card": {
         "claim": "claim_q3",
         "reveal": "reveal_q3"
       }
     },
     "cd-q4": {
-      "source": {"name": "Military Facilities Protection Law, Art. 17", "url": "https://gdb.xuancheng.gov.cn/OpennessContent/download/2701091.html", "checked": "2026-12-16"},
+      "source": {
+        "name": "Chengdu Museum, visitor notes",
+        "url": "https://cdmuseum.com/en/lianghan/201904/899.html",
+        "checked": "C 2026-12-22"
+      },
       "question": {
         "en": "You can film anything you like in public.",
         "zh": "在公共场所什么都能拍。"
@@ -625,7 +809,6 @@
         "en": "Most streets and festivals are fine to film, but some halls, temples and museums say no photos. It's also polite to ask before filming people up close.",
         "zh": "大多数街道和节庆活动都能拍，但有些殿堂、寺庙、博物馆禁止拍照。近距离拍人之前，也最好先问一声。"
       },
-      "_待C": "依据待 C 补（README：cd-q4 的依据）",
       "card": {
         "claim": "claim_q4",
         "reveal": "reveal_q4"
@@ -658,7 +841,11 @@
           "zh": "有些餐馆当晚关门或只做套餐。"
         }
       ],
-      "source": {"name": "Sichuan Daily (Chuanguan News), Nov 2026", "url": "https://cbgc.scol.com.cn/news/8178926", "checked": "2026-12-16"}
+      "source": {
+        "name": "Sichuan Daily (Chuanguan News), Nov 2026",
+        "url": "https://cbgc.scol.com.cn/news/8178926",
+        "checked": "2026-12-16"
+      }
     }
   }
 }

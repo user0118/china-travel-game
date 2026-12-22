@@ -49,6 +49,7 @@ export class GuandanScene extends MiniScene {
     this.img('gd_h_mimi', 'guandan/heads/head_mimi.png');
     this.img('gd_h_left', 'guandan/heads/head_cs_owner.png');
     this.img('gd_h_right', 'guandan/heads/head_cs_owner_wife.png');
+    if (!this.textures.exists('uf_lesson')) this.load.image('uf_lesson', 'assets/ui_fix_1222/guandan/card_lesson.png');
     [1, 2, 3].forEach(i => this.img('mg_howto_guandan' + (i - 1), `guandan/howto/howto_guandan_step${i}.png`));
     Object.values(FX).forEach(([f, size]) => { if (!this.textures.exists('gd_' + f)) this.load.spritesheet('gd_' + f, `${MG}guandan/fx/${f}.png`, { frameWidth: size, frameHeight: size }); });
     if (!this.textures.exists('gd_plate')) this.load.image('gd_plate', 'assets/beijing_v2.2/ui/layers/name_plate_9slice.png');
@@ -248,29 +249,25 @@ export class GuandanScene extends MiniScene {
     const RC = this.TX.rules[level - 1];
     const box = this.add.container(0, 0).setDepth(9000);
     box.add(this.add.rectangle(0, 0, 640, 360, 0x2A120C, 0.55).setOrigin(0).setInteractive());
-    // 高度照内容算；放在右上角三个按钮下面，不挡它们
-    const nLines = (ZH() ? RC.zh : RC.en).length;
-    const w = 460, h = 44 + nLines * 16 + ((RC.examples || []).length ? 68 : 0) + 46;
-    const x = 300 - w / 2, y = Math.max(96, 196 - h / 2);
-    const g = this.add.graphics();
-    g.fillStyle(0x5A1A12, 1).fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 10);
-    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(x, y, w, h, 8);
-    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(x + 6, y + 6, w - 12, h - 12, 6);
-    box.add(g);
-    this.T({ text: (ZH() ? '怎么玩：' : 'How to play: ') + L(this.TX.levels[level - 1]), x: 300, y: y + 22, size: 14, color: '#5A1A12', anchor: 'mm', bold: true }).forEach(o => box.add(o));
-    const lines = ZH() ? RC.zh : RC.en;
-    let ty = y + 44;
-    lines.forEach(t => { this.T({ text: t, x: x + 24, y: ty, size: 10, color: '#4A2414', anchor: 'lm', wrap: w - 48 }).forEach(o => box.add(o)); ty += 16; });
-    // 例子：一排牌型，每个下面写名字
-    const ex = RC.examples || [];
-    const totalW = ex.reduce((a, e) => a + (R.parse(e.cards).length - 1) * SSTEP + CW + 18, -18);
-    let ex0 = Math.round(300 - totalW / 2);
+    // B 12/22 ui_fix_1222：教学卡底图（标题牌、说明区、红桌布、按钮的位置照 JSON）
+    box.add(this.add.image(0, 0, 'uf_lesson').setOrigin(0));
+    this.T({ text: L(this.TX.levels[level - 1]), x: 319.5, y: 40, size: 14, color: '#FCEBC8', anchor: 'mm', bold: true }).forEach(o => box.add(o));
+    let ty = 78;
+    (ZH() ? RC.zh : RC.en).forEach(t => {
+      const o = this.T({ text: t, x: 66, y: ty, size: 12, color: '#4A2414', anchor: 'lt', wrap: 506 });
+      o.forEach(k => box.add(k.setOrigin(0, 0)));
+      ty += Math.ceil(o[0].height) + 8;
+    });
+    // 例子放在红桌布上，名字写在上面
+    const ex = RC.examples || [], GAPX = 30;
+    const totalW = ex.reduce((n, e) => n + (R.parse(e.cards).length - 1) * SSTEP + CW + GAPX, -GAPX);
+    let ex0 = Math.round(319.5 - totalW / 2);
     ex.forEach(e => {
       const cs = R.parse(e.cards, 9000);
       const ww = (cs.length - 1) * SSTEP + CW;
-      cs.forEach((card, i) => box.add(this.cardFace(card, ex0 + i * SSTEP, ty + 6)));
-      this.T({ text: L(e.name), x: ex0 + ww / 2, y: ty + 6 + CH + 10, size: 10, color: '#A0461F', anchor: 'mm', bold: true }).forEach(o => box.add(o));
-      ex0 += ww + 18;
+      cs.forEach((card, i) => box.add(this.cardFace(card, ex0 + i * SSTEP, 243)));
+      this.T({ text: L(e.name), x: ex0 + ww / 2, y: 230, size: 10, color: '#A0461F', anchor: 'mm', bold: true }).forEach(o => box.add(o));
+      ex0 += ww + GAPX;
     });
     const close = () => {
       if (!this.rulesOpen) return;
@@ -279,7 +276,8 @@ export class GuandanScene extends MiniScene {
       box.destroy();
       if (then) then();
     };
-    this.button(box, [300 - 60, y + h - 38, 120, 28], ZH() ? '开始！' : "Let's play!", close);
+    this.T({ text: ZH() ? '开始！' : "Let's play!", x: 319.5, y: 317.5, size: 14, color: '#FCEBC8', anchor: 'mm', bold: true }).forEach(o => box.add(o));
+    box.add(this.hit([237, 301, 165, 33], close));
     this.input.keyboard.once('keydown-SPACE', close);
   }
 
