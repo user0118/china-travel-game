@@ -141,7 +141,7 @@ export const ReunionMixin = {
         }, !full);
       } else {
         T(ZH() ? '圆桌会议' : 'Round Table', 320, 26, 16, '#5A1A12', 'mm', true);
-        T(ZH() ? `点一位朋友，听听想法。把 ${max} 个想法放到桌上。` : `Tap a friend to hear an idea. Put ${max} idea${max > 1 ? 's' : ''} on the table.`, 320, 54, 12, '#4A2414');
+        T(ZH() ? `点一位朋友，听听想法。${max > 1 ? '最多把 ' + max + ' 个' : '把它'}放到桌上。` : `Tap a friend to hear an idea. Put ${max > 1 ? 'up to ' + max : 'it'} on the table.`, 320, 54, 12, '#4A2414');
       }
       // 桌上的卡片
       const w = 156;
@@ -154,8 +154,8 @@ export const ReunionMixin = {
         T(L(I.topic), x + 50, 246, 10, '#3A5E38', 'lm', true);
         T(L(I.name), x + 50, 263, 10, '#4A2414', 'lm', true);
       }
-      const ok = picked.length === max;
-      btn([240, 312, 160, 26], ok ? (ZH() ? '大家同意！' : 'We all agree!') : `${picked.length} / ${max}`, () => {
+      const ok = picked.length > 0;   // 最多 max 个，少选也行
+      btn([240, 312, 160, 26], ok ? (ZH() ? `就这么办！ ${picked.length} / ${max}` : `Let's do it!  ${picked.length} / ${max}`) : `0 / ${max}`, () => {
         if (!ok) return;
         this.S.plan = picked.slice();
         logEvent('plan', { detail: picked.join(' ') });
@@ -201,8 +201,10 @@ export const ReunionMixin = {
     T(L(aim.title), 320, 17, 16, '#FCE9B0', 'mm', true);
     T(L(D.result), 320, 37, 12, '#FCEBC8', 'mm');
     const front = [];
+    const from = [];   // 每个摊位的第一个物件，后面一个一个搭起来
     P.forEach((c, i) => {   // 从后往前：影子、人、摊子（柜台挡住身体下半截）、柜台上的小物件
       const cx = 320 + (i - (n - 1) / 2) * 212, I = D.ideas[c];
+      from.push(this.ui.length);
       add(this.add.ellipse(cx, 254, 176, 12, 0x3A1A10, 0.35));
       hops.push(add(this.add.image(cx - 28, 207, 're_p_' + c).setOrigin(0.5, 1)));
       add(this.add.image(cx, 52, 're_stall').setOrigin(0.5, 0));
@@ -210,14 +212,21 @@ export const ReunionMixin = {
       T(L(I.topic), cx, 230, 10, '#FCEBC8', 'mm', true);
       front.push([cx, I]);
     });
+    const stalls = from.map((f, i) => this.ui.list.slice(f, from[i + 1]));
     // 玩家和咩咩来逛
     const walk = (key, x) => { add(this.add.ellipse(x, 256, 44, 8, 0x1E0E0A, 0.32)); hops.push(add(this.add.image(x, 258, key, 0).setOrigin(0.5, 1).setScale(2))); };
     if (n === 3) { walk('player', 214); walk('mimi', 426); } else if (n === 2) { walk('player', 60); walk('mimi', 320); } else { walk('player', 176); walk('mimi', 464); }
     const d = add(this.add.graphics());
     d.fillStyle(0x7A3A1C, 1).fillRect(0, 262, 640, 98).fillStyle(0xFCEBC8, 1).fillRect(0, 264, 640, 96);
-    front.forEach(([cx, I]) => {
+    front.forEach(([cx, I], i) => {
+      const f = this.ui.length;
       T(L(I.name), cx, 276, 12, '#B8322A', 'mm', true);
       L(I.result).split('\n').forEach((ln, k) => T(ln, cx, 292 + k * 14, 10, '#4A2414'));
+      // 摊位从上面落下来，字跟着出现
+      const words = this.ui.list.slice(f), at = 350 + i * 650;
+      stalls[i].forEach(o => { const y = o.y; o.setAlpha(0); o.y = y - 16; this.tweens.add({ targets: o, alpha: 1, y, delay: at, duration: 260, ease: 'Back.easeOut' }); });
+      words.forEach(o => { o.setAlpha(0); this.tweens.add({ targets: o, alpha: 1, delay: at + 200, duration: 200 }); });
+      this.time.delayedCall(at, () => { if (stalls[i][0].scene) sfx(this, 'sfx_stamp'); });
     });
     T(ZH() ? '游戏里虚构的计划，不代表 G20 或任何政府' : 'A made-up plan in this game. It does not speak for the G20 or any government.', 320, 351, 10, '#8A6A50');
     const COL = [0xF0C04A, 0xE8483C, 0xFCEBC8, 0x7FC8A9];
@@ -227,7 +236,10 @@ export const ReunionMixin = {
     b.fillStyle(0x3E100E, 1).fillRoundedRect(196, 322, 116, 23, 6).fillRoundedRect(328, 322, 116, 23, 6).fillStyle(0xF6D9A8, 1).fillRoundedRect(196, 322, 116, 20, 6).fillStyle(0xF0C04A, 1).fillRoundedRect(328, 322, 116, 20, 6);
     this.ui.bringToTop(top);
     top.add([b, ...this.t2({ text: ZH() ? '保存计划' : 'Save our plan', x: 254, y: 332, size: 12, color: '#4A2414', anchor: 'mm', bold: true }), ...this.t2({ text: ZH() ? '继续' : 'Continue', x: 386, y: 332, size: 12, color: '#5A1A12', anchor: 'mm', bold: true })]);
+    let ready = false;   // 摊位还没搭完先不给存图
+    this.time.delayedCall(700 + n * 650, () => { ready = true; });
     this.hot([196, 322, 116, 21], () => {
+      if (!ready) return;
       top.setVisible(false);
       this.game.renderer.snapshot(img => {
         if (top.scene) top.setVisible(true);
@@ -238,7 +250,7 @@ export const ReunionMixin = {
     }, 0);
     this.primary2([328, 322, 116, 21], () => this.next());
     this.needButton = () => {};
-    sfx(this, 'sfx_firecracker');
-    hops.forEach((s, i) => this.time.delayedCall(300 + i * 110, () => { if (s.scene) this.tweens.add({ targets: s, y: '-=8', duration: 130, yoyo: true }); }));
+    this.time.delayedCall(400 + n * 650, () => { if (top.scene) sfx(this, 'sfx_firecracker'); });
+    hops.forEach((s, i) => this.time.delayedCall(500 + n * 650 + i * 110, () => { if (s.scene) this.tweens.add({ targets: s, y: '-=8', duration: 130, yoyo: true }); }));
   }
 };
