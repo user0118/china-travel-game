@@ -8,6 +8,7 @@
 //                       dialogues（对话步骤）、quizzes（误区题）、cards（服务卡）
 //   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
 
+import { seedState, runCheck } from './check.js';   // 要排第一个
 import { playerFile, playerPortraitFile } from './create.js';
 import { fixPunct } from './ui2.js';
 import { FactsMixin } from './facts.js';
@@ -398,6 +399,7 @@ class ZoneScene extends Phaser.Scene {
       this.registry.set('state', { flags: {}, guesses: {}, badges: [], cards: [], hud: { date: '', goal: '' }, lang: zhSet ? 'zh' : 'en', showZh: zhSet });
     }
     this.S = this.registry.get('state');
+    seedState(this.S, this.W);
     this.sound.mute = !loadSettings().sound;
     window.__NH_ZH = this.S.lang === 'zh';
   }
@@ -514,7 +516,8 @@ class ZoneScene extends Phaser.Scene {
 
     // 第一次进入这个区域时播放的对话
     const enterFlag = 'enter:' + this.zoneId;
-    if (zone.enter && !this.S.flags[enterFlag]) {
+    if (runCheck(this)) { /* 检查菜单：直接演那一段 */ }
+    else if (zone.enter && !this.S.flags[enterFlag]) {
       this.S.flags[enterFlag] = true;
       // 进场第一步是整屏的（交通过场、章节动画、快报）：先盖一块底色，等它画出来，
       // 不然淡入后会先闪一下玩家和咩咩站在地上（组员 12/14 反馈）
