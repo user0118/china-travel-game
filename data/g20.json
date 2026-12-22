@@ -2942,7 +2942,7 @@
   },
   "panels_说明": "手册 G20 页下面三栏（B g20_v1 的版式，每栏最多 6 行）。名单待 C 核对政策表后定。游戏里不用间隔号。",
   "reunion": {
-    "_说明": "12/22 初一团聚（src/reunion.js）。greet 用各自的语言；ideas 两行以内，用 \\n 换行。议题说法待 C 核对",
+    "_说明": "12/22 晚改成圆桌会议（src/reunion.js）。greet 用各自的语言；why、plan、result 各一行或两行，用 \\n 换行。待 C 核对",
     "call": [
       {
         "speaker": "mimi",
@@ -2951,6 +2951,14 @@
           "zh": "等等……你听到了吗？有人在叫你的名字！"
         },
         "face": "surprised"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Your travel friends! They saved you a seat at the round table.",
+          "zh": "是你旅途中的朋友！他们在圆桌旁给你留了位置。"
+        },
+        "face": "happy"
       }
     ],
     "none": [
@@ -2977,24 +2985,24 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Everyone is here! You all met because of one festival.",
-          "zh": "大家都来了！你们都是因为同一个节日认识的。"
-        },
-        "face": "happy"
-      },
-      {
-        "speaker": "mimi",
-        "text": {
-          "en": "Health, schools, food, greener cities… G20 countries talk about these things too.",
-          "zh": "健康、教育、粮食、更绿色的城市……G20 国家也会谈这些事。"
+          "en": "At the G20, countries talk about shared problems and look for ways to work together. Let's hold a small round table too!",
+          "zh": "在 G20，各国讨论共同的问题，寻找合作的办法。我们也来开一场小小的圆桌会议吧！"
         },
         "face": "smile"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "So what if you planned a Spring Festival together, one that everyone can enjoy?",
-          "zh": "那如果大家一起办一个人人都能玩的春节呢？"
+          "en": "Your friends are travelers, not leaders. But good ideas can come from anyone. You are the host!",
+          "zh": "你的朋友是普通游客，不是领导人。可是好点子谁都能想到。今天，你来当主持人！"
+        },
+        "face": "happy"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Our question: how can we make the next Spring Festival better for everyone?",
+          "zh": "我们的问题是：怎样让下一个春节对每个人都更好？"
         },
         "face": "curious"
       }
@@ -3003,89 +3011,244 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Your friend came to find you! You met because of one festival.",
-          "zh": "你的朋友来找你了！你们是因为同一个节日认识的。"
+          "en": "At the G20, countries talk about shared problems and look for ways to work together. Let's hold a small round table too!",
+          "zh": "在 G20，各国讨论共同的问题，寻找合作的办法。我们也来开一场小小的圆桌会议吧！"
         },
-        "face": "happy"
+        "face": "smile"
       },
       {
         "speaker": "mimi",
         "text": {
-          "en": "What if you planned a Spring Festival together, one that everyone can enjoy?",
-          "zh": "那如果你们一起办一个人人都能玩的春节呢？"
+          "en": "Today, you are the host! How can we make the next Spring Festival better for everyone?",
+          "zh": "今天，你来当主持人！怎样让下一个春节对每个人都更好？"
         },
         "face": "curious"
       }
     ],
-    "board": {
-      "en": "One festival, everyone's ideas",
-      "zh": "一个春节，大家的点子"
-    },
     "ideas": {
       "jp": {
         "topic": {
           "en": "Health",
           "zh": "健康"
         },
-        "en": "A warm rest corner for\ngrandparents and kids",
-        "zh": "给老人和小孩一个\n暖和的休息角"
+        "name": {
+          "en": "Warm Corner",
+          "zh": "暖心休息角"
+        },
+        "why": {
+          "en": "Big fairs are fun, but grandparents get tired.",
+          "zh": "庙会很好玩，可是老人家走久了会累。"
+        },
+        "plan": {
+          "en": "Set up a warm corner with seats, hot tea and a nurse.",
+          "zh": "设一个休息角：有座位、有热茶、有护士。"
+        },
+        "result": {
+          "en": "Grandparents sit, sip tea,\nand stay all day.",
+          "zh": "爷爷奶奶喝着热茶，\n开心逛了一整天。"
+        }
       },
       "us": {
         "topic": {
           "en": "Education",
           "zh": "教育"
         },
-        "en": "A book of riddles in two\nlanguages, for schools",
-        "zh": "给学校做一本\n双语灯谜书"
+        "name": {
+          "en": "Riddle Book",
+          "zh": "双语灯谜书"
+        },
+        "why": {
+          "en": "My students loved riddles more than any textbook.",
+          "zh": "我的学生喜欢猜谜，比喜欢课本多得多。"
+        },
+        "plan": {
+          "en": "Make a riddle book in two languages for schools.",
+          "zh": "做一本双语灯谜书，送给学校。"
+        },
+        "result": {
+          "en": "Kids in two countries\nsend each other riddles.",
+          "zh": "两个国家的孩子\n互相寄灯谜。"
+        }
       },
       "gb": {
         "topic": {
-          "en": "Digital",
+          "en": "Digital media",
           "zh": "数字传播"
         },
-        "en": "Short videos that check\nthe facts first",
-        "zh": "先核查、再发布的\n春节短视频"
+        "name": {
+          "en": "Checked Clips",
+          "zh": "先查再发"
+        },
+        "why": {
+          "en": "A wrong post travels faster than I do.",
+          "zh": "一条错的帖子，跑得比我旅行还快。"
+        },
+        "plan": {
+          "en": "Film short videos, and show the source in each one.",
+          "zh": "拍春节短视频，每条都写明出处。"
+        },
+        "result": {
+          "en": "People ask \"Is it true?\"\nbefore they share.",
+          "zh": "大家转发以前，\n会先问一句「真的吗」。"
+        }
       },
       "de": {
         "topic": {
           "en": "Green cities",
           "zh": "绿色城市"
         },
-        "en": "Lanterns we can use\nagain every year",
-        "zh": "每年都能再用的灯笼"
+        "name": {
+          "en": "Lanterns That Return",
+          "zh": "明年再亮的灯笼"
+        },
+        "why": {
+          "en": "I keep asking: where do lanterns go after the festival?",
+          "zh": "我一直在想：过完节，灯笼都去哪儿了？"
+        },
+        "plan": {
+          "en": "Design lanterns that fold flat and come back every year.",
+          "zh": "设计能折起来的灯笼，收好，明年再用。"
+        },
+        "result": {
+          "en": "Last year's lanterns\nlight up the street again.",
+          "zh": "去年的灯笼，\n今年又亮起来了。"
+        }
       },
       "in": {
         "topic": {
           "en": "Technology",
           "zh": "科技"
         },
-        "en": "A fair map in many\nlanguages",
-        "zh": "多种语言的庙会地图"
+        "name": {
+          "en": "Fair Map",
+          "zh": "多语言庙会地图"
+        },
+        "why": {
+          "en": "I got lost at the fair, and I write software!",
+          "zh": "我是写软件的，结果在庙会里迷路了！"
+        },
+        "plan": {
+          "en": "Build a phone map of the fair in many languages.",
+          "zh": "做一张手机上的庙会地图，有很多种语言。"
+        },
+        "result": {
+          "en": "Visitors find the food,\nand the toilets.",
+          "zh": "游客找得到好吃的，\n也找得到厕所。"
+        }
       },
       "mx": {
         "topic": {
           "en": "Small businesses",
           "zh": "小商家"
         },
-        "en": "Photos that tell the\nstories of stall owners",
-        "zh": "用照片讲\n小摊主的故事"
+        "name": {
+          "en": "Stall Stories",
+          "zh": "小摊故事墙"
+        },
+        "why": {
+          "en": "The best food I had came from the smallest stall.",
+          "zh": "我吃过最好吃的，来自最小的那个摊子。"
+        },
+        "plan": {
+          "en": "Take photos of stall owners and tell their stories.",
+          "zh": "给摊主拍照，把他们的故事贴出来。"
+        },
+        "result": {
+          "en": "The smallest stall now\nhas the longest line.",
+          "zh": "最小的摊子，\n排起了最长的队。"
+        }
       },
       "id": {
         "topic": {
           "en": "Community",
           "zh": "社区"
         },
-        "en": "Neighbors and visitors\nmake rice cakes together",
-        "zh": "邻居和游客\n一起做年糕"
+        "name": {
+          "en": "Neighbor Kitchen",
+          "zh": "邻居厨房"
+        },
+        "why": {
+          "en": "I learned more from one neighbor than from my guidebook.",
+          "zh": "一位邻居教我的，比旅游书还多。"
+        },
+        "plan": {
+          "en": "Invite neighbors to teach visitors to make rice cakes.",
+          "zh": "请邻居来教游客做年糕。"
+        },
+        "result": {
+          "en": "Visitors come as strangers\nand leave as friends.",
+          "zh": "来的时候不认识，\n走的时候成了朋友。"
+        }
       },
       "br": {
         "topic": {
           "en": "Food",
           "zh": "粮食"
         },
-        "en": "A shared dinner where\nno food is wasted",
-        "zh": "一顿不浪费食物的\n共享年夜饭"
+        "name": {
+          "en": "Zero-Waste Dinner",
+          "zh": "光盘年夜饭"
+        },
+        "why": {
+          "en": "I'm a cook. Good food in the bin breaks my heart!",
+          "zh": "我是厨师，看到好菜被倒掉，心都碎了！"
+        },
+        "plan": {
+          "en": "Plan each dish by the number of guests, and pack the rest.",
+          "zh": "按人数配菜，吃不完的打包带走。"
+        },
+        "result": {
+          "en": "Full stomachs,\nempty plates.",
+          "zh": "肚子饱饱的，\n盘子空空的。"
+        }
       }
+    },
+    "aim_ask": {
+      "speaker": "mimi",
+      "text": {
+        "en": "Great plan! One last choice for the host: what matters most?",
+        "zh": "计划真棒！主持人还要定一件事：什么最重要？"
+      },
+      "face": "happy"
+    },
+    "aims": [
+      {
+        "id": "everyone",
+        "label": {
+          "en": "Everyone can join",
+          "zh": "人人都能参加"
+        },
+        "title": {
+          "en": "A Spring Festival for Everyone",
+          "zh": "人人都能来的春节"
+        }
+      },
+      {
+        "id": "ideas",
+        "label": {
+          "en": "Trying new ideas",
+          "zh": "大胆试新点子"
+        },
+        "title": {
+          "en": "A Spring Festival of New Ideas",
+          "zh": "有新点子的春节"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "en": "Wasting less",
+          "zh": "少一点浪费"
+        },
+        "title": {
+          "en": "A Spring Festival That Wastes Less",
+          "zh": "不浪费的春节"
+        }
+      }
+    ],
+    "result": {
+      "en": "Next Spring Festival, your plan comes to life!",
+      "zh": "下一个春节，你们的计划成真了！"
     }
   }
 }

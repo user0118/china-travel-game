@@ -72,8 +72,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Psst! Remember me from your dream? Baa! I'm Mimi. 2027 is the Year of the Goat, so this is my year!",
-          "zh": "嘘！还记得梦里的我吗？咩！我是咩咩。2027 年是羊年，正好是我的年！"
+          "en": "Psst! Remember me from your dream? Baa! I'm Mimi. The Year of the Goat is coming soon, and that's my year!",
+          "zh": "嘘！还记得梦里的我吗？咩！我是咩咩。羊年就快到了，那可是我的年！"
         },
         "face": "happy",
         "_出处": "C 12/14"
@@ -106,8 +106,17 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Two months ago at the G20 summit, China talked about openness. On this trip, let's see what it feels like for travelers!",
-          "zh": "两个月前的 G20 峰会上，中方谈到了开放合作。这趟旅行，我们来看看游客能感受到什么！"
+          "en": "The G20 is 19 countries, the European Union and the African Union. They meet to talk about shared problems.",
+          "zh": "G20 有 19 个国家，加上欧盟和非洲联盟。大家聚在一起，讨论共同的问题。"
+        },
+        "face": "smile",
+        "_出处": "12/23 加：解释 G20 是什么；待 C 核对"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "At last December's summit, China talked about openness. On this trip, let's see what it feels like for travelers!",
+          "zh": "去年 12 月的峰会上，中方谈到了开放合作。这趟旅行，我们来看看游客能感受到什么！"
         },
         "face": "curious",
         "_出处": "12/21 G20 旅伴，C 12/21 核对"
