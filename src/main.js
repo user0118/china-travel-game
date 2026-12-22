@@ -233,6 +233,9 @@ class BootScene extends Phaser.Scene {
     }
     if (world.prologue) loadCabin(this, world.prologue, world);
     // 庙会集齐 5 枚印章后（12/21 前是 4 枚），主世界的咩咩也换上新年装（B 的 mimi_newyear_sheet，帧序一样）
+    this.load.json('ui_fix_1222', 'assets/ui_fix_1222/ui_fix_1222_layout.json');
+    this.load.image('uf_photo', 'assets/ui_fix_1222/share/btn_photo_booth.png');
+    this.load.image('uf_fair', 'assets/ui_fix_1222/share/btn_to_fair.png');
     loadJournalHud(this);   // HUD 右上角的手册按钮和提示条（B main_patch_1213）
     preloadSmall(this);     // 小音效和配音（C 12/16）；背景音乐等用到时再下载
     sheet('mimi', loadRec().outfit ? 'assets/minigames_v2.2/mimi/mimi_newyear_sheet.png' : 'assets/mimi/mimi_sheet.png');
@@ -373,6 +376,8 @@ class ZoneScene extends Phaser.Scene {
     // 换地图时 Phaser 会重用同一个场景对象，上一张地图留下的状态要清掉
     this.leaving = false;
     this.exitWarned = null;
+    this.exitTo = null;       // 上一张地图的出口记录要清掉，不然会带到下一张、把人送回去（12/22 组员查到）
+    this.exitArmed = false;
     this.keyChoice = null;
     this.debugG = null;
     this.debugT = null;

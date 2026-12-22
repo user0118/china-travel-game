@@ -75,8 +75,77 @@
   ],
   "zones": {
     "cs-street": {
-      "exit": { "x": 330, "feet": 222, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
-      "floor": [[0, 356], [0, 318], [95, 300], [140, 290], [150, 265], [230, 262], [250, 230], [300, 213], [340, 204], [370, 209], [430, 225], [470, 250], [520, 280], [560, 300], [640, 315], [640, 356]],
+      "exit": {
+        "x": 330,
+        "feet": 222,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
+      "floor": [
+        [
+          0,
+          356
+        ],
+        [
+          0,
+          318
+        ],
+        [
+          95,
+          300
+        ],
+        [
+          140,
+          290
+        ],
+        [
+          150,
+          265
+        ],
+        [
+          230,
+          262
+        ],
+        [
+          250,
+          230
+        ],
+        [
+          300,
+          213
+        ],
+        [
+          340,
+          204
+        ],
+        [
+          370,
+          209
+        ],
+        [
+          430,
+          225
+        ],
+        [
+          470,
+          250
+        ],
+        [
+          520,
+          280
+        ],
+        [
+          560,
+          300
+        ],
+        [
+          640,
+          315
+        ],
+        [
+          640,
+          356
+        ]
+      ],
       "_说明": "CS-1 下车：街上，司机在路边；走到粿条店老板面前 → 扫码点餐",
       "stage": "CS1_street",
       "enter": "cs-arrive",
@@ -104,8 +173,77 @@
       ]
     },
     "cs-guesthouse": {
-      "exit": { "x": 360, "feet": 288, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
-      "floor": [[0, 356], [0, 272], [120, 268], [165, 262], [185, 235], [215, 226], [235, 262], [250, 281], [300, 281], [306, 276], [480, 276], [505, 292], [550, 299], [560, 296], [640, 300], [640, 356]],
+      "exit": {
+        "x": 360,
+        "feet": 288,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
+      "floor": [
+        [
+          0,
+          356
+        ],
+        [
+          0,
+          272
+        ],
+        [
+          120,
+          268
+        ],
+        [
+          165,
+          262
+        ],
+        [
+          185,
+          235
+        ],
+        [
+          215,
+          226
+        ],
+        [
+          235,
+          262
+        ],
+        [
+          250,
+          281
+        ],
+        [
+          300,
+          281
+        ],
+        [
+          306,
+          276
+        ],
+        [
+          480,
+          276
+        ],
+        [
+          505,
+          292
+        ],
+        [
+          550,
+          299
+        ],
+        [
+          560,
+          296
+        ],
+        [
+          640,
+          300
+        ],
+        [
+          640,
+          356
+        ]
+      ],
       "_说明": "CS-2 民宿门口（傍晚）：老板办入住",
       "stage": "CS2_guesthouse",
       "enter": "cs-guesthouse-arrive",
@@ -130,8 +268,73 @@
       "enter": "cs-dinner"
     },
     "ep-morning": {
-      "exit": { "x": 330, "feet": 226, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
-      "floor": [[0, 356], [0, 330], [55, 325], [60, 305], [150, 302], [155, 250], [200, 222], [330, 212], [420, 222], [470, 262], [520, 275], [595, 300], [600, 325], [640, 330], [640, 356]],
+      "exit": {
+        "x": 330,
+        "feet": 226,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
+      "floor": [
+        [
+          0,
+          356
+        ],
+        [
+          0,
+          330
+        ],
+        [
+          55,
+          325
+        ],
+        [
+          60,
+          305
+        ],
+        [
+          150,
+          302
+        ],
+        [
+          155,
+          250
+        ],
+        [
+          200,
+          222
+        ],
+        [
+          330,
+          212
+        ],
+        [
+          420,
+          222
+        ],
+        [
+          470,
+          262
+        ],
+        [
+          520,
+          275
+        ],
+        [
+          595,
+          300
+        ],
+        [
+          600,
+          325
+        ],
+        [
+          640,
+          330
+        ],
+        [
+          640,
+          356
+        ]
+      ],
       "_说明": "EP-1 初一街头：一家人拜年",
       "stage": "EP1_new_year_morning",
       "enter": "ep-morning-arrive",
@@ -462,8 +665,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "Wait, do guests have to give every kid a red envelope? A post said so!",
-          "zh": "等等，客人必须给每个小孩发红包吗？有帖子这么说！"
+          "en": "A post said New Year guests here bring mandarins, always in pairs. Is that right?",
+          "zh": "有帖子说，在这里拜年要带桔子，还一定要成双。对吗？"
         },
         "face": "worried"
       },
@@ -713,7 +916,6 @@
         "en": "Ask your host where and when fireworks are allowed.",
         "zh": "问问房东哪里、什么时候可以放。"
       },
-      "_待C": "依据待 C 补（各地禁放、限放规定）",
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false",
@@ -729,15 +931,15 @@
       "source": {
         "name": "Shantou People's Congress, 2022",
         "url": "https://rd.shantou.gov.cn/rd/cwhhy/202206/e13a3103913d4dac9909f638a1685c9c.shtml",
-        "checked": "2026-12-14"
+        "checked": "C 2026-12-22"
       }
     },
     "cs-q2": {
       "question": {
-        "en": "Guests have to give every kid a red envelope.",
-        "zh": "客人必须给每个小孩发红包。"
+        "en": "In Chaoshan, New Year guests bring mandarins in pairs.",
+        "zh": "在潮汕，拜年的客人要带成双的桔子。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
         "en": "In Chaoshan, elders give red envelopes to kids. Guests bring big mandarins, in pairs.",
         "zh": "潮汕拜年是长辈给小孩发红包。客人带大桔，要成双。"
@@ -753,7 +955,7 @@
       },
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false"
+        "reveal": "reveal_true"
       }
     },
     "cs-q3": {
@@ -796,7 +998,11 @@
         "en": "Just listen politely. It's a saying, not a rule.",
         "zh": "听听就好，这是说法，不是规定。"
       },
-      "source": {"name": "Guangxi Daily via Chuanguan News, Feb 2026", "url": "https://cbgc.scol.com.cn/news/7293122", "checked": "2026-12-16"},
+      "source": {
+        "name": "Guangxi Daily via Chuanguan News, Feb 2026",
+        "url": "https://cbgc.scol.com.cn/news/7293122",
+        "checked": "2026-12-16"
+      },
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false"

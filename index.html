@@ -124,6 +124,10 @@
     </div>
   </div>
 
+  <script>
+    // 数据文件（.json）每次开游戏都重新拿，不用浏览器存的旧版：不然 pull 之后可能新程序配旧台词
+    (() => { const o = XMLHttpRequest.prototype.open, v = Date.now(); XMLHttpRequest.prototype.open = function (m, u, ...r) { return o.call(this, m, /\.json$/.test(u) ? u + '?v=' + v : u, ...r); }; })();
+  </script>
   <script src="lib/phaser.min.js"></script>
   <script type="module" src="src/main.js"></script>
 </body>

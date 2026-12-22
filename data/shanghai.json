@@ -61,7 +61,11 @@
   ],
   "zones": {
     "sh-border": {
-      "exit": { "x": 320, "feet": 262, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": {
+        "x": 320,
+        "feet": 262,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "SH-0 边检大厅（shanghai_v1）。点中间柜台的边检民警 → 边检界面（交护照 → 盖章）→ 免签揭晓 → 机场。 B 的布局里没有 floor_polygon，能走的地面先写在 floor（A 按背景图画的，B 可以改）。",
       "stage": "sh0_border_hall",
       "enter": "sh-arrive",
@@ -120,10 +124,13 @@
       ]
     },
     "sh-airport": {
-      "exit": { "x": 606,
+      "exit": {
+        "x": 606,
         "feet": 312,
         "sign": "To metro",
-        "goal": "Look around, then take the metro ▶", "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+        "goal": "Look around, then take the metro ▶",
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "SH-1 浦东到达厅（scenes_v1 的 sh1_airport）。服务台开钱包 → 服务卡 sh-c1 → 便利店扫码付款 → 往右走出去坐地铁。",
       "stage": "sh1_airport",
       "enter": "sh-airport-arrive",
@@ -165,7 +172,11 @@
       "enter": "sh-metro-1"
     },
     "sh-yuyuan": {
-      "exit": { "x": 300, "feet": 228, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": {
+        "x": 300,
+        "feet": 228,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "SH-2 豫园（scenes_v1 的 sh2_yuyuan）。年货摊买东西 → 小票 → 大殿前（原湖心亭）揭晓 + 拜年话 → 去地铁站退税。天上的羊灯笼可以点。",
       "stage": "sh2_yuyuan",
       "enter": "sh-yuyuan",
@@ -208,7 +219,11 @@
       ]
     },
     "sh-taxrefund": {
-      "exit": { "x": 330, "feet": 246, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": {
+        "x": 330,
+        "feet": 246,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "SH-3 地铁站退税点（shanghai_v1）。点右边柜台的工作人员 → 退税单（现金 / 刷卡）→ 揭晓 sh-q7 → 徽章 → 北京。退税地点和金额等 C 核实。 B 的布局里没有 floor_polygon，能走的地面先写在 floor（A 按背景图画的，B 可以改）。",
       "stage": "sh3_metro_taxrefund",
       "enter": "sh-taxrefund-arrive",
@@ -686,17 +701,67 @@
         "quiz": "sh-q3"
       },
       {
-        "id": "sh-16",
         "speaker": "mimi",
         "text": {
-          "en": "My dream didn't teach you how to scan a QR code, did it?",
-          "zh": "我那个梦可没教你怎么扫码吧？"
+          "en": "It has a few names! In Chinese: 春节, chūn jié. 春 is spring, and 节 is festival.",
+          "zh": "这个节日有好几个名字！中文叫「春节」：春天的春，节日的节。"
+        },
+        "face": "happy",
+        "_说明": "12/22 vv：春节几个名字的剧情"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "So the official English name is Spring Festival. In 2024, UNESCO listed it under that name too.",
+          "zh": "所以官方英文名是 Spring Festival。2024 年列入联合国非遗名录，用的也是这个名字。"
+        },
+        "face": "smile"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Overseas, many people say Chinese New Year. And at home, families just say 过年, guò nián!",
+          "zh": "海外很多人叫它 Chinese New Year。在家里，大家最常说的是「过年」！"
         },
         "face": "wink"
       },
       {
-        "goal": "Shop for New Year goods at the stall",
-        "target": "npc:yyvendor"
+        "speaker": "mimi",
+        "text": {
+          "en": "Here's a surprise: the name 春节 only dates from 1914. Before that, this day was called 元旦. Now 元旦 means January 1!",
+          "zh": "还有个冷知识：「春节」这个名字 1914 年才有。以前这一天叫「元旦」，现在元旦指的是 1 月 1 日！"
+        },
+        "face": "surprised",
+        "_待C": "元旦旧称请 C 核对"
+      },
+      {
+        "prompt": {
+          "en": "Which name will you use?",
+          "zh": "你想用哪个名字？"
+        },
+        "choose": [
+          {
+            "label": {
+              "en": "Spring Festival!",
+              "zh": "Spring Festival！"
+            },
+            "run": "sh-name-a"
+          },
+          {
+            "label": {
+              "en": "Chinese New Year!",
+              "zh": "Chinese New Year！"
+            },
+            "run": "sh-name-b"
+          },
+          {
+            "label": {
+              "en": "过年 (guò nián)!",
+              "zh": "过年！"
+            },
+            "run": "sh-name-c"
+          }
+        ]
       }
     ],
     "sh-stall": [
@@ -794,8 +859,8 @@
       {
         "speaker": "mimi",
         "text": {
-          "en": "I read you can only get the refund in the city where you shop. True?",
-          "zh": "我看到说只能在购物的城市退税，是真的吗？"
+          "en": "I read you can shop in Shanghai and finish the refund in another city. True?",
+          "zh": "我看到说在上海买东西，可以到别的城市再办结退税，是真的吗？"
         },
         "face": "curious",
         "_出处": "C 12/14 定稿"
@@ -985,6 +1050,60 @@
       {
         "goto": "bj-gate"
       }
+    ],
+    "sh-name-a": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Very official! You sound like a news reader. Baa!",
+          "zh": "好正式！你像在播新闻。咩！"
+        },
+        "face": "happy"
+      },
+      {
+        "run": "sh-name-end"
+      }
+    ],
+    "sh-name-b": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Everyone will know what you mean! On signs and news here, look for Spring Festival.",
+          "zh": "大家都听得懂！不过在这里的告示和新闻上，要找 Spring Festival。"
+        },
+        "face": "wink"
+      },
+      {
+        "run": "sh-name-end"
+      }
+    ],
+    "sh-name-c": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Wow, just like a local! My wool is standing up.",
+          "zh": "哇，像本地人一样！我的羊毛都竖起来了。"
+        },
+        "face": "surprised"
+      },
+      {
+        "run": "sh-name-end"
+      }
+    ],
+    "sh-name-end": [
+      {
+        "id": "sh-16",
+        "speaker": "mimi",
+        "text": {
+          "en": "My dream didn't teach you how to scan a QR code, did it?",
+          "zh": "我那个梦可没教你怎么扫码吧？"
+        },
+        "face": "wink"
+      },
+      {
+        "goal": "Shop for New Year goods at the stall",
+        "target": "npc:yyvendor"
+      }
     ]
   },
   "quizzes": {
@@ -1059,7 +1178,11 @@
         "en": "Check whether your country is on the list. Malaysia uses a separate mutual visa exemption.",
         "zh": "先查你的国家在不在名单上。马来西亚适用的是另一项互免签证协定。"
       },
-      "source": {"name": "Department of Consular Affairs, MFA, 2026-12-01", "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html", "checked": "2026-12-16"},
+      "source": {
+        "name": "Department of Consular Affairs, MFA, 2026-12-01",
+        "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
+        "checked": "2026-12-16"
+      },
       "card": {
         "reveal": "reveal_false",
         "revealText": {
@@ -1070,10 +1193,10 @@
     },
     "sh-q7": {
       "question": {
-        "en": "If I shop in Shanghai, I have to claim my tax refund at a Shanghai airport.",
-        "zh": "在上海买的东西，只能在上海的机场退税。"
+        "en": "I can shop in Shanghai and finish my tax refund when I leave from another city.",
+        "zh": "在上海买东西，可以从别的城市离境时办结退税。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
         "en": "Since September 1, 2026, instant tax refunds can be completed at any departure port in China. You no longer have to go back to the city where you shopped.",
         "zh": "2026 年 9 月 1 日起，即买即退可以在全国任一离境口岸办结，不用回到购物的城市。"
@@ -1089,7 +1212,7 @@
       },
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "\"You can only buy train": "\"Shop in Shanghai? You must",
           "tickets at the station.\"": "claim tax back at its airport.\""
@@ -1170,7 +1293,11 @@
         "en": "Pay ¥200 or less at a time to skip the 3% fee.",
         "zh": "每笔付 200 元以下，就不收 3% 手续费。"
       },
-      "source": {"name": "Yicai 2023-07-20; Sina Finance 2023-07-21; team test, Dec 10, 2026", "url": "https://www.yicai.com/news/101814100.html", "checked": "2026-12-16"},
+      "source": {
+        "name": "Yicai 2023-07-20; Sina Finance 2023-07-21; team test, Dec 10, 2026",
+        "url": "https://www.yicai.com/news/101814100.html",
+        "checked": "2026-12-16"
+      },
       "_出处": "C 12/14：外卡单笔 ≤200 元免手续费，>200 元收 3%；汇率等 A 的实测",
       "card": {
         "claim": "claim_temple_fair",
@@ -1260,7 +1387,11 @@
         "en": "Instant tax refund at Yuyuan Station",
         "zh": "豫园站即买即退"
       },
-      "source": {"name": "State Taxation Administration, 2026; MOFCOM 2026 No. 74; Xinhua 2026-10-07", "url": "https://travel.cnr.cn/dj/20260717/t20260717_527714760.shtml", "checked": "2026-12-16"},
+      "source": {
+        "name": "State Taxation Administration, 2026; MOFCOM 2026 No. 74; Xinhua 2026-10-07",
+        "url": "https://travel.cnr.cn/dj/20260717/t20260717_527714760.shtml",
+        "checked": "2026-12-16"
+      },
       "_说明": "卡面是 B 的 service_sh_c2（shanghai_v1.2），文字 C 12/14 定稿"
     }
   }

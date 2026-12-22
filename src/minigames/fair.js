@@ -24,6 +24,8 @@ export class FairScene extends MiniScene {
     loadJournalHud(this);
     ['scene_fair_bg', 'stall_sign', 'stall_sign_lit', 'icon_star', 'banner_red_150x34', 'mimi_bubble_176x42', 'mimi_excl'].forEach(n => this.img('fair_' + n, 'hub/' + n + '.png'));
     ['nian', 'lantern', 'yingge', 'mahjong', 'guandan'].forEach(k => this.img('fair_st24_' + k, `hub/stamps/stamp_${k}_24.png`));
+    ['left', 'mid', 'right'].forEach(k => { if (!this.textures.exists('uf_bub_' + k)) this.load.image('uf_bub_' + k, `assets/ui_fix_1222/hub/bubble_${k}.png`); });
+    if (!this.textures.exists('uf_bub_head')) this.load.image('uf_bub_head', 'assets/ui_fix_1222/hub/bubble_mimi_head.png');
     if (!this.textures.exists('fair_burst')) this.load.spritesheet('fair_burst', MG + 'hub/burst_sheet_9x128.png', { frameWidth: 128, frameHeight: 128 });
     if (!this.textures.exists('mimi')) this.load.spritesheet('mimi', 'assets/mimi/mimi_sheet.png', { frameWidth: 32, frameHeight: 48 });
     if (!this.textures.exists('mimi_newyear')) this.load.spritesheet('mimi_newyear', MG + 'mimi/mimi_newyear_sheet.png', { frameWidth: 32, frameHeight: 48 });
@@ -151,10 +153,16 @@ export class FairScene extends MiniScene {
   // 咩咩的泡泡（两行小字），过一会儿自己消失
   say(lines, ms = 2600) {
     if (this.bubble) this.bubble.destroy();
-    const B = this.L.hub.all4.bubble;
+    // B 12/22 ui_fix_1222：左段、右段原样，中段横向拉满，宽度照字的长度算；尾巴指着咩咩
     const c = this.add.container(0, 0).setDepth(3000);
-    c.add(this.add.image(B.xy[0], B.xy[1], 'fair_mimi_bubble_176x42').setOrigin(0));
-    lines.forEach((l, k) => this.T({ text: l, x: B.text.x_center, y: B.text.y[k], size: B.text.size, color: B.text.color, anchor: 'mm' }).forEach(o => c.add(o)));
+    const ts = lines.map((l, k) => this.T({ text: l, x: 68, y: [23, 37][k], size: 12, color: '#4A2414', anchor: 'lm' })[0]);
+    const w = Math.max(160, Math.ceil(68 + Math.max(...ts.map(t => t.width)) + 34));
+    c.add(this.add.image(0, 0, 'uf_bub_left').setOrigin(0));
+    c.add(this.add.image(64, 0, 'uf_bub_mid').setOrigin(0).setScale(w - 104, 1));
+    c.add(this.add.image(w - 40, 0, 'uf_bub_right').setOrigin(0));
+    c.add(this.add.image(0, 0, 'uf_bub_head').setOrigin(0));
+    c.add(ts);
+    c.setPosition(372, 152);
     this.bubble = c;
     if (ms) this.later(ms, () => { if (this.bubble === c) { c.destroy(); this.bubble = null; } });
   }

@@ -363,8 +363,8 @@
           },
           {
             "label": {
-              "en": "What's in your first aid kit?",
-              "zh": "你的急救包里有什么？"
+              "en": "What's in your bag?",
+              "zh": "你包里带了什么？"
             },
             "unless": "g20-jp-t2",
             "set": "g20-jp-t2",
@@ -384,8 +384,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "I checked my pulse after landing. The baggage belt looked calmer than me!",
-          "zh": "我落地后还测了一下脉搏。行李转盘都比我淡定！"
+          "en": "I was so nervous on the plane! But the staff here were kind. They showed me the way out.",
+          "zh": "飞机上我好紧张！还好这里的工作人员很热心，带我找到了出口。"
         }
       },
       {
@@ -396,8 +396,8 @@
       {
         "speaker": "g20-jp",
         "text": {
-          "en": "Water, a snack, and a quiet corner. Even nursing students need a reboot.",
-          "zh": "水、零食，再加一个安静的角落。护理系学生也需要重启一下。"
+          "en": "Bandages, tissues and cold medicine. I study nursing, so I always pack too much!",
+          "zh": "创可贴、纸巾、感冒药。我学护理的，出门总忍不住多带一点！"
         }
       },
       {
@@ -508,8 +508,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "I taught riddles for years. Now these lanterns are giving me homework!",
-          "zh": "我教了好多年谜语，这下灯笼给我布置作业了！"
+          "en": "One said: a red room with a chubby white man inside. I guessed Santa Claus. It was a peanut!",
+          "zh": "有一条是「红帐子，里面住着个白胖子」。我猜圣诞老人，结果答案是花生！"
         }
       },
       {
@@ -520,8 +520,8 @@
       {
         "speaker": "g20-us",
         "text": {
-          "en": "That koi ignored my lecture on patience. I may have lost my best student.",
-          "zh": "那条锦鲤完全不听我讲耐心。我可能失去了最好的学生。"
+          "en": "Just practicing. I was a teacher for years. They listen better than my old class!",
+          "zh": "练习一下讲课。我当了好多年老师，它们比我以前的学生听得还认真！"
         }
       },
       {
@@ -632,8 +632,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "My mic caught drums, street sellers, and my stomach asking for a speaking role.",
-          "zh": "我的麦克风录到了鼓声、叫卖声，还有我的肚子想加戏。"
+          "en": "Drums and street sellers, for my blog. You can hear my stomach too. I'm hungry!",
+          "zh": "鼓声和叫卖声，要放进博客的。还录到我肚子叫，我饿了！"
         }
       },
       {
@@ -644,8 +644,8 @@
       {
         "speaker": "g20-gb",
         "text": {
-          "en": "The red couplets framed my shot. A candied haw made a perfect tiny sun.",
-          "zh": "红春联正好当画框，一串糖葫芦像个小太阳。"
+          "en": "A stick of candied haws in front of red couplets. My best photo today!",
+          "zh": "一串糖葫芦，后面是红春联。今天拍得最好的一张！"
         }
       },
       {
@@ -735,8 +735,8 @@
           },
           {
             "label": {
-              "en": "Would you change anything?",
-              "zh": "你会改哪里吗？"
+              "en": "Do you like this gate?",
+              "zh": "你喜欢这座门吗？"
             },
             "unless": "g20-de-t2",
             "set": "g20-de-t2",
@@ -756,8 +756,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "This gate! Its roof has more layers than my design notes.",
-          "zh": "这座门！它的屋顶比我的设计笔记还多层。"
+          "en": "This gate! The corners of the roof curve up. I've drawn them five times already.",
+          "zh": "这座门！屋檐的角往上翘，我已经画了五遍，还是画不好。"
         }
       },
       {
@@ -768,8 +768,8 @@
       {
         "speaker": "g20-de",
         "text": {
-          "en": "Not a thing. This gate keeps my proportions honest. I need a bigger ruler!",
-          "zh": "一点都不改。这座门让我的比例老实了。我得换把更长的尺子！"
+          "en": "I love it! Hamburg has lots of old red brick buildings, so red feels like home.",
+          "zh": "很喜欢！汉堡有很多红砖老房子，看到红色就像回到家。"
         }
       },
       {
@@ -850,8 +850,8 @@
         "choose": [
           {
             "label": {
-              "en": "Found a pattern yet?",
-              "zh": "找到规律了吗？"
+              "en": "Enjoying the fair?",
+              "zh": "庙会好玩吗？"
             },
             "unless": "g20-in-t1",
             "set": "g20-in-t1",
@@ -880,8 +880,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "I searched the lights for a pattern. The only bug was my phone battery.",
-          "zh": "我想从灯里找规律，结果唯一的 Bug 是手机没电了。"
+          "en": "So much! I took 300 photos this morning. Now my phone is almost dead.",
+          "zh": "太好玩了！我一个上午拍了三百张照片，手机快没电了。"
         }
       },
       {
@@ -892,8 +892,8 @@
       {
         "speaker": "g20-in",
         "text": {
-          "en": "I followed the longest line and found a snack, not a software error.",
-          "zh": "我跟着最长的队排，找到的是小吃，不是软件错误。"
+          "en": "I didn't even know what it was for! It was sugar painting. I got a dragon!",
+          "zh": "其实我也不知道在排什么！排到了才发现是糖画，我拿到一条龙！"
         }
       },
       {
@@ -983,8 +983,8 @@
           },
           {
             "label": {
-              "en": "Best food shot today?",
-              "zh": "今天最上镜的是什么？"
+              "en": "Best food photo today?",
+              "zh": "今天拍到什么好吃的？"
             },
             "unless": "g20-mx-t2",
             "set": "g20-mx-t2",
@@ -1004,8 +1004,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "I use a lantern as a softbox. One tangyuan rolled into my shot uninvited!",
-          "zh": "我拿灯笼当柔光箱。结果一颗汤圆不请自来，滚进了镜头！"
+          "en": "Stand close to a lantern. The light makes everyone's face look warm.",
+          "zh": "站近一点，让灯笼照着脸，拍出来很暖。"
         }
       },
       {
@@ -1016,8 +1016,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "Chili oil! It caught the light so well, my camera almost asked for a taste.",
-          "zh": "辣椒油！反光太漂亮了，我的相机都想尝一口。"
+          "en": "Mapo tofu! I took so many photos that it went cold. Still delicious!",
+          "zh": "麻婆豆腐！我拍了太久，菜都凉了，不过还是很好吃！"
         }
       },
       {
@@ -1028,8 +1028,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "A vendor says chili is native to China. Back home we say it's ours! Who's right?",
-          "zh": "摊主说辣椒是中国本土的。可我们那儿说是墨西哥的！谁对？"
+          "en": "The hotpot here is so spicy! Back home we say chili first came from Mexico. Is that right?",
+          "zh": "这里的火锅好辣！我们家乡都说辣椒最早来自墨西哥，对吗？"
         }
       },
       {
@@ -1046,8 +1046,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "¡Gracias! So chili came from my home.",
-          "zh": "谢谢！原来辣椒是从我家乡来的。"
+          "en": "¡Gracias! I knew it! What a long trip for a little chili.",
+          "zh": "谢谢！我就知道！小小的辣椒，走了这么远的路。"
         }
       },
       {
@@ -1128,8 +1128,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "Sticky rice cake! At home we call it kue keranjang. Same happy chew.",
-          "zh": "年糕！在我们那儿叫 kue keranjang，一样软糯开心。"
+          "en": "Sticky rice cake! We eat it at New Year too. We call it kue keranjang.",
+          "zh": "年糕！我们过年也吃，叫 kue keranjang。"
         }
       },
       {
@@ -1140,8 +1140,8 @@
       {
         "speaker": "g20-id",
         "text": {
-          "en": "These carved shop signs. They look like tiny comics! My classmate will love them.",
-          "zh": "这些雕花招牌，像一幅幅迷你漫画！我同学肯定喜欢。"
+          "en": "The old shop signs. My classmate grew up on this street, so I'm sending her photos!",
+          "zh": "这些老招牌。我同学就在这条街上长大，我要拍给她看！"
         }
       },
       {
@@ -1231,8 +1231,8 @@
           },
           {
             "label": {
-              "en": "Cooking anything new?",
-              "zh": "想做什么新菜？"
+              "en": "Learned any new dish?",
+              "zh": "学到新菜了吗？"
             },
             "unless": "g20-br-t2",
             "set": "g20-br-t2",
@@ -1252,8 +1252,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Dried citrus peel. It smells like a dessert idea hiding in plain sight.",
-          "zh": "陈皮！闻起来像一个藏在眼前的甜品点子。"
+          "en": "Dried citrus peel! At home we throw the peel away. Here it goes into the soup.",
+          "zh": "陈皮！在我们家橘子皮都是扔掉的，这里拿来煲汤。"
         }
       },
       {
@@ -1264,8 +1264,8 @@
       {
         "speaker": "g20-br",
         "text": {
-          "en": "Chaoshan rice rolls with Brazilian herbs. Silky meets fresh!",
-          "zh": "潮汕肠粉配巴西香草，嫩滑遇上清香！"
+          "en": "The owner showed me how to make rice rolls. My first ones all broke!",
+          "zh": "老板教我做肠粉，我做的前几条全破了！"
         }
       },
       {
@@ -2028,10 +2028,10 @@
     },
     "g20-q-mx": {
       "question": {
-        "en": "Chili peppers are native to China.",
-        "zh": "辣椒是中国本土的作物。"
+        "en": "Chili peppers first came from Mexico.",
+        "zh": "辣椒最早来自墨西哥。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
         "en": "Chili peppers were first grown in what is now central Mexico, around 7000 BC. They reached China in the late 16th century, first as a garden plant.",
         "zh": "约公元前 7000 年，辣椒在今天的墨西哥中部一带被驯化。16 世纪末才传入中国，最初当观赏植物。"
@@ -2042,22 +2042,22 @@
         "checked": "C 2026-12-21"
       },
       "short": {
-        "en": "Chili native to China?",
-        "zh": "辣椒是中国本土的？"
+        "en": "Chili came from Mexico?",
+        "zh": "辣椒来自墨西哥？"
       },
       "g20": "mx",
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_false",
+        "reveal": "reveal_true",
         "claimText": {
           "From your check list": "Sofía from Mexico asks",
-          "\"Train tickets?": "\"Chili peppers are",
-          "Station window only.\"": "native to China.\"",
+          "\"Train tickets?": "\"Chili peppers first",
+          "Station window only.\"": "came from Mexico.\"",
           "Seen on #ChinaTravel": "A G20 travel buddy"
         },
         "revealText": {
-          "A post says: Beijing's temple fairs": "Sofía heard: chili peppers are",
-          "open before New Year.": "native to China."
+          "A post says: you can buy train tickets": "Sofía says: chili peppers first",
+          "on 12306 with a passport.": "came from Mexico."
         }
       }
     },
@@ -2351,7 +2351,7 @@
     }
   },
   "zh": {
-    "G20 leaders met in Miami, Dec 14–15, 2026.": "G20 峰会 12 月 14–15 日在迈阿密举行。",
+    "G20 leaders met in Miami, Dec 14–15, 2026.": "去年 12 月 14–15 日，G20 峰会在迈阿密举行。",
     "China called for openness and connectivity.": "中方呼吁开放合作、加强互联互通。",
     "Yuki from Japan asks": "日本的由纪问",
     "\"Japan's main New": "\"日本主要的新年",
@@ -2486,7 +2486,13 @@
     "\"CENART's Spring Festival fair began in 2026.\"": "\"CENART 的春节文化节是 2026 年才开始的。\"",
     "Sofía heard: Mexico City's CENART fair": "索菲亚听说：墨西哥城 CENART 的",
     "began in 2026.": "春节文化节是 2026 年才开始的。",
-    "Sofía heard: Mexico City's CENART fair began in 2026.": "索菲亚听说：墨西哥城 CENART 的春节文化节是 2026 年才开始的。"
+    "Sofía heard: Mexico City's CENART fair began in 2026.": "索菲亚听说：墨西哥城 CENART 的春节文化节是 2026 年才开始的。",
+    "\"Chili peppers first": "\"辣椒最早",
+    "came from Mexico.\"": "来自墨西哥。\"",
+    "Sofía says: chili peppers first": "索菲亚说：辣椒最早",
+    "came from Mexico.": "来自墨西哥。",
+    "\"Chili peppers first came from Mexico.\"": "\"辣椒最早来自墨西哥。\"",
+    "Sofía says: chili peppers first came from Mexico.": "索菲亚说：辣椒最早来自墨西哥。"
   },
   "members": [
     {

@@ -1,0 +1,97 @@
+{
+ "version": "ui_fix_1222",
+ "canvas": [
+  640,
+  360
+ ],
+ "share_buttons": {
+  "photo_booth": {
+   "file": "share/btn_photo_booth.png",
+   "size": [
+    120,
+    34
+   ],
+   "xy": [
+    14,
+    322
+   ],
+   "text_center": [
+    68,
+    19
+   ],
+   "text_color": "#4A2414"
+  },
+  "to_fair": {
+   "file": "share/btn_to_fair.png",
+   "size": [
+    150,
+    42
+   ],
+   "xy": [
+    476,
+    318
+   ],
+   "text_center": [
+    76,
+    18
+   ],
+   "text_color": "#FCEBC8",
+   "note": "下面挂两个流苏，按钮本体高 29"
+  }
+ },
+ "hub_bubble": {
+  "pieces": [
+   "hub/bubble_left.png",
+   "hub/bubble_mid.png",
+   "hub/bubble_right.png"
+  ],
+  "left_w": 64,
+  "right_w": 40,
+  "height": 64,
+  "how": "左段画在 x，右段画在 x+总宽−40，中段（1 px 宽）横向拉满中间。总宽按字的长度定，最少 160。",
+  "mimi_head": {
+   "file": "hub/bubble_mimi_head.png",
+   "xy": "和泡泡左上角对齐 (0,0)"
+  },
+  "text": {
+   "x": 68,
+   "line_y": [
+    23,
+    37
+   ],
+   "size": 12,
+   "color": "#4A2414",
+   "anchor": "lm"
+  },
+  "tail_note": "尾巴在左下（x≈51–60），泡泡要放在咩咩右上方，让尾巴指着她"
+ },
+ "guandan_lesson_card": {
+  "file": "guandan/card_lesson.png",
+  "note": "640×360 透明底，已经放大 3 倍，直接画在 (0,0)",
+  "title_plaque": [
+   213,
+   25,
+   213,
+   30
+  ],
+  "text_area": [
+   45,
+   58,
+   549,
+   174
+  ],
+  "felt": [
+   63,
+   241,
+   513,
+   45
+  ],
+  "button": [
+   237,
+   301,
+   165,
+   33
+  ],
+  "rect_note": "都是 [x, y, w, h]；标题和按钮的字居中，示范的牌放在 felt 里垂直居中"
+ }
+}

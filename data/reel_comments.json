@@ -111,8 +111,8 @@
    {
     "author": "Backpacker",
     "avatar": 3,
-    "en": "Is there an app for this? I really don't want to queue.",
-    "zh": "有没有 App 可以买？我真不想排队。",
+    "en": "Is there an app in English? I really don't want to queue.",
+    "zh": "有英文版 App 吗？我真不想排队。",
     "src": "通用（A 写，不是爬到的评论）",
     "likes": "611"
    },
@@ -209,8 +209,8 @@
    {
     "author": "Planner",
     "avatar": 5,
-    "en": "How much should I put in one? Help!",
-    "zh": "一个红包放多少钱？救命！",
+    "en": "Why in pairs? One is not enough?",
+    "zh": "为什么要成双？一个不行吗？",
     "src": "通用（A 写，不是爬到的评论）",
     "likes": "390"
    }

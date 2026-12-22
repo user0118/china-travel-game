@@ -31,15 +31,15 @@ const CLAIM_SHORT = {
   'sh-q4': { en: 'Everything shuts for a week?', zh: '全部关门一星期？' },
   'sh-q5': { en: 'Visitors can pay with Alipay?', zh: '外国游客能用支付宝？' },
   'sh-q6': { en: 'Visa-free entry ends in 2026?', zh: '免签 2026 年结束？' },
-  'sh-q7': { en: 'Tax refund only in Shanghai?', zh: '只能在上海退税？' },
-  'bj-q1': { en: 'Train tickets only at the station?', zh: '火车票只能去窗口买？' },
+  'sh-q7': { en: "Finish the refund in another city?", zh: '可以在别的城市退税？' },
+  'bj-q1': { en: "Buy train tickets with a passport?", zh: '护照能在网上买火车票？' },
   'bj-q2': { en: 'Temple fairs open before New Year?', zh: '庙会过年前就开？' },
-  'cd-q1': { en: "Every fair opens on New Year's Day?", zh: '庙会都是初一开？' },
-  'cd-q2': { en: 'No need to book NYE dinner?', zh: '年夜饭不用订？' },
-  'cd-q3': { en: "Chinese food isn't heritage?", zh: '中餐不算遗产？' },
+  'cd-q1': { en: "Some fairs open before New Year's Day?", zh: '有的庙会初一前就开？' },
+  'cd-q2': { en: "Book NYE dinner weeks ahead?", zh: '年夜饭要提前几周订？' },
+  'cd-q3': { en: "Chinese cuisine on UNESCO list?", zh: '中餐列入了非遗名录？' },
   'cd-q4': { en: 'Film anything in public?', zh: '公共场所随便拍？' },
   'cs-q1': { en: 'Firecrackers allowed anywhere?', zh: '哪里都能放鞭炮？' },
-  'cs-q2': { en: 'Guests must give red envelopes?', zh: '客人一定要给红包？' },
+  'cs-q2': { en: "Guests bring mandarins in pairs?", zh: '拜年要带成双的桔子？' },
   'cs-q3': { en: 'Any guesthouse takes foreigners?', zh: '民宿都能接外国人？' },
   'cs-q4': { en: 'No Lichun means a "widow year"?', zh: '没立春就是寡年？' }
 };
@@ -129,7 +129,7 @@ export function journalToast(scene, hudRef, tab, title) {
     const texts = [];
     const tabZh = { Tips: '服务卡', Phrases: '学过的中文', 'Fact-check': '核查', G20: 'G20 旅伴' };
     const line1 = window.__NH_ZH ? '已存进手册' : 'Added to Journal';
-    const line2 = `${window.__NH_ZH ? tabZh[item[0]] : item[0]}  ${cut(item[1], 22)}`;
+    const line2 = `${window.__NH_ZH ? tabZh[item[0]] : item[0]}  ${cut(item[1], window.__NH_ZH ? 12 : 13)}`;
     const { font, R } = scene.registry.get('cfg');
     let f = 0;
     const step = (dir, done) => {
@@ -181,6 +181,7 @@ export class JournalScene extends Phaser.Scene {
     ['jp', 'us', 'gb', 'de', 'in', 'br', 'id', 'mx'].forEach(c => { img('jr_flag_' + c, G5 + `ui/flag_${c}.png`); img('jr_g20_' + c, `assets/npc/g20/npc_g20_${c}.png`); });
     ['row_frame', 'icon_tips', 'icon_phrases', 'icon_fact', 'arrow_prev', 'arrow_next'].forEach(n => img('jr_' + n, J + 'ui/layers/' + n + '.png'));
     CITIES.forEach(c => { img('jr_badge_' + c, BADGE_DIR + `badge_${c}.png`); img('jr_badge_' + c + '_locked', BADGE_DIR + `badge_${c}_locked.png`); });
+    ['false', 'true', 'but', 'folk'].forEach(k => img('jr_fact_' + k, J + `fact/fact_${k}.png`));
     img('jr_peek_body', PEEK + 'mimi_peekR_wink_body.png');
     img('jr_peek_hooves', PEEK + 'mimi_peekR_wink_hooves.png');
   }
@@ -203,7 +204,8 @@ export class JournalScene extends Phaser.Scene {
     this.layer = this.add.container(0, 0);
     this.render();
     const k = this.input.keyboard;
-    ['J', 'ESC'].forEach(n => k.on('keydown-' + n, () => this.close()));
+    ['J', 'ESC'].forEach(n => k.on('keydown-' + n, () => (this.fact ? this.closeFact() : this.close())));
+    k.on('keydown-SPACE', () => { if (this.fact) this.closeFact(); });
     k.on('keydown-LEFT', () => this.flip(-1));
     k.on('keydown-RIGHT', () => this.flip(1));
     const nTabs = this.L.tabs.length;
@@ -229,8 +231,9 @@ export class JournalScene extends Phaser.Scene {
     return z;
   }
 
-  setTab(i) { if (i === this.tab) return; this.tab = i; this.page = 0; this.render(); }
+  setTab(i) { if (this.fact || i === this.tab) return; this.tab = i; this.page = 0; this.render(); }
   flip(d) {
+    if (this.fact) return;
     const p = Phaser.Math.Clamp(this.page + d, 0, (this.pages || 1) - 1);
     if (p !== this.page) { this.page = p; this.render(); }
   }
@@ -334,6 +337,9 @@ export class JournalScene extends Phaser.Scene {
       }
       const fk = 'jr_flag_' + sl.code + (on ? '' : '_off');
       if (this.textures.exists(fk)) this.img(fk, sl.flag.x, sl.flag.y);
+      // 帮过的旅伴：点一下看他问过的题（主线题 + 新年小测验）
+      const ids = ['g20-q-' + sl.code, 'g20-bq-' + sl.code].filter(id => this.checkedIds().includes(id));
+      if (on && ids.length) later.push(() => this.hit([sl.x, sl.y, sl.w, sl.h], () => this.showFact(ids, 0)));
     });
     (P.panels || []).forEach(pn => {
       const data = (G.panels || {})[pn.key] || {};
@@ -377,7 +383,8 @@ export class JournalScene extends Phaser.Scene {
       const y = P.row_y0 + k * P.row_step;
       this.img('jr_row_frame', P.row_x, y);
       this.img(icon, P.icon.center_x, y + P.icon.center_y_in_row, 0.5);
-      if (this.canOpenCards) this.hit([P.row_x, y, 365, 34], () => this.openItem(kind, it));
+      if (kind === 'factcheck') this.hit([P.row_x, y, 365, 34], () => this.showFact([it.id], 0));
+      else if (this.canOpenCards) this.hit([P.row_x, y, 365, 34], () => this.openItem(kind, it));
       later.push(() => {
         if (kind === 'factcheck') {
           const F = P.factcheck_text;
@@ -398,6 +405,54 @@ export class JournalScene extends Phaser.Scene {
       later.push(() => this.T(G.text, { text: `${this.page + 1} / ${this.pages}` }));
     }
   }
+
+  // ---------- 核查卡（12/22 vv）：手册里点一条说法就打开；说法、猜对没有、讲解、出处（点了开原文）。对话中、庙会里也能看 ----------
+  showFact(ids, i) {
+    this.closeFact();
+    const id = ids[i], q = this.W.quizzes[id], ZH = !!window.__NH_ZH;
+    if (!q) return;
+    sfx(this, 'sfx_click');
+    const v = verdictOf(id, q);
+    const keep = this.layer;
+    this.fact = this.layer = this.add.container(0, 0);   // T / img / hit 都画进这一层
+    this.layer.add(this.add.rectangle(0, 0, 640, 360, 0x180E0A, 0.6).setOrigin(0).setInteractive());
+    const DX = 52;   // 底图偏左，挪到画面中间
+    this.img('jr_fact_' + { FALSE: 'false', TRUE: 'true', 'TRUE, BUT': 'but', 'FOLK SAYING': 'folk' }[v], DX, 0);
+    const para = (text, y, size, step, color, max, bold) => {
+      const mk = dx => this.add.text(87 + DX + dx, y, text, { fontFamily: this.FONT, fontSize: size + 'px', color, resolution: this.R, lineSpacing: step - size - 2, wordWrap: { width: 352, useAdvancedWrap: ZH } }).setOrigin(0, 0);
+      const t = mk(0);
+      if (max && t.height > max && size > 10) { t.destroy(); return para(text, y, size - 2, step - 2, color, max, bold); }
+      this.layer.add(t);
+      if (bold) this.layer.add(mk(1));
+      return t;
+    };
+    para(L(q.question), 78, 16, 20, '#4A2414', 46, true);
+    const g = (this.S.guesses || {})[id];
+    if (g !== undefined && v !== 'FOLK SAYING') {
+      const right = g === (q.answer === true || q.answer === 'true');
+      this.T({ text: ZH ? (right ? '你猜对了！' : '你猜错了') : (right ? 'You guessed right!' : 'You guessed wrong'), x: 87 + DX, y: 150, size: 12, color: right ? '#3A5E38' : '#A0461F', anchor: 'lm', bold: true });
+    }
+    para(L(q.explanation), 186, 12, 17, '#4A2414', 88);
+    const s = q.source;
+    if (s && s.url) {
+      let nm = s.name || s.url;
+      const t = this.T({ text: (ZH ? '出处：' : 'Source: ') + nm, x: 87 + DX, y: 293, size: 10, color: '#7A4A12', anchor: 'lm' });
+      while (t.width > 218 && nm.length > 6) { nm = nm.slice(0, -2); t.setText((ZH ? '出处：' : 'Source: ') + nm.trim() + '…'); }
+      const u = this.add.graphics();
+      u.lineStyle(1, 0x8A5A12, 0.9).lineBetween(t.x, 300, t.x + t.width, 300);
+      this.layer.add(u);
+      this.T({ text: ZH ? '点这里打开原文 ↗' : 'Tap to open the source ↗', x: 87 + DX, y: 308, size: 10, color: '#A0461F', anchor: 'lm' });
+      this.hit([80 + DX, 284, 236, 32], () => window.open(s.url, '_blank', 'noopener'));
+    }
+    this.T({ text: ZH ? '返回' : 'Back', x: 391 + DX, y: 301, size: 16, color: '#FCEBC8', anchor: 'mm', bold: true });
+    this.hit([332 + DX, 286, 120, 30], () => this.closeFact());
+    if (ids.length > 1) {   // 旅伴的两道题：左右翻
+      this.T({ text: (ZH ? '另一题 ▸' : 'Next one ▸') + `  ${i + 1} / ${ids.length}`, x: 440 + DX, y: 326, size: 10, color: '#A0461F', anchor: 'rm', bold: true });
+      this.hit([350 + DX, 317, 100, 18], () => this.showFact(ids, (i + 1) % ids.length));
+    }
+    this.layer = keep;
+  }
+  closeFact() { if (this.fact) { this.fact.destroy(); this.fact = null; } }
 
   // 点一行：关掉手册，在地图上打开那张卡，看完再回到手册同一页
   openItem(kind, it) {

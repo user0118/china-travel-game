@@ -52,7 +52,11 @@
   ],
   "zones": {
     "bj-gate": {
-      "exit": { "x": 320, "feet": 236, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": {
+        "x": 320,
+        "feet": 236,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "BJ-1 庙会门口（白天）。点大门 → 咩咩发现没开；点公告栏 → 告示卡 → 揭晓 → 服务卡；再去买糖葫芦，然后坐地铁去年货街。",
       "stage": "bj1_temple_gate",
       "enter": "bj-arrive",
@@ -108,7 +112,11 @@
       "enter": "bj-metro-1"
     },
     "bj-street": {
-      "exit": { "x": 318, "feet": 218, "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+      "exit": {
+        "x": 318,
+        "feet": 218,
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "BJ-2 年货街（beijing_v2 的 bj2_street）。点春联摊主 → 对白 → 倒福卡 → 扫码付款 → 拜年话 → 第二天买票。",
       "stage": "bj2_street",
       "enter": "bj-street-arrive",
@@ -134,10 +142,13 @@
       "enter": "bj-metro-2"
     },
     "bj-fengtai": {
-      "exit": { "x": 425,
+      "exit": {
+        "x": 425,
         "feet": 268,
         "sign": "Ticket gate",
-        "goal": "Look around, then go to the gate ▶", "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段" },
+        "goal": "Look around, then go to the gate ▶",
+        "_说明": "12/21 vv：剧情走完不马上换场景，出口亮起来，逛够了自己走过来才进下一段"
+      },
       "_说明": "BJ-3 北京丰台站（夜）。路线 B（去窗口）先找窗口工作人员买票；两条路线都在检票员这里进站。",
       "stage": "bj3_fengtai",
       "enter": "bj-fengtai-arrive",
@@ -343,7 +354,9 @@
           "en": "Spring Festival Cultural Temple Fair: scheduled for the first to seventh day of the New Year. The park is closed during setup."
         },
         "screen": "notice_temple_fair",
-        "screenText": { "of the Lunar New Year.": "of the New Year." },
+        "screenText": {
+          "of the Lunar New Year.": "of the New Year."
+        },
         "_说明": "12/18：B 的公告图英文写了 Lunar，游戏里不用这个词，换掉"
       },
       {
@@ -768,8 +781,8 @@
         "id": "bj-19",
         "speaker": "mimi",
         "text": {
-          "en": "Next stop, Chengdu! But a post said foreigners can only buy train tickets at the station window. In the Spring Festival rush? Let's check it out!",
-          "zh": "下一站，成都！可是有帖子说外国人只能去火车站窗口买票。春运期间？我们去查查看！"
+          "en": "Next stop, Chengdu! A post said foreigners can buy train tickets online with just a passport. Even in the Spring Festival rush? Let's check it out!",
+          "zh": "下一站，成都！有帖子说外国人用护照就能在网上买火车票。春运期间也行吗？我们去查查看！"
         },
         "face": "curious"
       },
@@ -957,30 +970,48 @@
         "id": "bj-26b",
         "choose": [
           {
-            "label": { "en": "Deluxe sleeper (¥1840)", "zh": "高级动卧（¥1840）" },
+            "label": {
+              "en": "Deluxe sleeper (¥1840)",
+              "zh": "高级动卧（¥1840）"
+            },
             "run": "bj-window-berth"
           },
           {
-            "label": { "en": "Second-class seat (¥598)", "zh": "二等座（¥598）" },
+            "label": {
+              "en": "Second-class seat (¥598)",
+              "zh": "二等座（¥598）"
+            },
             "run": "bj-window-seat"
           }
         ]
       }
     ],
     "bj-window-berth": [
-      { "set": "bj-berth" },
+      {
+        "set": "bj-berth"
+      },
       {
         "speaker": "window",
-        "text": { "en": "D965, deluxe sleeper. Here you go.", "zh": "D965，高级动卧。给你。" }
+        "text": {
+          "en": "D965, deluxe sleeper. Here you go.",
+          "zh": "D965，高级动卧。给你。"
+        }
       },
-      { "run": "bj-window-done" }
+      {
+        "run": "bj-window-done"
+      }
     ],
     "bj-window-seat": [
       {
         "speaker": "window",
-        "text": { "en": "D967, second-class seat. Here you go.", "zh": "D967，二等座。给你。" }
+        "text": {
+          "en": "D967, second-class seat. Here you go.",
+          "zh": "D967，二等座。给你。"
+        }
       },
-      { "run": "bj-window-done" }
+      {
+        "run": "bj-window-done"
+      }
     ],
     "bj-window-done": [
       {
@@ -1083,10 +1114,10 @@
   "quizzes": {
     "bj-q1": {
       "question": {
-        "en": "Foreign visitors can only buy train tickets at the station window.",
-        "zh": "外国游客只能去火车站窗口买火车票。"
+        "en": "Foreign visitors can buy train tickets online with a passport.",
+        "zh": "外国游客可以用护照在网上买火车票。"
       },
-      "answer": false,
+      "answer": true,
       "explanation": {
         "en": "Since November 2023, foreign passport holders can verify their identity on 12306, the official railway app and website, and buy tickets online. The station window still works too.",
         "zh": "2023 年 11 月起，持外国护照的旅客可以在 12306 网站或 App 上在线核验身份并购票，也仍可去车站窗口办理。"
@@ -1102,7 +1133,15 @@
       },
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_but"
+        "reveal": "reveal_but",
+        "claimText": {
+          "\"Train tickets?": "\"Buy train tickets online",
+          "Station window only.\"": "with just a passport.\""
+        },
+        "revealText": {
+          "A post says: foreigners can only buy train": "A post says: foreigners can buy train",
+          "tickets at the station window.": "tickets online with a passport."
+        }
       }
     },
     "bj-q2": {
@@ -1119,7 +1158,11 @@
         "en": "Before New Year's Eve, try a New Year market instead.",
         "zh": "除夕前去的话，可以改逛年货市集。"
       },
-      "source": {"name": "Dongcheng District, Dec 2025 (2026 plan)", "url": "https://news.sina.cn/sx/2025-12-31/detail-inhesten3727151.d.html", "checked": "2026-12-16"},
+      "source": {
+        "name": "Dongcheng District, Dec 2025 (2026 plan)",
+        "url": "https://news.sina.cn/sx/2025-12-31/detail-inhesten3727151.d.html",
+        "checked": "2026-12-16"
+      },
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false",
@@ -1178,7 +1221,11 @@
           "zh": "夜车卧铺能省一晚酒店。"
         }
       ],
-      "source": {"name": "Beijing Daily 2026-11-20 (rail guide for foreign travellers); field test by team member B, 2026-12-07", "url": "https://news.bjd.com.cn/2026/11/20/12037335.shtml", "checked": "2026-12-16"}
+      "source": {
+        "name": "Beijing Daily 2026-11-20 (rail guide for foreign travellers); field test by team member B, 2026-12-07",
+        "url": "https://news.bjd.com.cn/2026/11/20/12037335.shtml",
+        "checked": "2026-12-16"
+      }
     },
     "bj-c2": {
       "status": "draft",
@@ -1210,7 +1257,11 @@
           "zh": "来早了？逛年货市集是很好的备选。"
         }
       ],
-      "source": {"name": "Dongcheng District 2026 plan (via Sina); 2027 dates are planned, pending official confirmation", "url": "https://www.bjdch.gov.cn/zwgk/tzgg/202602/P020260205560205850978.pdf", "checked": "2026-12-16"}
+      "source": {
+        "name": "Dongcheng District 2026 plan (via Sina); 2027 dates are planned, pending official confirmation",
+        "url": "https://www.bjdch.gov.cn/zwgk/tzgg/202602/P020260205560205850978.pdf",
+        "checked": "2026-12-16"
+      }
     }
   }
 }
