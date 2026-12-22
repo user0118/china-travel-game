@@ -1,0 +1,381 @@
+{
+ "version": "guandan_v1 · 2026-12-22",
+ "canvas": [
+  640,
+  360
+ ],
+ "text_note": "图里没有字（牌面点数除外）。字都由程序用 Fusion Pixel 写；字的 y 是大写字母的中线；bold = 画两次，第二次 x+1。",
+ "scene": {
+  "bg": "guandan/scene/scene_guandan_table_bg.png",
+  "felt_rect": [
+   152,
+   88,
+   338,
+   212
+  ],
+  "note": "红桌布大约的范围，出牌区都在里面"
+ },
+ "cards": {
+  "size": [
+   28,
+   40
+  ],
+  "file": "guandan/cards/card_{suit}{rank}.png",
+  "suits": {
+   "S": "黑桃",
+   "H": "红桃",
+   "C": "梅花",
+   "D": "方块"
+  },
+  "ranks": [
+   "A",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "J",
+   "Q",
+   "K"
+  ],
+  "jokers": {
+   "small": "guandan/cards/card_joker_small.png",
+   "big": "guandan/cards/card_joker_big.png"
+  },
+  "back": "guandan/cards/card_back.png",
+  "back_small": "guandan/cards/card_back_small.png（14×20，需要显示对手手牌背面时用）",
+  "overlays": {
+   "wild": {
+    "file": "guandan/cards/overlay_wild.png",
+    "offset": [
+     -2,
+     -2
+    ],
+    "when": "红桃级牌（本游戏是红桃 2），在手里和出到桌上都加"
+   },
+   "hint": {
+    "file": "guandan/cards/overlay_hint.png",
+    "offset": [
+     -2,
+     -2
+    ],
+    "when": "按 Hint 选中的牌，闪烁 0.4 秒一次"
+   },
+   "dim": {
+    "file": "guandan/cards/overlay_dim.png",
+    "offset": [
+     0,
+     0
+    ],
+    "when": "教学关里暂时不能出的牌"
+   }
+  }
+ },
+ "hand": {
+  "y": 316,
+  "step": 18,
+  "x0": "(640 − (张数 − 1) × 18 − 28) / 2，取整，手牌居中",
+  "selected_lift": 6,
+  "sort": [
+   "按点数：3 4 5 6 7 8 9 10 J Q K A 2(级牌) 小王 大王，同点数按 ♠♥♣♦",
+   "按牌型：炸弹、同花顺放最右，其余按点数"
+  ]
+ },
+ "seats": {
+  "frame": "guandan/ui/seat_frame.png（46×46），头像画在 (x+3, y+3)",
+  "heads": "guandan/heads/head_{key}.png（40×40），key：g20_jp / g20_us / g20_gb / g20_de / g20_in / g20_br / g20_id / g20_mx / cs_owner / cs_owner_wife / mimi",
+  "name_plate": "beijing 包的 ui/layers/name_plate_9slice.png，横向 3-slice 拉到 60 宽（左右各留 6 px）",
+  "count_badge": {
+   "normal": "guandan/ui/count_badge.png",
+   "low": "guandan/ui/count_badge_low.png（剩 ≤ 10 张时换这张）",
+   "size": [
+    18,
+    14
+   ]
+  },
+  "partner": {
+   "frame": [
+    268,
+    4
+   ],
+   "plate": [
+    318,
+    8
+   ],
+   "name_text": [
+    348,
+    19
+   ],
+   "badge": [
+    318,
+    32
+   ],
+   "count_text": [
+    327,
+    39
+   ]
+  },
+  "left": {
+   "frame": [
+    8,
+    112
+   ],
+   "plate": [
+    58,
+    116
+   ],
+   "name_text": [
+    88,
+    127
+   ],
+   "badge": [
+    58,
+    140
+   ],
+   "count_text": [
+    67,
+    147
+   ]
+  },
+  "right": {
+   "frame": [
+    586,
+    112
+   ],
+   "plate": [
+    522,
+    116
+   ],
+   "name_text": [
+    552,
+    127
+   ],
+   "badge": [
+    564,
+    140
+   ],
+   "count_text": [
+    573,
+    147
+   ],
+   "note": "名牌放在头像左边，跟左边对称"
+  },
+  "text": {
+   "name": {
+    "size": 12,
+    "bold": true,
+    "color": "#FCEBC8",
+    "anchor": "mm"
+   },
+   "count": {
+    "size": 10,
+    "bold": true,
+    "color": "#4A2414",
+    "color_low": "#FCEBC8",
+    "anchor": "mm"
+   }
+  },
+  "player": "玩家自己没有座位牌，手牌就是玩家"
+ },
+ "play_area": {
+  "step": 12,
+  "note": "出的牌每张露出 12 px，以下是整手牌的中心点",
+  "partner": [
+   320,
+   116
+  ],
+  "left": [
+   210,
+   170
+  ],
+  "right": [
+   430,
+   170
+  ],
+  "player": [
+   320,
+   232
+  ],
+  "pass_plaque": {
+   "file": "guandan/ui/pass_plaque.png",
+   "size": [
+    40,
+    18
+   ],
+   "center_same_as_play": true,
+   "text": {
+    "text": "Pass",
+    "size": 10,
+    "bold": true,
+    "color": "#FCEBC8",
+    "anchor": "mm"
+   }
+  },
+  "clear": "一轮结束（三家都 Pass）时，桌上的牌淡出 200 ms"
+ },
+ "buttons": {
+  "on": "guandan/ui/btn_small_on.png",
+  "off": "guandan/ui/btn_small_off.png",
+  "size": [
+   60,
+   34
+  ],
+  "show": "只在轮到玩家时出现",
+  "items": [
+   {
+    "text": "Hint",
+    "xy": [
+     72,
+     276
+    ]
+   },
+   {
+    "text": "Pass",
+    "xy": [
+     252,
+     276
+    ]
+   },
+   {
+    "text": "Play",
+    "xy": [
+     328,
+     276
+    ],
+    "note": "能出时用 on，不能出时用 off 并降低透明度到 0.5"
+   },
+   {
+    "text": "Sort",
+    "xy": [
+     508,
+     276
+    ]
+   }
+  ],
+  "text": {
+   "dx": 28,
+   "dy": 14.5,
+   "size": 12,
+   "bold": true,
+   "color": "#4A2414",
+   "anchor": "mm",
+   "note": "按米色区的中心对齐（图右下有 4 px 阴影）"
+  }
+ },
+ "fx": {
+  "bomb_s": {
+   "file": "guandan/fx/fx_bomb_s_6x64.png",
+   "frame": [
+    64,
+    64
+   ],
+   "frames": 6,
+   "ms": 70,
+   "when": "4 张炸"
+  },
+  "bomb_m": {
+   "file": "guandan/fx/fx_bomb_m_6x96.png",
+   "frame": [
+    96,
+    96
+   ],
+   "frames": 6,
+   "ms": 70,
+   "when": "5 张炸、同花顺"
+  },
+  "bomb_l": {
+   "file": "guandan/fx/fx_bomb_l_6x128.png",
+   "frame": [
+    128,
+    128
+   ],
+   "frames": 6,
+   "ms": 80,
+   "when": "6–8 张炸"
+  },
+  "king": {
+   "file": "guandan/fx/fx_kingbomb_8x160.png",
+   "frame": [
+    160,
+    160
+   ],
+   "frames": 8,
+   "ms": 90,
+   "when": "天王炸",
+   "cards": "同时把 4 张王从中心往外扇形展开：角度 −30°、−10°、10°、30°，放大 2 倍（整数），停 900 ms 后收回"
+  },
+  "center": "特效中心对准那手牌的中心",
+  "shake": {
+   "bomb_s": [
+    2,
+    150
+   ],
+   "bomb_m": [
+    3,
+    200
+   ],
+   "bomb_l": [
+    4,
+    260
+   ],
+   "king": [
+    6,
+    400
+   ],
+   "note": "[振幅 px, 时长 ms]，画面整体抖动"
+  }
+ },
+ "howto": [
+  "guandan/howto/howto_guandan_step1.png",
+  "guandan/howto/howto_guandan_step2.png",
+  "guandan/howto/howto_guandan_step3.png"
+ ],
+ "howto_note": "规则卡三格，133×96，放法照其他小游戏的规则卡。三格说明：Tap cards to pick them / Play a hand that beats the last one / Four of a kind is a bomb!",
+ "stamp": {
+  "key": "guandan",
+  "name": "Card Partner",
+  "files": [
+   "common/stamps/stamp_guandan.png",
+   "common/stamps/stamp_guandan_tilt.png",
+   "hub/stamps/stamp_guandan_24.png"
+  ],
+  "when": "第一次打完第 3 关（输赢都算）"
+ },
+ "hub": {
+  "bg": "hub/scene_fair_bg.png",
+  "bg_note": "只改了街道尽头中间：加了掼蛋摊（原来的红门位置）。其他像素和 v2.2 完全一样，玩家、咩咩、横批的坐标都不变。",
+  "stalls": [
+   {
+    "key": "nian",
+    "name": "Chase Away Nian",
+    "cx": 64
+   },
+   {
+    "key": "lantern",
+    "name": "Lantern Riddles",
+    "cx": 191
+   },
+   {
+    "key": "guandan",
+    "name": "Guandan Table",
+    "cx": 320
+   },
+   {
+    "key": "yingge",
+    "name": "Yingge Beats",
+    "cx": 449
+   },
+   {
+    "key": "mahjong",
+    "name": "Mahjong Match",
+    "cx": 576
+   }
+  ],
+  "stalls_note": "5 块木牌排成一排，间隔 1 px；sign_y、绳子、木牌上的字和印章位置都照 v2.2 的 hub 规则，只是 cx 改了。",
+  "all5": "集齐 5 枚印章才触发咩咩换新年装（原来是 4 枚），流程照 v2.2 的 all4。已经集齐 4 枚的老存档：新年装保留。"
+ }
+}

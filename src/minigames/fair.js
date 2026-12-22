@@ -5,12 +5,12 @@ import { music, FAIR_BGM } from '../audio.js';
 
 import { MG, GAMES, MiniScene, loadRec, saveRec, fmtTime } from './common.js';
 
-// 12/21：五个摊位（加了掼蛋桌）。木牌宽 127，五块排满 640 宽；B 的第 5 块木牌、印章交了以后照这个位置放
+// 12/21：五个摊位（加了掼蛋桌）。木牌宽 127，五块排满 640 宽，位置照 B 的 guandan_v1_layout.json
 const STALLS = [
   { key: 'nian', name: 'Chase Away Nian', cx: 64 },
-  { key: 'lantern', name: 'Lantern Riddles', cx: 192 },
+  { key: 'lantern', name: 'Lantern Riddles', cx: 191 },
   { key: 'guandan', name: 'Guandan Table', cx: 320 },
-  { key: 'yingge', name: 'Yingge Beats', cx: 448 },
+  { key: 'yingge', name: 'Yingge Beats', cx: 449 },
   { key: 'mahjong', name: 'Mahjong Match', cx: 576 }
 ];
 const N = STALLS.length;
@@ -93,15 +93,35 @@ export class FairScene extends MiniScene {
       this.key('ESC', () => this.toTitle());
     }
 
+    // 左下角：照相亭
+    {
+      const t = this.T({ text: window.__NH_ZH ? '四宫格照相亭' : 'Photo Booth', x: 44, y: 333, size: 12, color: '#4A2414', anchor: 'lm', bold: true });
+      const w = Math.ceil(t[0].width) + 44, g = this.add.graphics();
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(12, 318, w, 30, 7);
+      g.fillStyle(0xF0C04A, 1).fillRoundedRect(15, 321, w - 6, 24, 5);
+      g.fillStyle(0x4A2414, 1).fillRect(21, 328, 18, 12).fillRect(26, 325, 8, 3);
+      g.fillStyle(0xFCEBC8, 1).fillRect(27, 331, 6, 6); g.fillStyle(0x4A2414, 1).fillRect(29, 333, 2, 2);
+      t.forEach(o => o.setDepth(1));
+      this.hit([12, 318, w, 30], () => this.openBooth());
+      this.key('P', () => this.openBooth());
+    }
+
     const n = STALLS.filter(s => rec.stamps[s.key]).length;
     if (n >= N && !rec.outfit) this.later(400, () => this.allFour());
-    else this.say(n >= N || rec.outfit ? ['Happy New Year!', 'Play again any time. Baa.'] : ['Pick a stall!', 'Win a stamp at each. Baa.']);
+    else this.say(n >= N || rec.outfit ? ['Happy New Year!', 'Play again any time. Baa.'] : ['Pick a stall!', 'Win stamps! Baa.']);
   }
 
   toTitle() {
     this.registry.set('fairFromTitle', false);
     this.cameras.main.fadeOut(300, 64, 51, 46);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Title', { mode: this.registry.get('titleMode') || 'boot' }));
+  }
+
+  // 四宫格照相亭（12/22）：盖在大厅上面，关掉就回来
+  openBooth() {
+    if (this.scene.isActive('PhotoBooth') || this.scene.isActive('Journal')) return;
+    this.scene.pause();
+    this.scene.launch('PhotoBooth', { from: 'Fair' });
   }
 
   openJournal() {

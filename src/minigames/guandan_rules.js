@@ -291,13 +291,17 @@ export function dealFour(rand = Math.random) {
   return [0, 1, 2, 3].map(k => d.slice(k * 27, k * 27 + 27));
 }
 
-// 手牌排序：按点数（小 → 大）；按牌型（炸弹、同点数多的放一起）
+// 手牌排序：按点数（小 → 大）；按牌型（见下）
 export function sortHand(hand, mode = 'rank') {
   const counts = {};
   hand.forEach(c => { counts[c.r] = (counts[c.r] || 0) + 1; });
   const sv = c => (isWild(c) ? 100 : val(c.r));
   const su = c => SUITS.indexOf(c.s);
-  if (mode === 'type') return hand.slice().sort((a, b) => (isWild(a) - isWild(b)) || (counts[b.r] - counts[a.r]) || (sv(a) - sv(b)) || (su(a) - su(b)));
+  if (mode === 'type') {   // 单张 → 对子 → 三张，炸弹（4 张以上、天王炸）放最右（B 的 layout：hand.sort）
+    const jk = hand.filter(isJoker).length === 4;
+    const grp = c => (isJoker(c) ? (jk ? 9 : 0) : isWild(c) ? 8 : counts[c.r]);
+    return hand.slice().sort((a, b) => (grp(a) - grp(b)) || (sv(a) - sv(b)) || (su(a) - su(b)));
+  }
   return hand.slice().sort((a, b) => (sv(a) - sv(b)) || (su(a) - su(b)));
 }
 

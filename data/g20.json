@@ -1,6 +1,6 @@
 {
   "city": "g20",
-  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。 12/21 晚：闲聊话题换成 ChatGPT 草稿（A 改短）；帮过旅伴后再找他们，会问要不要玩「新年小测验」（g20-bq-*，每人一道，待 C 核对）。 12/21 23 点：新年小测验改成「春节走向世界」方向（春节在各国），印尼保留 Cap Go Meh。",
+  "_说明": "12/21 G20 旅伴（课程原选题三：G20 第二十一次领导人峰会）。8 位来自 G20 国家的游客，四座城市各 2 位；说话 → 核查 → 咩咩揭晓 → 手册 G20 页亮起。人物图、头像、快讯底图、手册 G20 页用 B 的 g20_v1（assets/g20/）。名牌照 B 的说明写名字，不带国家。12/21 改题：春节走向世界 4 道（日、英、印、印尼）+ 年夜饭贸易 3 道（美大豆、巴西牛肉、墨西哥辣椒）+ G20 常识 1 道（德，杭州峰会）；签证政策只留在手册 G20 页。卢卡斯移到潮汕、索菲亚移到成都（C 建议）。题目 C 12/21 核对。 12/21 vv：一个场景一位旅伴（詹姆斯移豫园、莉娜移北京庙门、卢卡斯移潮汕民宿），道谢各不相同，核查过的题记进手册 Fact-check。 portrait_top：大头像裁上半身时从第几行开始（索菲亚头上有发髻，头像比别人高，裁 12 px 才露出脖子）。 12/21 晚 vv：旅伴先自我介绍，再让玩家选聊什么（第一次来中国吗 / 在这儿玩到什么 / 你好像有点疑惑 → 出题）；离开场景前还没跟旅伴说话，咩咩会提醒一次（g20-remind-*）。 12/21 晚：闲聊话题换成 ChatGPT 草稿（A 改短）；帮过旅伴后再找他们，会问要不要玩「新年小测验」（g20-bq-*，每人一道，待 C 核对）。 12/21 23 点：新年小测验改成「春节走向世界」方向（春节在各国），印尼保留 Cap Go Meh。 12/22：C 核对完 8 道新年小测验和结局聊天的 G20 年份，讲解和出处照 C 的改。",
   "sprites": {
     "npc_g20_jp": "assets/npc/g20/npc_g20_jp.png",
     "npc_g20_us": "assets/npc/g20/npc_g20_us.png",
@@ -1621,8 +1621,8 @@
       {
         "speaker": "g20-mx",
         "text": {
-          "en": "I photographed a Spring Festival fair back home. Guess where?",
-          "zh": "我在家乡拍过一个春节文化节，猜猜在哪？"
+          "en": "I photographed a Spring Festival fair in Mexico City. Quiz time!",
+          "zh": "我在墨西哥城拍过一个春节文化节，考考你！"
         }
       },
       {
@@ -2068,13 +2068,13 @@
       },
       "answer": false,
       "explanation": {
-        "en": "False! Chinese residents of Nagasaki started it for Spring Festival. Since 1994 it has grown into a citywide festival with about 15,000 lanterns.",
-        "zh": "假的！长崎灯会最早是当地华人庆祝春节的活动，1994 年起扩大成全城的节日，挂起约 15,000 盏灯笼。"
+        "en": "False! Chinese merchants in Nagasaki started it for Spring Festival. In 1994 it became a full festival, with over 15,000 lanterns.",
+        "zh": "假的！灯会是长崎的华人商人为过春节办起来的，1994 年扩大成正式节日，灯笼超过 15,000 盏。"
       },
       "source": {
         "name": "Japan National Tourism Organization (JNTO): Nagasaki Lantern Festival",
-        "url": "https://www.japan.travel/en/spot/361/",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "url": "https://www.japan.travel/en/sg/guide/nagasaki-chinatown-lantern-festival-nagasaki/",
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Nagasaki lanterns from Spring Festival?",
@@ -2104,13 +2104,13 @@
       },
       "answer": false,
       "explanation": {
-        "en": "False! In 2023, New York became the first US state to close all its public schools for Spring Festival.",
-        "zh": "假的！2023 年，纽约州成为全美第一个春节让全州公立学校放假的州。"
+        "en": "False! California made it a state holiday in 2022, but schools stayed open. In 2023, New York was the first to close public schools statewide.",
+        "zh": "假的！加州 2022 年把春节定为州假日，但没有规定学校放假。2023 年，纽约州成为第一个全州公立学校放假的州。"
       },
       "source": {
         "name": "Office of the Governor of New York, Sept 9, 2023",
         "url": "https://www.governor.ny.gov/news/governor-hochul-signs-legislation-declare-lunar-new-year-school-holiday",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "First state with a school day off?",
@@ -2144,9 +2144,9 @@
         "zh": "真的！每年春节，舞龙队伍穿过曼彻斯特市中心，一路走到唐人街，还有鼓乐和舞蹈。"
       },
       "source": {
-        "name": "Visit Manchester: Chinese New Year",
-        "url": "https://www.visitmanchester.com/whats-on/chinese-new-year",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "name": "Manchester City Council; Visit Manchester",
+        "url": "https://www.manchester.gov.uk/news-stories/2026/lunar-new-year-celebrations-in-manchester",
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Dragon parade in Manchester?",
@@ -2182,7 +2182,7 @@
       "source": {
         "name": "berlin.de (Senate Chancellery): City Partnership Beijing",
         "url": "https://www.berlin.de/rbmskzl/en/international-relations/city-partnerships/beijing/artikel.23713.en.php",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Berlin city hall and Spring Festival?",
@@ -2212,13 +2212,13 @@
       },
       "answer": true,
       "explanation": {
-        "en": "True! At Spring Festival, Tiretta Bazaar fills with lanterns, firecrackers, and dragon and lion dances.",
-        "zh": "真的！每到春节，Tiretta Bazaar 挂满灯笼，放鞭炮，还有舞龙舞狮。"
+        "en": "True! At Spring Festival, Tiretta Bazaar fills with lanterns, firecrackers and dragon dances.",
+        "zh": "真的！每到春节，Tiretta Bazaar 挂满灯笼，放鞭炮，还有舞龙。"
       },
       "source": {
         "name": "Incredible India (Ministry of Tourism): Kolkata Chinatown",
         "url": "https://incredibleindia.gov.in/en/west-bengal/kolkata/kolkata-chinatown",
-        "checked": "12/21 vv 选的方向；待 C 核对页面里有舞龙"
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Dragon dance in Kolkata?",
@@ -2248,13 +2248,13 @@
       },
       "answer": false,
       "explanation": {
-        "en": "False! 2026 was already its fifth year. CENART, the national arts center, holds it every year with dance, kung fu and food.",
-        "zh": "假的！2026 年已经是第五届了。墨西哥国家艺术中心 CENART 每年都办，有舞蹈、功夫和美食。"
+        "en": "False! It began in 2022, and 2026 was already its fifth year. CENART is Mexico's national arts center.",
+        "zh": "假的！第一届是 2022 年，2026 年已经是第五届。CENART 是墨西哥国家艺术中心。"
       },
       "source": {
-        "name": "La Crónica de Hoy, Feb 14, 2026 (C 请换成墨西哥文化部官网)",
+        "name": "News report: La Crónica de Hoy, Feb 14, 2026",
         "url": "https://www.cronica.com.mx/cultura/2026/02/14/inicia-hoy-el-festival-cultural-de-ano-nuevo-chino-en-el-cenart/",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Spring Festival fair in Mexico City?",
@@ -2284,13 +2284,13 @@
       },
       "answer": true,
       "explanation": {
-        "en": "True! Cap Go Meh means the 15th night in Hokkien. Chinese-Indonesian families eat rice cakes with Javanese-style dishes.",
-        "zh": "真的！Cap Go Meh 就是闽南话的「十五暝」，正月十五。印尼华人把米糕配上爪哇风味的菜一起吃。"
+        "en": "True! Cap Go Meh means the 15th night in Hokkien. Chinese-Indonesian families get together and share this rice cake dish.",
+        "zh": "真的！Cap Go Meh 就是闽南话的「十五暝」，正月十五。土生华人家庭团聚，一起吃这道米糕菜。"
       },
       "source": {
         "name": "Indonesia Travel (Ministry of Tourism): Lontong Cap Go Meh",
-        "url": "https://www.indonesia.travel/id/id/travel-ideas/gastronomy/the-scrumptious-story-of-lontong-cap-go-meh",
-        "checked": "待 C 核对（12/21 ChatGPT 草稿，A 查过来源方向）"
+        "url": "https://www.indonesia.travel/au/en/travel-ideas/gastronomy/lontong-cap-go-meh",
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Cap Go Meh on day 15?",
@@ -2320,13 +2320,13 @@
       },
       "answer": true,
       "explanation": {
-        "en": "True! A city law in 2026 added Spring Festival to São Paulo's official events calendar. The Liberdade district celebrates it every year.",
-        "zh": "真的！2026 年圣保罗市通过法律，把春节列入城市官方活动日历。利伯达德区每年都有春节庆祝。"
+        "en": "True! A 2026 city law added Spring Festival to São Paulo's events calendar. It runs from January 20 to February 20 each year.",
+        "zh": "真的！2026 年圣保罗市通过法律，把春节加进城市活动日历，时间是每年 1 月 20 日至 2 月 20 日。"
       },
       "source": {
-        "name": "Forum Macao, June 15, 2026 (C 请换成圣保罗市政府法律原文：第 18,493 号法律)",
-        "url": "https://forumchinaplp.org.mo/en/economic_trade/view/9833",
-        "checked": "A 12/21 查过来源（印度、曼彻斯特待 C 找）；待 C 核对"
+        "name": "City of São Paulo, Law No. 18,493 of 2026",
+        "url": "https://www.abcdacomunicacao.com.br/sao-paulo-oficializa-ano-novo-chines-em-calendario-de-eventos-e-reforca-lacos-culturais-com-a-china/",
+        "checked": "C 2026-12-22"
       },
       "short": {
         "en": "Spring Festival on São Paulo's calendar?",
@@ -2666,8 +2666,8 @@
         "face": "smile"
       },
       {
-        "en": "The US and China are both big traders in the G20. This year's summit was in Miami, back in my country.",
-        "zh": "美国和中国都是 G20 里的贸易大国。今年的峰会就在我们美国的迈阿密。",
+        "en": "The US and China are both big traders in the G20. Last December's summit was in Miami, back in my country.",
+        "zh": "美国和中国都是 G20 里的贸易大国。去年 12 月的峰会就在我们美国的迈阿密。",
         "face": "smile"
       },
       {
@@ -2712,8 +2712,8 @@
     ],
     "in": [
       {
-        "en": "My cousin in Kolkata sent me videos of the Tangra lion dance!",
-        "zh": "我在加尔各答的表哥给我发了 Tangra 舞狮的视频！",
+        "en": "My cousin in Kolkata sent me videos of the Chinatown dragon dance!",
+        "zh": "我在加尔各答的表哥给我发了唐人街舞龙的视频！",
         "face": "smile"
       },
       {
@@ -2779,7 +2779,7 @@
       }
     ]
   },
-  "chat_说明": "12/21 结局「我的 G20 旅伴」页：点帮过的旅伴头像，聊这三句（旅行后来怎样、和 G20 的关系、新年问候）。第二句写各国主办 G20 峰会的年份城市，待 C 核对。",
+  "chat_说明": "12/21 结局「我的 G20 旅伴」页：点帮过的旅伴头像，聊这三句（旅行后来怎样、和 G20 的关系、新年问候）。第二句写各国主办 G20 峰会的年份城市，C 2026-12-22 核对。",
   "chat_ui": {
     "title": {
       "en": "My G20 travel buddies",
