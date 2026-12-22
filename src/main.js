@@ -26,6 +26,7 @@ import { MahjongScene } from './minigames/mahjong.js';
 import { GuandanScene } from './minigames/guandan.js';
 import { PhotoBoothScene } from './minigames/photobooth.js';
 import { EndingMixin } from './ending.js';
+import { ReunionMixin, preloadReunion } from './reunion.js';
 import { TitleScene } from './title.js';
 import { toZh, addZh } from './zh_ui.js';
 import { JournalScene, notePhrase, phraseFromStep, loadJournalHud, journalButton, journalToast, tipTitle, claimTitle } from './journal.js';
@@ -236,6 +237,7 @@ class BootScene extends Phaser.Scene {
     this.load.json('ui_fix_1222', 'assets/ui_fix_1222/ui_fix_1222_layout.json');
     this.load.image('uf_photo', 'assets/ui_fix_1222/share/btn_photo_booth.png');
     this.load.image('uf_fair', 'assets/ui_fix_1222/share/btn_to_fair.png');
+    preloadReunion(this);
     loadJournalHud(this);   // HUD 右上角的手册按钮和提示条（B main_patch_1213）
     preloadSmall(this);     // 小音效和配音（C 12/16）；背景音乐等用到时再下载
     sheet('mimi', loadRec().outfit ? 'assets/minigames_v2.2/mimi/mimi_newyear_sheet.png' : 'assets/mimi/mimi_sheet.png');
@@ -1051,6 +1053,7 @@ class ZoneScene extends Phaser.Scene {
       if (s.transit) return this.showTransit(s);
       if (s.wait) return this.waitStep(s.wait);
       if (s.compare) return this.showCompare();
+      if (s.reunion) return this.showReunion();
       if (s.ending) return this.showEnding();
       if (s.phone === 'booking') return this.phoneBooking(s);
       if (s.phone === '12306') return this.phone12306(s);
@@ -1572,7 +1575,7 @@ class ZoneScene extends Phaser.Scene {
   }
 }
 
-Object.assign(ZoneScene.prototype, FactsMixin, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, App12306Mixin, TitlesMixin);
+Object.assign(ZoneScene.prototype, FactsMixin, StageMixin, MetroMixin, Ui2Mixin, CabinMixin, TransitMixin, EndingMixin, ReunionMixin, App12306Mixin, TitlesMixin);
 ZoneScene.prototype.FONT = FONT;
 ZoneScene.prototype.res = () => R;
 
@@ -1582,7 +1585,7 @@ function injectG20(world, g) {
   Object.assign(world.sprites, g.sprites || {});
   addZh(g.zh);
   world.g20 = { members: g.members || [], travelers: g.travelers || [], policy: g.policy_text || {}, source: g.policy_source || '',
-    panels: g.panels || {}, chat: g.chat || {}, chatUi: g.chat_ui || {} };
+    panels: g.panels || {}, chat: g.chat || {}, chatUi: g.chat_ui || {}, reunion: g.reunion || null };
   (g.travelers || []).forEach(t => {
     const st = world.stages[t.stage], z = world.zones[t.zone];
     if (!st || !z) return;

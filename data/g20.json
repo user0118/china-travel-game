@@ -431,6 +431,14 @@
         }
       },
       {
+        "speaker": "g20-jp",
+        "text": {
+          "en": "So many grandparents and kids are travelling today. I wish they had a quiet place to rest.",
+          "zh": "今天好多老人和小孩在赶路，要是有个地方让他们歇一歇就好了。"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
+      },
+      {
         "set": "g20-jp"
       },
       {
@@ -553,6 +561,14 @@
           "en": "Thanks! My friend will be so surprised.",
           "zh": "谢谢！我朋友肯定很惊讶。"
         }
+      },
+      {
+        "speaker": "g20-us",
+        "text": {
+          "en": "These riddles are fun! Kids at my old school would love them.",
+          "zh": "这些灯谜真有意思！我以前学校的孩子肯定喜欢。"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
       },
       {
         "set": "g20-us"
@@ -679,6 +695,14 @@
         }
       },
       {
+        "speaker": "g20-gb",
+        "text": {
+          "en": "From now on, I'll check the facts before I post a video.",
+          "zh": "以后我发视频之前，要先核查一下。"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
+      },
+      {
         "set": "g20-gb"
       },
       {
@@ -801,6 +825,14 @@
           "en": "Danke! I didn't know Hangzhou came first.",
           "zh": "谢谢！我都不知道杭州在汉堡前面。"
         }
+      },
+      {
+        "speaker": "g20-de",
+        "text": {
+          "en": "So many lanterns! I wonder if people use them again next year.",
+          "zh": "好多灯笼！不知道明年还会不会再用。"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
       },
       {
         "set": "g20-de"
@@ -927,6 +959,14 @@
         }
       },
       {
+        "speaker": "g20-in",
+        "text": {
+          "en": "I can't read half the signs here. There must be an easy way to help.",
+          "zh": "这里的牌子我有一半看不懂，总有办法解决吧。"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
+      },
+      {
         "set": "g20-in"
       },
       {
@@ -1049,6 +1089,14 @@
           "en": "¡Gracias! I knew it! What a long trip for a little chili.",
           "zh": "谢谢！我就知道！小小的辣椒，走了这么远的路。"
         }
+      },
+      {
+        "speaker": "g20-mx",
+        "text": {
+          "en": "The people at the food stalls have great stories. I want to photograph them too.",
+          "zh": "小吃摊的老板们都很有故事，我也想拍拍他们。"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
       },
       {
         "set": "g20-mx"
@@ -1175,6 +1223,14 @@
         }
       },
       {
+        "speaker": "g20-id",
+        "text": {
+          "en": "My classmate's neighbors make rice cakes together every year. I love that!",
+          "zh": "我同学的邻居们每年都一起做年糕，真好！"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
+      },
+      {
         "set": "g20-id"
       },
       {
@@ -1297,6 +1353,14 @@
           "en": "Obrigado! Now I'm hungry for beef balls.",
           "zh": "谢谢！说得我都想吃牛肉丸了。"
         }
+      },
+      {
+        "speaker": "g20-br",
+        "text": {
+          "en": "Nothing gets thrown away in this kitchen. I want to cook like that!",
+          "zh": "这里的厨房什么都不浪费，我也想这样做菜！"
+        },
+        "_说明": "12/22：团聚点子的伏笔"
       },
       {
         "set": "g20-br"
@@ -2876,5 +2940,152 @@
       ]
     }
   },
-  "panels_说明": "手册 G20 页下面三栏（B g20_v1 的版式，每栏最多 6 行）。名单待 C 核对政策表后定。游戏里不用间隔号。"
+  "panels_说明": "手册 G20 页下面三栏（B g20_v1 的版式，每栏最多 6 行）。名单待 C 核对政策表后定。游戏里不用间隔号。",
+  "reunion": {
+    "_说明": "12/22 初一团聚（src/reunion.js）。greet 用各自的语言；ideas 两行以内，用 \\n 换行。议题说法待 C 核对",
+    "call": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Wait… do you hear that? Someone is calling your name!",
+          "zh": "等等……你听到了吗？有人在叫你的名字！"
+        },
+        "face": "surprised"
+      }
+    ],
+    "none": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "On your next trip, talk to the travelers you meet. They have great stories!",
+          "zh": "下次旅行，记得和路上遇到的游客聊聊，他们都很有故事！"
+        },
+        "face": "smile"
+      }
+    ],
+    "greet": {
+      "jp": "明けましておめでとう！",
+      "us": "Happy New Year, everyone!",
+      "gb": "Happy New Year to you!",
+      "de": "Frohes neues Jahr!",
+      "in": "Nav varsh ki shubhkamnayein!",
+      "mx": "¡Feliz Año Nuevo!",
+      "id": "Selamat Tahun Baru Imlek!",
+      "br": "Feliz Ano Novo!"
+    },
+    "ask": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Everyone is here! You all met because of one festival.",
+          "zh": "大家都来了！你们都是因为同一个节日认识的。"
+        },
+        "face": "happy"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Health, schools, food, greener cities… G20 countries talk about these things too.",
+          "zh": "健康、教育、粮食、更绿色的城市……G20 国家也会谈这些事。"
+        },
+        "face": "smile"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "So what if you planned a Spring Festival together, one that everyone can enjoy?",
+          "zh": "那如果大家一起办一个人人都能玩的春节呢？"
+        },
+        "face": "curious"
+      }
+    ],
+    "ask_one": [
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Your friend came to find you! You met because of one festival.",
+          "zh": "你的朋友来找你了！你们是因为同一个节日认识的。"
+        },
+        "face": "happy"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "What if you planned a Spring Festival together, one that everyone can enjoy?",
+          "zh": "那如果你们一起办一个人人都能玩的春节呢？"
+        },
+        "face": "curious"
+      }
+    ],
+    "board": {
+      "en": "One festival, everyone's ideas",
+      "zh": "一个春节，大家的点子"
+    },
+    "ideas": {
+      "jp": {
+        "topic": {
+          "en": "Health",
+          "zh": "健康"
+        },
+        "en": "A warm rest corner for\ngrandparents and kids",
+        "zh": "给老人和小孩一个\n暖和的休息角"
+      },
+      "us": {
+        "topic": {
+          "en": "Education",
+          "zh": "教育"
+        },
+        "en": "A book of riddles in two\nlanguages, for schools",
+        "zh": "给学校做一本\n双语灯谜书"
+      },
+      "gb": {
+        "topic": {
+          "en": "Digital",
+          "zh": "数字传播"
+        },
+        "en": "Short videos that check\nthe facts first",
+        "zh": "先核查、再发布的\n春节短视频"
+      },
+      "de": {
+        "topic": {
+          "en": "Green cities",
+          "zh": "绿色城市"
+        },
+        "en": "Lanterns we can use\nagain every year",
+        "zh": "每年都能再用的灯笼"
+      },
+      "in": {
+        "topic": {
+          "en": "Technology",
+          "zh": "科技"
+        },
+        "en": "A fair map in many\nlanguages",
+        "zh": "多种语言的庙会地图"
+      },
+      "mx": {
+        "topic": {
+          "en": "Small businesses",
+          "zh": "小商家"
+        },
+        "en": "Photos that tell the\nstories of stall owners",
+        "zh": "用照片讲\n小摊主的故事"
+      },
+      "id": {
+        "topic": {
+          "en": "Community",
+          "zh": "社区"
+        },
+        "en": "Neighbors and visitors\nmake rice cakes together",
+        "zh": "邻居和游客\n一起做年糕"
+      },
+      "br": {
+        "topic": {
+          "en": "Food",
+          "zh": "粮食"
+        },
+        "en": "A shared dinner where\nno food is wasted",
+        "zh": "一顿不浪费食物的\n共享年夜饭"
+      }
+    }
+  }
 }
