@@ -168,19 +168,19 @@
     "pr-q2": {
       "question": {
         "en": "Your zodiac year is your luckiest year.",
-        "zh": "本命年是最走运的一年。"
+        "zh": "本命年是最幸运的一年。"
       },
       "answer": false,
       "explanation": {
         "en": "By tradition it's a year to be careful, not an extra-lucky one. Many people wear red that year.",
-        "zh": "按民俗，本命年要小心，不是特别走运的一年。很多人这一年穿红。"
+        "zh": "按民俗，本命年要小心，不是特别幸运的一年。很多人这一年穿红。"
       },
       "tip": {
         "en": "It's a folk custom, not a rule.",
         "zh": "这是民俗，不是规定。"
       },
       "source": {"name": "Hunan Today, 2024-01", "url": "https://www.hunantoday.cn/news/xhn/202401/19243985.html", "checked": "2026-12-16"},
-      "_出处": "C 12/14：维持「错」；民俗说本命年要小心，「最走运」把民俗说反了",
+      "_出处": "C 12/14：维持「错」；民俗说本命年要小心，「最幸运」把民俗说反了",
       "card": {
         "claim": "claim_temple_fair",
         "reveal": "reveal_false"

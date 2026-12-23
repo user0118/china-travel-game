@@ -77,7 +77,7 @@ const NO_HEAD = /^[，。！？、；：」』）》〉】…!?,.;:)]/;
 export function fixPunct(lines) {
   const out = lines.slice();
   for (let i = 1; i < out.length; i++) {
-    if (NO_HEAD.test(out[i]) && out[i - 1].length > 1) {
+    while (NO_HEAD.test(out[i]) && out[i - 1].length > 1) {   // 「。」」连着两个也要一起挪
       out[i] = out[i - 1].slice(-1) + out[i];
       out[i - 1] = out[i - 1].slice(0, -1);
     }
@@ -136,6 +136,7 @@ function zhParagraphs(list, hasOver) {
           [...zh].forEach((c, k) => {
             if (!/[，。：；、！？]/.test(c) || k === zh.length - 1) return;
             const a = zh.slice(0, k + 1), b = zh.slice(k + 1);
+            if (NO_HEAD.test(b)) return;   // 不在「。」和「」」中间断（12/23 vv：第二行只剩一个」）
             if (textW(a, size) > enW + size || textW(b, size) > enW + size) return;
             const d = Math.abs(textW(a, size) - textW(b, size));
             if (!best || d < best.d) best = { d, a, b };
