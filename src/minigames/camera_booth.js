@@ -1,7 +1,9 @@
 // 年好照相亭：玩家真人拍照（B photobooth_v1，12/22）+ 和年好人物合拍（12/22 vv）
 //   盖在游戏画面上的网页层（相机、上传、滑杆、拖贴纸用网页元素最顺手）；流程和合成顺序照 assets/photobooth/README_photobooth_v1.md
 //   mode: 'self'   只拍玩家，B 的 5 种版式
-//         'friend' 人物占每格左半边，玩家站右边；预览像照镜子，存下来的也一样（不然人会和人物叠在一起）
+//         'friend' 人物占每格左半边，玩家站右边；人物在左、玩家在右
+//   镜像（12/24 vv）：相机页可以开关，预览是什么样，存下来就是什么样；拍完在「照片」页还能左右翻转
+//   相框上的日期是拍照当天（设备上的日期）
 //   照片只在这一页的内存里：不上传、不存 localStorage；离开就关掉相机、丢掉照片
 import { FILTERS, applyFilter, grain, vignette, lightLeak } from './photobooth_filters.js';
 import { FRIENDS, POSES, EN_NAME, POSE_W, POSE_H, poseFile } from './friend_pose.js';
@@ -32,7 +34,7 @@ const CSS = `
 .nhb .lay{display:flex;flex-direction:column;align-items:center;gap:6px;width:106px;padding:8px 4px;font-size:14px} .nhb .lay span{height:84px;display:flex;align-items:center}
 .nhb .who{width:92px;padding:4px;font-size:14px} .nhb .who canvas{width:80px;height:64px;image-rendering:pixelated;display:block;margin:0 auto} .nhb .who.lock canvas{filter:brightness(0) opacity(.28)}
 .nhb .cam{position:relative;background:#1c1211;border:4px solid #3E100E;border-radius:10px;overflow:hidden}
-.nhb .cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block} .nhb .cam canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.nhb .cam video{width:100%;height:100%;object-fit:cover;display:block} .nhb .cam.mir video{transform:scaleX(-1)} .nhb .cam canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 .nhb .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;color:#fff;text-shadow:0 4px 0 #3E100E,0 0 18px #0008;pointer-events:none}
 .nhb .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none} .nhb .flash.f{animation:nhbf .45s} @keyframes nhbf{0%{opacity:.95}100%{opacity:0}}
 .nhb .thumbs{display:flex;flex-direction:column;gap:8px} .nhb .thumbs canvas{width:120px;border:3px solid #3E100E;border-radius:6px;background:#2a1c1a;display:block}
@@ -64,7 +66,7 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
   Object.values(D.styles).forEach(s => s.lines.forEach(l => files.add(l.font)));
   loadFonts([...files]);
   const friend = mode === 'friend';
-  const S = { layout: 'strip4', count: 3, who: 'mimi', shots: [], frame: friend ? 'black' : 'lantern', style: null, filter: 'original', each: null, amount: 1, grain: false, vig: false, leak: false, stickers: [], sel: -1, tab: 'frame', cur: 0, target: -1 };   // target：滤镜套用到哪张，-1 = 全部
+  const S = { layout: 'strip4', count: 3, mirror: true, who: 'mimi', shots: [], frame: friend ? 'black' : 'lantern', style: null, filter: 'original', each: null, amount: 1, grain: false, vig: false, leak: false, stickers: [], sel: -1, tab: 'frame', cur: 0, target: -1 };   // target：滤镜套用到哪张，-1 = 全部
   let stream = null, alive = true, run = 0, friendPics = {}, printed = false;
 
   if (!document.getElementById('nhb-css')) { const st = document.createElement('style'); st.id = 'nhb-css'; st.textContent = CSS; document.head.appendChild(st); }
@@ -93,6 +95,10 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
     goBack = back;
     root.replaceChildren(el('header', {}, btn(tr('◀ Back', '◀ 返回'), back), el('b', {}, title), el('span', { style: { width: '80px' } })), el('main', {}, ...main));
   };
+  // 相框上写拍照当天的日期，不写死 2 月 6 日
+  const DATE = /^\d\d · \d\d · \d{4}$/;
+  const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getMonth() + 1)} · ${p(d.getDate())} · ${d.getFullYear()}`; };
+  const flip = s => { const c = mk(s.src.width, s.src.height), q = c.getContext('2d'); q.translate(c.width, 0); q.scale(-1, 1); q.drawImage(s.src, 0, 0); s.src = c; s.id = ++uid; };
   const wins = () => D.layouts[S.layout].windows;
   const friendCanvas = i => {
     const c = mk(POSE_W, POSE_H), im = friendPics[POSES[i % POSES.length]];
@@ -145,7 +151,7 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
     video.muted = true; video.srcObject = stream;
     const over = mk(w0 * 4, h0 * 4), num = el('div', { class: 'num' }), flash = el('div', { class: 'flash' });
     const H = Math.min(window.innerHeight - 220, (window.innerWidth - 220) * h0 / w0);
-    const cam = el('div', { class: 'cam', style: { width: H * w0 / h0 + 'px', height: H + 'px' } }, video, over, flash, num);
+    const cam = el('div', { class: 'cam' + (S.mirror ? ' mir' : ''), style: { width: H * w0 / h0 + 'px', height: H + 'px' } }, video, over, flash, num);
     const hint = el('p', { style: { color: '#FCEBC8', textAlign: 'center', fontSize: '18px', margin: '10px 0' } });
     const thumbs = el('div', { class: 'thumbs' }, wins().map((w, i) => { const c = mk(w0, h0); if (S.shots[i]) c.getContext('2d').drawImage(drawShot(i, w0, h0), 0, 0); return c; }));
     const show = i => {
@@ -155,8 +161,10 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       else hint.textContent = tr(`Photo ${i + 1} of ${n}. Look at the camera!`, `第 ${i + 1} 张，共 ${n} 张。看镜头！`);
     };
     show(list[0]);
+    const mirText = () => tr(`Mirror: ${S.mirror ? 'on' : 'off'}`, `镜像：${S.mirror ? '开' : '关'}`);
+    const mir = btn(mirText(), () => { S.mirror = !S.mirror; cam.classList.toggle('mir', S.mirror); mir.textContent = mirText(); mir.classList.toggle('on', S.mirror); mir.setAttribute('aria-pressed', String(S.mirror)); }, S.mirror ? 'on' : '', { 'aria-pressed': String(S.mirror) });
     const start = btn(tr('Start!', '开拍！'), async () => {
-      start.disabled = true;
+      start.disabled = true; mir.disabled = true;   // 一组照片方向一样
       const wait = ms => new Promise(r => setTimeout(r, ms));
       for (const i of list) {
         show(i);
@@ -164,10 +172,10 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
         num.textContent = '';
         if (!S.count) await wait(500);
         if (my !== run) return;
-        // 从镜头裁一张：和画面看到的一样；合拍模式存镜像，自己拍的存不镜像
+        // 从镜头裁一张：和画面看到的一样，镜像开着就存镜像
         const vw = video.videoWidth, vh = video.videoHeight, r = w0 / h0, cw = Math.min(vw, vh * r), ch = cw / r;
         const c = mk(Math.min(1056, cw), Math.min(1056, cw) / r), q = c.getContext('2d');
-        if (friend) { q.translate(c.width, 0); q.scale(-1, 1); }
+        if (S.mirror) { q.translate(c.width, 0); q.scale(-1, 1); }
         q.drawImage(video, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, c.width, c.height);
         S.shots[i] = { src: c, id: ++uid, zoom: 1, dx: 0, dy: 0 };
         flash.classList.remove('f'); void flash.offsetWidth; flash.classList.add('f');
@@ -180,7 +188,7 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       edit();
     }, 'go');
     page(friend ? tr('Photos with Nian Hao friends', '和年好人物合拍') : tr('My own photos', '真人照相亭'), () => { stopCam(); if (typeof only === 'number') edit(); else setup(); },
-      el('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center' } }, cam, hint, start), thumbs);
+      el('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center' } }, cam, hint, el('div', { class: 'row', style: { alignItems: 'center', gap: '18px' } }, mir, start)), thumbs);
   }
 
   // ---------- 上传 ----------
@@ -263,7 +271,7 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
   }
 
   function texts(q, L, F, st, k) {
-    const lines = st.lines.map(l => ({ ...l }));
+    const lines = st.lines.map(l => ({ ...l, text: DATE.test(l.text) ? today() : l.text }));
     const M = lines.map(l => {
       q.font = `${l.size * k}px ${fam(l.font)}`;
       const m = q.measureText(l.text), tr0 = l.size * k * l.tracking, chars = [...l.text];
@@ -328,7 +336,7 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
         const s = S.shots[S.cur], one = el('input', { type: 'file', accept: 'image/*', style: { display: 'none' }, onchange: e => upload([...e.target.files], S.cur) });
         return [el('p', { class: 'small' }, tr('Pick a photo to retake or move.', '点一张照片，可以重拍或挪位置。')),
           el('div', { class: 'row' }, wins().map((w, i) => { const c = mk(w[2], w[3]); c.getContext('2d').drawImage(drawShot(i, w[2] * 2, w[3] * 2), 0, 0, w[2], w[3]); return el('button', { type: 'button', class: 'shot' + (i === S.cur ? ' on' : ''), 'aria-label': tr(`Photo ${i + 1}`, `第 ${i + 1} 张`), onclick: () => { S.cur = i; fill(); } }, c); })),
-          el('div', { class: 'row' }, btn(tr('Retake with camera', '用相机重拍'), () => openCam(S.cur)), btn(tr('Replace with a file', '换一张照片'), () => one.click()), one),
+          el('div', { class: 'row' }, btn(tr('Retake with camera', '用相机重拍'), () => openCam(S.cur)), btn(tr('Replace with a file', '换一张照片'), () => one.click()), one, btn(tr('Flip this photo', '左右翻转'), () => { flip(s); draw(); fill(); }), wins().length > 1 && btn(tr('Flip all', '全部翻转'), () => { S.shots.forEach(flip); draw(); fill(); })),
           slider(tr('Zoom', '放大'), s.zoom, 1, 2.5, 0.05, v => { s.zoom = v; }), slider(tr('Left, right', '左右'), s.dx, -0.6, 0.6, 0.02, v => { s.dx = v; }), slider(tr('Up, down', '上下'), s.dy, -0.6, 0.6, 0.02, v => { s.dy = v; })];
       },
       frame: () => [el('div', { class: 'row' }, D.frames.map(f => el('button', { type: 'button', class: 'fr' + (S.frame === f.id ? ' on' : ''), onclick: () => { S.frame = f.id; draw(); fill(); } }, el('i', { style: { backgroundImage: `url("${DIR}${f.bg.instant}")`, backgroundPosition: 'bottom', backgroundSize: '160%' } }), tr(FRAME_EN[f.id], FRAME_ZH[f.id] || f.name)))),

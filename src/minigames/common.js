@@ -153,7 +153,7 @@ export class MiniScene extends Phaser.Scene {
     const xy = this.L.nian.howto.step_xy;
     spec.steps.forEach((f, i) => c.add(this.add.image(xy[i][0], xy[i][1], 'mg_howto_' + game + i).setOrigin(0)));
     let skip = !!loadRec().tutorial[game];
-    const words = [tx[0].text, ...spec.texts, tx[4].text, tx[5].text, tx[6].text];
+    const words = [tx[0].text, ...spec.texts, tx[4].text, spec.next || tx[5].text, tx[6].text];
     tx.forEach((t, i) => this.T(t, { text: words[i] }).forEach(o => c.add(o)));
     const tick = this.add.text(128, 291, '✓', { fontFamily: this.FONT, fontSize: '16px', color: '#3E7A4A', resolution: this.cfg().R }).setOrigin(0.5).setVisible(skip);
     c.add(tick);
