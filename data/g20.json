@@ -2942,7 +2942,7 @@
   },
   "panels_说明": "手册 G20 页下面三栏（B g20_v1 的版式，每栏最多 6 行）。名单待 C 核对政策表后定。游戏里不用间隔号。",
   "reunion": {
-    "_说明": "12/22 晚改成圆桌会议（src/reunion.js）。greet 用各自的语言；why、plan、result 各一行或两行，用 \\n 换行。待 C 核对",
+    "_说明": "12/22 晚改成圆桌会议（src/reunion.js）。greet 用各自的语言；title 是把这个点子选成「最重要」时整个计划的名字；why、plan、result 各一行或两行，用 \\n 换行。待 C 核对",
     "call": [
       {
         "speaker": "mimi",
@@ -3035,6 +3035,10 @@
           "en": "Warm Corner",
           "zh": "暖心休息角"
         },
+        "title": {
+          "en": "A Spring Festival for All Ages",
+          "zh": "老少都舒服的春节"
+        },
         "why": {
           "en": "Big fairs are fun, but grandparents get tired.",
           "zh": "庙会很好玩，可是老人家走久了会累。"
@@ -3056,6 +3060,10 @@
         "name": {
           "en": "Riddle Book",
           "zh": "双语灯谜书"
+        },
+        "title": {
+          "en": "A Spring Festival Full of Riddles",
+          "zh": "一起猜灯谜的春节"
         },
         "why": {
           "en": "My students loved riddles more than any textbook.",
@@ -3079,6 +3087,10 @@
           "en": "Checked Clips",
           "zh": "先查再发"
         },
+        "title": {
+          "en": "A Spring Festival You Can Trust",
+          "zh": "消息靠得住的春节"
+        },
         "why": {
           "en": "A wrong post travels faster than I do.",
           "zh": "一条错的帖子，传得比我旅行还快。"
@@ -3100,6 +3112,10 @@
         "name": {
           "en": "Lanterns That Return",
           "zh": "明年再亮的灯笼"
+        },
+        "title": {
+          "en": "A Spring Festival Where Lanterns Return",
+          "zh": "灯笼年年亮的春节"
         },
         "why": {
           "en": "I keep asking: where do lanterns go after the festival?",
@@ -3123,6 +3139,10 @@
           "en": "Fair Map",
           "zh": "多语言庙会地图"
         },
+        "title": {
+          "en": "A Spring Festival That Is Easy to Explore",
+          "zh": "不会迷路的春节"
+        },
         "why": {
           "en": "I got lost at the fair, and I write software!",
           "zh": "我是写软件的，结果在庙会里迷路了！"
@@ -3144,6 +3164,10 @@
         "name": {
           "en": "Stall Stories",
           "zh": "小摊故事墙"
+        },
+        "title": {
+          "en": "A Spring Festival for Small Stalls",
+          "zh": "小摊也热闹的春节"
         },
         "why": {
           "en": "The best food I had came from the smallest stall.",
@@ -3167,6 +3191,10 @@
           "en": "Neighbor Kitchen",
           "zh": "邻居厨房"
         },
+        "title": {
+          "en": "A Spring Festival of Good Neighbors",
+          "zh": "邻里一家亲的春节"
+        },
         "why": {
           "en": "I learned more from one neighbor than from my guidebook.",
           "zh": "一位邻居教我的，比一整本旅游书还多。"
@@ -3189,6 +3217,10 @@
           "en": "Zero-Waste Dinner",
           "zh": "光盘年夜饭"
         },
+        "title": {
+          "en": "A Zero-Waste Spring Festival",
+          "zh": "一点不浪费的春节"
+        },
         "why": {
           "en": "I'm a cook. Good food in the bin breaks my heart!",
           "zh": "我是厨师，看到好菜被倒掉，心都碎了！"
@@ -3206,46 +3238,11 @@
     "aim_ask": {
       "speaker": "mimi",
       "text": {
-        "en": "Great plan! One last choice for the host: what matters most?",
-        "zh": "计划真棒！主持人还要定一件事：什么最重要？"
+        "en": "Great plan! We'll do them all. One last choice for the host: which idea matters most?",
+        "zh": "计划真棒！桌上的点子我们都会做。主持人最后定一件事：哪个点子最重要？"
       },
       "face": "happy"
     },
-    "aims": [
-      {
-        "id": "everyone",
-        "label": {
-          "en": "Everyone can join",
-          "zh": "人人都能参加"
-        },
-        "title": {
-          "en": "A Spring Festival for Everyone",
-          "zh": "人人都能来的春节"
-        }
-      },
-      {
-        "id": "ideas",
-        "label": {
-          "en": "Trying new ideas",
-          "zh": "大胆试新点子"
-        },
-        "title": {
-          "en": "A Spring Festival of New Ideas",
-          "zh": "点子多多的春节"
-        }
-      },
-      {
-        "id": "green",
-        "label": {
-          "en": "Wasting less",
-          "zh": "少一点浪费"
-        },
-        "title": {
-          "en": "A Spring Festival That Wastes Less",
-          "zh": "不浪费的春节"
-        }
-      }
-    ],
     "result": {
       "en": "Next Spring Festival, your plan comes to life!",
       "zh": "到了下一个春节，你们的计划真的实现了！"

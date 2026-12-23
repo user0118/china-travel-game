@@ -1,6 +1,6 @@
 // 初一圆桌会议（12/22 vv）：看完英歌舞，旅途中帮过的 G20 旅伴都来了，围着一张圆桌
 //   { "reunion": true }：一个一个用自己的语言说新年好 → 玩家当主持人，点一位听一个想法，把最多 3 个放到桌上
-//   → 主持人定什么最重要（没有对错，变成计划的名字）→ 下一个春节，想法变成庙会上的摊位，可以存成图片 → 接着进结局
+//   → 主持人从桌上的点子里选一个最重要的（没有对错；它决定计划的名字，摊位摆在中间）→ 下一个春节，想法变成庙会上的摊位，可以存成图片 → 接着进结局
 //   只有帮过的人会来；一个都没帮过：咩咩说一句就继续。议题和台词在 data/g20.json 的 reunion
 import { logEvent } from './playlog.js';
 import { sfx } from './audio.js';
@@ -102,7 +102,7 @@ export const ReunionMixin = {
       this.tableStage(met);
       this.mode = 'screen';
       const add = o => { this.ui.add(o); return o; };
-      const T = (text, x, y, size, color, anchor = 'mm', bold = false) => add(this.t2({ text, x, y, size, color, anchor, bold }));
+      const T = (text, x, y, size, color, anchor = 'mm', bold = false) => add(this.t2({ text, x, y, size, color, anchor, bold: bold && !ZH() }));   // 中文小字加粗会糊
       const g = add(this.add.graphics());
       const btn = (r, label, fn, on = true, main = false) => {
         const [x, y, w, h] = r;
@@ -165,28 +165,34 @@ export const ReunionMixin = {
     draw();
   },
 
-  // 主持人定方向：没有对错，会变成计划的名字
+  // 主持人从桌上的点子里选一个最重要的：没有对错，它决定计划的名字，摊位摆在中间。只有一个点子就不用选
   tableAim(met, D) {
+    const P = this.S.plan;
+    const pick = c => { this.S.planAim = c; logEvent('plan-aim', { detail: c }); this.planResult(met, D, c); };
+    if (P.length === 1) return pick(P[0]);
     this.tableStage(met);
-    met.forEach((c, i) => this.time.delayedCall(i * 60, () => { if (this.reunionAt[c].s.scene) this.hop(c); }));
+    P.forEach((c, i) => this.time.delayedCall(i * 120, () => { if (this.reunionAt[c].s.scene) this.hop(c); }));
     this.say2(D.aim_ask, () => {
       this.tableStage(met);
       this.mode = 'screen';
       const g = this.add.graphics(); this.ui.add(g);
-      const T = (text, x, y, size, color, bold = false) => this.ui.add(this.t2({ text, x, y, size, color, anchor: 'mm', bold }));
-      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(140, 14, 360, 40, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(142, 16, 356, 36, 7);
-      T(ZH() ? '什么最重要？选一个，没有标准答案。' : 'What matters most? There is no wrong answer.', 320, 34, 12, '#4A2414', true);
-      D.aims.forEach((a, i) => {
-        const r = [82 + i * 161, 236, 154, 38];
-        g.fillStyle(0x4A120C, 1).fillRoundedRect(r[0], r[1] + 3, r[2], r[3], 7).fillStyle(0xF0C04A, 1).fillRoundedRect(...r, 7);
-        T(L(a.label), r[0] + 77, 254, 12, '#5A1A12', true);
-        this.hot(r, () => { this.S.planAim = a.id; logEvent('plan-aim', { detail: a.id }); this.planResult(met, D, a); }, 0);
+      const T = (text, x, y, size, color, anchor = 'mm') => this.ui.add(this.t2({ text, x, y, size, color, anchor, bold: !ZH() }));
+      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(130, 14, 380, 40, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(132, 16, 376, 36, 7);
+      T(ZH() ? '你觉得哪个点子最重要？没有标准答案。' : 'Which idea matters most? No wrong answer.', 320, 34, 12, '#4A2414');
+      const w = 156;
+      P.forEach((c, i) => {
+        const x = 320 + (i - (P.length - 1) / 2) * (w + 8) - w / 2, r = [x, 232, w, 46], I = D.ideas[c];
+        g.fillStyle(0x4A120C, 1).fillRoundedRect(x, 236, w, 46, 6).fillStyle(0xF0C04A, 1).fillRoundedRect(...r, 6);
+        this.ui.add(this.add.image(x + 5, 235, 're_h_' + c).setOrigin(0));
+        T(L(I.topic), x + 50, 246, 10, '#3A5E38', 'lm');
+        T(L(I.name), x + 50, 263, 10, '#5A1A12', 'lm');
+        this.hot(r, () => { sfx(this, 'sfx_stamp'); pick(c); }, 0);
       });
       this.needButton = () => {};
     });
   },
 
-  // 成果：下一个春节，三个想法变成庙会上的三个摊位
+  // 成果：下一个春节，想法变成庙会上的摊位；最重要的那个摆中间，挂「最重要」的牌子
   planResult(met, D, aim) {
     this.clearUI();
     this.mode = 'screen';
@@ -195,9 +201,9 @@ export const ReunionMixin = {
     const add = o => { this.ui.add(o); return o; };
     const T = (text, x, y, size, color, anchor = 'mm', bold = false) => add(this.t2({ text, x, y, size, color, anchor, bold }));
     add(this.add.image(0, -56, 're_scene_fair_next_year').setOrigin(0));
-    const P = this.S.plan, n = P.length, g = add(this.add.graphics()), top = add(this.add.container(0, 0)), hops = [];
+    const rest = this.S.plan.filter(c => c !== aim), P = rest.length === 2 ? [rest[0], aim, rest[1]] : [aim, ...rest], n = P.length, g = add(this.add.graphics()), top = add(this.add.container(0, 0)), hops = [];
     g.fillStyle(0x7A1E14, 1).fillRect(0, 0, 640, 52).fillStyle(0xC23A2E, 1).fillRect(0, 0, 640, 48).fillStyle(0xF0C04A, 1).fillRect(0, 48, 640, 2);
-    T(L(aim.title), 320, 17, 16, '#FCE9B0', 'mm', true);
+    T(L(D.ideas[aim].title), 320, 17, 16, '#FCE9B0', 'mm', true);
     T(L(D.result), 320, 37, 12, '#FCEBC8', 'mm');
     const front = [];
     const from = [];   // 每个摊位的第一个物件，后面一个一个搭起来
@@ -209,6 +215,11 @@ export const ReunionMixin = {
       add(this.add.image(cx, 52, 're_stall').setOrigin(0.5, 0));
       add(this.add.image(cx + 35, 207, 're_prop_' + c).setOrigin(0.5, 1));
       T(L(I.topic), cx, 230, 10, '#FCEBC8', 'mm', true);
+      if (c === aim && n > 1) {
+        const t = this.t2({ text: ZH() ? '最重要' : 'Top idea', x: cx, y: 64, size: 12, color: '#5A1A12', anchor: 'mm', bold: !ZH() })[0], w = Math.ceil(t.width) + 18, k = add(this.add.graphics());
+        k.fillStyle(0x7A3A1C, 1).fillRoundedRect(cx - w / 2 - 2, 53, w + 4, 22, 6).fillStyle(0xF0C04A, 1).fillRoundedRect(cx - w / 2, 55, w, 18, 5);
+        add(t);
+      }
       front.push([cx, I]);
     });
     const stalls = from.map((f, i) => this.ui.list.slice(f, from[i + 1]));
