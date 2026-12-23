@@ -25,7 +25,7 @@ const TIP_SHORT = {
 };
 const CLAIM_SHORT = {
   'pr-q1': { en: 'Zodiac changes on January 1?', zh: '生肖 1 月 1 日就换？' },
-  'pr-q2': { en: 'Zodiac year is your luckiest?', zh: '本命年最走运？' },
+  'pr-q2': { en: 'Zodiac year is your luckiest?', zh: '本命年最幸运？' },
   'sh-q2': { en: 'Cash is useless in China?', zh: '在中国现金没用？' },
   'sh-q3': { en: 'Only name is "Chinese New Year"?', zh: '英文只能叫 Chinese New Year？' },
   'sh-q4': { en: 'Everything shuts for a week?', zh: '全部关门一星期？' },

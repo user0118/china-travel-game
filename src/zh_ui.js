@@ -26,10 +26,10 @@ export const ZH = {
   'date of your birth year.': '的春节是哪天。',
   'Continue': '继续',
   '"Your zodiac year is your': '「本命年是你',
-  'luckiest year."': '最走运的一年。」',
+  'luckiest year."': '最幸运的一年。」',
   'Mimi asked: is your zodiac year': '咩咩问：本命年',
-  'your luckiest year?': '是不是最走运的一年？',
-  "By tradition it's a year to be careful, not an": '按传统，本命年要多留心，不是特别走运的一年。',
+  'your luckiest year?': '是不是最幸运的一年？',
+  "By tradition it's a year to be careful, not an": '按传统，本命年要多留心，不是特别幸运的一年。',
   'extra-lucky one. Many people wear red that year.': '很多人这一年会穿红色。',
   "Tip: it's a folk custom, not a rule.": '小提示：这是民间习俗，不是规定。',
 
