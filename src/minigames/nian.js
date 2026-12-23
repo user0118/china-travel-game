@@ -4,7 +4,8 @@
 //   大年兽：每关最后出来，三种道具各用一次才吓得跑，500
 //   用错道具：年兽偷笑，连击断；点到邻居小孩：−200、连击断、少一条命；年兽溜掉：少一条命。共 3 条命
 //   连击倍数：5 连 ×1.5，10 连 ×2，20 连 ×3
-//   三关：小年、除夕、元宵（时长、同时最多几只、停留时间越来越紧）
+//   三关：小年、除夕、元宵（时长、同时最多几只、停留时间越来越紧）；每过一关补回一条命
+//   12/24 vv：调简单。怕光、怕吵的头上直接画出要用的道具，停得更久；规则卡多一页「认清年兽」；第 2 关开始前再提醒一次
 //   评级：吓跑的年兽占全部出现的比例 ≥90% S，≥75% A，≥55% B；三条命用完最多 B
 
 import { MiniScene, loadRec } from './common.js';
@@ -12,11 +13,13 @@ import { sfx } from '../audio.js';
 
 const TOOLS = ['couplet', 'lantern', 'gong'];
 const STAGES = [
-  { name: 'Little New Year', secs: 30, max: 2, stay: 1600, gap: 900, kinds: ['small'], kid: 0.12 },
-  { name: "New Year's Eve", secs: 35, max: 3, stay: 1250, gap: 700, kinds: ['small', 'light', 'noise'], kid: 0.14 },
-  { name: 'Lantern Festival', secs: 35, max: 4, stay: 950, gap: 520, kinds: ['small', 'light', 'noise', 'light', 'noise'], kid: 0.16 }
+  { name: 'Little New Year', secs: 30, max: 2, stay: 3200, special: 4600, gap: 1300, kinds: ['small'], kid: 0.08 },
+  { name: "New Year's Eve", secs: 35, max: 2, stay: 2900, special: 4600, gap: 1200, kinds: ['small', 'light', 'noise'], kid: 0.1 },
+  { name: 'Lantern Festival', secs: 35, max: 3, stay: 2600, special: 4200, gap: 1050, kinds: ['small', 'light', 'noise', 'light', 'noise'], kid: 0.12 }
 ];
 const POINTS = { small: 100, light: 200, noise: 200, big: 500 };
+const BIG_STAY = 9000, BIG_AT = 11;   // 大年兽：最后 11 秒出来，停 9 秒
+const HINT = { light: 'Use the lantern!', noise: 'Use the gong!', big: 'Try another tool!' };
 const WEAK = { small: null, light: 'lantern', noise: 'gong' };
 
 export class NianScene extends MiniScene {
@@ -48,12 +51,34 @@ export class NianScene extends MiniScene {
     this.pauseButton();
     this.drawHud();
     this.score = 0; this.combo = 0; this.bestCombo = 0;
-    this.spawned = 0; this.chased = 0; this.lives = 3; this.stage = -1; this.tool = 0;
+    this.spawned = 0; this.chased = 0; this.lives = 3; this.stage = -1; this.hintObjs = null; this.tool = 0;
     this.holes = this.N.holes.map((h, i) => ({ ...h, i, row: this.N.hole_rows.findIndex(r => r.includes(i)), who: null }));
     this.input.on('pointerdown', p => this.tap(p.worldX, p.worldY));
     const start = () => { this.state = 'PLAYING'; this.nextStage(); };
     if (loadRec().tutorial.nian) start();
-    else this.howto('nian', this.N.howto, start);
+    else this.howto('nian', { ...this.N.howto, next: 'Next' }, () => this.knowNian(start));
+  }
+
+  // 规则卡第 2 页：哪种年兽怕什么
+  knowNian(onStart) {
+    const c = this.openCard('mg_card_howto');
+    const tx = this.L.common.cards.texts.howto;
+    const cx = [1, 2, 3].map(i => tx[i].x);
+    c.add(this.add.rectangle(108, 278, 130, 27, 0xFCE6C2).setOrigin(0));   // 盖掉「下次不再显示」的方框
+    this.T(tx[0], { text: 'Know your Nian' }).forEach(o => c.add(o));
+    [['light', 'Yellow eyes:', 'use the lantern', ['lantern']], ['noise', 'Big ears:', 'use the gong', ['gong']], ['big', 'Big Nian:', 'use all three', TOOLS]].forEach(([k, a, b, need], i) => {
+      c.add(this.add.image(cx[i], 148, `ni_${k}_idle`));
+      need.forEach((t, n) => c.add(this.add.image(cx[i] + (n - (need.length - 1) / 2) * 32, 190, 'ni_icon_' + t).setScale(need.length > 1 ? 0.75 : 1)));
+      this.T({ ...tx[1], text: a, x: cx[i], y: 219, color: '#B8322A' }).forEach(o => c.add(o));
+      this.T({ ...tx[1], text: b, x: cx[i], y: 235 }).forEach(o => c.add(o));
+    });
+    this.T({ ...tx[1], text: 'Other Nian fear any tool. Never tap the children!', x: 320, y: 260 }).forEach(o => c.add(o));
+    [tx[5], tx[6]].forEach(t => this.T(t).forEach(o => c.add(o)));
+    const go = () => { this.closeCard(); onStart(); }, back = () => this.toFair();
+    this.hit(this.btnRect(tx[5], 112, 30), go, c);
+    this.hit(this.btnRect(tx[6], 92, 30), back, c);
+    // 上一页那下空格不要连着把这页也翻过去
+    this.later(250, () => { if (this.card !== c) return; this.cardKey('SPACE', go); this.cardKey('ENTER', go); this.cardKey('ESC', back); });
   }
 
   // ---------- HUD：关卡牌、时钟、三条命、右边的道具格 ----------
@@ -94,9 +119,19 @@ export class NianScene extends MiniScene {
     this.bigDone = false;
     const banner = this.T({ text: `Stage ${this.stage + 1}: ${st.name}`, x: 320, y: 170, size: 20, color: '#FCEBC8', anchor: 'mm', bold: true, depth: 4500 });
     const sh = this.add.rectangle(0, 150, 640, 40, 0x180E0A, 0.6).setOrigin(0).setDepth(4499);
+    if (this.stage > 0 && this.lives < 3) { this.lives += 1; this.setLives(); }   // 过一关补回一条命
+    // 第 2 关第一次出现怕光、怕吵的年兽：先提醒该用什么
+    const tips = [];
+    if (this.stage === 1) {
+      sh.setSize(640, 130);
+      [['light', 'lantern', 'Yellow eyes:', 'use the lantern', 190], ['noise', 'gong', 'Big ears:', 'use the gong', 450]].forEach(([k, t, a, b, x]) => {
+        tips.push(this.add.image(x - 62, 236, `ni_${k}_idle`).setDepth(4500), this.add.image(x + 4, 236, 'ni_icon_' + t).setDepth(4500));
+        tips.push(...this.T({ text: a, x: x + 32, y: 227, size: 12, color: '#F3CF7A', anchor: 'lm', depth: 4500 }), ...this.T({ text: b, x: x + 32, y: 245, size: 12, color: '#FCEBC8', anchor: 'lm', depth: 4500 }));
+      });
+    }
     this.running = false;
-    this.later(1300, () => {
-      banner.forEach(o => o.destroy()); sh.destroy();
+    this.later(tips.length ? 4200 : 1300, () => {
+      [...banner, ...tips].forEach(o => o.destroy()); sh.destroy();
       this.running = true;
       this.tick = this.time.addEvent({ delay: 1000, loop: true, callback: () => this.second() });
       this.timers.push(this.tick);
@@ -108,8 +143,7 @@ export class NianScene extends MiniScene {
     if (this.state !== 'PLAYING') return;
     this.left -= 1;
     this.setClock(this.left);
-    // 最后 6 秒：大年兽出来
-    if (this.left === 6 && !this.bigDone) this.spawnBig();
+    if (this.left === BIG_AT && !this.bigDone) this.spawnBig();
     if (this.left <= 0) {
       this.tick.remove(false);
       this.running = false;
@@ -122,7 +156,7 @@ export class NianScene extends MiniScene {
     if (!this.running || this.state === 'FINISHED') return;
     const st = STAGES[this.stage];
     const busy = this.holes.filter(h => h.who).length;
-    if (busy < st.max && this.left > 1) {
+    if (busy < (this.left <= BIG_AT ? 2 : st.max) && this.left > 1) {
       const free = this.holes.filter(h => !h.who);
       const h = Phaser.Utils.Array.GetRandom(free);
       if (Math.random() < st.kid) this.spawnKid(h);
@@ -151,12 +185,13 @@ export class NianScene extends MiniScene {
     const r = this.rise(h, `ni_${kind}_peek`, tex.width, tex.height, 0);
     const who = { type: 'nian', kind, h, ...r, hits: new Set(), state: 'APPEARING' };
     h.who = who;
+    if (WEAK[kind]) this.needIcons(h);
     const st = STAGES[this.stage];
     r.tw(0.9 + Math.random() * 0.1, 220, () => {
       if (h.who !== who) return;
       who.state = 'ACTIVE';
       this.swap(who, 'idle');
-      who.timer = this.later(kind === 'big' ? 4200 : st.stay, () => this.escape(h, who));
+      who.timer = this.later(kind === 'big' ? BIG_STAY : WEAK[kind] ? st.special : st.stay, () => this.escape(h, who));
     });
   }
   spawnBig() {
@@ -165,15 +200,19 @@ export class NianScene extends MiniScene {
     const mid = free.find(h => h.i === 4) || Phaser.Utils.Array.GetRandom(free);
     if (!mid) return;
     this.spawnNian(mid, 'big');
-    this.bigIcons(mid);
+    this.needIcons(mid);
   }
-  // 大年兽头上：还差哪几样道具
-  bigIcons(h) {
+  // 头上的小牌子：该用哪样道具（大年兽：还差哪几样）
+  needIcons(h) {
     const who = h.who;
     if (!who) return;
     if (who.icons) who.icons.forEach(i => i.destroy());
-    const need = TOOLS.filter(t => !who.hits.has(t));
-    who.icons = need.map((t, k) => this.add.image(h.cx + (k - (need.length - 1) / 2) * 18, h.nian_feet_y - 76, 'ni_icon_' + t).setScale(0.55).setDepth(3000));
+    const need = who.kind === 'big' ? TOOLS.filter(t => !who.hits.has(t)) : [WEAK[who.kind]];
+    const y = h.nian_feet_y - (who.kind === 'big' ? 84 : 68), w = need.length * 24 + 4;
+    const g = this.add.graphics().setDepth(2999);
+    g.fillStyle(0x4A2414, 1).fillRoundedRect(h.cx - w / 2 - 1, y - 14, w + 2, 28, 5).fillTriangle(h.cx - 5, y + 13, h.cx + 5, y + 13, h.cx, y + 19);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(h.cx - w / 2, y - 13, w, 26, 4);
+    who.icons = [g, ...need.map((t, k) => this.add.image(h.cx + (k - (need.length - 1) / 2) * 24, y, 'ni_icon_' + t).setScale(0.7).setDepth(3000))];
   }
 
   spawnKid(h) {
@@ -256,6 +295,16 @@ export class NianScene extends MiniScene {
     this.tweens.add({ targets: t, y: y - 18, alpha: 0, duration: 700, onComplete: () => t.forEach(o => o.destroy()) });
   }
 
+  // 用错道具的提示：深色底，停一下再消失
+  hint(text, x, y) {
+    if (this.hintObjs) this.hintObjs.forEach(o => o.destroy());
+    const t = this.T({ text, x, y, size: 12, color: '#FCEBC8', anchor: 'mm', depth: 3601 })[0];
+    const g = this.add.graphics().setDepth(3600);
+    g.fillStyle(0x4A2414, 0.92).fillRoundedRect(x - t.width / 2 - 8, y - 11, t.width + 16, 22, 5);
+    const mine = this.hintObjs = [g, t];
+    this.tweens.add({ targets: mine, alpha: 0, delay: 1300, duration: 300, onComplete: () => { mine.forEach(o => o.destroy()); if (this.hintObjs === mine) this.hintObjs = null; } });
+  }
+
   hitKid(h) {
     const w = h.who;
     sfx(this, 'sfx_kid_cry');   // 打到小朋友：小孩哭（12/20 C，原来是打错的声音）
@@ -278,6 +327,7 @@ export class NianScene extends MiniScene {
       this.combo = 0;
       this.setScore(this.score, 0);
       this.fx('haha', h.cx, top + 10);
+      this.hint(HINT[w.kind], h.cx, h.nian_feet_y + 16);
       this.swap(w, 'smug');
       this.later(350, () => { if (h.who === w && w.state === 'ACTIVE') this.swap(w, 'idle'); });
       return;
@@ -286,7 +336,7 @@ export class NianScene extends MiniScene {
     sfx(this, 'sfx_nian_hit');   // 打中年兽「砰」（12/20 C）
     if (w.kind === 'big') {
       w.hits.add(tool);
-      this.bigIcons(h);
+      if (w.hits.size < 3) this.needIcons(h);
       if (w.hits.size < 3) { this.cameras.main.shake(80, 0.003); return; }
     }
     // 吓跑了：「嗖」一溜烟
