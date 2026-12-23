@@ -142,6 +142,7 @@ export const EndingMixin = {
     this.ui.add(this.t2({ text: L(U.title) || 'My G20 travel buddies', x: 320, y: 40, size: 16, color: '#5A1A12', anchor: 'mm', bold: true }));
     const all = met.length === G.travelers.length && met.length > 0;
     if (all) {   // 互联互通小使者：标题右边一枚小徽章
+      if (!this.heardAmbassador) { this.heardAmbassador = true; sfx(this, 'sfx_ambassador'); }
       g.fillStyle(0xC8963C, 1).fillRoundedRect(442, 30, 132, 20, 6);
       g.fillStyle(0xF3CF7A, 1).fillRoundedRect(442, 30, 132, 18, 6);
       this.ui.add(this.t2({ text: '★ ' + L(U.badge), x: 508, y: 39, size: 10, color: '#5A1A12', anchor: 'mm', bold: true }));

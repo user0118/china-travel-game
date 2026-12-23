@@ -364,7 +364,7 @@ export class PhotoBoothScene extends MiniScene {
     const cover = [0, 1, 2, 3].map(i => { const [x, y] = this.cellXY(i, true); return this.add.rectangle(x, y, PW, PH, 0x2A1C1A).setOrigin(0).setDepth(10); });
     const num = this.label('3', RX + RW / 2, 170, 48, '#FCE9B0', 'mm', true);
     const say = this.label(tr(['Look at the camera!', '看镜头！']), RX + RW / 2, 230, 14, '#FCEBC8', 'mm', true);
-    ['3', '2', '1'].forEach((n, i) => this.later(650 * i, () => { num.forEach(o => o.setText(n)); sfx(this, 'sfx_click'); }));
+    ['3', '2', '1'].forEach((n, i) => this.later(650 * i, () => { num.forEach(o => o.setText(n)); sfx(this, 'sfx_countdown'); }));
     cover.forEach((r, i) => this.later(1950 + i * 700, () => {
       num.forEach(o => o.setText(`${i + 1} / 4`));
       say.forEach(o => o.setText(tr([['Cheese!', 'One more!', 'So cute!', 'Baa!'], ['茄子！', '再来一张！', '好可爱！', '咩！']])[i]));
@@ -377,7 +377,7 @@ export class PhotoBoothScene extends MiniScene {
   }
   done() {
     this.state = 'DONE';
-    sfx(this, 'sfx_clear');
+    sfx(this, 'sfx_photo_print');
     logEvent('photobooth', { id: 'shot', detail: FRAMES[this.frame].id });
     const c = this.add.container(0, 0);
     this.doneUi = c;

@@ -4,7 +4,7 @@
 //         'friend' 人物占每格左半边，玩家站右边；预览像照镜子，存下来的也一样（不然人会和人物叠在一起）
 //   照片只在这一页的内存里：不上传、不存 localStorage；离开就关掉相机、丢掉照片
 import { FILTERS, applyFilter, grain, vignette, lightLeak } from './photobooth_filters.js';
-import { FRIENDS, POSES, EN_NAME, POSE_W, POSE_H, poseFile, drawFriend } from './friend_pose.js';
+import { FRIENDS, POSES, EN_NAME, POSE_W, POSE_H, poseFile } from './friend_pose.js';
 
 const DIR = 'assets/photobooth/';
 const ZH = () => !!window.__NH_ZH;
@@ -13,7 +13,7 @@ const LAYOUT_NAME = { strip4: ['4-photo strip', '竖条 4 格'], strip3: ['3-pho
 const FRAME_EN = { lantern: 'Red lantern', goat: 'Mimi', g20: 'G20 buddies', fireworks: 'Fireworks', porcelain: 'Blue and white', peach: 'Peach blossom', white: 'White', black: 'Black', maroon: 'Maroon', dots_pink: 'Pink dots', dots_red: 'Red dots', dots_navy: 'Navy dots', dots_mint: 'Mint dots', lace_pink: 'Pink lace', lace_cream: 'Cream lace', g20_hello: 'G20 hello', grid_brown: 'Brown grid', grid_pink: 'Pink grid', grid_sage: 'Sage grid', grid_cream: 'Cream grid' };
 const FRAME_ZH = { maroon: '酒红', dots_pink: '粉波点', dots_red: '红波点', dots_navy: '蓝波点', dots_mint: '绿波点', lace_pink: '粉蕾丝', lace_cream: '米蕾丝', g20_hello: '各国你好', grid_brown: '棕方格', grid_pink: '粉方格', grid_sage: '绿方格', grid_cream: '米方格' };
 const FILTER_ZH = { original: '原图', soft: '柔光', bw: '黑白', kfilm: '韩系胶片', warmfilm: '暖胶片', vintage: '复古', lantern: '灯笼红', nightfair: '夜市', peach: '桃花粉', pixel: '像素' };
-const POSE_NAME = { half: ['Big smile!', '笑一个！'], big: ['Make a heart!', '比个心！'], peace: ['Peace sign!', '比个耶！'], show: ['Surprised face!', '惊讶脸！'] };
+const POSE_NAME = { half: ['Finish the heart!', '用手补上另一半爱心！'], big: ['Hand on your head!', '手放头顶！'], peace: ['Peace sign!', '比个耶！'], show: ['Your turn to shine!', '朋友在介绍你，摆个姿势！'] };
 const STICKER_N = { lantern: 8, goat: 8, g20: 14, fireworks: 7, porcelain: 8, peach: 6 };
 
 const CSS = `
@@ -42,6 +42,9 @@ const CSS = `
 .nhb .fr{width:92px;padding:5px;font-size:13px} .nhb .fr i{display:block;height:92px;border-radius:4px;background-size:cover;background-position:center;image-rendering:pixelated;margin-bottom:4px}
 .nhb .st{padding:6px;background:#FFF6E2} .nhb .st img{height:44px;min-width:36px;object-fit:contain;image-rendering:pixelated;display:block}
 .nhb label{display:flex;align-items:center;gap:10px;margin:8px 0} .nhb input[type=range]{flex:1;accent-color:#B8322A} .nhb input[type=checkbox]{width:20px;height:20px;accent-color:#B8322A}
+.nhb .fls{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px} .nhb .fl{padding:4px 4px 2px;background:#FFF6E2;box-shadow:0 0 0 2px #E2C89A;border-radius:6px;font-size:14px;overflow:hidden} .nhb .fl canvas{width:100%;display:block;border-radius:3px} .nhb .fl.on{background:#F0C04A;box-shadow:0 0 0 3px #B8322A;color:#B8322A}
+.nhb .set{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0} .nhb .set>span:first-child{width:66px} .nhb .set input[type=range]{flex:1} .nhb .set output{width:36px;text-align:right}
+.nhb button.pill{border-radius:99px;background:#FFF9EA;box-shadow:0 0 0 2px #C8A878;padding:3px 13px;font-size:15px} .nhb button.pill.on{background:#F0C04A;box-shadow:0 0 0 3px #B8322A}
 .nhb .shot{padding:4px} .nhb .shot canvas{width:112px;display:block;border-radius:4px}
 .nhb .err{background:#F7D5C8;border-radius:8px;padding:8px 12px;color:#8A2E1C}
 @media (prefers-reduced-motion:reduce){.nhb .flash.f{animation-duration:.1s}}
@@ -61,8 +64,8 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
   Object.values(D.styles).forEach(s => s.lines.forEach(l => files.add(l.font)));
   loadFonts([...files]);
   const friend = mode === 'friend';
-  const S = { layout: 'strip4', count: 3, who: 'mimi', shots: [], frame: friend ? 'black' : 'lantern', style: null, filter: 'original', each: null, amount: 1, grain: false, vig: false, leak: false, stickers: [], sel: -1, tab: 'frame', cur: 0 };
-  let stream = null, alive = true, run = 0, friendPics = {};
+  const S = { layout: 'strip4', count: 3, who: 'mimi', shots: [], frame: friend ? 'black' : 'lantern', style: null, filter: 'original', each: null, amount: 1, grain: false, vig: false, leak: false, stickers: [], sel: -1, tab: 'frame', cur: 0, target: -1 };   // target：滤镜套用到哪张，-1 = 全部
+  let stream = null, alive = true, run = 0, friendPics = {}, printed = false;
 
   if (!document.getElementById('nhb-css')) { const st = document.createElement('style'); st.id = 'nhb-css'; st.textContent = CSS; document.head.appendChild(st); }
   const root = document.createElement('div');
@@ -92,13 +95,13 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
   };
   const wins = () => D.layouts[S.layout].windows;
   const friendCanvas = i => {
-    const c = mk(POSE_W, POSE_H), p = POSES[i % POSES.length];
-    if (friendPics[p]) drawFriend(c.getContext('2d'), friendPics[p], S.who, p);
+    const c = mk(POSE_W, POSE_H), im = friendPics[POSES[i % POSES.length]];
+    if (im) c.getContext('2d').drawImage(im, 0, 0);
     return c;
   };
   const loadFriend = async () => { friendPics = {}; if (friend) await Promise.all(POSES.map(async p => { friendPics[p] = await pic(poseFile(S.who, p)); })); };
-  // 人物在一格里的位置：左下角，高度约占满一格
-  const friendRect = (w, h) => { const k = Math.min(h / (POSE_H - 5), w * 0.66 / POSE_W * 1.2); return [-w * 0.05, h - POSE_H * k, POSE_W * k, POSE_H * k]; };
+  // 人物那张图和一格照片一样是 4:3，直接铺满
+  const friendRect = (w, h) => [0, 0, w, h];
 
   // ---------- 1. 设置 ----------
   async function setup(err) {
@@ -110,9 +113,9 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       return el('button', { type: 'button', class: 'lay' + (S.layout === k ? ' on' : ''), onclick: () => { S.layout = k; setup(); } }, el('span', {}, c), tr(...LAYOUT_NAME[k]));
     }));
     const who = friend && el('div', {}, el('h3', {}, tr('Who joins you?', '和谁一起拍？')), el('div', { class: 'row' }, FRIENDS.map(w => {
-      const lock = !['mimi', 'owner', 'auntie'].includes(w) && !met.includes(w), c = mk(100, 80);
-      pic(poseFile(w, 'peace')).then(i => { const q = c.getContext('2d'); q.imageSmoothingEnabled = false; q.drawImage(i, Math.round(50 - i.width / 2), 2); });
-      const b = el('button', { type: 'button', class: 'who' + (S.who === w ? ' on' : '') + (lock ? ' lock' : ''), title: lock ? tr('Help them on your trip first!', '旅途中先帮帮他们，就能一起拍！') : '', onclick: () => { S.who = w; setup(); } }, c, lock ? '?' : tr(EN_NAME[w].replace('the ', ''), { mimi: '咩咩', jp: '由纪', us: '詹姆斯', gb: '奥利弗', de: '莉娜', in: '阿琼', mx: '索菲亚', id: '普特丽', br: '卢卡斯', owner: '老板', auntie: '老板娘' }[w]));
+      const lock = !['mimi', 'owner', 'auntie'].includes(w) && !met.includes(w), c = mk(130, 104);
+      pic(poseFile(w, 'peace')).then(i => c.getContext('2d').drawImage(i, 4, -28));
+      const b = el('button', { type: 'button', class: 'who' + (S.who === w ? ' on' : '') + (lock ? ' lock' : ''), title: lock ? tr('Help them on your trip first!', '旅途中先帮帮他们，就能一起拍！') : '', onclick: () => { S.who = w; setup(); } }, c, lock ? '?' : tr(EN_NAME[w], { mimi: '咩咩', jp: '由纪', us: '詹姆斯', gb: '奥利弗', de: '莉娜', in: '阿琼', mx: '索菲亚', id: '普特丽', br: '卢卡斯', owner: '老板', auntie: '老板娘' }[w]));
       b.disabled = lock;
       return b;
     })));
@@ -157,7 +160,7 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       const wait = ms => new Promise(r => setTimeout(r, ms));
       for (const i of list) {
         show(i);
-        for (let k = S.count; k > 0; k--) { num.textContent = k; play('sfx_click'); await wait(1000); if (my !== run) return; }
+        for (let k = S.count; k > 0; k--) { num.textContent = k; play('sfx_countdown'); await wait(1000); if (my !== run) return; }
         num.textContent = '';
         if (!S.count) await wait(500);
         if (my !== run) return;
@@ -223,6 +226,19 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
     return c;
   }
 
+  // 滤镜页的小缩图：每张照片每个滤镜只算一次
+  const thumbsOf = new WeakMap();
+  function filterThumb(shot, id) {
+    if (!thumbsOf.has(shot.src)) thumbsOf.set(shot.src, {});
+    const memo = thumbsOf.get(shot.src);
+    if (memo[id]) return memo[id];
+    const c = mk(120, 90), q = c.getContext('2d', { willReadFrequently: true }), iw = shot.src.width, ih = shot.src.height, k = Math.max(120 / iw, 90 / ih);
+    q.imageSmoothingQuality = 'high';
+    q.drawImage(shot.src, (120 - iw * k) / 2, (90 - ih * k) / 2, iw * k, ih * k);
+    if (id !== 'original') applyFilter(c, id, 1);
+    return (memo[id] = c);
+  }
+
   async function compose(k, sel) {
     const L = D.layouts[S.layout], F = D.frames.find(f => f.id === S.frame), st = D.styles[S.style || F.default_style];
     await fontsReady;
@@ -248,7 +264,6 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
 
   function texts(q, L, F, st, k) {
     const lines = st.lines.map(l => ({ ...l }));
-    if (friend) lines.splice(1, 9, { text: 'photo with ' + EN_NAME[S.who], font: 'Poppins-Medium.ttf', size: 6.5, tracking: 0.08 });
     const M = lines.map(l => {
       q.font = `${l.size * k}px ${fam(l.font)}`;
       const m = q.measureText(l.text), tr0 = l.size * k * l.tracking, chars = [...l.text];
@@ -308,7 +323,6 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       c.onpointerup = c.onpointercancel = () => { d = null; };
     };
     const slider = (name, v, min, max, step, fn) => el('label', {}, el('span', { style: { width: '90px' } }, name), el('input', { type: 'range', min, max, step, value: v, oninput: e => { fn(+e.target.value); draw(); } }));
-    const check = (name, k) => el('label', {}, Object.assign(el('input', { type: 'checkbox', onchange: e => { S[k] = e.target.checked; draw(); } }), { checked: S[k] }), name);
     const T = {
       photo: () => {
         const s = S.shots[S.cur], one = el('input', { type: 'file', accept: 'image/*', style: { display: 'none' }, onchange: e => upload([...e.target.files], S.cur) });
@@ -319,11 +333,19 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       },
       frame: () => [el('div', { class: 'row' }, D.frames.map(f => el('button', { type: 'button', class: 'fr' + (S.frame === f.id ? ' on' : ''), onclick: () => { S.frame = f.id; draw(); fill(); } }, el('i', { style: { backgroundImage: `url("${DIR}${f.bg.instant}")`, backgroundPosition: 'bottom', backgroundSize: '160%' } }), tr(FRAME_EN[f.id], FRAME_ZH[f.id] || f.name)))),
         el('h3', {}, tr('Lettering', '字体')), el('div', { class: 'row' }, [['B', 'Script', '花体'], ['C', 'Serif', '细宋'], ['D', 'Handwriting', '手写']].map(([k, a, b]) => btn(tr(a, b), () => { S.style = k; draw(); fill(); }, (S.style || D.frames.find(f => f.id === S.frame).default_style) === k ? 'on' : '')))],
-      filter: () => [el('div', { class: 'row' }, FILTERS.map(f => btn(tr(f.name, FILTER_ZH[f.id]), () => { if (S.each) S.each[S.cur] = f.id; else S.filter = f.id; draw(); fill(); }, ((S.each && S.each[S.cur]) || S.filter) === f.id ? 'on' : ''))),
-        friend ? el('p', { class: 'small' }, tr('Try Pixel: you turn into a pixel character too!', '试试「像素」：你也会变成像素风！')) : null,
-        el('label', {}, Object.assign(el('input', { type: 'checkbox', onchange: e => { S.each = e.target.checked ? wins().map(() => S.filter) : null; draw(); fill(); } }), { checked: !!S.each }), tr('A different filter for each photo', '每张用不同的滤镜')),
-        S.each ? el('div', { class: 'row' }, wins().map((w, i) => btn(String(i + 1), () => { S.cur = i; fill(); }, i === S.cur ? 'on' : ''))) : null,
-        slider(tr('Strength', '强度'), S.amount, 0, 1, 0.05, v => { S.amount = v; }), check(tr('Film grain', '颗粒'), 'grain'), check(tr('Dark edges', '暗角'), 'vig'), check(tr('Light leak', '漏光'), 'leak')],
+      // B 12/23 改版：10 个滤镜用自己的照片做缩图；强度、效果、套用到哪张
+      filter: () => {
+        const n = wins().length, tg = S.target < n ? S.target : -1, shot = S.shots[Math.max(0, tg)];
+        const now = tg < 0 ? (S.each ? null : S.filter) : (S.each ? S.each[tg] : S.filter);
+        const pill = (name, on, fn) => el('button', { type: 'button', class: 'pill' + (on ? ' on' : ''), 'aria-pressed': String(!!on), onclick: () => { play('sfx_click'); fn(); draw(); fill(); } }, name);
+        const pick = id => { if (tg < 0) { S.filter = id; S.each = null; } else { S.each = S.each || wins().map(() => S.filter); S.each[tg] = id; } };
+        const amt = el('output', {}, String(Math.round(S.amount * 100)));
+        return [el('p', { class: 'small' }, friend ? tr('Pick a filter. With Pixel, you turn into a pixel character too!', '选一个滤镜，左边马上看到效果。选「像素」，你也会变成像素风！') : tr('Pick a filter and see it on the left.', '选一个滤镜，左边马上看到效果。')),
+          el('div', { class: 'fls' }, FILTERS.map(f => el('button', { type: 'button', class: 'fl' + (now === f.id ? ' on' : ''), 'aria-pressed': String(now === f.id), onclick: () => { play('sfx_click'); pick(f.id); draw(); fill(); } }, filterThumb(shot, f.id), tr(f.name, FILTER_ZH[f.id])))),
+          el('label', { class: 'set' }, el('span', {}, tr('Strength', '强度')), Object.assign(el('input', { type: 'range', min: 0, max: 100, step: 5, oninput: e => { S.amount = e.target.value / 100; amt.textContent = e.target.value; draw(); } }), { value: Math.round(S.amount * 100) }), amt),
+          el('div', { class: 'set' }, el('span', {}, tr('Effects', '效果')), [['grain', 'Film grain', '颗粒'], ['vig', 'Dark edges', '暗角'], ['leak', 'Light leak', '漏光']].map(([k, a, b]) => pill((S[k] ? '✓ ' : '') + tr(a, b), S[k], () => { S[k] = !S[k]; }))),
+          el('div', { class: 'set' }, el('span', {}, tr('Apply to', '套用到')), pill(tr('All', '全部'), tg < 0, () => { S.target = -1; }), wins().map((w, i) => pill(tr(`Photo ${i + 1}`, `第 ${i + 1} 张`), tg === i, () => { S.target = i; })))];
+      },
       sticker: () => [el('p', { class: 'small' }, tr('Tap a sticker to add it, then drag it on the picture.', '点一下贴上去，再到左边拖动位置。')),
         S.sel >= 0 ? el('div', { class: 'row' }, btn(tr('Remove this sticker', '拿掉这个贴纸'), () => { S.stickers.splice(S.sel, 1); S.sel = -1; draw(); fill(); })) : null,
         el('div', { class: 'row' }, Object.entries(STICKER_N).flatMap(([k, n]) => [...Array(n).keys()].map(i => {
@@ -349,10 +371,10 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
         log('download');
       }, 'image/png');
     }, 'go');
-    page(tr('Make it yours', '装饰你的照片'), () => { S.stickers = []; S.sel = -1; setup(); }, holder, el('div', { class: 'panel edit' }, tabs, body, el('div', { class: 'foot' }, btn(tr('Start over', '重新拍'), () => { S.shots = []; S.stickers = []; S.sel = -1; setup(); }), save)));
+    page(tr('Make it yours', '装饰你的照片'), () => { S.stickers = []; S.sel = -1; setup(); }, holder, el('div', { class: 'panel edit' }, tabs, body, el('div', { class: 'foot' }, btn(tr('Start over', '重新拍'), () => { printed = false; S.shots = []; S.stickers = []; S.sel = -1; setup(); }), save)));
     fill();
     draw();
-    play('sfx_clear');
+    if (!printed) { printed = true; play('sfx_photo_print'); }   // 照片从机器里出来
   }
 
   setup();

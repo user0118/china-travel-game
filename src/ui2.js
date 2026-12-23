@@ -1321,7 +1321,7 @@ export const Ui2Mixin = {
           ball.setPosition(x - 13, y - 12);
           if (f === 6) {
             ball.destroy();
-            sfx(this, 'sfx_nian_flee');   // 「扑通」：借用吓跑年兽的「嗖」声当入锅
+            sfx(this, 'sfx_beef_pot');   // 入锅「扑通」（C 12/23）
             const seq = ['splash_s', 'splash_m', 'splash_l', 'splash_m'];
             const sp = add(this.add.image(546, 176, K(seq[0])).setOrigin(0.5, 1));
             seq.forEach((k, i) => this.time.delayedCall(i * 90, () => sp.setTexture(K(k))));
@@ -1398,6 +1398,7 @@ export const Ui2Mixin = {
     const T = (this.W.g20 && this.W.g20.travelers) || [];
     const n = T.filter(t => this.S.flags[t.id]).length;
     if (this.journalNote) this.journalNote('G20', `${n} / ${T.length}`);
+    sfx(this, 'sfx_g20_light');
     return this.next();
   },
 

@@ -1,0 +1,35 @@
+{
+ "version": "friend_v1",
+ "size": [
+  176,
+  132
+ ],
+ "hand_max_x": 126,
+ "layer": "above photo, below stickers",
+ "scale": "nearest, same as export_scale",
+ "allowed_layouts": [
+  "strip4",
+  "strip3",
+  "grid2x2"
+ ],
+ "characters": {
+  "mimi": "咩咩",
+  "jp": "Yuki",
+  "us": "James",
+  "gb": "Oliver",
+  "de": "Lena",
+  "in": "Arjun",
+  "mx": "Sofía",
+  "id": "Putri",
+  "br": "Lucas",
+  "owner": "民宿老板",
+  "auntie": "老板娘"
+ },
+ "actions": {
+  "half": "比半颗心",
+  "big": "摸头（图里是手放头顶）",
+  "peace": "比耶（咩咩是举蹄）",
+  "show": "介绍你"
+ },
+ "file": "assets/photobooth/friends/friend_{char}_{action}.png"
+}

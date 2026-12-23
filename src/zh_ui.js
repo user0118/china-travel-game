@@ -490,6 +490,8 @@ export const ZH = {
   'Play again any time. Baa.': '随时可以再来玩。咩。',
   'New Year outfit': '新年装',
   'unlocked! Baa.': '解锁了！咩。',
+  'Fireworks only where': '烟花只能在',
+  "it's allowed! Baa.": '准放的地方放！咩。',
   'Right!  Tap to go on': '答对了！  点一下继续',
   'Tap to go on': '点一下继续',
   'Pick a stall!': '选一个摊位！',
