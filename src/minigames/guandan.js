@@ -496,7 +496,7 @@ export class GuandanScene extends MiniScene {
     else this.fakeCount[seat] = Math.max(1, this.fakeCount[seat] - cards.length);
     this.trick = { last: h, seat, passed: new Set() };
     this.showPile(seat, cards, h);
-    sfx(this, 'sfx_card_flip');
+    sfx(this, 'sfx_card_play');
     if (R.isBomb(h)) this.boom(seat, h);
     if (this.level === 3 && !this.hands[seat].length && !this.out.includes(seat)) {
       this.out.push(seat);
@@ -533,7 +533,7 @@ export class GuandanScene extends MiniScene {
     if (seat === 0) { this.bombs.n++; this.bombs.bonus += h.type === 'kings' ? 200 : h.type === 'sflush' ? 80 : 50; }
     const [f, , n, ms, px, dur] = FX[h.type === 'kings' ? 'king' : h.type === 'sflush' || h.n === 5 ? 'm' : h.n >= 6 ? 'l' : 's'];
     this.cameras.main.shake(dur, px / this.cameras.main.width);
-    sfx(this, 'sfx_firecracker');
+    sfx(this, 'sfx_bomb');
     const [cx, cy] = PILE[seat];
     const fx = this.add.image(cx, cy, 'gd_' + f, 0).setDepth(900);
     for (let i = 1; i < n; i++) this.later(ms * i, () => fx.active && fx.setFrame(i));

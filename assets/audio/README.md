@@ -85,6 +85,7 @@
 - 音效：所有按钮「嗒」（节奏、打年兽小游戏和刷视频除外，它们点得很密）；答对 / 答错换成新的；章节卡锣鼓；新闻卡提示音；上海边检盖章时快门声；便利店 / 年货扫码付款扫码时「嘀」；北京丰台站过闸机「嘀」（换掉盖章声）；上海机场绑卡成功「叮」；退税确认时硬币声；潮汕叫到车两声喇叭；成都川菜馆咩咩「咩？！」；除夕 → 初一一串鞭炮声；玩家走路循环脚步声。
 - 配音：机舱「叮咚」之后念降落广播；你好、谢谢、多少钱换成剪映配音（原来用浏览器朗读）。
 - 12/20 C 的新音频：序章机舱 bgm_cabin（和引擎声一起）；北京换成《胡同大爷》；刷视频第 12 条换成 reel_p10；和 NPC 对话每句 / 每页 sfx_talk；咩咩开心（happy 表情）的话隔几句叫一声，sfx_mimi_baa2 / baa3 轮流；倒福卡揭晓念 vo_fuqidao；小游戏通关 sfx_clear（没过关不放）；打年兽打中 sfx_nian_hit、吓跑 sfx_nian_flee、打到小孩 sfx_kid_cry（代替原来的答错声）。音乐来源页也按新的来源改了。
+- 12/23 C 的新音频：坐地铁 bgm_transit；8 位旅伴都帮过 sfx_ambassador；牛肉丸入锅 sfx_beef_pot；掼蛋出牌 sfx_card_play、炸弹 sfx_bomb；麻将配对 sfx_mj_match、点错 sfx_mj_wrong；帮完一位旅伴 sfx_g20_light；咩咩换新年装 sfx_outfit；庙会烟花、圆桌计划成真 sfx_firework；照相倒数 sfx_countdown、照片洗好 sfx_photo_print。
 - 剧情 JSON 里的步骤可以写 `"sfx": "文件名"`，这一步开始时放音效（例如 chengdu.json 的「咩？！」、chaoshan.json 的初一字幕）。
 
 ## 来源（版权页）

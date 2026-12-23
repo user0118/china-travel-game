@@ -1212,15 +1212,7 @@
       },
       "card": {
         "claim": "claim_train",
-        "reveal": "reveal_true",
-        "claimText": {
-          "\"You can only buy train": "\"Shop in Shanghai? You must",
-          "tickets at the station.\"": "claim tax back at its airport.\""
-        },
-        "revealText": {
-          "A post says: Beijing's temple fairs": "A post says: you can only claim tax",
-          "open before New Year.": "back at the airport of that city."
-        }
+        "reveal": "reveal_true"
       },
       "sources": [
         {

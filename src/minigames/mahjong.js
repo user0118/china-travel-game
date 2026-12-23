@@ -6,6 +6,7 @@
 //   三关：灯笼 72 张、金字塔 144 张、羊头 144 张；纪录记最快时间。时间到、或没路可走又不能洗牌就结束（不算通关）
 //   评级：没用 Hint / Shuffle 且用时 ≤ 一半 S；用时 ≤ 70% A；清空 B；没清空 C
 
+import { sfx } from '../audio.js';
 import { MG, MiniScene, loadRec, fmtTime } from './common.js';
 
 const STD = [
@@ -246,6 +247,7 @@ export class MahjongScene extends MiniScene {
       this.sel = null;
       this.match(a, t);
     } else {
+      sfx(this, 'sfx_mj_wrong');
       this.paint(a, null);
       this.sel = t;
       this.paint(t, 'sel');
@@ -253,6 +255,7 @@ export class MahjongScene extends MiniScene {
   }
 
   match(a, b, fromHistory) {
+    sfx(this, 'sfx_mj_match');
     a.alive = false; b.alive = false;
     this.history.push([a, b]);
     const now = this.total - this.left;

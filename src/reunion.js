@@ -2,7 +2,6 @@
 //   { "reunion": true }：一个一个用自己的语言说新年好 → 玩家当主持人，点一位听一个想法，把最多 3 个放到桌上
 //   → 主持人定什么最重要（没有对错，变成计划的名字）→ 下一个春节，想法变成庙会上的摊位，可以存成图片 → 接着进结局
 //   只有帮过的人会来；一个都没帮过：咩咩说一句就继续。议题和台词在 data/g20.json 的 reunion
-//   计划是游戏里虚构的，画面上写明不代表 G20
 import { logEvent } from './playlog.js';
 import { sfx } from './audio.js';
 
@@ -141,7 +140,7 @@ export const ReunionMixin = {
         }, !full);
       } else {
         T(ZH() ? '圆桌会议' : 'Round Table', 320, 26, 16, '#5A1A12', 'mm', true);
-        T(ZH() ? `点一位朋友，听听想法。${max > 1 ? '最多把 ' + max + ' 个' : '把它'}放到桌上。` : `Tap a friend to hear an idea. Put ${max > 1 ? 'up to ' + max : 'it'} on the table.`, 320, 54, 12, '#4A2414');
+        T(ZH() ? `点一位朋友，听听他的点子。${max > 1 ? '最多选 ' + max + ' 个' : '选一个'}放到桌上。` : `Tap a friend to hear an idea. Put ${max > 1 ? 'up to ' + max : 'it'} on the table.`, 320, 54, 12, '#4A2414');
       }
       // 桌上的卡片
       const w = 156;
@@ -228,7 +227,6 @@ export const ReunionMixin = {
       words.forEach(o => { o.setAlpha(0); this.tweens.add({ targets: o, alpha: 1, delay: at + 200, duration: 200 }); });
       this.time.delayedCall(at, () => { if (stalls[i][0].scene) sfx(this, 'sfx_stamp'); });
     });
-    T(ZH() ? '游戏里虚构的计划，不代表 G20 或任何政府' : 'A made-up plan in this game. It does not speak for the G20 or any government.', 320, 351, 10, '#8A6A50');
     const COL = [0xF0C04A, 0xE8483C, 0xFCEBC8, 0x7FC8A9];
     for (let i = 0; i < 48; i++) { const c = add(this.add.rectangle((i * 97) % 640, 58 + (i * 41) % 120, 3, 5, COL[i % 4]).setAngle(i * 31)); this.tweens.add({ targets: c, y: c.y + 14, angle: c.angle + 90, duration: 1400 + (i % 5) * 200, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); }
     // 按钮：存图时先藏起来
@@ -250,7 +248,7 @@ export const ReunionMixin = {
     }, 0);
     this.primary2([328, 322, 116, 21], () => this.next());
     this.needButton = () => {};
-    this.time.delayedCall(400 + n * 650, () => { if (top.scene) sfx(this, 'sfx_firecracker'); });
+    this.time.delayedCall(400 + n * 650, () => { if (top.scene) sfx(this, 'sfx_firework'); });
     hops.forEach((s, i) => this.time.delayedCall(500 + n * 650 + i * 110, () => { if (s.scene) this.tweens.add({ targets: s, y: '-=8', duration: 130, yoyo: true }); }));
   }
 };

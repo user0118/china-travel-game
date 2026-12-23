@@ -1129,7 +1129,7 @@
       },
       "tip": {
         "en": "Verify your passport early. In our test it took about a day, so do it at least 3 days before you travel.",
-        "zh": "出发前就做好护照核验，可能要几天。"
+        "zh": "出发前就做好护照核验。我们实测大约要一天，最好至少提前 3 天。"
       },
       "card": {
         "claim": "claim_train",

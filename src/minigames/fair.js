@@ -1,4 +1,4 @@
-import { music, FAIR_BGM } from '../audio.js';
+import { music, sfx, FAIR_BGM } from '../audio.js';
 // 小游戏大厅「New Year Fair」（B 的 hub/）：庙会街景、五块摊位木牌（12/21 加掼蛋桌）、横批、玩家和咩咩背对镜头
 //   ← → 选摊位，Space / 点木牌进去；木牌上写游戏名、最高分 ★，拿到印章就盖在圆槽里
 //   集齐 5 枚印章（12/21 从 4 枚改成 5 枚；已经换过新年装的老存档不收回）：咩咩转一圈换上新年装（mimi_newyear_sheet），放烟花，横批换成「新 年 好」
@@ -177,7 +177,7 @@ export class FairScene extends MiniScene {
     seq.push([600, () => { this.excl = this.add.image(399, 197, 'fair_mimi_excl').setOrigin(0); }]);
     let d = 140, f = 0;
     [8, 16, 12, 0, 8, 16, 12].forEach(fr => { const k = f++; seq.push([d, () => { if (this.excl) { this.excl.destroy(); this.excl = null; } m.setFrame(fr); burst.setVisible(true).setFrame(Math.min(k, 6)); }]); d = Math.max(60, d - 14); });
-    seq.push([90, () => { m.setTexture('mimi_newyear', 0); burst.setFrame(7); }]);
+    seq.push([90, () => { m.setTexture('mimi_newyear', 0); burst.setFrame(7); sfx(this, 'sfx_outfit'); }]);
     seq.push([90, () => burst.setFrame(8)]);
     seq.push([1500, () => { burst.destroy(); this.say(['New Year outfit', 'unlocked! Baa.'], 1500); }]);
     seq.push([10, () => {
@@ -191,6 +191,7 @@ export class FairScene extends MiniScene {
   }
 
   fireworks() {
+    sfx(this, 'sfx_firework');
     const cols = [0xFFD86A, 0xF06A4A, 0xFCEBC8, 0x9ED8FF];
     for (let i = 0; i < 7; i++) {
       this.later(i * 220, () => {

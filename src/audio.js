@@ -17,6 +17,9 @@ const VOL = {
   sfx_firecracker: 1.01, sfx_footsteps: 5.82, sfx_honk: 0.58, sfx_mimi_baa: 0.79, sfx_news: 0.94,
   sfx_pay_success: 2.16, sfx_scan: 0.42, sfx_stamp: 0.39, sfx_subway_doors: 1.01, sfx_swipe: 0.89,
   sfx_train_interior: 0.86, sfx_walk: 1.15, sfx_wrong: 0.35, street_parade: 0.62, vo_bula: 1.07,
+  // 12/23 C 的 12 个新音频（牛肉丸入锅、洗照片很轻但峰值高，只能放大到不破音）
+  bgm_transit: 1.0, sfx_ambassador: 2.0, sfx_beef_pot: 1.45, sfx_bomb: 0.85, sfx_card_play: 0.95, sfx_countdown: 0.7, sfx_firework: 1.35,
+  sfx_g20_light: 0.47, sfx_mj_match: 1.6, sfx_mj_wrong: 0.75, sfx_outfit: 0.6, sfx_photo_print: 1.45,
   vo_cabin_announce: 1.17, vo_dajidali: 2.72, vo_duoshaoqian: 1.19, vo_fulu: 1.72, vo_gongxifacai: 2.34,
   vo_hulu: 1.68, vo_fuqidao: 0.98, vo_nihao: 1.26, vo_xiexie: 1.64, vo_xinnianhao: 2.24, vo_xinniankuaile: 1.07
 };
@@ -28,7 +31,8 @@ export const SMALL = ['sfx_bonk', 'sfx_cabin_chime', 'sfx_card_flip', 'sfx_corre
   'sfx_stamp', 'sfx_swipe', 'sfx_subway_doors', 'vo_bula', 'vo_dajidali', 'vo_fulu', 'vo_gongxifacai', 'vo_hulu', 'vo_xinnianhao', 'vo_xinniankuaile',
   'sfx_click', 'sfx_camera', 'sfx_chapter', 'sfx_coin', 'sfx_honk', 'sfx_news', 'sfx_scan', 'sfx_walk',
   'vo_nihao', 'vo_duoshaoqian', 'vo_xiexie', 'vo_cabin_announce',
-  'sfx_talk', 'sfx_mimi_baa2', 'sfx_mimi_baa3', 'sfx_clear', 'sfx_nian_hit', 'sfx_nian_flee', 'sfx_kid_cry', 'vo_fuqidao'];
+  'sfx_talk', 'sfx_mimi_baa2', 'sfx_mimi_baa3', 'sfx_clear', 'sfx_nian_hit', 'sfx_nian_flee', 'sfx_kid_cry', 'vo_fuqidao',
+  'sfx_ambassador', 'sfx_beef_pot', 'sfx_bomb', 'sfx_card_play', 'sfx_countdown', 'sfx_firework', 'sfx_g20_light', 'sfx_mj_match', 'sfx_mj_wrong', 'sfx_outfit', 'sfx_photo_print'];
 
 // 每张地图的背景音乐和环境声（没写 = 安静）。12/19 照 C 的 assets/audio/README.md：
 // 上海边检、机场、退税点、北京丰台站用轻快的尤克里里；豫园、北京、成都、潮汕各一首；成都川菜馆仍用年夜饭曲；尾声英歌巡游用英歌鼓乐
@@ -39,6 +43,7 @@ const ZONE_BGM = {
   'cd-fair': 'bgm_chengdu', 'cd-lantern': 'bgm_chengdu', 'cd-restaurant': 'bgm_nianyefan',
   'cs-street': 'bgm_chaoshan', 'cs-guesthouse': 'bgm_chaoshan', 'cs-dinner': 'bgm_chaoshan', 'ep-morning': 'bgm_chaoshan',
   'ep-yingge': 'street_parade',
+  'sh-metro-1': 'bgm_transit', 'bj-metro-1': 'bgm_transit', 'bj-metro-2': 'bgm_transit',   // 12/23 C：坐地铁
   'pr-cabin': 'bgm_cabin'   // 12/20 C：机舱里轻柔的轻音乐，和引擎声一起放
 };
 const ZONE_AMB = { 'pr-cabin': 'sfx_cabin_engine', 'sh-metro-1': 'sfx_train_interior', 'bj-metro-1': 'sfx_train_interior', 'bj-metro-2': 'sfx_train_interior' };
