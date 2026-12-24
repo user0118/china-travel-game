@@ -6,19 +6,28 @@
 //   连击倍数：5 连 ×1.5，10 连 ×2，20 连 ×3
 //   三关：小年、除夕、元宵（时长、同时最多几只、停留时间越来越紧）；每过一关补回一条命
 //   12/24 vv：调简单。怕光、怕吵的头上直接画出要用的道具，停得更久；规则卡多一页「认清年兽」；第 2 关开始前再提醒一次
+//   12/25 组员：太简单了 → 开始前选三种难度（流程不变）。简单 = 12/24 那版；普通更快；困难最快，头上不提示道具，要自己认
 //   评级：吓跑的年兽占全部出现的比例 ≥90% S，≥75% A，≥55% B；三条命用完最多 B
 
 import { MiniScene, loadRec } from './common.js';
 import { sfx } from '../audio.js';
 
 const TOOLS = ['couplet', 'lantern', 'gong'];
+// 三关的名字、时长、会出现的年兽，三种难度都一样
 const STAGES = [
-  { name: 'Little New Year', secs: 30, max: 2, stay: 3200, special: 4600, gap: 1300, kinds: ['small'], kid: 0.08 },
-  { name: "New Year's Eve", secs: 35, max: 2, stay: 2900, special: 4600, gap: 1200, kinds: ['small', 'light', 'noise'], kid: 0.1 },
-  { name: 'Lantern Festival', secs: 35, max: 3, stay: 2600, special: 4200, gap: 1050, kinds: ['small', 'light', 'noise', 'light', 'noise'], kid: 0.12 }
+  { name: 'Little New Year', secs: 30, kinds: ['small'] },
+  { name: "New Year's Eve", secs: 35, kinds: ['small', 'light', 'noise'] },
+  { name: 'Lantern Festival', secs: 35, kinds: ['small', 'light', 'noise', 'light', 'noise'] }
 ];
+// 难度：每个数组是第 1、2、3 关。max 同时最多几只，stay 普通年兽停多久，special 怕光怕吵的停多久，gap 隔多久出一只，kid 出小孩的机会
+//   icons 头上提示道具；bigAt 大年兽在最后几秒出来，bigStay 停多久；score 分数倍数
+const LEVELS = [
+  { name: 'Easy', info: 'Slow Nian, with tool hints', max: [2, 2, 3], stay: [3200, 2900, 2600], special: [4600, 4600, 4200], gap: [1300, 1200, 1050], kid: [0.08, 0.1, 0.12], icons: true, bigAt: 11, bigStay: 9000, bigMax: 2, score: 1 },
+  { name: 'Normal', info: 'Faster Nian, with tool hints, score x1.5', max: [2, 3, 3], stay: [2200, 2000, 1800], special: [3000, 2900, 2600], gap: [1000, 900, 800], kid: [0.1, 0.12, 0.14], icons: true, bigAt: 9, bigStay: 7000, bigMax: 2, score: 1.5 },
+  { name: 'Hard', info: 'Fastest Nian, no hints overhead, score x2', max: [3, 3, 4], stay: [1500, 1400, 1250], special: [2000, 1900, 1750], gap: [800, 700, 620], kid: [0.14, 0.16, 0.18], icons: false, bigAt: 7, bigStay: 5000, bigMax: 2, score: 2 }
+];
+let lastLv = 0;   // 再玩一次时，先选着上次的难度
 const POINTS = { small: 100, light: 200, noise: 200, big: 500 };
-const BIG_STAY = 9000, BIG_AT = 11;   // 大年兽：最后 11 秒出来，停 9 秒
 const HINT = { light: 'Use the lantern!', noise: 'Use the gong!', big: 'Try another tool!' };
 const WEAK = { small: null, light: 'lantern', noise: 'gong' };
 
@@ -54,7 +63,7 @@ export class NianScene extends MiniScene {
     this.spawned = 0; this.chased = 0; this.lives = 3; this.stage = -1; this.hintObjs = null; this.tool = 0;
     this.holes = this.N.holes.map((h, i) => ({ ...h, i, row: this.N.hole_rows.findIndex(r => r.includes(i)), who: null }));
     this.input.on('pointerdown', p => this.tap(p.worldX, p.worldY));
-    const start = () => { this.state = 'PLAYING'; this.nextStage(); };
+    const start = () => this.chooseLevel();
     if (loadRec().tutorial.nian) start();
     else this.howto('nian', { ...this.N.howto, next: 'Next' }, () => this.knowNian(start));
   }
@@ -79,6 +88,44 @@ export class NianScene extends MiniScene {
     this.hit(this.btnRect(tx[6], 92, 30), back, c);
     // 上一页那下空格不要连着把这页也翻过去
     this.later(250, () => { if (this.card !== c) return; this.cardKey('SPACE', go); this.cardKey('ENTER', go); this.cardKey('ESC', back); });
+  }
+
+  // 选难度（样子和麻将选牌桌一样）
+  chooseLevel() {
+    const c = this.openCard(null);
+    const g = this.add.graphics();
+    g.fillStyle(0x5A1A12, 1).fillRoundedRect(150, 60, 340, 240, 8);
+    g.fillStyle(0xFCEBC8, 1).fillRoundedRect(153, 63, 334, 234, 6);
+    g.lineStyle(1, 0xC8963C, 1).strokeRoundedRect(159, 69, 322, 222, 4);
+    c.add(g);
+    this.T({ text: 'Choose a level', x: 320, y: 88, size: 16, color: '#5A1A12', anchor: 'mm', bold: true }).forEach(o => c.add(o));
+    const rows = LEVELS.map((lv, i) => {
+      const y = 126 + i * 50, bg = this.add.graphics();
+      c.add(bg);
+      this.T({ text: lv.name, x: 182, y: y - 6, size: 12, color: '#4A2414', anchor: 'lm', bold: true }).forEach(o => c.add(o));
+      this.T({ text: lv.info, x: 182, y: y + 9, size: 10, color: '#7A4224', anchor: 'lm' }).forEach(o => c.add(o));
+      this.hit([168, y - 20, 304, 42], () => go(i), c).on('pointerover', () => sel(i));
+      return { bg, y };
+    });
+    const sel = i => {
+      lastLv = i;
+      rows.forEach((r, k) => {
+        r.bg.clear().fillStyle(k === i ? 0xF6C85A : 0xF3DDB0, 1).fillRoundedRect(168, r.y - 20, 304, 42, 6);
+        if (k === i) r.bg.lineStyle(2, 0xA0461F, 1).strokeRoundedRect(168, r.y - 20, 304, 42, 6);
+      });
+    };
+    const go = i => { lastLv = i; this.lv = LEVELS[i]; this.closeCard(); this.state = 'PLAYING'; this.nextStage(); };
+    this.T({ text: '↑ ↓ choose   Space play   Esc back', x: 320, y: 280, size: 10, color: '#7A4224', anchor: 'mm' }).forEach(o => c.add(o));
+    sel(lastLv);
+    // 上一页那下空格不要连着把这页也选掉
+    this.later(250, () => {
+      if (this.card !== c) return;
+      this.cardKey('UP', () => sel((lastLv + 2) % 3));
+      this.cardKey('DOWN', () => sel((lastLv + 1) % 3));
+      this.cardKey('SPACE', () => go(lastLv));
+      this.cardKey('ENTER', () => go(lastLv));
+      this.cardKey('ESC', () => this.toFair());
+    });
   }
 
   // ---------- HUD：关卡牌、时钟、三条命、右边的道具格 ----------
@@ -143,7 +190,7 @@ export class NianScene extends MiniScene {
     if (this.state !== 'PLAYING') return;
     this.left -= 1;
     this.setClock(this.left);
-    if (this.left === BIG_AT && !this.bigDone) this.spawnBig();
+    if (this.left === this.lv.bigAt && !this.bigDone) this.spawnBig();
     if (this.left <= 0) {
       this.tick.remove(false);
       this.running = false;
@@ -154,15 +201,15 @@ export class NianScene extends MiniScene {
 
   spawnLoop() {
     if (!this.running || this.state === 'FINISHED') return;
-    const st = STAGES[this.stage];
+    const st = STAGES[this.stage], lv = this.lv, n = this.stage;
     const busy = this.holes.filter(h => h.who).length;
-    if (busy < (this.left <= BIG_AT ? 2 : st.max) && this.left > 1) {
+    if (busy < (this.left <= lv.bigAt ? lv.bigMax : lv.max[n]) && this.left > 1) {
       const free = this.holes.filter(h => !h.who);
       const h = Phaser.Utils.Array.GetRandom(free);
-      if (Math.random() < st.kid) this.spawnKid(h);
+      if (Math.random() < lv.kid[n]) this.spawnKid(h);
       else this.spawnNian(h, Phaser.Utils.Array.GetRandom(st.kinds));
     }
-    this.later(st.gap * (0.7 + Math.random() * 0.6), () => this.spawnLoop());
+    this.later(lv.gap[n] * (0.7 + Math.random() * 0.6), () => this.spawnLoop());
   }
 
   // 一只东西从缸里冒出来：图从缸口往上露出 rise 的高度，下半身被前景盖住
@@ -186,12 +233,12 @@ export class NianScene extends MiniScene {
     const who = { type: 'nian', kind, h, ...r, hits: new Set(), state: 'APPEARING' };
     h.who = who;
     if (WEAK[kind]) this.needIcons(h);
-    const st = STAGES[this.stage];
+    const lv = this.lv, n = this.stage;
     r.tw(0.9 + Math.random() * 0.1, 220, () => {
       if (h.who !== who) return;
       who.state = 'ACTIVE';
       this.swap(who, 'idle');
-      who.timer = this.later(kind === 'big' ? BIG_STAY : WEAK[kind] ? st.special : st.stay, () => this.escape(h, who));
+      who.timer = this.later(kind === 'big' ? lv.bigStay : WEAK[kind] ? lv.special[n] : lv.stay[n], () => this.escape(h, who));
     });
   }
   spawnBig() {
@@ -205,7 +252,7 @@ export class NianScene extends MiniScene {
   // 头上的小牌子：该用哪样道具（大年兽：还差哪几样）
   needIcons(h) {
     const who = h.who;
-    if (!who) return;
+    if (!who || !this.lv.icons) return;   // 困难：头上不提示，大年兽也一样
     if (who.icons) who.icons.forEach(i => i.destroy());
     const need = who.kind === 'big' ? TOOLS.filter(t => !who.hits.has(t)) : [WEAK[who.kind]];
     const y = h.nian_feet_y - (who.kind === 'big' ? 84 : 68), w = need.length * 24 + 4;
@@ -345,7 +392,7 @@ export class NianScene extends MiniScene {
     this.combo += 1;
     this.bestCombo = Math.max(this.bestCombo, this.combo);
     const mult = this.combo >= 20 ? 3 : this.combo >= 10 ? 2 : this.combo >= 5 ? 1.5 : 1;
-    const pts = Math.round(POINTS[w.kind] * mult);
+    const pts = Math.round(POINTS[w.kind] * mult * this.lv.score);
     this.score += pts;
     this.setScore(this.score, this.combo);
     this.float('+' + pts, h.cx, top);
