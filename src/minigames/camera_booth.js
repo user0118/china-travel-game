@@ -49,6 +49,10 @@ const CSS = `
 .nhb button.pill{border-radius:99px;background:#FFF9EA;box-shadow:0 0 0 2px #C8A878;padding:3px 13px;font-size:15px} .nhb button.pill.on{background:#F0C04A;box-shadow:0 0 0 3px #B8322A}
 .nhb .shot{padding:4px} .nhb .shot canvas{width:112px;display:block;border-radius:4px}
 .nhb .err{background:#F7D5C8;border-radius:8px;padding:8px 12px;color:#8A2E1C}
+@media (max-height:480px){.nhb header{padding:3px 10px} .nhb header b{font-size:17px} .nhb header button{padding:3px 12px} .nhb main{padding:6px 10px;gap:12px} .nhb .panel{padding:8px 12px}
+ .nhb .shoot{display:flex;align-items:center;gap:14px} .nhb .shoot>p{font-size:15px!important;margin:0 0 10px!important} .nhb .shoot .side{width:150px} .nhb .shoot .side .row{flex-direction:column;align-items:stretch;margin:0}
+ .nhb .thumbs{gap:5px;justify-content:center} .nhb .thumbs canvas{width:auto;height:calc((100vh - 85px)/4);max-width:84px}
+ .nhb .panel.edit{width:60vw;padding:0} .nhb .tabs button{padding:3px 4px} .nhb .body{padding:8px 12px} .nhb .foot{padding:5px 12px} .nhb button.go{font-size:16px;padding:6px 16px} .nhb .num{font-size:90px}}
 @media (prefers-reduced-motion:reduce){.nhb .flash.f{animation-duration:.1s}}
 `;
 
@@ -150,7 +154,8 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
     const video = el('video', { autoplay: '', playsinline: '', muted: '' });
     video.muted = true; video.srcObject = stream;
     const over = mk(w0 * 4, h0 * 4), num = el('div', { class: 'num' }), flash = el('div', { class: 'flash' });
-    const H = Math.min(window.innerHeight - 220, (window.innerWidth - 220) * h0 / w0);
+    const low = window.innerHeight < 480;   // 手机横屏：提示和按钮放到画面右边，相机画面占满高度（12/25 vv）
+    const H = low ? Math.min(window.innerHeight - 60, (window.innerWidth - 300) * h0 / w0) : Math.min(window.innerHeight - 220, (window.innerWidth - 220) * h0 / w0);
     const cam = el('div', { class: 'cam' + (S.mirror ? ' mir' : ''), style: { width: H * w0 / h0 + 'px', height: H + 'px' } }, video, over, flash, num);
     const hint = el('p', { style: { color: '#FCEBC8', textAlign: 'center', fontSize: '18px', margin: '10px 0' } });
     const thumbs = el('div', { class: 'thumbs' }, wins().map((w, i) => { const c = mk(w0, h0); if (S.shots[i]) c.getContext('2d').drawImage(drawShot(i, w0, h0), 0, 0); return c; }));
@@ -188,7 +193,8 @@ export async function openCameraBooth({ mode, met = [], onClose, play = () => {}
       edit();
     }, 'go');
     page(friend ? tr('Photos with Nian Hao friends', '和年好人物合拍') : tr('My own photos', '真人照相亭'), () => { stopCam(); if (typeof only === 'number') edit(); else setup(); },
-      el('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center' } }, cam, hint, el('div', { class: 'row', style: { alignItems: 'center', gap: '18px' } }, mir, start)), thumbs);
+      low ? el('div', { class: 'shoot' }, cam, el('div', { class: 'side' }, hint, el('div', { class: 'row' }, start, mir)))
+        : el('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center' } }, cam, hint, el('div', { class: 'row', style: { alignItems: 'center', gap: '18px' } }, mir, start)), thumbs);
   }
 
   // ---------- 上传 ----------

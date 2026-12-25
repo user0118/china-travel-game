@@ -1,4 +1,5 @@
 // 检查用的快捷入口（12/22 vv）：连按三下 ~ 键（Tab 上面那个），或网址加 ?check，打开「检查菜单」，直接跳到想看的地方。
+//   手机没有键盘：点画面左边的「章节」按钮（touch.js，12/25 vv）
 //   检查模式里的存档、试玩记录、小游戏记录都只放在内存里，关掉就没了；玩家真正的存档不动。声音和语言设置照常存。
 //   这个文件要在 main.js 里第一个 import（别的文件读存档之前就要换好）
 const Q = new URLSearchParams(location.search);
@@ -42,6 +43,8 @@ export function runCheck(z) {
 }
 
 // ---------- 菜单 ----------
+const EN = {"结尾": "Ending", "庙会（旅伴全部解锁）": "Fair (all buddies unlocked)", "从某个场景开始玩": "Start from a place", "团聚（8 位都帮过）": "Reunion (8 buddies)", "团聚（3 位）": "Reunion (3)", "团聚（1 位）": "Reunion (1)", "一位都没帮过": "Reunion (nobody)", "核查报告": "Fact-check report", "我的 G20 旅伴": "My G20 buddies", "数据故事": "Data story", "旅行者卡片": "Traveler card", "四宫格照相亭": "Photo booth", "庙会大厅": "Fair", "掼蛋": "Guandan", "边检": "Border check", "上海机场": "Shanghai airport", "豫园": "Yuyuan Garden", "退税点": "Tax refund", "北京庙会门口": "Beijing fair gate", "年货街": "Fair street", "丰台站": "Fengtai station", "武侯祠庙会": "Wuhou Shrine fair", "熊猫灯会": "Panda lanterns", "川菜馆": "Sichuan restaurant", "潮汕老街": "Chaoshan old street", "民宿": "Guesthouse", "年夜饭": "New Year's Eve dinner", "初一街头": "New Year morning", "英歌舞": "Yingge dance"};   // 英文界面时的名字
+const tr = t => (window.__NH_ZH ? t : EN[t] || t);
 const ITEMS = [
   ['结尾', [['团聚（8 位都帮过）', 'check=reunion8&zone=ep-yingge'], ['团聚（3 位）', 'check=reunion3&zone=ep-yingge'], ['团聚（1 位）', 'check=reunion1&zone=ep-yingge'], ['一位都没帮过', 'check=reunion0&zone=ep-yingge'],
     ['核查报告', 'check=report&zone=ep-yingge'], ['我的 G20 旅伴', 'check=buddies&zone=ep-yingge'], ['数据故事', 'check=data&zone=ep-yingge'], ['旅行者卡片', 'check=card&zone=ep-yingge']]],
@@ -55,7 +58,7 @@ function closeMenu() {
   box.remove(); box = null;
   setTimeout(() => { const g = window.__game; if (g && !box) g.input.enabled = true; }, 120);   // 等这一下点击过去，免得按到底下的按钮
 }
-function openMenu() {
+export function openMenu() {
   if (box || document.querySelector('.nhb')) return;
   if (window.__game) window.__game.input.enabled = false;
   box = document.createElement('div');
@@ -65,16 +68,16 @@ function openMenu() {
   p.style.cssText = 'background:#FCEBC8;border:4px solid #7A3A1C;border-radius:10px;padding:18px 22px;width:min(760px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box';
   const add = (tag, text, css, to = p) => { const e = document.createElement(tag); e.textContent = text; e.style.cssText = css; to.append(e); return e; };
   const button = 'font:inherit;font-size:15px;display:inline-block;margin:0 8px 8px 0;padding:7px 12px;background:#F4C04E;border:0;border-bottom:3px solid #B9791E;border-radius:6px;color:#4A2414;text-decoration:none;cursor:pointer';
-  add('div', '检查菜单', 'font-size:22px;font-weight:bold');
-  add('div', '点一个就跳过去。这里玩的不会存进你的存档。', 'font-size:14px;margin:2px 0 10px');
+  add('div', window.__NH_ZH ? '选章节' : 'Chapters', 'font-size:22px;font-weight:bold');
+  add('div', window.__NH_ZH ? '点一个就跳过去。这里玩的不会存进你的存档。' : 'Tap one to jump there. This does not change your saved game.', 'font-size:14px;margin:2px 0 10px');
   ITEMS.forEach(([title, list]) => {
-    add('div', title, 'font-size:15px;font-weight:bold;margin:8px 0 6px');
+    add('div', tr(title), 'font-size:15px;font-weight:bold;margin:8px 0 6px');
     const row = add('div', '', '');
-    list.forEach(([n, q]) => { add('a', n, button, row).href = location.pathname + '?' + q; });
+    list.forEach(([n, q]) => { add('a', tr(n), button, row).href = location.pathname + '?' + q; });
   });
   const foot = add('div', '', 'margin-top:12px;border-top:2px solid #D9B98A;padding-top:12px');
-  add('button', '关掉菜单（Esc）', button + ';background:#fff6e2', foot).onclick = closeMenu;
-  if (location.search) add('a', '回正常游戏', button + ';background:#fff6e2', foot).href = location.pathname;
+  add('button', window.__NH_ZH ? '关掉菜单' : 'Close', button + ';background:#fff6e2', foot).onclick = closeMenu;
+  if (location.search) add('a', window.__NH_ZH ? '回正常游戏' : 'Back to the game', button + ';background:#fff6e2', foot).href = location.pathname;
   box.append(p);
   document.body.append(box);
 }
