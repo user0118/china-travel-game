@@ -94,6 +94,37 @@ export const ReunionMixin = {
     one();
   },
 
+  // 圆桌上面的框：借用平时对话的金边框，移到画面上方（框在 40,14，560×64）；tail = 小尖角指着谁
+  tableBox(tail) {
+    if (tail != null) {
+      const g = this.add.graphics(); this.ui.add(g);
+      g.fillStyle(0x2A1410, 1).fillTriangle(tail - 10, 76, tail + 10, 76, tail, 91);
+    }
+    this.ui.add(this.add.image(0, 14 - 290, this.bk('ui/layers/dialog_box_bottom.png')).setOrigin(0));
+    if (tail != null) {
+      const g = this.add.graphics(); this.ui.add(g);
+      g.fillStyle(0xFCE2B8, 1).fillTriangle(tail - 7, 74, tail + 7, 74, tail, 86);
+    }
+  },
+  // 压在框上边的深绿名牌：给了 x 就从 x 开始，没给就居中；返回右边缘
+  tablePlate(text, x, flag) {
+    const t = this.t2({ text, x: 0, y: 15, size: 12, color: '#FCEBC8', anchor: 'lm', bold: !ZH() }), f = flag && this.textures.exists(flag) ? 24 : 0;
+    const w = Math.max(96, Math.ceil(t[0].width) + 28 + f), x0 = x == null ? 320 - w / 2 : x, tx = Math.round(x0 + (w - t[0].width - f) / 2) + f;
+    this.ui.add(this.add.nineslice(x0, 4, this.bk('ui/layers/name_plate_9slice.png'), null, w, 22, 6, 6, 6, 6).setOrigin(0));
+    if (f) this.ui.add(this.add.image(tx - f, 15, flag).setOrigin(0, 0.5));
+    t.forEach((o, i) => { o.x = tx + i; this.ui.add(o); });
+    return x0 + w;
+  },
+  // 按钮：深色外框、一圈金线，和游戏里其他按钮一样
+  tableBtn([x, y, w, h], label, look, fn) {
+    const [base, hi] = { red: [0xA83226, 0xC8473A], green: [0x40534B, 0x5A7266], off: [0x8A7A64, 0x9C8D78] }[look];
+    const g = this.add.graphics(); this.ui.add(g);
+    g.fillStyle(0x2A1410, 1).fillRoundedRect(x, y, w, h, 5).fillStyle(look === 'off' ? 0xC8B48C : 0xE9B95E, 1).fillRoundedRect(x + 1, y + 1, w - 2, h - 2, 4);
+    g.fillStyle(base, 1).fillRoundedRect(x + 3, y + 3, w - 6, h - 6, 3).fillStyle(hi, 1).fillRect(x + 5, y + 4, w - 10, 2);
+    this.t2({ text: label, x: x + w / 2, y: y + h / 2, size: 12, color: '#FCEBC8', anchor: 'mm', bold: !ZH() }).forEach(o => this.ui.add(o));
+    this.hot([x, y, w, h], fn, 0);
+  },
+
   // 主持圆桌：点一位旅伴听他的想法，喜欢就放到桌上；放满就一起决定
   tableTalk(met, D) {
     const max = Math.min(3, met.length), picked = [], heard = new Set();
@@ -120,27 +151,27 @@ export const ReunionMixin = {
         }
         this.hot([a.x - 32, a.feet - a.s.height + 4, 64, a.s.height - 6], () => { cur = c; heard.add(c); draw(); this.hop(c); }, 0);
       });
-      // 上面：正在说的话；还没点人时写怎么玩
-      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(20, 6, 600, 74, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(22, 8, 596, 70, 7);
+      // 上面：正在说的话；还没点人时写怎么玩。框和平时对话同一个（12/25 vv：原来用程序画的框不好看）
       if (cur) {
-        const I = D.ideas[cur], n = this.W.npcs['g20-' + cur] || {}, a = this.reunionAt[cur], on = picked.includes(cur), fk = 'jr_flag_' + cur;
-        g.fillStyle(0x7A3A1C, 1).fillTriangle(a.x - 8, 79, a.x + 8, 79, a.x, 92).fillStyle(0xFCEBC8, 1).fillTriangle(a.x - 6, 77, a.x + 6, 77, a.x, 88);
-        if (this.textures.exists(fk)) add(this.add.image(34, 21, fk).setOrigin(0, 0.5));
-        const nm = T(L(n.name), 56, 21, 12, '#A0461F', 'lm', true)[0];
-        const tp = L(I.topic), x0 = 56 + Math.ceil(nm.width) + 12, tt = T(tp, x0 + 7, 21, 10, '#FCEBC8', 'lm', true)[0], w = Math.ceil(tt.width) + 14;
-        const p = this.add.graphics(); p.fillStyle(0x3A5E38, 1).fillRoundedRect(x0, 13, w, 16, 5); this.ui.addAt(p, this.ui.getIndex(tt));
-        T(L(I.why), 34, 42, 12, '#4A2414', 'lm');
-        T(L(I.plan), 34, 62, 12, '#5A1A12', 'lm', true);
+        const I = D.ideas[cur], n = this.W.npcs['g20-' + cur] || {}, a = this.reunionAt[cur], on = picked.includes(cur);
+        this.tableBox(a.x);
+        const px = this.tablePlate(L(n.name), 100, 'jr_flag_' + cur);
+        // 话题：名牌旁边的金色小牌
+        const tt = T(L(I.topic), px + 15, 15, 10, '#5A1A12', 'lm', true)[0], w = Math.ceil(tt.width) + 18;
+        const p = this.add.graphics(); p.fillStyle(0x2A1410, 1).fillRect(px + 6, 6, w, 18).fillStyle(0xB9791E, 1).fillRect(px + 7, 7, w - 2, 16).fillStyle(0xF6CF6E, 1).fillRect(px + 8, 8, w - 4, 14); this.ui.addAt(p, this.ui.getIndex(tt));
+        T(L(I.why), 104, 39, 12, '#4A2414', 'lm');
+        T(L(I.plan), 104, 59, 12, '#8A2E1C', 'lm', true);
         const full = !on && picked.length >= max;
-        btn([506, 12, 104, 22], on ? (ZH() ? '拿下来' : 'Take back') : full ? (ZH() ? '桌上满了' : 'Table is full') : (ZH() ? '放到桌上' : 'Put on table'), () => {
+        this.tableBtn([482, 50, 104, 22], on ? (ZH() ? '拿下来' : 'Take back') : full ? (ZH() ? '桌上满了' : 'Table is full') : (ZH() ? '放到桌上' : 'Put on table'), full ? 'off' : on ? 'green' : 'red', () => {
           if (full) return;
           if (on) picked.splice(picked.indexOf(cur), 1); else picked.push(cur);
           sfx(this, 'sfx_stamp');
           draw();
-        }, !full);
+        });
       } else {
-        T(ZH() ? '圆桌会议' : 'Round Table', 320, 26, 16, '#5A1A12', 'mm', true);
-        T(ZH() ? `点一位朋友，听听他的点子。${max > 1 ? '最多选 ' + max + ' 个' : '选一个'}放到桌上。` : `Tap a friend to hear an idea. Put ${max > 1 ? 'up to ' + max : 'it'} on the table.`, 320, 54, 12, '#4A2414');
+        this.tableBox();
+        this.tablePlate(ZH() ? '圆桌会议' : 'Round Table');
+        T(ZH() ? `点一位朋友，听听他的点子。${max > 1 ? '最多选 ' + max + ' 个' : '选一个'}放到桌上。` : `Tap a friend to hear an idea. Put ${max > 1 ? 'up to ' + max : 'it'} on the table.`, 320, 48, 12, '#4A2414');
       }
       // 桌上的卡片
       const w = 156;
@@ -177,8 +208,9 @@ export const ReunionMixin = {
       this.mode = 'screen';
       const g = this.add.graphics(); this.ui.add(g);
       const T = (text, x, y, size, color, anchor = 'mm') => this.ui.add(this.t2({ text, x, y, size, color, anchor, bold: !ZH() }));
-      g.fillStyle(0x7A3A1C, 1).fillRoundedRect(130, 14, 380, 40, 8).fillStyle(0xFCEBC8, 1).fillRoundedRect(132, 16, 376, 36, 7);
-      T(ZH() ? '你觉得哪个点子最重要？没有标准答案。' : 'Which idea matters most? No wrong answer.', 320, 34, 12, '#4A2414');
+      this.tableBox();
+      this.tablePlate(ZH() ? '圆桌会议' : 'Round Table');
+      T(ZH() ? '你觉得哪个点子最重要？没有标准答案。' : 'Which idea matters most? No wrong answer.', 320, 48, 12, '#4A2414');
       const w = 156;
       P.forEach((c, i) => {
         const x = 320 + (i - (P.length - 1) / 2) * (w + 8) - w / 2, r = [x, 232, w, 46], I = D.ideas[c];
