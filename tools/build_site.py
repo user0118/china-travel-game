@@ -1,46 +1,36 @@
-"""打包线上版：只复制游戏运行要用的文件到一个文件夹，像素字体只留游戏里用到的字。
-
-用法：python3 tools/build_site.py 输出文件夹
-需要 fontTools（pip install fonttools）。不会带上 research/、docs/、README、旧的上海地图、测试页。
+"""把游戏里的核查题、服务卡、旅伴台词导出给介绍网页，并裁一份只含用到的字的像素字体。
+用法（在仓库根目录）：python3 tools/build_site.py
+游戏里的题目改了以后重新跑一次，网页就会跟着更新。字体需要 pip install fonttools brotli。
 """
-import glob, os, shutil, subprocess, sys
+import json, re, subprocess
+from pathlib import Path
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'site'
-FONT = 'assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf'
-SUB = 'assets/fonts/fusion-pixel-subset.ttf'
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / 'site'
+load = lambda f: json.load(open(ROOT / 'data' / f, encoding='utf8'))
+pick = lambda v: {'zh': v['zh'], 'en': v['en']} if v else None
 
-files = subprocess.run(['git', 'ls-files', '-z', 'index.html', 'lib', 'src', 'data', 'assets'],
-                       capture_output=True, text=True, check=True).stdout.split('\0')
-files = [f for f in files if f]
-skip = lambda f: (f.startswith('assets/maps/shanghai/') or os.path.basename(f).lower().startswith('readme')
-                  or 'collision_check' in f or f == FONT
-                  or f.count('/') == 1 and f.startswith('assets/'))   # assets 根目录下只有美术规范图，游戏不用
-if os.path.exists(OUT):
-    for x in os.listdir(OUT):
-        if x != '.git':
-            p = os.path.join(OUT, x)
-            shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-for f in files:
-    if skip(f):
-        continue
-    os.makedirs(os.path.join(OUT, os.path.dirname(f)), exist_ok=True)
-    shutil.copy2(f, os.path.join(OUT, f))
+claims, cards = [], []
+for f, city in [('prologue.json', 'before'), ('shanghai.json', 'shanghai'), ('beijing.json', 'beijing'), ('chengdu.json', 'chengdu'), ('chaoshan.json', 'chaoshan'), ('g20.json', 'friends')]:
+    d = load(f)
+    for k, q in d.get('quizzes', {}).items():
+        claims.append({'id': k, 'city': city, 'q': pick(q['question']), 'a': q['answer'], 'folk': q.get('verdict') == 'folk',
+                       'why': pick(q['explanation']), 'tip': pick(q.get('tip')), 'src': q['source']['name'], 'url': q['source'].get('url'),
+                       'date': (re.search(r'\d{4}-\d\d-\d\d', q['source'].get('checked', '')) or [None])[0]})
+    for k, c in d.get('cards', {}).items():
+        s = c['source'] if isinstance(c['source'], dict) else {'name': c['source']}
+        cards.append({'id': k, 'city': city, 'title': pick(c['title']), 'steps': [pick(x) for x in c.get('steps', [])],
+                      'tips': [pick(x) for x in c.get('tips', [])], 'src': s['name'], 'url': s.get('url')})
 
-# 字体子集：游戏文字里出现过的字 + ASCII + 常用符号（玩家输入的生僻字会退回系统字体）
-chars = set(map(chr, range(0x20, 0x7f))) | set('•…—–·“”‘’¥°×←↑→↓▾▸▶◀✓✗')
-for f in glob.glob('src/*.js') + glob.glob('data/*.json') + ['index.html'] + glob.glob('assets/**/*.json', recursive=True):
-    chars |= set(open(f, encoding='utf-8').read())
-txt = os.path.join(OUT, '_chars.txt')
-open(txt, 'w', encoding='utf-8').write(''.join(sorted(c for c in chars if ord(c) >= 0x20)))
-subprocess.run(['pyftsubset', FONT, f'--text-file={txt}', f'--output-file={os.path.join(OUT, SUB)}', "--layout-features=*"], check=True)
-os.remove(txt)
-idx = os.path.join(OUT, 'index.html')
-html = open(idx, encoding='utf-8').read().replace(FONT, SUB)
-open(idx, 'w', encoding='utf-8').write(html)
-grep_js = [os.path.join(OUT, 'src', x) for x in os.listdir(os.path.join(OUT, 'src'))]
-for j in grep_js:
-    s = open(j, encoding='utf-8').read()
-    if FONT in s:
-        open(j, 'w', encoding='utf-8').write(s.replace(FONT, SUB))
-open(os.path.join(OUT, '.nojekyll'), 'w').close()
-print('done:', OUT)
+g = load('g20.json'); r = g['reunion']
+friends = [{'code': c, 'name': pick(next(n for n in g['npcs'] if n['id'] == 'g20-' + c)['name']), 'hi': r['greet'][c],
+            'topic': pick(r['ideas'][c]['topic']), 'plan': pick(r['ideas'][c]['plan'])} for c in ['jp', 'us', 'gb', 'de', 'in', 'mx', 'id', 'br']]
+(SITE / 'data.js').write_text('// 由 tools/build_site.py 生成，不要手改\nwindow.DATA = ' + json.dumps({'claims': claims, 'cards': cards, 'friends': friends}, ensure_ascii=False, indent=1) + ';\n', encoding='utf8')
+print(len(claims), '条说法', len(cards), '张卡', len(friends), '位旅伴')
+
+chars = set(''.join((SITE / f).read_text(encoding='utf8') for f in ['index.html', 'app.js', 'content.js', 'data.js'])) | set(map(chr, range(32, 127)))
+(SITE / '.chars').write_text(''.join(sorted(c for c in chars if c >= ' ')), encoding='utf8')
+subprocess.run(['pyftsubset', str(ROOT / 'assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf'), f'--text-file={SITE / ".chars"}',
+                f'--output-file={SITE / "pixel.woff2"}', '--flavor=woff2', '--layout-features=*'], check=True)
+(SITE / '.chars').unlink()
+print('字体', (SITE / 'pixel.woff2').stat().st_size // 1024, 'KB')
