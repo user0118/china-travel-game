@@ -52,18 +52,36 @@ function home() {
 function tableHTML() {
   const row = DATA.friends.map(f => f.code); row.splice(4, 0, 'mimi');
   const seats = row.map((c, i) => { const dx = (i - 4) * 60.5, k = Math.min(1, (Math.abs(dx) + 34) / 295); return { c, x: 320 + dx, y: 261 - 46 * Math.sqrt(1 - k * k) }; }).sort((a, b) => a.y - b.y);
-  return `<div id="tableBox"><div id="say" class="frame orn" aria-live="polite"></div><div id="tableWrap"><div id="table"><img src="${im('table')}" alt="">${seats.map(({ c, x, y }) => { const f = DATA.friends.find(q => q.code === c), w = c === 'mimi' ? 103 : 77;
+  return `<div id="tableBox"><div id="say" class="frame" hidden></div><i id="tail" hidden></i><span class="plate" id="hint">${lang === 'zh' ? '点击旅伴，听取提案' : 'Select a friend to hear a proposal'}</span><div id="tableWrap"><div id="table"><img src="${im('table')}" alt="">${seats.map(({ c, x, y }) => { const f = DATA.friends.find(q => q.code === c), w = c === 'mimi' ? 103 : 77;
     return `<button data-c="${c}" aria-pressed="false" aria-label="${f ? T(f.name) : 'Mimi'}" style="left:${x / 6.4}%;top:${(y - 30) / 3.3}%;width:${w / 6.4}%"><img src="${im(f ? 'f_' + c : 'm_smile')}" alt=""></button>`; }).join('')}<img src="${im('table_front')}" alt=""></div></div></div>`;
 }
+// 点谁谁说话：气泡从他头上冒出来，字一个一个出，嘴跟着动；再点一次收起来
 function tableOn() {
-  const say = c => {
-    $$('#table button').forEach(b => { const on = b.dataset.c === c; b.setAttribute('aria-pressed', on); const k = b.dataset.c; $('img', b).src = im(k === 'mimi' ? (on ? 'm_wink' : 'm_smile') : (on ? 'g_' : 'f_') + k); });
-    const f = DATA.friends.find(q => q.code === c);
-    $('#say').innerHTML = f ? `<span class="plate">${T(f.name)}</span><b>${esc(f.hi)}</b><span>${T(f.topic)}${lang === 'zh' ? '：' : ': '}${T(f.plan)}</span>` : `<span class="plate">${lang === 'zh' ? '咩咩' : 'Mimi'}</span><span>${lang === 'zh' ? '点击任意一位旅伴，了解他的提案。' : 'Select a travel friend to hear their proposal.'}</span>`;
+  const box = $('#tableBox'), say = $('#say'), tail = $('#tail'), wrap = $('#tableWrap'); let who = '', timer = 0;
+  const face = (c, open) => { const m = $(`#table [data-c="${c}"] img`); if (m) m.src = im(c === 'mimi' ? (open ? 'm_wink' : 'm_smile') : (open ? 'g_' : 'f_') + c); };
+  const place = () => {   // 尖角对准说话的人；气泡不超出画面
+    if (!who) return;
+    const B = box.getBoundingClientRect(), b = $(`#table [data-c="${who}"]`).getBoundingClientRect(), w = say.offsetWidth, x = Math.max(34, Math.min(B.width - 34, b.left + b.width / 2 - B.left)), l = Math.max(0, Math.min(B.width - w, x - w / 2));
+    say.style.left = l + 'px'; tail.style.left = Math.max(l + 34, Math.min(l + w - 34, x)) + 'px';
+    const y = B.bottom - b.top - b.height * .06; say.style.bottom = y + 18 + 'px'; tail.style.bottom = y - 4 + 'px';
   };
-  $$('#table button').forEach(b => { b.onclick = () => say(b.dataset.c); });
-  say('mimi');
-  const w = $('#tableWrap'); w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2;
+  const hush = () => { clearInterval(timer); if (who) face(who, false); $$('#table button').forEach(b => b.setAttribute('aria-pressed', false)); who = ''; say.hidden = tail.hidden = true; };
+  const talk = c => {
+    const same = c === who; hush(); if (same) return;
+    who = c; $('#hint').hidden = true;
+    const btn = $(`#table [data-c="${c}"]`), f = DATA.friends.find(q => q.code === c), line = f ? t(f.plan) : lang === 'zh' ? '各位旅伴都带来了自己的提案，点击他们听一听吧。' : 'Every friend has brought a proposal. Select one to listen.';
+    btn.setAttribute('aria-pressed', true);
+    say.innerHTML = `<span class="plate">${f ? T(f.name) : lang === 'zh' ? '咩咩' : 'Mimi'}</span>${f ? `<span class="topic">${T(f.topic)}</span><b>${esc(f.hi)}</b>` : ''}<p aria-label="${esc(line)}">${[...line].map(x => `<span aria-hidden="true">${esc(x)}</span>`).join('')}</p>`;
+    say.hidden = tail.hidden = false;
+    if (wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = btn.offsetLeft - wrap.clientWidth / 2;
+    place();
+    const L = $$('p span', say); let n = 0;
+    if (calm) { L.forEach(x => x.classList.add('on')); return face(c, true); }
+    timer = setInterval(() => { if (n < L.length) { L[n].classList.add('on'); face(c, n % 6 < 3); n++; } else { clearInterval(timer); face(c, true); } }, lang === 'zh' ? 55 : 28);
+  };
+  $$('#table button').forEach(b => { b.onclick = () => talk(b.dataset.c); });
+  wrap.addEventListener('scroll', place, { passive: true }); new ResizeObserver(place).observe(box);
+  wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
 }
 
 function homeOn() {
