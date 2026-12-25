@@ -87,11 +87,10 @@ export const TitlesMixin = {
     const parts = en(sub).split(/\s{2,}/);
     const hasDate = /\d{4}/.test(parts[0]);
     if (hasDate) { this.S.hud.date = parts.slice(0, 2).join('  '); this.drawHud(); }
-    let enText = (hasDate ? parts.slice(1) : parts).join('  ');
+    const enText = (hasDate ? parts.slice(1) : parts).join('  ');
     const zparts = (zh(sub) || '').split(/\s{2,}/);
-    let zhText = zh(sub) ? (hasDate ? zparts.slice(1) : zparts).join('  ') : '';
-    // 中文模式：牌子上只写中文一行
-    if (this.S.lang === 'zh' && zhText) { enText = zhText; zhText = ''; }
+    const zhText = zh(sub) ? (hasDate ? zparts.slice(1) : zparts).join('  ') : '';
+    // 中英文模式都一样：上面英文、下面中文（12/25 vv：中文模式只有一行，看着很空）
     this.clearUI();
     this.mode = 'screen';
     if (this.hud) this.hud.setVisible(false);
@@ -123,8 +122,11 @@ export const TitlesMixin = {
     const words = () => {
       const [te, tz] = L.text;
       // 英文 16 px 粗体；超过牌子宽度（248 px）就改 12 px
+      const lang = window.__NH_ZH;
+      window.__NH_ZH = false;   // 中文模式会自动把英文换成中文，这一行要留着英文，画完马上改回来
       let e = this.t2({ ...te, text: enText });
       if (e[0].width > 248) { e.forEach(o => o.destroy()); e = this.t2({ ...te, text: enText, size: 12 }); }
+      window.__NH_ZH = lang;
       e.forEach(o => box.add(o));
       const g = this.add.graphics();
       g.fillStyle(0xE9A150);
