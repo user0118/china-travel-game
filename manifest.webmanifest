@@ -1,0 +1,22 @@
+{
+  "name": "年好！Nian Hao!",
+  "short_name": "年好",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#40332E",
+  "theme_color": "#40332E",
+  "icons": [
+    {
+      "src": "assets/icon/icon_180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon/icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

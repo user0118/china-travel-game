@@ -6,6 +6,9 @@
   <!-- iPhone 上「添加到主屏幕」后打开，就没有地址栏 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="年好">
+  <link rel="apple-touch-icon" href="assets/icon/icon_180.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>年好！Nian Hao!</title>
   <style>
     /* 缝合像素字体 Fusion Pixel Font 12px（OFL-1.1），文件放在 assets/fonts/ */
@@ -129,6 +132,13 @@
       background: var(--coffee); color: var(--cream); font-size: 18px; text-align: center;
       flex-direction: column; gap: 20px; align-items: center; justify-content: center;
     }
+    /* iPhone：怎么从桌面全屏打开 */
+    #fullhelp { position: fixed; inset: 0; z-index: 60; background: rgba(40,20,14,.82); display: flex; align-items: center; justify-content: center; }
+    #fullhelp > div { width: min(520px, 90vw); max-height: 92vh; overflow: auto; background: #FCEBC8; border: 4px solid #7A3A1C; border-radius: 10px; padding: 14px 20px; font: 15px/1.6 FusionPixel, sans-serif; color: #4A2414; }
+    #fullhelp h2 { margin: 0 0 4px; font-size: 19px; font-weight: normal; color: #8A2E1C; }
+    #fullhelp ol { margin: 6px 0; padding-left: 24px; }
+    #fullhelp p { margin: 4px 0 10px; font-size: 13px; color: #7A4224; }
+    #fullhelp button { font: inherit; padding: 6px 20px; border: 0; border-bottom: 3px solid #B9791E; border-radius: 6px; background: #F4C04E; color: #4A2414; }
     #rotate button { font: inherit; font-size: 16px; padding: 12px 20px; border: 2px solid var(--gold); border-radius: 8px; background: var(--brick); color: var(--cream); }
     @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
   </style>
