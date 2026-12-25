@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- iPhone 上「添加到主屏幕」后打开，就没有地址栏 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>年好！Nian Hao!</title>
   <style>
     /* 缝合像素字体 Fusion Pixel Font 12px（OFL-1.1），文件放在 assets/fonts/ */
@@ -24,6 +27,25 @@
     }
     /* 像素画放大时保持锐利 */
     canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* 手机：缩放不是整数倍，用平滑缩放，边缘才不会一粗一细 */
+    .touch canvas { image-rendering: auto; touch-action: none; }
+    .touch, .touch body { overscroll-behavior: none; }
+    #touchbar {
+      position: fixed; left: 0; top: 0; bottom: 0; z-index: 9; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    }
+    #touchbar button {
+      pointer-events: auto; width: 46px; height: 50px; padding: 4px 0; border: 2px solid var(--gold); border-radius: 8px;
+      background: #5A1A12; color: #FCEBC8; font: 12px/1.2 FusionPixel, sans-serif; touch-action: manipulation;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    #touchbar button b { font: 18px/1 sans-serif; }
+    #touchbar.below { top: auto; left: 10px; flex-direction: row; }
+    #touchbar.below button { height: 42px; }
+    #touchbar.tight { left: 4px; }
+    #touchbar.tight button { width: 36px; height: 40px; font-size: 10px; opacity: .6; }
+    @media (orientation: portrait) and (max-width: 900px) { #touchbar { display: none; } }
 
     /* ---------- 创建角色 ---------- */
     #create {
@@ -105,13 +127,14 @@
     #rotate {
       display: none; position: fixed; inset: 0; z-index: 10;
       background: var(--coffee); color: var(--cream); font-size: 18px; text-align: center;
-      align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px; align-items: center; justify-content: center;
     }
+    #rotate button { font: inherit; font-size: 16px; padding: 12px 20px; border: 2px solid var(--gold); border-radius: 8px; background: var(--brick); color: var(--cream); }
     @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
   </style>
 </head>
 <body>
-  <div id="rotate">请横屏游玩<br>Please rotate your phone</div>
+  <div id="rotate"><div>请横屏游玩<br>Please rotate your phone</div></div>
 
   <!-- 名字和生日改在游戏里机舱的入境卡上填（12-10），这里不再放网页表单 -->
 

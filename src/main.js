@@ -9,6 +9,7 @@
 //   assets/maps/...     B 的地图：bg 背景、fg 前景、layout.json 碰撞和坐标
 
 import { seedState, runCheck } from './check.js';   // 要排第一个
+import { touchBar } from './touch.js';   // 手机上的「全屏」「章节」按钮
 import { playerFile, playerPortraitFile } from './create.js';
 import { fixPunct } from './ui2.js';
 import { FactsMixin } from './facts.js';
@@ -129,7 +130,15 @@ const isTrue = a => a === true || a === 'true' || a === '对' || a === 'T';
 
 // ---------- 清晰度：画布按屏幕真实像素来画 ----------
 const DPR = window.devicePixelRatio || 1;
+// 手机、平板（12/25 vv：手机上画面太小）：整数倍常常差一点就掉一档，所以画布固定用 2 或 3 倍来画，
+//   再用 zoom 缩放到刚好铺满屏幕；手机像素很密，看不出不整齐。电脑照旧只按整数倍
+const TOUCH = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+const fitZoom = () => Math.min(window.innerWidth / GAME_W, window.innerHeight / GAME_H);   // 画面放大几倍刚好铺满（CSS 像素）
 function bestScale() {
+  if (TOUCH) {   // 按横屏算，转屏、地址栏收起来都不变，文字不会糊
+    const a = Math.max(window.screen.width, window.screen.height), b = Math.min(window.screen.width, window.screen.height);
+    return Math.min(3, Math.max(2, Math.ceil(Math.min(a / GAME_W, b / GAME_H) * DPR)));
+  }
   const r = Math.floor(Math.min(window.innerWidth * DPR / GAME_W, window.innerHeight * DPR / GAME_H));
   return Math.max(1, r);
 }
@@ -1721,18 +1730,25 @@ function startGame(profile) {
     pixelArt: true,
     roundPixels: true,
     // zoom = 1/DPR：画布的一个像素正好对应屏幕的一个物理像素
-    scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: 1 / DPR },
+    scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: TOUCH ? fitZoom() / R : 1 / DPR },
     // 把创建角色的结果交给游戏（只有名字、生肖和外观，生日本身不传）
     callbacks: { preBoot: g => g.registry.set('profile', profile) },
     scene: [BootScene, ReelsScene, CreateTravelerScene, QuickCheckScene, ZoneScene, TitleScene, FairScene, RiddleScene, NianScene, YinggeScene, MahjongScene, GuandanScene, PhotoBoothScene, JournalScene]
   });
   window.__game = game; // 方便在 Console 里调试
+  if (TOUCH) { document.documentElement.classList.add('touch'); touchBar(); }
   hookClicks(game);     // 所有按钮点下去「嗒」一声（C 12/19 的 sfx_click）
 }
 
 // 窗口大小变化时，换一个合适的整数倍（已经画好的文字要刷新页面才会重新变清晰）
 window.addEventListener('resize', () => {
   if (!game) return;
+  if (TOUCH) {
+    if (/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '')) return;   // 打字时键盘弹出来，画面不要跟着缩小
+    game.scale.getParentBounds();
+    game.scale.setZoom(fitZoom() / R);
+    return;
+  }
   const r = bestScale();
   if (r === R) return;
   R = r;
