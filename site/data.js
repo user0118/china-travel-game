@@ -858,6 +858,26 @@ window.DATA = {
    "plan": {
     "zh": "设一个休息角：有座位、有热茶、有护士。",
     "en": "Set up a warm corner with seats, hot tea and a nurse."
+   },
+   "idea": {
+    "zh": "暖心休息角",
+    "en": "Warm Corner"
+   },
+   "title": {
+    "zh": "老少都舒服的春节",
+    "en": "A Spring Festival for All Ages"
+   },
+   "intro": {
+    "zh": "你好！我是由纪，大阪的护理系学生。这是我第一次出国！",
+    "en": "Hi! I'm Yuki, a nursing student from Osaka. This is my first trip abroad!"
+   },
+   "ask": {
+    "zh": "对了！我看到帖子说，日本也像中国一样主要过春节。能帮我查查吗？",
+    "en": "Oh! I saw a post saying Japan's main New Year is Spring Festival, like China. Can you check?"
+   },
+   "hint": {
+    "zh": "今天好多老人和小孩在赶路，要是有个地方让他们歇一歇就好了。",
+    "en": "So many grandparents and kids are travelling today. I wish they had a quiet place to rest."
    }
   },
   {
@@ -874,6 +894,26 @@ window.DATA = {
    "plan": {
     "zh": "做一本双语灯谜书，送给学校。",
     "en": "Make a riddle book in two languages for schools."
+   },
+   "idea": {
+    "zh": "双语灯谜书",
+    "en": "Riddle Book"
+   },
+   "title": {
+    "zh": "一起猜灯谜的春节",
+    "en": "A Spring Festival Full of Riddles"
+   },
+   "intro": {
+    "zh": "你好！我叫詹姆斯，从艾奥瓦州来。退休老师，现在就到处旅行！",
+    "en": "Hey there! James, from Iowa. Retired teacher. Now I just travel!"
+   },
+   "ask": {
+    "zh": "对了，我当农民的朋友说，中国进口的大豆大部分来自美国。真的吗？",
+    "en": "Say, my farmer friend says most soybeans China imports come from the US. True?"
+   },
+   "hint": {
+    "zh": "这些灯谜真有意思！我以前学校的孩子肯定喜欢。",
+    "en": "These riddles are fun! Kids at my old school would love them."
    }
   },
   {
@@ -890,6 +930,26 @@ window.DATA = {
    "plan": {
     "zh": "拍春节短视频，每条都写明出处。",
     "en": "Film short videos, and show the source in each one."
+   },
+   "idea": {
+    "zh": "先查再发",
+    "en": "Checked Clips"
+   },
+   "title": {
+    "zh": "消息靠得住的春节",
+    "en": "A Spring Festival You Can Trust"
+   },
+   "intro": {
+    "zh": "你好！我是奥利弗，从曼彻斯特来，写旅行博客。",
+    "en": "Hello! I'm Oliver from Manchester. I write a travel blog."
+   },
+   "ask": {
+    "zh": "我跟朋友说，伦敦的春节庆祝是亚洲以外最大的之一。对吧？",
+    "en": "I told friends London has one of the biggest Spring Festivals outside Asia. Right?"
+   },
+   "hint": {
+    "zh": "以后我发视频之前，要先核查一下。",
+    "en": "From now on, I'll check the facts before I post a video."
    }
   },
   {
@@ -906,6 +966,26 @@ window.DATA = {
    "plan": {
     "zh": "设计能折起来的灯笼，收好，明年再用。",
     "en": "Design lanterns that fold flat and come back every year."
+   },
+   "idea": {
+    "zh": "明年再亮的灯笼",
+    "en": "Lanterns That Return"
+   },
+   "title": {
+    "zh": "灯笼年年亮的春节",
+    "en": "A Spring Festival Where Lanterns Return"
+   },
+   "intro": {
+    "zh": "你好！我是莉娜，从汉堡来，学建筑的。",
+    "en": "Hallo! I'm Lena from Hamburg. I study architecture."
+   },
+   "ask": {
+    "zh": "德国在汉堡办过 G20。我猜中国从来没办过，对吧？",
+    "en": "Germany hosted the G20 in Hamburg. I bet China has never hosted one, right?"
+   },
+   "hint": {
+    "zh": "好多灯笼！不知道明年还会不会再用。",
+    "en": "So many lanterns! I wonder if people use them again next year."
    }
   },
   {
@@ -922,6 +1002,26 @@ window.DATA = {
    "plan": {
     "zh": "做一张手机上的庙会地图，支持多种语言。",
     "en": "Build a phone map of the fair in many languages."
+   },
+   "idea": {
+    "zh": "多语言庙会地图",
+    "en": "Fair Map"
+   },
+   "title": {
+    "zh": "不会迷路的春节",
+    "en": "A Spring Festival That Is Easy to Explore"
+   },
+   "intro": {
+    "zh": "你好！我是阿琼，班加罗尔的软件工程师。",
+    "en": "Namaste! I'm Arjun, a software engineer from Bengaluru."
+   },
+   "ask": {
+    "zh": "朋友说印度没有人过春节。是这样吗？",
+    "en": "A friend says nobody in India celebrates Spring Festival. Is that so?"
+   },
+   "hint": {
+    "zh": "这里的牌子我有一半看不懂，总有办法解决吧。",
+    "en": "I can't read half the signs here. There must be an easy way to help."
    }
   },
   {
@@ -938,6 +1038,26 @@ window.DATA = {
    "plan": {
     "zh": "给摊主拍照，把他们的故事贴出来。",
     "en": "Take photos of stall owners and tell their stories."
+   },
+   "idea": {
+    "zh": "小摊故事墙",
+    "en": "Stall Stories"
+   },
+   "title": {
+    "zh": "小摊也热闹的春节",
+    "en": "A Spring Festival for Small Stalls"
+   },
+   "intro": {
+    "zh": "你好！我是索菲亚，从瓜达拉哈拉来，拍美食照片的！",
+    "en": "¡Hola! I'm Sofía from Guadalajara. I take food photos!"
+   },
+   "ask": {
+    "zh": "这里的火锅好辣！我们家乡都说辣椒最早来自墨西哥，对吗？",
+    "en": "The hotpot here is so spicy! Back home we say chili first came from Mexico. Is that right?"
+   },
+   "hint": {
+    "zh": "小吃摊的老板们都很有故事，我也想拍拍他们。",
+    "en": "The people at the food stalls have great stories. I want to photograph them too."
    }
   },
   {
@@ -954,6 +1074,26 @@ window.DATA = {
    "plan": {
     "zh": "请邻居来教游客做年糕。",
     "en": "Invite neighbors to teach visitors to make rice cakes."
+   },
+   "idea": {
+    "zh": "邻居厨房",
+    "en": "Neighbor Kitchen"
+   },
+   "title": {
+    "zh": "邻里一家亲的春节",
+    "en": "A Spring Festival of Good Neighbors"
+   },
+   "intro": {
+    "zh": "你好！我是普特丽，从雅加达来，来这儿找同学玩。",
+    "en": "Halo! I'm Putri from Jakarta. I'm visiting my classmate here."
+   },
+   "ask": {
+    "zh": "我跟同学说，Imlek（春节）在印尼是全国假日。对吧？",
+    "en": "I told my classmate Imlek is a national holiday in Indonesia. Right?"
+   },
+   "hint": {
+    "zh": "我同学的邻居们每年都一起做年糕，真好！",
+    "en": "My classmate's neighbors make rice cakes together every year. I love that!"
    }
   },
   {
@@ -970,6 +1110,26 @@ window.DATA = {
    "plan": {
     "zh": "按人数配菜，吃不完的打包带走。",
     "en": "Plan each dish by the number of guests, and pack the rest."
+   },
+   "idea": {
+    "zh": "光盘年夜饭",
+    "en": "Zero-Waste Dinner"
+   },
+   "title": {
+    "zh": "一点不浪费的春节",
+    "en": "A Zero-Waste Spring Festival"
+   },
+   "intro": {
+    "zh": "你好！我是卢卡斯，从圣保罗来。我是厨师，也住这家民宿！",
+    "en": "Olá! I'm Lucas from São Paulo. I'm a cook, and I'm staying here too!"
+   },
+   "ask": {
+    "zh": "听说中国进口的牛肉一半来自巴西。真的吗？",
+    "en": "They say half of China's imported beef is from Brazil. Really?"
+   },
+   "hint": {
+    "zh": "这里的厨房什么都不浪费，我也想这样做菜！",
+    "en": "Nothing gets thrown away in this kitchen. I want to cook like that!"
    }
   }
  ]
