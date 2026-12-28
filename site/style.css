@@ -25,10 +25,10 @@ a { color: inherit; } img { max-width: 100%; display: block; }
 #top .wrap { display: flex; align-items: center; gap: 8px; height: 60px; }
 #top .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 24px/1 var(--px); margin-right: auto; white-space: nowrap; } #top .brand img { height: 48px; width: auto; }
 #top nav { display: flex; } #top nav a { font-size: 18px; text-decoration: none; padding: 10px 11px; white-space: nowrap; } #top nav a:hover { color: var(--gold); } #top nav a[aria-current] { color: #43210f; background: var(--gold); }
-.tool { min-height: 44px; min-width: 44px; border: 0; background: none; color: inherit; font-size: 18px; cursor: pointer; padding: 0 10px; } .tool:hover { color: var(--gold); }
+.tool { white-space: nowrap; min-height: 44px; min-width: 44px; border: 0; background: none; color: inherit; font-size: 18px; cursor: pointer; padding: 0 10px; } .tool:hover { color: var(--gold); }
 #top .play { font: 18px/1 var(--px); background: var(--gold); color: #43210f; padding: 13px 14px; text-decoration: none; white-space: nowrap; } #top .play:hover { background: #ffdc7a; }
 #menu { display: none; }
-@media (max-width: 960px) { #menu { display: block; } #top nav { display: none; position: absolute; left: 0; right: 0; top: 63px; flex-direction: column; background: #5a1712; border-bottom: 3px solid var(--line); padding: 8px 12px; } #top nav.on { display: flex; } #top nav a { font-size: 22px; padding: 12px; } }
+@media (max-width: 1240px) { #menu { display: block; } #top nav { display: none; position: absolute; left: 0; right: 0; top: 63px; flex-direction: column; background: #5a1712; border-bottom: 3px solid var(--line); padding: 8px 12px; } #top nav.on { display: flex; } #top nav a { font-size: 22px; padding: 12px; } }
 @media (max-width: 420px) { #top .brand span { display: none; } }
 
 /* ---------- 往下滚 = 走进画面 ---------- */
@@ -113,3 +113,22 @@ details.q { border-top: 3px dotted var(--line); } details.q summary { display: g
 dialog { width: min(720px, 100% - 24px); max-height: 82vh; margin: 76px auto auto; padding: 0 4px; overflow: auto; } dialog.frame { position: fixed; } dialog::backdrop { background: #1b1326c9; } dialog form { display: flex; gap: 10px; } dialog .tool { white-space: nowrap; flex: none; } #hits a { display: grid; grid-template-columns: 7em 1fr; gap: 12px; padding: 12px 4px; border-bottom: 2px dotted var(--line); text-decoration: none; } #hits a:hover, #hits a:focus { background: #fff; } #hits small { color: var(--soft); }
 .enter { animation: enter .35s steps(6); } @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- 剧情、G20、答辩 PPT ---------- */
+.chap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px clamp(24px, 4vw, 56px); align-items: center; padding: 48px 0; border-bottom: 3px dashed #d9b67c; } .chap:first-of-type { padding-top: 0; }
+.chap h2 { margin: 4px 0 14px; } .chap small { font: 18px/1.4 var(--px); color: var(--red); } .chap p { margin: 0 0 1em; }
+.lines { grid-column: 1/-1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 36px; margin-top: 26px; }
+.line { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: end; } .line > img { width: 96px; height: 116px; object-fit: contain; object-position: bottom; }
+.line blockquote { margin: 0; padding: 4px 4px 2px; font: 20px/1.5 var(--px); } .line .plate { top: -46px; left: -8px; font-size: 17px; }
+.why { grid-column: 1/-1; color: var(--soft); margin: 10px 0 0 !important; } .why b { font: 18px/1 var(--px); color: var(--red); margin-right: 14px; }
+.lay { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; } .lay h3 { margin: 0 0 8px; color: var(--red); } .lay p { margin: 0; }
+.scroll { overflow-x: auto; margin: 22px 0 16px; } .scroll table { width: 100%; min-width: 640px; border-collapse: collapse; } .scroll th, .scroll td { text-align: left; padding: 10px 14px; border-bottom: 2px solid #e2c493; } .scroll thead th { font: 19px/1.3 var(--px); color: #fcebc8; background: #7d2a1c; border: 0; } .scroll tbody th { font-weight: 700; white-space: nowrap; } .scroll th img { width: 46px; vertical-align: middle; margin-right: 12px; }
+.note { color: var(--soft); font-size: 16px; }
+.fr { display: grid; grid-template-columns: 154px 1fr; gap: 28px; margin-bottom: 26px; padding: 4px 8px; } .fr > div { min-width: 0; } .fr > img { width: 154px; align-self: center; } .fr h3 { margin: 0 0 6px; } .fr h3 small { font: 16px/1.5 var(--body, inherit); color: var(--soft); margin-left: 14px; } .fr p { margin: 0 0 12px; }
+.fr dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .fr dt { font: 17px/1.4 var(--px); color: var(--red); } .fr dd { margin: 2px 0 0; } .fr .on dd b { display: block; }
+#deck { outline-offset: 8px; } #slide img, #slide video { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: block; } #deck { margin-top: 18px; }
+.bar { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 22px 0; } .bar output { font: 22px/1 var(--px); min-width: 5em; text-align: center; } .bar .btn { margin: 0; } .bar .btn:disabled { opacity: .4; cursor: default; }
+#thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 6px; } #thumbs button { flex: none; width: 150px; padding: 0; border: 4px solid transparent; background: none; cursor: pointer; } #thumbs button[aria-current] { border-color: var(--red); } #thumbs img { width: 100%; display: block; }
+@media (max-width: 860px) { .chap { grid-template-columns: 1fr; } .fr dl { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 600px) { .fr { grid-template-columns: 1fr; } .fr > img { width: 110px; } .fr h3 small { display: block; margin: 0; } .line { grid-template-columns: 72px 1fr; } .line > img { width: 72px; } .bar { gap: 10px; } .bar .btn { padding: 8px 14px; font-size: 20px; } }
+.scroll tbody th img { display: inline-block; } .txt + .tiles, .steps + #tableBox { margin-top: 56px; }

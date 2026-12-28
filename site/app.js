@@ -18,7 +18,7 @@ function chrome() {
   const cat = (PAGES[page] || {}).cat || page;
   $('#skip').textContent = t(UI.skip);
   $('#top').innerHTML = `<div class="wrap"><a class="brand" href="#home"><img src="${im('logo')}" alt="" class="pix"><span>${T(UI.brand)}</span></a>
-    <nav id="nav" aria-label="${T(UI.menu)}"><a href="#home" ${page === 'home' ? 'aria-current="page"' : ''}>${lang === 'zh' ? '首页' : 'Home'}</a>${TOP.map(k => `<a href="#${k}" ${cat === k ? 'aria-current="page"' : ''}>${T(PAGES[k].title)}</a>`).join('')}</nav>
+    <nav id="nav" aria-label="${T(UI.menu)}"><a href="#home" ${page === 'home' ? 'aria-current="page"' : ''}>${lang === 'zh' ? '首页' : 'Home'}</a>${TOP.map(k => `<a href="#${k}" ${cat === k ? 'aria-current="page"' : ''}>${T(PAGES[k].short || PAGES[k].title)}</a>`).join('')}</nav>
     <button class="tool" id="find">${T(UI.search)}</button><button class="tool" id="lang" lang="${lang === 'zh' ? 'en' : 'zh'}">${lang === 'zh' ? 'EN' : '中文'}</button>
     <a class="play" href="${PLAY}">${T(UI.play)}</a><button class="tool" id="menu" aria-expanded="false" aria-controls="nav">${T(UI.menu)}</button></div>`;
   $('#find').onclick = openSearch;
@@ -39,7 +39,8 @@ function home() {
     <div id="hud" hidden>${WALK.slice(1).map((s, i) => `<button data-to="${i + 1}">${T(s.name)}</button>`).join('')}</div>
     <div id="talk" class="frame orn" hidden><div class="in" aria-live="polite"></div></div></div></div></section>
   <div class="eaves"></div>
-  <section class="band wallB"><div class="wrap"><h2>${T(HOME.table)}</h2><p class="lead">${T(HOME.tableP)}</p>${tableHTML()}</div></section><div class="eaves"></div>
+  <section class="band nightB"><div class="wrap two"><div class="screen"><img src="${im('dinner')}" alt="" loading="lazy"></div><div><h2>${T(HOME.storyT)}</h2><p class="lead">${T(HOME.storyP)}</p><p style="margin-top:22px"><a class="btn" href="#story">${T(PAGES.story.title)}</a></p></div></div></section><div class="eaves"></div>
+  <section class="band wallB"><div class="wrap"><h2>${T(HOME.table)}</h2><p class="lead">${T(HOME.tableP)}</p>${tableHTML()}<p style="margin-top:34px"><a class="btn" href="#g20">${T(PAGES.g20.title)}</a><a class="btn alt" href="#friends">${T(PAGES.friends.title)}</a></p></div></section><div class="eaves"></div>
   <section class="band nightB" id="film"><div class="wrap two"><div class="screen"><video controls preload="none" playsinline poster="media/film.jpg" src="media/film.mp4"></video></div><div><h2>${T(HOME.film)}</h2><p class="lead">${T(HOME.filmP)}</p></div></div></section>
   <section class="band paperB"><div class="wrap"><h2>${T(HOME.check)}</h2><p class="lead">${T(HOME.checkP)}</p><div class="nums">${HOME.nums.map(([n, l]) => `<div><b>${n}</b><span>${T(l)}</span></div>`).join('')}</div>
     <p class="lead" style="font-size:16px;color:var(--soft)">${T(HOME.numNote)}</p><p style="margin-top:22px"><a class="btn" href="#claims">${T(PAGES.claims.title)}</a><a class="btn alt" href="#tested">${T(PAGES.tested.title)}</a></p></div></section><div class="eaves"></div>
@@ -160,8 +161,23 @@ const claimHTML = c => `<details class="q" id="claim-${c.id}" data-k="${esc([c.q
 const cardHTML = c => { const f = CARDFIX[c.id], S = f ? f[0] : c.steps, P = f ? f[1] : c.tips; return `<article class="frame" id="card-${c.id}"><h3>${T(c.title)}</h3><ol>${S.map(s => `<li>${T(s)}</li>`).join('')}</ol><ul>${P.map(s => `<li>${T(s)}</li>`).join('')}</ul><small>${T(UI.src)}: ${c.url ? `<a href="${esc(c.url)}">${esc(c.src)}</a>` : esc(c.src.split(' Card binding')[0])}</small></article>`; };
 const bars = (rows, max, unit = '') => `<div class="bars">${rows.map(([l, n, dim]) => `<div><span>${T(l)}</span><i class="${dim ? 'dim' : ''}" style="width:${n / max * 100}%">${n.toLocaleString('en')}${unit}</i></div>`).join('')}</div>`;
 
+const pad = n => String(n).padStart(2, '0');
+const sayHTML = (i, n, x) => `<div class="line"><img src="${im(i)}" alt="" class="pix"><blockquote class="frame"><span class="plate">${T(n)}</span>${T(x)}</blockquote></div>`;
 const EXTRA = {
-  friends: () => `<p class="txt">${T(HOME.tableP)}</p>${tableHTML()}`,
+  story: () => STORY.map(c => `<section class="chap"><div class="screen"><img src="${im(c.img)}" alt=""></div><div><small>${T(c.d)}</small><h2>${T(c.h)}</h2>${t(c.p)}</div>
+    <div class="lines">${c.say.map(([i, n, x]) => sayHTML(i, n, x)).join('')}</div><p class="why"><b>${lang === 'zh' ? '设计意图' : 'Why'}</b>${T(c.why)}</p></section>`).join('') + `<p style="margin:44px 0"><a class="btn" href="#g20">${T(PAGES.g20.title)}</a><a class="btn alt" href="#route">${T(PAGES.route.title)}</a></p>`,
+  g20: () => `<h2>${T(G20.layT)}</h2><ol class="lay">${G20.lay.map(([h, p]) => `<li class="frame"><h3>${T(h)}</h3><p>${T(p)}</p></li>`).join('')}</ol>${tableHTML()}
+    <h2>${T(G20.mapT)}</h2><p class="txt">${T(G20.mapP)}</p><div class="scroll"><table><thead><tr>${G20.th.map(x => `<th scope="col">${T(x)}</th>`).join('')}</tr></thead><tbody>${DATA.friends.map(f => `<tr><th scope="row"><img src="${im('f_' + f.code)}" alt="" class="pix">${T(f.name)}</th><td>${T(f.idea)}</td><td>${T(FR[f.code].mean)}</td><td>${T(FR[f.code].area)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="txt note">${T(G20.note)} ${T(G20.srcs)}${G20SRC.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join(lang === 'zh' ? '，' : ', ')}</p><h2>${T(G20.otherT)}</h2><div class="txt">${t(G20.other)}</div>`,
+  friends: () => ['jp', 'us', 'de', 'gb', 'in', 'mx', 'id', 'br'].map(c => { const f = DATA.friends.find(x => x.code === c), F = FR[c], z = lang === 'zh';
+    return `<article class="fr frame"><img src="${im('f_' + c)}" alt="" class="pix"><div><h3>${T(f.name)}<small>${T(F.country)}　${T(F.where)}</small></h3><p>${T(f.intro)}</p><dl>
+      <div><dt>${z ? '请玩家核实' : 'Asks you to check'}</dt><dd>${T(f.ask)}</dd></div><div><dt>${z ? '临别时说起' : 'Says before you part'}</dt><dd>${T(f.hint)}</dd></div>
+      <div class="on"><dt>${z ? '圆桌上的提案' : 'Proposal at the table'}</dt><dd><b>${T(f.idea)}</b>${T(f.plan)}</dd></div></dl></div></article>`; }).join(''),
+  meeting: () => `<ol class="steps">${G20.steps.map(s => `<li><img src="${im(s.img)}" alt=""><div><h3>${T(s.h)}</h3>${T(s.p)}</div></li>`).join('')}</ol>${tableHTML()}<h2>${T(G20.whyT)}</h2><div class="txt">${t(G20.why)}</div>`,
+  results: () => `<div class="tiles">${FILES.map(([i, h, n, p]) => `<a class="tile frame" href="${h}"><img src="${im(i)}" alt="" loading="lazy"><div><h3>${T(n)}</h3>${T(p)}</div></a>`).join('')}</div>`,
+  slides: () => `${SLIDES.draft ? `<p class="txt note">${lang === 'zh' ? `当前展示的是 ${SLIDES.draft} 的版本，答辩终稿将在此更新。` : `This is the version of ${SLIDES.draft}. The final slides will be added here.`}</p>` : ''}
+    <div id="deck" tabindex="0" role="group" aria-label="${T(PAGES.slides.title)}"><div class="screen" id="slide"></div><div class="bar"><button class="btn alt" data-d="-1">${lang === 'zh' ? '上一页' : 'Back'}</button><output id="no"></output><button class="btn" data-d="1">${lang === 'zh' ? '下一页' : 'Next'}</button></div>
+    <div id="thumbs">${Array.from({ length: SLIDES.n }, (_, i) => `<button data-i="${i + 1}" aria-label="${i + 1}"><img src="slides/t${pad(i + 1)}.webp" alt="" loading="lazy"></button>`).join('')}</div></div>`,
   mimi: () => `<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:20px">${['smile', 'wink', 'surprised', 'worried', 'deadpan', 'bonk'].map(f => `<img class="pix" src="${im('m_' + f)}" alt="" style="width:154px">`).join('')}</div>`,
   handbook: () => findHTML(DATA.claims) + `<h2>${T(PAGES.cards.title)}</h2><div class="svc">${DATA.cards.map(cardHTML).join('')}</div>`,
   claims: () => findHTML(DATA.claims),
@@ -192,11 +208,24 @@ function inner(k) {
     ${P.steps ? `<ol class="steps">${P.steps.map(s => `<li><img src="${im(s.img)}" alt=""><div><h3>${T(s.h)}</h3>${T(s.p)}</div></li>`).join('')}</ol>` : ''}
     ${P.city ? `<h2>${lang === 'zh' ? '本站核查的说法' : 'Claims you check here'}</h2>${DATA.claims.filter(c => c.city === P.city).map(claimHTML).join('')}<h2>${lang === 'zh' ? '本站获得的服务卡' : 'Service cards you collect'}</h2><div class="svc">${DATA.cards.filter(c => c.city === P.city).map(cardHTML).join('')}</div>` : ''}
     ${EXTRA[k] ? EXTRA[k]() : ''}
-    ${P.kids && k !== 'handbook' ? `<div class="tiles">${P.kids.map(tile).join('')}</div>` : ''}
-    ${cat === 'game' ? `<p style="margin-top:44px"><a class="btn" href="${PLAY}">${T(UI.play)}</a></p>` : ''}</div></div>`;
+    ${P.kids && !['handbook', 'results'].includes(k) ? `<div class="tiles">${P.kids.map(tile).join('')}</div>` : ''}
+    ${['game', 'story', 'g20'].includes(cat) ? `<p style="margin-top:44px"><a class="btn" href="${PLAY}">${T(UI.play)}</a></p>` : ''}</div></div>`;
+}
+// 答辩 PPT：按钮、方向键、滑动、缩略图都能翻页
+function deckOn() {
+  let n = 1, x0 = null; const d = $('#deck');
+  const go = i => { n = Math.max(1, Math.min(SLIDES.n, i));
+    $('#slide').innerHTML = n === SLIDES.film ? '<video controls preload="none" playsinline poster="media/film.jpg" src="media/film.mp4"></video>' : `<img src="slides/${pad(n)}.webp" alt="${T(PAGES.slides.title)} ${n}">`;
+    $('#no').textContent = `${n} / ${SLIDES.n}`; $$('#deck [data-d]').forEach(b => { b.disabled = +b.dataset.d < 0 ? n === 1 : n === SLIDES.n; });
+    $$('#thumbs button').forEach(b => { const on = +b.dataset.i === n; if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); if (on) $('#thumbs').scrollLeft = b.offsetLeft - $('#thumbs').offsetLeft - 80; }); };
+  $$('#deck [data-d]').forEach(b => { b.onclick = () => go(n + +b.dataset.d); }); $$('#thumbs button').forEach(b => { b.onclick = () => go(+b.dataset.i); });
+  d.onkeydown = e => { if (e.target.tagName === 'VIDEO') return; const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (m) { e.preventDefault(); go(n + m); } };
+  $('#slide').ontouchstart = e => { x0 = e.touches[0].clientX; }; $('#slide').ontouchend = e => { const m = e.changedTouches[0].clientX - x0; if (Math.abs(m) > 50) go(n - Math.sign(m)); };
+  go(1);
 }
 function innerOn(k) {
   if ($('#table')) tableOn();
+  if ($('#deck')) deckOn();
   const cur = $('.sub [aria-current]'), row = $('.sub .wrap'); if (cur) row.scrollLeft = cur.offsetLeft - row.offsetLeft - 20;
   const box = $('#q');
   if (box) {
