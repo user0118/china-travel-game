@@ -19,7 +19,7 @@ function chrome() {
   $('#skip').textContent = t(UI.skip);
   $('#top').innerHTML = `<div class="wrap"><a class="brand" href="#home"><img src="${im('logo')}" alt="" class="pix"><span>${T(UI.brand)}</span></a>
     <nav id="nav" aria-label="${T(UI.menu)}"><a href="#home" ${page === 'home' ? 'aria-current="page"' : ''}>${lang === 'zh' ? '首页' : 'Home'}</a>${TOP.map(k => `<a href="#${k}" ${cat === k ? 'aria-current="page"' : ''}>${T(PAGES[k].short || PAGES[k].title)}</a>`).join('')}</nav>
-    <button class="tool" id="find">${T(UI.search)}</button><button class="tool" id="lang" lang="${lang === 'zh' ? 'en' : 'zh'}">${lang === 'zh' ? 'EN' : '中文'}</button>
+    <button class="tool" id="bgm"></button><button class="tool" id="find">${T(UI.search)}</button><button class="tool" id="lang" lang="${lang === 'zh' ? 'en' : 'zh'}">${lang === 'zh' ? 'EN' : '中文'}</button>
     <a class="play" href="${PLAY}">${T(UI.play)}</a><button class="tool" id="menu" aria-expanded="false" aria-controls="nav">${T(UI.menu)}</button></div>`;
   $('#find').onclick = openSearch;
   $('#lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('nianhao_site_lang', lang); } catch (e) { /* 同上 */ } const y = scrollY; render(); scrollTo(0, y); $('#lang').focus(); };
@@ -46,6 +46,7 @@ function home() {
     <p class="lead" style="font-size:16px;color:var(--soft)">${T(HOME.numNote)}</p><p style="margin-top:22px"><a class="btn" href="#claims">${T(PAGES.claims.title)}</a><a class="btn alt" href="#tested">${T(PAGES.tested.title)}</a></p></div></section><div class="eaves"></div>
   <section class="band wallB"><div class="wrap two r"><div><h2>${T(HOME.fair)}</h2><p class="lead">${T(HOME.fairP)}</p><p class="lead px" id="gameP" style="font-size:21px;line-height:1.6;color:#ffe3a3"></p></div>
     <div><div class="tabs" role="tablist">${HOME.games.map(([k, n], i) => `<button role="tab" data-g="${i}" aria-selected="false"><img src="${im('st_' + k)}" alt="" class="pix">${T(n)}</button>`).join('')}</div><div class="screen"><video id="clip" muted loop playsinline preload="metadata"></video></div></div></div></section>
+  <div class="eaves"></div><section class="band nightB"><div class="wrap two"><div class="fan"><img src="${im('strip_b')}" alt="" loading="lazy"><img src="${im('strip_c')}" alt="" loading="lazy"></div><div><h2>${T(BOOTH.homeT)}</h2><p class="lead">${T(BOOTH.homeP)}</p><p style="margin-top:22px"><a class="btn" href="#booth">${T(PAGES.booth.title)}</a></p></div></div></section>
   <section class="finale"><img src="${im('nextyear')}" alt="" loading="lazy"><div><h2>${T(HOME.end)}</h2><a class="btn" href="${PLAY}">${T(UI.play)}</a><p class="lead" style="margin:26px auto 0">${T(HOME.endP)}</p></div></section>`;
 }
 
@@ -174,6 +175,9 @@ const EXTRA = {
       <div><dt>${z ? '请玩家核实' : 'Asks you to check'}</dt><dd>${T(f.ask)}</dd></div><div><dt>${z ? '临别时说起' : 'Says before you part'}</dt><dd>${T(f.hint)}</dd></div>
       <div class="on"><dt>${z ? '圆桌上的提案' : 'Proposal at the table'}</dt><dd><b>${T(f.idea)}</b>${T(f.plan)}</dd></div></dl></div></article>`; }).join(''),
   meeting: () => `<ol class="steps">${G20.steps.map(s => `<li><img src="${im(s.img)}" alt=""><div><h3>${T(s.h)}</h3>${T(s.p)}</div></li>`).join('')}</ol>${tableHTML()}<h2>${T(G20.whyT)}</h2><div class="txt">${t(G20.why)}</div>`,
+  booth: () => `<h2>${T(BOOTH.modeT)}</h2><div class="prints">${BOOTH.modes.map(([i, h, p]) => `<figure><div><img src="${im(i)}" alt="${T(h)}"></div><figcaption><h3>${T(h)}</h3>${T(p)}</figcaption></figure>`).join('')}</div>
+    <h2>${T(BOOTH.stepT)}</h2><ol class="steps">${BOOTH.steps.map(s => `<li><img src="${im(s.img)}" alt=""><div><h3>${T(s.h)}</h3>${T(s.p)}</div></li>`).join('')}</ol>
+    <h2>${T(BOOTH.privT)}</h2><p class="txt">${T(BOOTH.priv)}</p><p class="txt note">${T(BOOTH.note)}</p>`,
   results: () => `<div class="tiles">${FILES.map(([i, h, n, p]) => `<a class="tile frame" href="${h}"><img src="${im(i)}" alt="" loading="lazy"><div><h3>${T(n)}</h3>${T(p)}</div></a>`).join('')}</div>`,
   slides: () => `${SLIDES.draft ? `<p class="txt note">${lang === 'zh' ? `当前展示的是 ${SLIDES.draft} 的版本，答辩终稿将在此更新。` : `This is the version of ${SLIDES.draft}. The final slides will be added here.`}</p>` : ''}
     <div id="deck" tabindex="0" role="group" aria-label="${T(PAGES.slides.title)}"><div class="screen" id="slide"></div><div class="bar"><button class="btn alt" data-d="-1">${lang === 'zh' ? '上一页' : 'Back'}</button><output id="no"></output><button class="btn" data-d="1">${lang === 'zh' ? '下一页' : 'Next'}</button></div>
@@ -272,3 +276,24 @@ function render() {
 }
 addEventListener('hashchange', () => { if (location.hash !== '#main') render(); });
 render();
+
+// 背景音乐：第一次点页面才开始（浏览器不准自动出声）；右上角可以关，记住选择；放宣传片、切到别的标签页时停
+const song = new Audio('media/bgm.mp3'); song.loop = true; song.volume = 0.35; song.preload = 'none';
+let songOn = true, touched = false;
+try { songOn = localStorage.getItem('nianhao_site_bgm') !== '0'; } catch (e) { /* 存不了就用默认 */ }
+function songSync() {
+  const busy = $$('video').some(v => !v.paused && !v.muted), b = $('#bgm');
+  if (songOn && touched && !busy && !document.hidden) song.play().catch(() => {}); else song.pause();
+  if (!b) return;
+  const on = songOn && touched, n = lang === 'zh' ? (on ? '关闭音乐' : '播放音乐') : (on ? 'Music off' : 'Music on');
+  b.title = n; b.setAttribute('aria-label', n);
+  b.innerHTML = `<svg viewBox="0 0 16 12" width="32" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h2v6H3zM5 1h2v10H5z"/>${on ? '<path d="M9 4h1v4H9zM11 2h1v1h-1zM12 3h1v6h-1zM11 9h1v1h-1z"/>' : '<path d="M9 4h1v1H9zM10 5h1v2h-1zM9 7h1v1H9zM11 5h1v2h-1zM12 4h1v1h-1zM12 7h1v1h-1z"/>'}</svg>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#bgm')) { songOn = !(songOn && touched); touched = true; try { localStorage.setItem('nianhao_site_bgm', songOn ? '1' : '0'); } catch (x) { /* 存不了就算了 */ } }
+  else touched = true;
+  setTimeout(songSync);
+});
+['play', 'pause', 'ended', 'volumechange'].forEach(k => document.addEventListener(k, e => { if (e.target.tagName === 'VIDEO') songSync(); }, true));
+document.addEventListener('visibilitychange', songSync); addEventListener('hashchange', () => setTimeout(songSync, 50));
+songSync();
