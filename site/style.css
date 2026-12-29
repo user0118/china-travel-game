@@ -132,3 +132,7 @@ dialog { width: min(720px, 100% - 24px); max-height: 82vh; margin: 76px auto aut
 @media (max-width: 860px) { .chap { grid-template-columns: 1fr; } .fr dl { grid-template-columns: 1fr; gap: 10px; } }
 @media (max-width: 600px) { .fr { grid-template-columns: 1fr; } .fr > img { width: 110px; } .fr h3 small { display: block; margin: 0; } .line { grid-template-columns: 72px 1fr; } .line > img { width: 72px; } .bar { gap: 10px; } .bar .btn { padding: 8px 14px; font-size: 20px; } }
 .scroll tbody th img { display: inline-block; } .txt + .tiles, .steps + #tableBox { margin-top: 56px; }
+
+/* ---------- 照相亭 ---------- */
+.prints { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 30px 36px; margin: 26px 0 0; } .prints figure { margin: 0; } .prints figure > div { height: 340px; display: flex; align-items: center; justify-content: center; } .prints img { max-width: 100%; max-height: 330px; box-shadow: 0 8px 20px #40332e55; } .prints h3 { margin: 18px 0 6px; }
+.fan { display: flex; justify-content: center; align-items: center; } .fan img { box-shadow: 0 10px 26px #0008; border: 6px solid #fff8ec; } .fan img:first-child { width: 58%; transform: rotate(-4deg); } .fan img:last-child { width: 48%; margin-left: -10%; transform: rotate(5deg); }
