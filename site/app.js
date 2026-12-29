@@ -19,7 +19,7 @@ function chrome() {
   $('#skip').textContent = t(UI.skip);
   $('#top').innerHTML = `<div class="wrap"><a class="brand" href="#home"><img src="${im('logo')}" alt="" class="pix"><span>${T(UI.brand)}</span></a>
     <nav id="nav" aria-label="${T(UI.menu)}"><a href="#home" ${page === 'home' ? 'aria-current="page"' : ''}>${lang === 'zh' ? '首页' : 'Home'}</a>${TOP.map(k => `<a href="#${k}" ${cat === k ? 'aria-current="page"' : ''}>${T(PAGES[k].short || PAGES[k].title)}</a>`).join('')}</nav>
-    <button class="tool" id="find">${T(UI.search)}</button><button class="tool" id="lang" lang="${lang === 'zh' ? 'en' : 'zh'}">${lang === 'zh' ? 'EN' : '中文'}</button>
+    <button class="tool" id="bgm"></button><button class="tool" id="find">${T(UI.search)}</button><button class="tool" id="lang" lang="${lang === 'zh' ? 'en' : 'zh'}">${lang === 'zh' ? 'EN' : '中文'}</button>
     <a class="play" href="${PLAY}">${T(UI.play)}</a><button class="tool" id="menu" aria-expanded="false" aria-controls="nav">${T(UI.menu)}</button></div>`;
   $('#find').onclick = openSearch;
   $('#lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('nianhao_site_lang', lang); } catch (e) { /* 同上 */ } const y = scrollY; render(); scrollTo(0, y); $('#lang').focus(); };
@@ -276,3 +276,24 @@ function render() {
 }
 addEventListener('hashchange', () => { if (location.hash !== '#main') render(); });
 render();
+
+// 背景音乐：第一次点页面才开始（浏览器不准自动出声）；右上角可以关，记住选择；放宣传片、切到别的标签页时停
+const song = new Audio('media/bgm.mp3'); song.loop = true; song.volume = 0.35; song.preload = 'none';
+let songOn = true, touched = false;
+try { songOn = localStorage.getItem('nianhao_site_bgm') !== '0'; } catch (e) { /* 存不了就用默认 */ }
+function songSync() {
+  const busy = $$('video').some(v => !v.paused && !v.muted), b = $('#bgm');
+  if (songOn && touched && !busy && !document.hidden) song.play().catch(() => {}); else song.pause();
+  if (!b) return;
+  const on = songOn && touched, n = lang === 'zh' ? (on ? '关闭音乐' : '播放音乐') : (on ? 'Music off' : 'Music on');
+  b.title = n; b.setAttribute('aria-label', n);
+  b.innerHTML = `<svg viewBox="0 0 16 12" width="32" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h2v6H3zM5 1h2v10H5z"/>${on ? '<path d="M9 4h1v4H9zM11 2h1v1h-1zM12 3h1v6h-1zM11 9h1v1h-1z"/>' : '<path d="M9 4h1v1H9zM10 5h1v2h-1zM9 7h1v1H9zM11 5h1v2h-1zM12 4h1v1h-1zM12 7h1v1h-1z"/>'}</svg>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#bgm')) { songOn = !(songOn && touched); touched = true; try { localStorage.setItem('nianhao_site_bgm', songOn ? '1' : '0'); } catch (x) { /* 存不了就算了 */ } }
+  else touched = true;
+  setTimeout(songSync);
+});
+['play', 'pause', 'ended', 'volumechange'].forEach(k => document.addEventListener(k, e => { if (e.target.tagName === 'VIDEO') songSync(); }, true));
+document.addEventListener('visibilitychange', songSync); addEventListener('hashchange', () => setTimeout(songSync, 50));
+songSync();
